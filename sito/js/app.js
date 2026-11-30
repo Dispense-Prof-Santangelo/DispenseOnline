@@ -615,11 +615,18 @@
         <label><input type="radio" name="legg-sf" value="legg-sfondo-bianco"> Bianco</label>
         <label><input type="radio" name="legg-sf" value="legg-sfondo-azzurro"> Azzurro chiaro</label>
       </fieldset>
-      ${sint ? `<fieldset><legend>Ascolta</legend><label for="legg-voce">Voce</label><select id="legg-voce" class="legg-voce"></select><label for="legg-vel">Velocità</label><input id="legg-vel" type="range" min="0.7" max="1.2" step="0.05" value="${st.vel || 0.95}"><div class="riga-bottoni"><button type="button" data-v="leggi">Leggi il testo selezionato</button><button type="button" data-v="stop">Ferma</button></div></fieldset>` : ""}
+      ${sint ? `<fieldset><legend>Ascolta</legend><p class="legg-nota" hidden>Su questo browser non c'è una voce italiana naturale. Per ascoltare apri il sito con Chrome o Edge.</p><label for="legg-voce">Voce</label><select id="legg-voce" class="legg-voce"></select><label for="legg-vel">Velocità</label><input id="legg-vel" type="range" min="0.7" max="1.2" step="0.05" value="${st.vel || 0.95}"><div class="riga-bottoni"><button type="button" data-v="leggi">Leggi il testo selezionato</button><button type="button" data-v="stop">Ferma</button></div></fieldset>` : ""}
       <div class="riga-bottoni"><button type="button" data-v="azzera">Ripristina</button><button type="button" data-v="chiudi">Chiudi</button></div>`;
     /* voci italiane del dispositivo: si sceglie la più naturale (le voci «Natural»/«Online» di Edge,
        «Google italiano» di Chrome, le voci «Premium/Enhanced» di Apple); lo studente può cambiarla */
-    function vociItaliane() { return sint ? speechSynthesis.getVoices().filter(v => /^it([-_]|$)/i.test(v.lang)) : []; }
+    /* decisione del docente: si usa «Google italiano»; mai le voci robotiche Elsa e Cosimo di Windows.
+       Se Google italiano non c'è (Edge, Safari) si usa la voce naturale migliore del dispositivo. */
+    function vociItaliane() {
+      if (!sint) return [];
+      const vv = speechSynthesis.getVoices().filter(v => /^it([-_]|$)/i.test(v.lang) && !/elsa|cosimo/i.test(v.name));
+      const g = vv.filter(v => /google/i.test(v.name));
+      return g.length ? g : vv.filter(v => /natural|neural|online|premium|enhanced|siri|alice|federica|luca|paola|isabella|diego|giuseppe/i.test(v.name));
+    }
     function punteggioVoce(v) {
       const n = v.name; let s = 0;
       if (/natural|neural/i.test(n)) s += 50;
@@ -637,7 +644,11 @@
     function riempiVoci() {
       const sel = p.querySelector("#legg-voce"); if (!sel) return;
       const vv = vociItaliane().sort((a, b) => punteggioVoce(b) - punteggioVoce(a)), pref = vocePreferita();
-      sel.innerHTML = vv.length ? vv.map(v => `<option${pref && v.name === pref.name ? " selected" : ""}>${v.name}</option>`).join("") : "<option>voce del dispositivo</option>";
+      sel.innerHTML = vv.map(v => `<option${pref && v.name === pref.name ? " selected" : ""}>${v.name}</option>`).join("");
+      /* con una sola voce il menu non serve; senza voci adatte si spiega che cosa fare */
+      sel.hidden = vv.length < 2; const et = p.querySelector("label[for=legg-voce]"); if (et) et.hidden = vv.length < 2;
+      const nota = p.querySelector(".legg-nota"); if (nota) nota.hidden = vv.length > 0;
+      p.querySelectorAll("[data-v=leggi]").forEach(b => b.disabled = !vv.length);
     }
     /* il testo matematico letto in modo più naturale */
     function testoParlato(x) {
@@ -670,7 +681,8 @@
         const testo = String(window.getSelection() || "").trim() || "Seleziona prima con il mouse o con il dito la parte di testo da ascoltare.";
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(testoParlato(testo));
-        u.lang = "it-IT"; const vc = vocePreferita(); if (vc) u.voice = vc;
+        const vc = vocePreferita(); if (!vc) return;
+        u.lang = vc.lang; u.voice = vc;
         u.rate = +(st.vel || 0.95); u.pitch = 1;
         speechSynthesis.speak(u);
       }
