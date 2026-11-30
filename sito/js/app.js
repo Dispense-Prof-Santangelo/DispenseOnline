@@ -615,9 +615,39 @@
         <label><input type="radio" name="legg-sf" value="legg-sfondo-bianco"> Bianco</label>
         <label><input type="radio" name="legg-sf" value="legg-sfondo-azzurro"> Azzurro chiaro</label>
       </fieldset>
-      ${sint ? `<fieldset><legend>Ascolta</legend><div class="riga-bottoni"><button type="button" data-v="leggi">Leggi il testo selezionato</button><button type="button" data-v="stop">Ferma</button></div></fieldset>` : ""}
+      ${sint ? `<fieldset><legend>Ascolta</legend><label for="legg-voce">Voce</label><select id="legg-voce" class="legg-voce"></select><label for="legg-vel">Velocità</label><input id="legg-vel" type="range" min="0.7" max="1.2" step="0.05" value="${st.vel || 0.95}"><div class="riga-bottoni"><button type="button" data-v="leggi">Leggi il testo selezionato</button><button type="button" data-v="stop">Ferma</button></div></fieldset>` : ""}
       <div class="riga-bottoni"><button type="button" data-v="azzera">Ripristina</button><button type="button" data-v="chiudi">Chiudi</button></div>`;
+    /* voci italiane del dispositivo: si sceglie la più naturale (le voci «Natural»/«Online» di Edge,
+       «Google italiano» di Chrome, le voci «Premium/Enhanced» di Apple); lo studente può cambiarla */
+    function vociItaliane() { return sint ? speechSynthesis.getVoices().filter(v => /^it([-_]|$)/i.test(v.lang)) : []; }
+    function punteggioVoce(v) {
+      const n = v.name; let s = 0;
+      if (/natural|neural/i.test(n)) s += 50;
+      if (/online/i.test(n)) s += 30;
+      if (/premium|enhanced|siri/i.test(n)) s += 40;
+      if (/google/i.test(n)) s += 25;
+      if (/isabella|elsa|alice|federica|paola|luca|diego|giuseppe|cosimo/i.test(n)) s += 5;
+      if (v.localService === false) s += 3;
+      return s;
+    }
+    function vocePreferita() {
+      const vv = vociItaliane(); if (!vv.length) return null;
+      return vv.find(v => v.name === st.voce) || vv.slice().sort((a, b) => punteggioVoce(b) - punteggioVoce(a))[0];
+    }
+    function riempiVoci() {
+      const sel = p.querySelector("#legg-voce"); if (!sel) return;
+      const vv = vociItaliane().sort((a, b) => punteggioVoce(b) - punteggioVoce(a)), pref = vocePreferita();
+      sel.innerHTML = vv.length ? vv.map(v => `<option${pref && v.name === pref.name ? " selected" : ""}>${v.name}</option>`).join("") : "<option>voce del dispositivo</option>";
+    }
+    /* il testo matematico letto in modo più naturale */
+    function testoParlato(x) {
+      return x.replace(/−/g, " meno ").replace(/·/g, " per ").replace(/ : /g, " diviso ").replace(/:/g, " diviso ")
+        .replace(/²/g, " al quadrato").replace(/³/g, " al cubo").replace(/≤/g, " minore o uguale a ").replace(/≥/g, " maggiore o uguale a ")
+        .replace(/≠/g, " diverso da ").replace(/=/g, " uguale ").replace(/\s+/g, " ");
+    }
+    if (sint) { speechSynthesis.onvoiceschanged = riempiVoci; setTimeout(riempiVoci, 300); }
     function aggiornaControlli() {
+      riempiVoci(); const vel = p.querySelector("#legg-vel"); if (vel) vel.value = st.vel || 0.95;
       p.querySelectorAll("[data-o]").forEach(i => i.checked = !!st[i.dataset.o]);
       p.querySelectorAll("[name=legg-sf]").forEach(i => i.checked = (st.sfondo || "") === i.value);
     }
@@ -627,6 +657,8 @@
       const i = e.target;
       if (i.dataset.o) st[i.dataset.o] = i.checked;
       if (i.name === "legg-sf") st.sfondo = i.value;
+      if (i.id === "legg-voce") st.voce = i.value;
+      if (i.id === "legg-vel") st.vel = i.value;
       applica();
     });
     p.addEventListener("click", e => {
@@ -637,8 +669,10 @@
       if (v === "leggi" && sint) {
         const testo = String(window.getSelection() || "").trim() || "Seleziona prima con il mouse o con il dito la parte di testo da ascoltare.";
         speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(testo.replace(/−/g, " meno ").replace(/·/g, " per ").replace(/:/g, " diviso "));
-        u.lang = "it-IT"; speechSynthesis.speak(u);
+        const u = new SpeechSynthesisUtterance(testoParlato(testo));
+        u.lang = "it-IT"; const vc = vocePreferita(); if (vc) u.voice = vc;
+        u.rate = +(st.vel || 0.95); u.pitch = 1;
+        speechSynthesis.speak(u);
       }
     });
     /* la selezione si perde cliccando sul bottone: la memorizzo prima */

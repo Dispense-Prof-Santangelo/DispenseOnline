@@ -759,6 +759,7 @@ main p a,main li a,.pagina-note a,.piede a{text-decoration:underline}
 .legg-pannello fieldset{border:none;padding:0;margin:0 0 10px}
 .legg-pannello legend{font-weight:700;margin-bottom:4px}
 .legg-pannello label{display:block;margin:4px 0;cursor:pointer}
+.legg-pannello select,.legg-pannello input[type=range]{width:100%;margin:2px 0 8px;font:inherit}
 .legg-pannello .riga-bottoni{display:flex;gap:8px;flex-wrap:wrap}
 .legg-pannello .riga-bottoni button{border:1px solid var(--blu-scuro);background:#fff;color:var(--blu-scuro);padding:6px 10px;font:inherit;cursor:pointer}
 body.pagina-stampa .legg-bottone,body.pagina-stampa .legg-pannello,body.pagina-stampa .salta{display:none!important}
