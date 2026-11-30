@@ -329,7 +329,7 @@
     const sezPar = p => segmenti(E[p.id]).map(sg => (sg.id = "punto-" + p.id + (sg.n ? "-" + sg.n : ""), sg)).map(sg => sg.punto
       ? (() => { let k = 0; return `<section class="paragrafo ex punto" id="${sg.id}"><div class="punto-testa"><span>CONTROLLA COSA SAI</span><h2>${sg.punto}</h2></div>${htmlGruppi(sg.gruppi, () => ++k, sg.id, stampa)}</section>`; })()
       : `<section class="paragrafo ex${sg.k ? " seguito" : ""}" id="${sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id}">${sg.k ? "" : `<h2><span class="num">${p.n}</span>${p.titolo}</h2>`}${htmlGruppi(sg.gruppi, cont, (sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id), stampa)}</section>`).join("");
-    const sezFin = f => { let k = 0; return `<section class="paragrafo ex finale ${f.id}" id="fin-${f.id}"><div class="finale-testa"><h2>${f.titolo}</h2>${f.durata ? `<span class="durata">⏱ ${f.durata}</span>` : ""}</div>${htmlGruppi(f.gruppi, () => ++k, "fin-" + f.id, stampa)}${f.id === "verifica" ? '<p class="totale">Il tuo punteggio: …… / 100</p>' : ""}</section>`; };
+    const sezFin = f => { let k = 0; return `<section class="paragrafo ex finale ${f.id}" id="fin-${f.id}"><div class="finale-testa"><h2>${f.titolo}</h2>${f.durata ? `<span class="durata">⏱ ${f.durata}</span>` : ""}</div>${htmlGruppi(f.gruppi, () => ++k, "fin-" + f.id, stampa)}${f.id === "verifica" ? '<p class="totale">Il tuo punteggio …… / 100</p>' : ""}</section>`; };
     return cap.paragrafi.map(sezPar).join("") + FIN.map(sezFin).join("");
   }
   function esercizi(cap) {
@@ -340,7 +340,7 @@
         ${FIN.map(f => `<li><a href="#${cap.id}-esercizi" data-vai="fin-${f.id}"><b>✦</b>${f.titolo}</a></li>`).join("")}</ol>
         <div class="azioni"><a class="bottone b-teoria" href="#${cap.id}">‹ Torna alla teoria</a></div></aside>
       <article>${testata(cap, true)}
-        <div class="barra-esercizi"><span class="legenda">Difficoltà: ●○○ facile · ●●○ media · ●●● impegnativa</span></div>
+        <div class="barra-esercizi"><span class="legenda">Livelli di difficoltà ●○○ facile · ●●○ media · ●●● impegnativa</span></div>
         ${corpoEsercizi(cap, false)}
       </article></div>`;
     app.querySelectorAll(".mostra-svolg").forEach(b => b.addEventListener("click", () => {
@@ -523,6 +523,14 @@
     return u.length ? " Etichette nella figura: " + u.join(", ") + "." : "";
   }
   let nFig = 0;
+  /* chiave stabile di una figura: FNV-1a del suo contenuto (le descrizioni scritte a mano sono in js/descrizioni-figure.js) */
+  function chiaveFig(s) {
+    const x = s.innerHTML.replace(/\s+/g, " ").replace(/ id="[^"]*"/g, "").replace(/url\(#[^)]*\)/g, "");
+    let h = 0x811c9dc5;
+    for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+  window.chiaveFig = chiaveFig;
   function rendiAccessibile(radice) {
     radice.querySelectorAll("svg").forEach(s => {
       if (s.parentElement.closest("svg") || s.dataset.acc) return;
@@ -533,6 +541,8 @@
         s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); return;
       }
       s.setAttribute("role", "img");
+      const dm = window.DESCR_FIG && window.DESCR_FIG[chiaveFig(s)];
+      if (dm) { s.setAttribute("aria-label", dm); s.dataset.descr = "mano"; if (s.closest(".anim")) { const l = s.closest(".anim").querySelector(".lettura"); if (l) l.setAttribute("aria-live", "polite"); } return; }
       const fig = s.closest("figure");
       const cap = fig && fig.querySelector("figcaption");
       if (cap) { if (!cap.id) cap.id = "didasc-" + (++nFig); s.setAttribute("aria-labelledby", cap.id); return; }

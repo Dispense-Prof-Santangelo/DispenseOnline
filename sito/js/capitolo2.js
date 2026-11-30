@@ -5,7 +5,7 @@
 LIBRO.capitoli.cap2 = {
   id: "cap2", anno: 1, numero: 2,
   titolo: "I numeri interi",
-  sottotitolo: "Sopra e sotto lo zero: debiti e crediti, temperature, quote e anni con il segno.",
+  sottotitolo: "Sopra e sotto lo zero, con debiti e crediti, temperature, quote e anni con il segno.",
   pdf: "pdf/capitolo-2-numeri-interi.pdf",
 
   /* --------------------- STORIA DELLA MATEMATICA (apertura) --------------------- */
@@ -35,7 +35,7 @@ LIBRO.capitoli.cap2 = {
 <li><span class="mat">ℤ<sup>−</sup></span><span class="nota">interi <b>negativi</b></span></li>
 <li><span class="mat">ℤ<span class="pot"><sub>0</sub><sup>+</sup></span></span><span class="nota">interi <b>non negativi</b> (positivi e zero), che corrispondono a ℕ</span></li>
 </ul>
-<p><b>Opposti</b> sono due interi con segno diverso e stesso valore assoluto, come +7 e −7. Due interi diversi da 0 sono <b>concordi</b> se hanno lo stesso segno, <b>discordi</b> se hanno segno diverso.</p>
+<p><b>Opposti</b> sono due interi con segno diverso e stesso valore assoluto, come +7 e −7 (lo 0 è opposto di se stesso). Due interi diversi da 0 sono <b>concordi</b> se hanno lo stesso segno, <b>discordi</b> se hanno segno diverso.</p>
 <p><b>Valore assoluto</b>. <span class="mat">|a| = <i>a</i></span> se <span class="mat"><i>a</i> ≥ 0</span> e <span class="mat">|a| = −a</span> se <span class="mat"><i>a</i> &lt; 0</span>. Per esempio |−9| = 9 e |+4| = 4.</p>
 <p><b>Confronto</b>. Sulla retta orientata è maggiore il numero più a destra.</p>
 <ul class="sint-lista">
@@ -70,11 +70,11 @@ LIBRO.capitoli.cap2 = {
 <li><span class="mat">−<span class="pot">2<sup>4</sup></span> = −16</span><span class="nota">la potenza si calcola prima del segno</span></li>
 <li><span class="mat"><span class="pot"><i>a</i><sup>0</sup></span> = 1</span><span class="nota">con <i>a</i> ≠ 0; <span class="pot">0<sup>0</sup></span> non è definita</span></li>
 </ul>
-<p>Valgono le cinque proprietà delle potenze di ℕ, cioè <span class="mat"><span class="pot"><i>a</i><sup><i>m</i></sup></span> · <span class="pot"><i>a</i><sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>+<i>n</i></sup></span></span>, <span class="mat"><span class="pot"><i>a</i><sup><i>m</i></sup></span> : <span class="pot"><i>a</i><sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>−<i>n</i></sup></span></span>, <span class="mat"><span class="pot">(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>·<i>n</i></sup></span></span>, <span class="mat"><span class="pot"><i>a</i><sup><i>n</i></sup></span> · <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <span class="pot">(<i>a</i> · <i>b</i>)<sup><i>n</i></sup></span></span>, <span class="mat"><span class="pot"><i>a</i><sup><i>n</i></sup></span> : <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <span class="pot">(<i>a</i> : <i>b</i>)<sup><i>n</i></sup></span></span>.</p>
+<p>Valgono le cinque proprietà delle potenze di ℕ, cioè <span class="mat"><span class="pot"><i>a</i><sup><i>m</i></sup></span> · <span class="pot"><i>a</i><sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>+<i>n</i></sup></span></span>, <span class="mat"><span class="pot"><i>a</i><sup><i>m</i></sup></span> : <span class="pot"><i>a</i><sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>−<i>n</i></sup></span></span>, <span class="mat"><span class="pot">(<span class="pot"><i>a</i><sup><i>m</i></sup></span>)<sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>·<i>n</i></sup></span></span>, <span class="mat"><span class="pot"><i>a</i><sup><i>n</i></sup></span> · <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <span class="pot">(<i>a</i> · <i>b</i>)<sup><i>n</i></sup></span></span>, <span class="mat"><span class="pot"><i>a</i><sup><i>n</i></sup></span> : <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <span class="pot">(<i>a</i> : <i>b</i>)<sup><i>n</i></sup></span></span>.</p>
 </div>
 
 <div class="sint-blocco"><h3><span>5</span>Le espressioni con i numeri interi</h3>
-<p>Si seguono le regole delle espressioni in ℕ (parentesi, poi potenze, poi moltiplicazioni e divisioni, infine addizioni algebriche), applicando a ogni passaggio le regole dei segni.</p>
+<p>Si seguono le regole delle espressioni in ℕ (parentesi, poi potenze, poi moltiplicazioni e divisioni, infine addizioni algebriche), applicando a ogni passaggio la regola del prodotto dei segni.</p>
 <p class="formula">[<span class="pot">(−2)<sup>3</sup></span> + 5] · (−4) − <span class="pot">(−6)<sup>2</sup></span> : 9 = (−3) · (−4) − 36 : 9 = +12 − 4 = +8</p>
 <ul class="sint-lista">
 <li><span class="mat">−<span class="pot">2<sup>4</sup></span> = −16, <span class="pot">(−2)<sup>4</sup></span> = +16</span><span class="nota">il meno fuori dalla parentesi non fa parte della base</span></li>
@@ -95,8 +95,8 @@ LIBRO.capitoli.cap2 = {
   paragrafi: [
   { n: 1, id: "p1", titolo: "I numeri con il segno", html: `
 <figure class="fig-testo" data-img="termometro"><figcaption>Sul termometro i numeri hanno un segno, a seconda che siano sopra o sotto lo zero.</figcaption></figure><p>Molte grandezze si misurano rispetto a un <b>livello di riferimento</b>. Sul termometro il riferimento è lo 0 °C, la temperatura a cui il ghiaccio fonde. Se fuori ci sono 12 gradi sopra lo zero scriviamo <span class="mat">+12 °C</span>, se ce ne sono 4 sotto lo zero scriviamo <span class="mat">−4 °C</span>. Allo stesso modo un sub a 20 metri sotto il livello del mare si trova a quota −20 m, mentre la vetta di un monte alto 1500 metri è a quota +1500 m.</p>
-<p>Se a ogni numero naturale diverso da zero mettiamo davanti il segno + oppure il segno −, otteniamo due nuovi numeri. Per esempio da 7 si ottengono <span class="mat">+7</span> e <span class="mat">−7</span>. I numeri con il segno + si chiamano <b>positivi</b>, quelli con il segno − si chiamano <b>negativi</b>. Lo <b>0</b> non ha segno: non è né positivo né negativo.</p>
-<div class="anim" data-anim="termometro" data-titolo="Il termometro: sopra e sotto lo zero"></div>
+<p>Se a ogni numero naturale diverso da zero mettiamo davanti il segno + oppure il segno −, otteniamo due nuovi numeri. Per esempio da 7 si ottengono <span class="mat">+7</span> e <span class="mat">−7</span>. I numeri con il segno + si chiamano <b>positivi</b>, quelli con il segno − si chiamano <b>negativi</b>. Lo <b>0</b> non ha segno, cioè non è né positivo né negativo.</p>
+<div class="anim" data-anim="termometro" data-titolo="Il termometro, sopra e sotto lo zero"></div>
 
 <h3>L'insieme ℤ</h3>
 <div class="definizione"><b>Definizione</b>
@@ -131,7 +131,7 @@ Il <b>valore assoluto</b> (o <b>modulo</b>) di un numero intero <span class="mat
 <li>ai punti che distano 1, 2, 3, … unità dall'origine <b>verso sinistra</b> associamo −1, −2, −3, ….</li>
 </ul>
 <p>Il valore assoluto di un numero è la sua <b>distanza dall'origine</b>. Due numeri opposti stanno alla stessa distanza da 0, uno a destra e uno a sinistra, cioè sono <b>simmetrici</b> rispetto all'origine.</p>
-<div class="anim" data-anim="rettaz" data-titolo="Sulla retta: opposto e valore assoluto"></div>
+<div class="anim" data-anim="rettaz" data-titolo="Sulla retta, opposto e valore assoluto"></div>
 
 <h3>Il confronto fra numeri interi</h3>
 <p>La retta è orientata verso destra, quindi ogni numero è <b>minore</b> di tutti quelli che stanno alla sua destra e <b>maggiore</b> di tutti quelli che stanno alla sua sinistra. Ne seguono queste regole.</p>
@@ -144,7 +144,7 @@ Il <b>valore assoluto</b> (o <b>modulo</b>) di un numero intero <span class="mat
 </ul></div>
 <div class="attenzione"><b>Attenzione</b>Con i negativi l'intuizione inganna. −20 °C è una temperatura più bassa di −2 °C, quindi −20 &lt; −2, anche se 20 è maggiore di 2.</div>
 <p>Dati due interi <span class="mat"><i>a</i></span> e <span class="mat"><i>b</i></span>, vale sempre una e una sola delle relazioni <span class="mat"><i>a</i> &lt; <i>b</i></span>, <span class="mat"><i>a</i> = <i>b</i></span>, <span class="mat"><i>a</i> &gt; b</span>. Per questo ℤ è un insieme <b>ordinato</b>.</p>
-<p>Ogni intero <span class="mat"><i>x</i></span> ha un <b>successivo</b> <span class="mat"><i>x</i> + 1</span> e un <b>precedente</b> <span class="mat"><i>x</i> − 1</span>. Per esempio il precedente di −6 è −7 e il successivo di −6 è −5. A differenza di quanto accade in ℕ, <b>anche lo 0 ha un precedente</b>, che è −1. Quindi ℤ non ha né un numero più piccolo di tutti né uno più grande di tutti: è un insieme <b>infinito</b> in entrambe le direzioni. Inoltre fra un intero e il suo successivo non ci sono altri interi, quindi anche ℤ, come ℕ, è un insieme <b>discreto</b>.</p>
+<p>Ogni intero <span class="mat"><i>x</i></span> ha un <b>successivo</b> <span class="mat"><i>x</i> + 1</span> e un <b>precedente</b> <span class="mat"><i>x</i> − 1</span>. Per esempio il precedente di −6 è −7 e il successivo di −6 è −5. A differenza di quanto accade in ℕ, <b>anche lo 0 ha un precedente</b>, che è −1. Quindi ℤ non ha né un numero più piccolo di tutti né uno più grande di tutti, perciò è un insieme <b>infinito</b> in entrambe le direzioni. Inoltre fra un intero e il suo successivo non ci sono altri interi, quindi anche ℤ, come ℕ, è un insieme <b>discreto</b>.</p>
 
 <div class="curiosita" data-img="marmorto" data-titolo="Sotto il livello del mare">
 <p>Le quote si misurano a partire dal livello medio del mare, che vale 0 metri. La vetta dell'Everest è a circa +8849 m, ma esistono luoghi asciutti con quota negativa! La riva del <b>Mar Morto</b>, fra Israele e Giordania, si trova a circa −430 m ed è il punto di terraferma più basso del pianeta. Le sue acque sono così salate che si galleggia senza alcuno sforzo.</p>
@@ -169,7 +169,7 @@ La <b>somma di due numeri discordi</b> è un numero che ha
 La somma di due numeri opposti è 0.</div>
 <div class="esempio"><b>Esempio</b>(+40) + (−25) = +(40 − 25) = +15 &emsp; (−18) + (+7) = −(18 − 7) = −11 &emsp; (−12) + (+12) = 0</div>
 <p>Nel conto in banca restano quindi 15 €. Di solito si scrive in modo più breve, togliendo le parentesi e il segno dell'addizione, come in −18 + 7 = −11 oppure −8 − 5 = −13.</p>
-<p>L'addizione è un'<b>operazione interna</b> in ℤ e valgono le proprietà già note in ℕ, cioè la <b>commutativa</b> e l'<b>associativa</b>; lo 0 è l'<b>elemento neutro</b>. In più c'è una proprietà nuova: ogni intero ha un <b>opposto</b>, e la somma di un numero con il suo opposto dà l'elemento neutro 0, per esempio (−9) + (+9) = 0.</p>
+<p>L'addizione è un'<b>operazione interna</b> in ℤ e valgono le proprietà già note in ℕ, cioè la <b>commutativa</b> e l'<b>associativa</b>; lo 0 è l'<b>elemento neutro</b>. In più c'è una proprietà nuova. Ogni intero ha un <b>opposto</b>, e la somma di un numero con il suo opposto dà l'elemento neutro 0, per esempio (−9) + (+9) = 0.</p>
 
 <h3>Le somme sulla retta</h3>
 <p>Per rappresentare <span class="mat"><i>a</i> + <i>b</i></span> sulla retta partiamo dal punto <span class="mat"><i>a</i></span> e ci spostiamo di <span class="mat">|<i>b</i>|</span> unità, <b>verso destra se <i>b</i> è positivo</b> e <b>verso sinistra se <i>b</i> è negativo</b>. Il punto di arrivo è la somma.</p>
@@ -286,7 +286,7 @@ La <b>potenza</b> di un numero intero con esponente naturale è un intero che ha
 <table class="tab"><tr><th>Proprietà</th><th>Esempio in ℤ</th></tr>
 <tr><td><span class="pot"><i>a</i><sup><i>m</i></sup></span> · <span class="pot"><i>a</i><sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>+<i>n</i></sup></span></td><td><span class="pot">(−2)<sup>3</sup></span> · <span class="pot">(−2)<sup>4</sup></span> = <span class="pot">(−2)<sup>7</sup></span></td></tr>
 <tr><td><span class="pot"><i>a</i><sup><i>m</i></sup></span> : <span class="pot"><i>a</i><sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>−<i>n</i></sup></span>, con <i>m</i> ≥ <i>n</i> e <i>a</i> ≠ 0</td><td><span class="pot">(−5)<sup>9</sup></span> : <span class="pot">(−5)<sup>6</sup></span> = <span class="pot">(−5)<sup>3</sup></span></td></tr>
-<tr><td><span class="pot">(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>·<i>n</i></sup></span></td><td><span class="pot">[(−3)<sup>2</sup>]<sup>4</sup></span> = <span class="pot">(−3)<sup>8</sup></span></td></tr>
+<tr><td><span class="pot">(<span class="pot"><i>a</i><sup><i>m</i></sup></span>)<sup><i>n</i></sup></span> = <span class="pot"><i>a</i><sup><i>m</i>·<i>n</i></sup></span></td><td><span class="pot">[<span class="pot">(−3)<sup>2</sup></span>]<sup>4</sup></span> = <span class="pot">(−3)<sup>8</sup></span></td></tr>
 <tr><td><span class="pot"><i>a</i><sup><i>n</i></sup></span> · <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <span class="pot">(<i>a</i> · <i>b</i>)<sup><i>n</i></sup></span></td><td><span class="pot">(−4)<sup>3</sup></span> · <span class="pot">(+2)<sup>3</sup></span> = <span class="pot">(−8)<sup>3</sup></span></td></tr>
 <tr><td><span class="pot"><i>a</i><sup><i>n</i></sup></span> : <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <span class="pot">(<i>a</i> : <i>b</i>)<sup><i>n</i></sup></span>, con <i>b</i> ≠ 0 e |a| multiplo di |<i>b</i>|</td><td><span class="pot">(−18)<sup>5</sup></span> : <span class="pot">(+6)<sup>5</sup></span> = <span class="pot">(−3)<sup>5</sup></span></td></tr></table>
 <p>Quando le basi sono <b>opposte</b> conviene prima renderle uguali.</p>
@@ -304,7 +304,7 @@ La <b>potenza</b> di un numero intero con esponente naturale è un intero che ha
 `},
 
   { n: 5, id: "p5", titolo: "Le espressioni con i numeri interi", html: `
-<p>Nelle espressioni con i numeri interi si seguono le stesse regole delle espressioni in ℕ. La novità è il <b>segno</b> davanti a ogni numero, che va gestito con le regole viste nei paragrafi precedenti: l'addizione algebrica, la regola del prodotto dei segni, il segno delle potenze.</p>
+<p>Nelle espressioni con i numeri interi si seguono le stesse regole delle espressioni in ℕ. La novità è il <b>segno</b> davanti a ogni numero, che va gestito con le regole viste nei paragrafi precedenti, cioè l'addizione algebrica, la regola del prodotto dei segni, il segno delle potenze.</p>
 <div class="regola"><b>Regola</b>Si calcolano prima le espressioni nelle parentesi tonde, poi nelle quadre, poi nelle graffe. All'interno di ogni parentesi si calcolano prima le potenze, poi moltiplicazioni e divisioni nell'ordine in cui compaiono, infine le addizioni algebriche.</div>
 
 <h3>Un esempio passo passo</h3>
@@ -357,7 +357,7 @@ Se si moltiplicano i due membri di una disuguaglianza per un numero <b>positivo<
 <div class="esempio"><b>Esempio</b>Da +3 &lt; +7, moltiplicando per −2, si ottiene −6 &gt; −14. Il verso cambia da &lt; a &gt;.</div>
 <p>Il motivo si vede bene sulla retta. Moltiplicare per −1 scambia ogni numero con il suo opposto, cioè “ribalta” la retta attorno allo 0 come in uno specchio. Il numero che prima stava più a destra finisce più a sinistra, e quindi il verso si inverte.</p>
 <div class="attenzione"><b>Attenzione</b>Nella seconda legge il numero per cui si moltiplica non può essere 0. Da 2 &lt; 5, moltiplicando per 0, si otterrebbe 0 = 0 e la disuguaglianza andrebbe persa. Per lo stesso motivo nelle leggi di cancellazione non si può “cancellare” un fattore 0, infatti 0 · 3 = 0 · 7 ma 3 ≠ 7.</div>
-<div class="anim" data-anim="monotonia" data-titolo="Moltiplicare una disuguaglianza: quando cambia il verso?"></div>
+<div class="anim" data-anim="monotonia" data-titolo="Moltiplicare una disuguaglianza — quando cambia il verso?"></div>
 
 <h3>Le leggi di cancellazione</h3>
 <p>Valgono anche le leggi inverse, chiamate <b>leggi di cancellazione</b>. Possiamo vederle come leggi di monotonia per la sottrazione e per la divisione.</p>

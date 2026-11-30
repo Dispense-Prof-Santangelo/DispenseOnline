@@ -771,3 +771,9 @@ html.legg-sfondo-giallo body,html.legg-sfondo-giallo .contenitore,html.legg-sfon
 html.legg-sfondo-bianco body,html.legg-sfondo-bianco .contenitore,html.legg-sfondo-bianco main{background:#fff!important}
 html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sfondo-azzurro main{background:#eef5fb!important}
 @media print{.legg-bottone,.legg-pannello,.salta{display:none!important}}
+/* cellulare: espressioni lunghe e tabelle larghe scorrono dentro il loro riquadro, senza allargare la pagina */
+@media (max-width: 700px){
+  #app .esercizio .corpo{min-width:0;max-width:100%}
+  #app .esercizio .testo,#app .esercizio .voci li,#app .svolgimento>div{overflow-x:auto;overflow-y:hidden}
+  #app .esercizio table{display:block;max-width:100%;overflow-x:auto}
+}

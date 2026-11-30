@@ -177,8 +177,8 @@
   /* albero di classificazione */
   I.linneo = s(`${[[80,14,"viventi",K]].map(([x,y,t,c])=>`<rect x="${x-30}" y="${y-10}" width="60" height="16" fill="${C}" stroke="${c}"/><text x="${x}" y="${y+2}" font-size="10" text-anchor="middle" font-family="serif" fill="${c}">${t}</text>`).join("")}
     ${[[36,"animali",A],[124,"piante",V]].map(([x,t,c])=>`<line x1="80" y1="20" x2="${x}" y2="44" stroke="${K}"/><rect x="${x-28}" y="44" width="56" height="16" fill="${C}" stroke="${c}"/><text x="${x}" y="56" font-size="10" text-anchor="middle" font-family="serif" fill="${c}">${t}</text>`).join("")}
-    ${[[14,"uccelli"],[40,"pesci"],[66,"insetti"]].map(([x,t])=>`<line x1="36" y1="60" x2="${x}" y2="84" stroke="${K}"/><text x="${x}" y="96" font-size="9" text-anchor="middle" font-family="serif" fill="${A}">${t}</text>`).join("")}
-    ${[[104,"felci"],[146,"fiori"]].map(([x,t])=>`<line x1="124" y1="60" x2="${x}" y2="84" stroke="${K}"/><text x="${x}" y="96" font-size="9" text-anchor="middle" font-family="serif" fill="${V}">${t}</text>`).join("")}
+    ${[[12,"uccelli"],[36,"pesci"],[60,"insetti"],[80,"…"]].map(([x,t])=>`<line x1="36" y1="60" x2="${x}" y2="84" stroke="${K}"/><text x="${x}" y="96" font-size="9" text-anchor="middle" font-family="serif" fill="${A}">${t}</text>`).join("")}
+    ${[[100,"felci"],[128,"fiori"],[152,"…"]].map(([x,t])=>`<line x1="124" y1="60" x2="${x}" y2="84" stroke="${K}"/><text x="${x}" y="96" font-size="9" text-anchor="middle" font-family="serif" fill="${V}">${t}</text>`).join("")}
     <path d="M10 108 h140" stroke="${L}" stroke-width="3"/>`);
   /* vetrata con tre cerchi */
   I.vetrata = s(`<path d="M30 116 V44 A50 50 0 0 1 130 44 V116Z" fill="#26324a" stroke="${K}" stroke-width="3"/>
@@ -226,7 +226,7 @@
   I.orologio = s(`<rect width="160" height="120" fill="${C}"/>
     <circle cx="80" cy="60" r="50" fill="#fff" stroke="${K}" stroke-width="3"/>
     ${Array.from({length:12},(_, i)=>{const a=(i+1)*Math.PI/6-Math.PI/2;return `<text x="${(80+38*Math.cos(a)).toFixed(1)}" y="${(64+38*Math.sin(a)).toFixed(1)}" font-size="11" text-anchor="middle" font-family="serif" fill="${i+1===2||i+1===9?R:K}" font-weight="${i+1===2||i+1===9?700:400}">${i+1}</text>`}).join("")}
-    <path d="M44.9 60 A35 35 0 1 1 97.5 90.3" fill="none" stroke="${V}" stroke-width="3" stroke-dasharray="5 3"/><polygon points="97.5,90.3 99,80 106,87" fill="${V}"/>
+    <path d="M50 60 A30 30 0 0 1 102.3 39.9" fill="none" stroke="${V}" stroke-width="3" stroke-dasharray="5 3"/><polygon points="104.3,42.4 102.6,32.4 95.3,37.7" fill="${V}"/>
     <line x1="80" y1="60" x2="58" y2="60" stroke="${K}" stroke-width="4" stroke-linecap="round"/><line x1="80" y1="60" x2="80" y2="24" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>
     <circle cx="80" cy="60" r="3.5" fill="${R}"/>
     <text x="80" y="118" font-size="10" text-anchor="middle" font-family="serif" fill="${V}" font-weight="700">+ 5 ore</text>`);
@@ -373,13 +373,13 @@
     <line x1="88" y1="64" x2="154" y2="64" stroke="${K}" stroke-width="1.4"/>
     <text x="120" y="82" font-size="11" text-anchor="middle" font-family="serif" fill="${B}" font-weight="700">7<tspan font-style="italic">x</tspan>² + 6<tspan font-style="italic">x</tspan> + 9</text>
     <text x="80" y="114" font-size="9" text-anchor="middle" font-family="serif" fill="${R}">con <tspan font-style="italic">x</tspan> = 10 è la stessa somma</text>`);
-  /* moltiplicazione per gelosia: 47 × 36 = 1692 */
+  /* moltiplicazione per gelosia: 47 · 36 = 1692 */
   I.gelosia = s(`<rect width="160" height="120" fill="${C}"/>
     ${[0,1].map(i=>[0,1].map(j=>`<rect x="${48+i*30}" y="${26+j*30}" width="30" height="30" fill="#fff" stroke="${K}" stroke-width="1.2"/><line x1="${48+i*30+30}" y1="${26+j*30}" x2="${48+i*30}" y2="${26+j*30+30}" stroke="${A}" stroke-width="1"/>`).join("")).join("")}
     ${[[4,3,[1,2]],[7,3,[2,1]],[4,6,[2,4]],[7,6,[4,2]]].map(([a,b,[d,u]],k)=>{const i=k%2,j=Math.floor(k/2);return `<text x="${48+i*30+9}" y="${26+j*30+13}" font-size="10" text-anchor="middle" font-family="serif" fill="${B}">${d}</text><text x="${48+i*30+21}" y="${26+j*30+26}" font-size="10" text-anchor="middle" font-family="serif" fill="${B}">${u}</text>`;}).join("")}
     <text x="63" y="20" font-size="13" text-anchor="middle" font-family="serif" fill="${K}" font-weight="700">4</text><text x="93" y="20" font-size="13" text-anchor="middle" font-family="serif" fill="${K}" font-weight="700">7</text>
     <text x="116" y="46" font-size="13" text-anchor="middle" font-family="serif" fill="${K}" font-weight="700">3</text><text x="116" y="76" font-size="13" text-anchor="middle" font-family="serif" fill="${K}" font-weight="700">6</text>
-    <text x="80" y="108" font-size="11" text-anchor="middle" font-family="serif" fill="${R}" font-weight="700">47 × 36 = 1692</text>
+    <text x="80" y="108" font-size="11" text-anchor="middle" font-family="serif" fill="${R}" font-weight="700">47 · 36 = 1692</text>
     <path d="M4 14 h22 v80 h-22z M134 14 h22 v80 h-22z" fill="#a9875a" opacity=".45"/>
     ${[0,1,2,3,4,5].map(k=>`<line x1="4" y1="${22+k*13}" x2="26" y2="${22+k*13}" stroke="#7a5c34" stroke-width="1"/><line x1="134" y1="${22+k*13}" x2="156" y2="${22+k*13}" stroke="#7a5c34" stroke-width="1"/>`).join("")}`);
   /* il quadrato di Euclide diviso in quattro parti, con le lettere greche */

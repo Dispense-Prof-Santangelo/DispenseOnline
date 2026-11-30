@@ -286,7 +286,7 @@
           const q = S("rect", { x: x + j * u, y: y + i * u, width: u - 2, height: u - 2, rx: 1, fill: col[1], stroke: col[0], "stroke-width": 1.2 }, s);
           q.style.cssText = `opacity:0;transition:opacity .2s ${(k++) * 0.006 + idx * 0.25}s`;
         }
-        S("text", { x, y: y + h * u + 16, "font-size": 13, "font-weight": 800, fill: col[0] }, s, `${h} × ${w}`);
+        S("text", { x, y: y + h * u + 16, "font-size": 13, "font-weight": 800, fill: col[0] }, s, `${h} · ${w}`);
       });
       requestAnimationFrame(() => requestAnimationFrame(() => s.querySelectorAll("rect").forEach(r => (r.style.opacity = 1))));
       const div = []; for (let d = 1; d <= n; d++) if (n % d === 0) div.push(d);
@@ -360,7 +360,7 @@
       S("rect", { x: x0, y: y0, width: a * u, height: b * u, fill: "none", stroke: C.testo, "stroke-width": 3 }, s);
       requestAnimationFrame(() => requestAnimationFrame(() => s.querySelectorAll("rect").forEach(r => (r.style.opacity = 1))));
       const n = (a / g) * (b / g);
-      lett.innerHTML = `MCD(${a}; ${b}) = <b>${g}</b> → la piastrella più grande è un quadrato di lato <b>${g} dm</b>; ne servono ${a / g} × ${b / g} = <b>${n}</b>.` + (g === 1 ? " I due numeri sono <b>primi tra loro</b>." : "");
+      lett.innerHTML = `MCD(${a}; ${b}) = <b>${g}</b> → la piastrella più grande è un quadrato di lato <b>${g} dm</b>; ne servono ${a / g} · ${b / g} = <b>${n}</b>.` + (g === 1 ? " I due numeri sono <b>primi tra loro</b>." : "");
     }
     disegna();
   };
@@ -627,7 +627,7 @@
         }
         S("text", { x: x0 + bw / 2, y: 104, "text-anchor": "middle", "font-size": 14, fill: C.grigio }, s, `intero ${b + 1}`);
       }
-      const tipo = n % d === 0 ? "apparente: rappresenta un numero intero, " + (n / d) : (n < d ? "propria: è minore dell'intero" : "impropria: è maggiore dell'intero");
+      const tipo = n % d === 0 ? "apparente, cioè rappresenta un numero intero, " + (n / d) : (n < d ? "propria, cioè minore dell'intero" : "impropria, cioè maggiore dell'intero");
       lett.innerHTML = `Ogni intero è diviso in <b>${d}</b> parti uguali e se ne prendono <b>${n}</b>. La frazione ${FR(n, d)} è <b>${tipo}</b>.`;
     }
     disegna();
@@ -646,7 +646,7 @@
     function disegna() {
       box.innerHTML = ""; const s = svg(box, 760, 120);
       barra(s, 10, n, d, C.aranc); barra(s, 66, n * k, d * k, C.bluc);
-      lett.innerHTML = `${FR(n, d)} ∼ ${FR(n + " · " + k, d + " · " + k)} = ${FR(n * k, d * k)} &emsp; la parte colorata è la stessa: le due frazioni sono <b>equivalenti</b> (prodotti in croce ${n} · ${d * k} = ${d} · ${n * k} = ${n * d * k}).`;
+      lett.innerHTML = `${FR(n, d)} ∼ ${FR(n + " · " + k, d + " · " + k)} = ${FR(n * k, d * k)} &emsp; la parte colorata è la stessa, quindi le due frazioni sono <b>equivalenti</b> (prodotti in croce ${n} · ${d * k} = ${d} · ${n * k} = ${n * d * k}).`;
     }
     disegna();
   };
@@ -711,7 +711,7 @@
       let testo, tipo;
       if (!r) { testo = ip + (cifre.length ? "," + cifre.join("") : ""); tipo = cifre.length ? "decimale <b>finito</b>: a un certo punto il resto è 0" : "numero <b>intero</b>: la frazione è apparente"; }
       else { const k = visti[r]; testo = ip + "," + cifre.slice(0, k).join("") + `<span class="per">${cifre.slice(k).join("")}</span>`;
-        tipo = `decimale <b>periodico ${k ? "misto" : "semplice"}</b>: il resto ${r} è già comparso, da lì le cifre si ripetono`; }
+        tipo = `decimale <b>periodico ${k ? "misto" : "semplice"}</b>, perché il resto ${r} è già comparso e da lì le cifre si ripetono`; }
       box.innerHTML = `<div class="passo-expr" style="font-size:1.25rem;text-align:center">${FR(n, d)} = ${n} : ${d} = <b>${testo}</b></div>
         <p style="text-align:center;margin:.4em 0 0">resti incontrati: ${resti.map(x => x === r ? `<b style="color:${C.rosso}">${x}</b>` : x).join(", ") || "nessuno"}</p>`;
       lett.innerHTML = tipo + `. I resti possibili sono minori di ${d}, quindi al massimo ${d - 1} diversi da 0.`;
@@ -775,7 +775,7 @@
       S("text", { x: 460, y: 50, "font-size": 12, "text-anchor": "middle", fill: C.testo, "font-family": "serif" }, s, "codice");
       const B = el4.filter((x, i) => dentro[i]), cod = dentro.map(d => d ? 1 : 0).join("");
       lett.innerHTML = `<i>B</i> = ${B.length ? "{" + B.join(", ") + "}" : "∅"} &emsp; codice ${cod} &emsp; ` +
-        (B.length === 0 ? "è l'insieme vuoto, sottoinsieme improprio. " : B.length === 4 ? "è <i>A</i> stesso, sottoinsieme improprio. " : "è un sottoinsieme proprio di <i>A</i>. ") +
+        (B.length === 0 ? "è l'insieme vuoto, che è un sottoinsieme proprio di <i>A</i>. " : B.length === 4 ? "è <i>A</i> stesso, l'unico sottoinsieme improprio. " : "è un sottoinsieme proprio di <i>A</i>. ") +
         `Ogni elemento ha 2 scelte, quindi i sottoinsiemi di <i>A</i> sono 2<sup>4</sup> = 16.`;
     }
     disegna();
@@ -936,14 +936,14 @@
     const TIPI = ["lineare", "inversa", "quadratica", "valore assoluto"];
     TIPI.forEach((t, i) => bottone(com, t, () => { tipo = i; comandi(); disegna(); }, true));
     const fmt = v => (v < 0 ? "−" : "") + String(Math.abs(v)).replace(".", ",");
-    function slider(etich, min, max, step, val, cb) {
+    function slider(etich, min, max, step, val, cb, zeroOk) {
       const l = H("label", {}, par, etich + " ");
       const r = H("input", { type: "range", min, max, step, value: val }, l), o = H("output", {}, l, fmt(val));
-      r.addEventListener("input", () => { let v = +r.value; if (v === 0 && min < 0) v = step; o.textContent = fmt(v); cb(v); disegna(); });
+      r.addEventListener("input", () => { let v = +r.value; if (v === 0 && min < 0 && !zeroOk) v = step; o.textContent = fmt(v); cb(v); disegna(); });
     }
     function comandi() {
       par.innerHTML = "";
-      if (tipo === 0) { slider("m", -3, 3, 0.5, m, v => m = v); slider("q", -4, 4, 1, q, v => q = v); }
+      if (tipo === 0) { slider("m", -3, 3, 0.5, m, v => m = v); slider("q", -4, 4, 1, q, v => q = v, true); }
       if (tipo === 1) slider("k", -8, 8, 1, k, v => k = v);
       if (tipo === 2) slider("a", -2, 2, 0.5, a, v => a = v);
     }
@@ -966,7 +966,7 @@
       }
       S("path", { d, fill: "none", stroke: C.blu, "stroke-width": 2.6 }, s);
       let t;
-      if (tipo === 0) t = `<i>y</i> = ${fmt(m)} · <i>x</i> ${q < 0 ? "− " + (-q) : "+ " + q} &emsp; retta che passa per (0; ${fmt(q)}). ` + (m > 0 ? "Con <i>m</i> &gt; 0 è crescente." : "Con <i>m</i> &lt; 0 è decrescente.") + (q === 0 ? " Con <i>q</i> = 0 è una proporzionalità diretta." : "");
+      if (tipo === 0) t = `<i>y</i> = ${fmt(m)} · <i>x</i> ${q < 0 ? "− " + (-q) : q > 0 ? "+ " + q : ""} &emsp; retta che passa per (0; ${fmt(q)}). ` + (m > 0 ? "Con <i>m</i> &gt; 0 è crescente." : "Con <i>m</i> &lt; 0 è decrescente.") + (q === 0 ? " Con <i>q</i> = 0 è una proporzionalità diretta." : "");
       if (tipo === 1) t = `<i>y</i> = ${fmt(k)} : <i>x</i> &emsp; iperbole con i rami nel ${k > 0 ? "primo e nel terzo" : "secondo e nel quarto"} quadrante. Il prodotto <i>x</i> · <i>y</i> vale sempre ${fmt(k)}.`;
       if (tipo === 2) t = `<i>y</i> = ${fmt(a)} · <i>x</i><sup>2</sup> &emsp; parabola con il vertice nell'origine, rivolta verso ${a > 0 ? "l'alto" : "il basso"}. ` + (Math.abs(a) > 1 ? "È più stretta di <i>y</i> = <i>x</i><sup>2</sup>." : Math.abs(a) < 1 ? "È più larga di <i>y</i> = <i>x</i><sup>2</sup>." : "");
       if (tipo === 3) t = "<i>y</i> = |<i>x</i>| &emsp; a destra dell'asse <i>y</i> coincide con <i>y</i> = <i>x</i>, a sinistra con <i>y</i> = −<i>x</i>. Non è mai negativa.";
@@ -1027,7 +1027,7 @@
       let somma = T.map(pezzo).join("") || "0", ris = "";
       ["a2", "a", "b"].forEach(tp => { const c = n[tp]; if (!c) return; const m = (Math.abs(c) === 1 ? "" : Math.abs(c)) + NOMI[tp];
         ris += ris === "" ? (c < 0 ? "−" : "") + m : (c < 0 ? " − " : " + ") + m; });
-      lett.innerHTML = `${somma} = <b>${ris || "0"}</b>` + (Object.values(n).filter(c => c).length > 1 ? " &emsp; Le tessere di tipo diverso restano separate: il risultato è un polinomio." : "");
+      lett.innerHTML = `${somma} = <b>${ris || "0"}</b>` + (Object.values(n).filter(c => c).length > 1 ? " &emsp; Le tessere di tipo diverso restano separate, quindi il risultato è un polinomio." : "");
     }
     disegna();
   };
