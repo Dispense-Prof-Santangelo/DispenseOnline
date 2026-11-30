@@ -204,7 +204,7 @@
       ${lista.length ? `<div class="griglia-ingressi">${lista.map(({ d, p }) => {
         const n = contaRevisionati(p);
         return n ? bottoneTema(`#studenti/${pc.id}/${anno}/${d.id}`, d.nome, `${n} ${n === 1 ? "capitolo" : "capitoli"} ›`, d.tema, d.simbolo)
-          : `<div class="bottone-tema spento" style="--tc:#8a8273"><span class="simbolo">${d.simbolo}</span><span class="scritta">${d.nome}</span><small>In preparazione</small></div>`;
+          : `<div class="bottone-tema spento" style="--tc:#6f6656"><span class="simbolo">${d.simbolo}</span><span class="scritta">${d.nome}</span><small>In preparazione</small></div>`;
       }).join("")}</div>` : `<p class="vuoto-msg">Le dispense di questo anno sono in preparazione.</p>`}`);
   }
   function studentiIndice(pc, anno, d) {
@@ -362,8 +362,9 @@
   }
   function htmlNote(stampa, chiaviFoto) {
     const N = noteDati();
-    const chi = N.autori ? `Le dispense sono scritte e revisionate da ${N.autori}${N.scuola ? ", " + N.scuola : ""}.`
-      : `Le dispense sono scritte e revisionate dai docenti della scuola${N.scuola ? ", " + N.scuola : ""}.`;
+    const chi = (N.autori ? `Le dispense sono scritte e revisionate da ${N.autori}${N.scuola ? ", " + N.scuola : ""}.`
+      : `Le dispense sono scritte e revisionate dai docenti della scuola${N.scuola ? ", " + N.scuola : ""}.`)
+      + ` Sono materiale didattico digitale elaborato dalla scuola ai sensi dell'art. 15, comma 2-bis, del decreto-legge 112/2008 (legge 133/2008), ${N.supervisore ? "sotto la supervisione del " + N.supervisore + ", docente supervisore," : "con un docente supervisore"} e con la collaborazione degli studenti delle sue classi.`;
     const lic = `<a href="${N.licenzaLink}" target="_blank" rel="noopener">Creative Commons Attribuzione – Condividi allo stesso modo 4.0 Internazionale (${N.licenza})</a>`;
     const segn = N.segnalazioni
       ? (stampa ? `Per segnalare un errore si usa il modulo anonimo indicato nel sito (${N.segnalazioni}).`
@@ -375,19 +376,26 @@
       <p><b>Licenza.</b> Il materiale è distribuito con licenza ${lic}. Si può copiare, stampare, modificare e condividere liberamente, anche in classe, citando la fonte e distribuendo le eventuali modifiche con la stessa licenza.</p>
       <p><b>Ultimo aggiornamento.</b> ${N.aggiornamento || ""}</p>
       <p id="segnala"><b>Come segnalare un errore.</b> ${segn}</p>
+      ${stampa ? "" : `<h3 id="accessibilita">Dichiarazione di accessibilità</h3>
+      <p>Il sito vuole essere usabile da tutti gli studenti, compresi quelli con disabilità, con DSA o con altri bisogni educativi speciali (legge 4/2004, criteri WCAG 2.1 livello AA). Ultima verifica: ${N.verificaAccessibilita || ""}, con controlli automatici su tutte le pagine e prove con la tastiera e su cellulare.</p>
+      <p><b>Cosa c'è.</b> Testi con contrasto sufficiente; sito usabile con la sola tastiera (il link «Vai al contenuto» compare premendo Tab); figure con una descrizione per i lettori di schermo; animazioni con comandi accessibili e risultato scritto anche a parole; animazioni ferme per chi ha impostato «riduci movimento»; testo ingrandibile. Il pulsante <b>Aa</b> in basso a destra apre le opzioni di leggibilità: carattere ad alta leggibilità, testo più grande, più spazio fra righe e parole, colore dello sfondo, lettura ad alta voce del testo selezionato.</p>
+      <p><b>Cosa non è ancora del tutto accessibile.</b> Le formule sono lette dai lettori di schermo come testo semplice; alcune figure hanno una descrizione generica, che sarà completata a mano; i PDF non hanno ancora la struttura completa per i lettori di schermo. Chi ha bisogno di una versione diversa di un capitolo può chiederla al docente.</p>
+      <p><b>Segnalazioni.</b> Se qualcosa non si riesce a leggere o a usare, segnalalo come si fa per un errore (vedi sopra): la richiesta viene presa in carico.</p>
+      <h3 id="privacy">Privacy</h3>
+      <p>Il sito non chiede né raccoglie dati personali, non usa cookie e non usa strumenti di statistica o di tracciamento. Le scelte di leggibilità restano salvate solo nel browser di chi le fa e si cancellano con il pulsante «Ripristina». La lettura ad alta voce usa la sintesi vocale del dispositivo. Il sito è ospitato da GitHub Pages, che per motivi di sicurezza registra l'indirizzo IP dei visitatori (<a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa di GitHub</a>). L'eventuale modulo per segnalare un errore è anonimo: non scrivere nomi o altri dati personali.</p>`}
       ${(window.CREDITI_FOTO && (!chiaviFoto || chiaviFoto.length)) ? `<h3 id="crediti">Crediti delle immagini</h3><p class="crediti-intro">Le foto sono solo illustrative e hanno licenze libere (pubblico dominio, CC0, CC BY, CC BY-SA).</p>${htmlCrediti(chiaviFoto)}` : ""}
     </section>`;
   }
   function paginaNote() {
     contesto = null;
     imposta([["Note sulle dispense", "#note"]]);
-    app.innerHTML = `<div class="pagina-note contenitore">${htmlNote(false)}</div>`;
+    app.innerHTML = `<div class="pagina-note contenitore"><h1 class="sr-only">Note sulle dispense</h1>${htmlNote(false)}</div>`;
   }
   /* piè di pagina del sito: licenza, note, crediti, segnalazioni */
   (function () {
     const p = document.createElement("footer");
     p.className = "piede";
-    p.innerHTML = `<a href="#note">Note sulle dispense</a> · <a href="#note" data-vai-a="crediti">Crediti delle immagini</a> · <a href="#note" data-vai-a="segnala">Segnala un errore</a> · <a href="${(noteDati().licenzaLink) || "#note"}" target="_blank" rel="noopener license">Licenza ${noteDati().licenza || ""}</a>`;
+    p.innerHTML = `<a href="#note">Note sulle dispense</a> · <a href="#note" data-vai-a="crediti">Crediti delle immagini</a> · <a href="#note" data-vai-a="segnala">Segnala un errore</a> · <a href="#note" data-vai-a="accessibilita">Accessibilità</a> · <a href="#note" data-vai-a="privacy">Privacy</a> · <a href="${(noteDati().licenzaLink) || "#note"}" target="_blank" rel="noopener license">Licenza ${noteDati().licenza || ""}</a>`;
     document.body.appendChild(p);
     p.addEventListener("click", e => {
       const a = e.target.closest("[data-vai-a]");
@@ -503,6 +511,131 @@
     });
     return cambiati;
   };
+
+
+  /* ---------- ACCESSIBILITÀ (L. 4/2004, WCAG 2.1 AA) ----------
+     Dà un nome alle figure SVG, nasconde le icone decorative ai lettori di schermo,
+     sistema le intestazioni di tabella vuote. Gira dopo ogni cambiamento della pagina. */
+  function testoPulito(el) { return (el ? el.textContent : "").replace(/\s+/g, " ").trim(); }
+  function etichetteSvg(s) {
+    const t = [...s.querySelectorAll("text")].map(testoPulito).filter(Boolean);
+    const u = [...new Set(t)].slice(0, 12);
+    return u.length ? " Etichette nella figura: " + u.join(", ") + "." : "";
+  }
+  let nFig = 0;
+  function rendiAccessibile(radice) {
+    radice.querySelectorAll("svg").forEach(s => {
+      if (s.parentElement.closest("svg") || s.dataset.acc) return;
+      s.dataset.acc = "1";
+      if (s.getAttribute("aria-label") || s.getAttribute("aria-labelledby") || s.querySelector(":scope > title")) return;
+      const decorativa = s.closest("button, .icona-tonda, .sfondo-tema, .scena, .bottone, a, .riquadro-testa") && !s.closest(".esercizio .voci, .esercizio .testo figure");
+      if (decorativa || (!s.getAttribute("role") && !s.closest(".esercizio, figure, .illustrazione, .anim, .fig-testo"))) {
+        s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); return;
+      }
+      s.setAttribute("role", "img");
+      const fig = s.closest("figure");
+      const cap = fig && fig.querySelector("figcaption");
+      if (cap) { if (!cap.id) cap.id = "didasc-" + (++nFig); s.setAttribute("aria-labelledby", cap.id); return; }
+      const anim = s.closest(".anim");
+      if (anim) {
+        s.setAttribute("aria-label", "Animazione interattiva: " + (anim.dataset.titolo || testoPulito(anim.querySelector(".anim-titolo"))) + ". Usa i comandi sotto la figura; il risultato è scritto anche sotto la figura.");
+        const l = anim.querySelector(".lettura"); if (l) l.setAttribute("aria-live", "polite");
+        return;
+      }
+      const riq = s.closest(".riquadro");
+      const tit = riq && testoPulito(riq.querySelector(".riquadro-titolo"));
+      if (s.closest(".illustrazione") && tit) { s.setAttribute("aria-label", "Illustrazione della curiosità «" + tit + "»." + etichetteSvg(s)); return; }
+      const es = s.closest(".esercizio");
+      if (es) {
+        const n = testoPulito(es.querySelector(".numero, .num, .n")).replace(/\D/g, "");
+        s.setAttribute("aria-label", "Figura dell'esercizio" + (n ? " " + n : "") + "." + etichetteSvg(s));
+        return;
+      }
+      let h = null, e = s;
+      while (e && !h) { let p = e.previousElementSibling; while (p && !h) { if (/^H[1-4]$/.test(p.tagName)) h = p; else h = p.querySelector && [...p.querySelectorAll("h2,h3,h4")].pop(); p = p.previousElementSibling; } e = e.parentElement; if (e && e.id === "app") break; }
+      s.setAttribute("aria-label", "Figura" + (tit ? " del riquadro «" + tit + "»" : (h ? " del paragrafo «" + testoPulito(h) + "»" : "")) + ". La figura illustra il testo vicino." + etichetteSvg(s));
+    });
+    radice.querySelectorAll("th").forEach(th => {
+      if (!testoPulito(th) && !th.querySelector("svg,img")) th.insertAdjacentHTML("beforeend", '<span class="sr-only">casella vuota</span>');
+    });
+    radice.querySelectorAll("img:not([alt])").forEach(i => i.setAttribute("alt", i.title || ""));
+  }
+  (function () {
+    let attesa = null;
+    new MutationObserver(() => { clearTimeout(attesa); attesa = setTimeout(() => rendiAccessibile(document.body), 150); })
+      .observe(document.body, { childList: true, subtree: true });
+    /* link per saltare al contenuto */
+    const salta = document.createElement("a");
+    salta.href = "#app"; salta.className = "salta"; salta.textContent = "Vai al contenuto";
+    salta.addEventListener("click", e => { e.preventDefault(); const m = document.getElementById("app"); m.setAttribute("tabindex", "-1"); m.focus(); });
+    document.body.prepend(salta);
+  })();
+
+  /* ---------- LEGGIBILITÀ (studenti con DSA e BES) ----------
+     Carattere ad alta leggibilità, testo più grande, più spazio, sfondo, lettura ad alta voce.
+     Le scelte restano salvate nel browser dello studente. */
+  (function () {
+    const OPZ = ["legg-font", "legg-grande", "legg-spazi"];
+    const SF = ["", "legg-sfondo-giallo", "legg-sfondo-bianco", "legg-sfondo-azzurro"];
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem("leggibilita") || "{}"); } catch (e) { st = {}; }
+    const radice = document.documentElement;
+    function applica() {
+      OPZ.forEach(c => radice.classList.toggle(c, !!st[c]));
+      SF.forEach(c => c && radice.classList.remove(c)); if (st.sfondo) radice.classList.add(st.sfondo);
+      try { localStorage.setItem("leggibilita", JSON.stringify(st)); } catch (e) {}
+    }
+    applica();
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "legg-bottone"; b.textContent = "Aa";
+    b.setAttribute("aria-label", "Opzioni di leggibilità"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "legg-pannello");
+    b.title = "Opzioni di leggibilità";
+    const p = document.createElement("div");
+    p.id = "legg-pannello"; p.className = "legg-pannello"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Opzioni di leggibilità");
+    const sint = "speechSynthesis" in window;
+    p.innerHTML = `<h2>Leggibilità</h2>
+      <fieldset><legend>Testo</legend>
+        <label><input type="checkbox" data-o="legg-font"> Carattere ad alta leggibilità</label>
+        <label><input type="checkbox" data-o="legg-grande"> Testo più grande</label>
+        <label><input type="checkbox" data-o="legg-spazi"> Più spazio fra righe e parole</label>
+      </fieldset>
+      <fieldset><legend>Sfondo</legend>
+        <label><input type="radio" name="legg-sf" value=""> Crema (normale)</label>
+        <label><input type="radio" name="legg-sf" value="legg-sfondo-giallo"> Giallo chiaro</label>
+        <label><input type="radio" name="legg-sf" value="legg-sfondo-bianco"> Bianco</label>
+        <label><input type="radio" name="legg-sf" value="legg-sfondo-azzurro"> Azzurro chiaro</label>
+      </fieldset>
+      ${sint ? `<fieldset><legend>Ascolta</legend><div class="riga-bottoni"><button type="button" data-v="leggi">Leggi il testo selezionato</button><button type="button" data-v="stop">Ferma</button></div></fieldset>` : ""}
+      <div class="riga-bottoni"><button type="button" data-v="azzera">Ripristina</button><button type="button" data-v="chiudi">Chiudi</button></div>`;
+    function aggiornaControlli() {
+      p.querySelectorAll("[data-o]").forEach(i => i.checked = !!st[i.dataset.o]);
+      p.querySelectorAll("[name=legg-sf]").forEach(i => i.checked = (st.sfondo || "") === i.value);
+    }
+    function apri(si) { p.hidden = !si; b.setAttribute("aria-expanded", si ? "true" : "false"); if (si) { aggiornaControlli(); p.querySelector("input").focus(); } else b.focus(); }
+    b.addEventListener("click", () => apri(p.hidden));
+    p.addEventListener("change", e => {
+      const i = e.target;
+      if (i.dataset.o) st[i.dataset.o] = i.checked;
+      if (i.name === "legg-sf") st.sfondo = i.value;
+      applica();
+    });
+    p.addEventListener("click", e => {
+      const v = e.target.dataset && e.target.dataset.v; if (!v) return;
+      if (v === "chiudi") apri(false);
+      if (v === "azzera") { st = {}; applica(); aggiornaControlli(); }
+      if (v === "stop" && sint) speechSynthesis.cancel();
+      if (v === "leggi" && sint) {
+        const testo = String(window.getSelection() || "").trim() || "Seleziona prima con il mouse o con il dito la parte di testo da ascoltare.";
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(testo.replace(/−/g, " meno ").replace(/·/g, " per ").replace(/:/g, " diviso "));
+        u.lang = "it-IT"; speechSynthesis.speak(u);
+      }
+    });
+    /* la selezione si perde cliccando sul bottone: la memorizzo prima */
+    p.addEventListener("mousedown", e => { if (e.target.dataset && e.target.dataset.v === "leggi") e.preventDefault(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !p.hidden) apri(false); });
+    document.body.append(b, p);
+  })();
 
   /* ---------- router ---------- */
   function vai() {

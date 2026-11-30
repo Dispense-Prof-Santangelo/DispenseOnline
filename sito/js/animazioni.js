@@ -5,7 +5,7 @@
    ===================================================================== */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
-  const C = { blu: "#1f4fa3", bluc: "#cfdcf5", arancio: "#e8752a", aranc: "#fbd9bf", verde: "#1f8a5b", verdec: "#c9ecd9",
+  const C = { blu: "#1f4fa3", bluc: "#cfdcf5", arancio: "#b4501a", aranc: "#fbd9bf", verde: "#1a7a50", verdec: "#c9ecd9",
     viola: "#6b47b8", violac: "#ddd2f3", giallo: "#f4c430", rosso: "#c8373b", grigio: "#9aa4b8", testo: "#1c2333" };
 
   function S(tag, attrs, parent, testo) {

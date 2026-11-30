@@ -44,11 +44,13 @@ window.SCUOLA = {
      segnalazioni: indirizzo di un modulo anonimo (es. Google Moduli) per segnalare un errore; vuoto = si avvisa il docente. */
   note: {
     autori: "",
+    supervisore: "prof. Rocco Santangelo",   /* docente supervisore (art. 15, c. 2-bis, DL 112/2008) */
     scuola: "",
     aggiornamento: "24/11/2026",
     licenza: "CC BY-SA 4.0",
     licenzaLink: "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
-    segnalazioni: ""
+    segnalazioni: "",
+    verificaAccessibilita: "30/11/2026"
   },
 
   /* ---------- STATO DI OGNI CAPITOLO ---------- */
