@@ -1570,9 +1570,17 @@
         /* fascio del faro: ruota; quando punta verso di noi la lanterna lampeggia e il mare si illumina */
         const a = t * 0.8, sc = Math.cos(a), verso = Math.sin(a), lungo = Math.max(W, H) * 1.3;
         const lampo = Math.pow(Math.max(0, verso), 8);
-        ctx.save(); ctx.translate(lan.x, lan.y); const dir = sc >= 0 ? 0 : Math.PI, vis = Math.max(0.12, Math.abs(sc)), ap = 0.07 + 0.25 * (1 - vis);
-        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, lungo * vis); gr.addColorStop(0, `rgba(255,240,190,${0.5 * vis})`); gr.addColorStop(0.5, `rgba(255,240,190,${0.15 * vis})`); gr.addColorStop(1, "rgba(255,240,190,0)");
-        ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, lungo * vis, dir - ap, dir + ap); ctx.closePath(); ctx.fill(); ctx.restore();
+        /* il fascio gira attorno all'asse del faro: la sua punta si proietta in (cos a, sin a · prospettiva).
+           Così la lunghezza passa con continuità per i valori piccoli quando il fascio è rivolto verso di noi
+           o dalla parte opposta, e non c'è più il salto da sinistra a destra. */
+        ctx.save(); ctx.translate(lan.x, lan.y);
+        const ex = sc * lungo, ey = verso * lungo * 0.12, lf = Math.hypot(ex, ey);
+        if (lf > 1) {
+          const ux = ex / lf, uy = ey / lf, hw = lf * 0.16 + 14 * k, ii = 0.42 * (0.7 + 0.3 * verso) * Math.min(1, lf / (lungo * 0.2));
+          const gr = ctx.createLinearGradient(0, 0, ex, ey); gr.addColorStop(0, `rgba(255,240,190,${ii})`); gr.addColorStop(0.45, `rgba(255,240,190,${ii * 0.3})`); gr.addColorStop(1, "rgba(255,240,190,0)");
+          ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(-uy * 4 * k, ux * 4 * k); ctx.lineTo(ex - uy * hw, ey + ux * hw); ctx.lineTo(ex + uy * hw, ey - ux * hw); ctx.lineTo(uy * 4 * k, -ux * 4 * k); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
         if (lampo > 0.01) { ctx.fillStyle = `rgba(255,240,190,${0.18 * lampo})`; for (let i = 0; i < 16; i++) { const f = i / 16, y = orizz + 3 + f * (H - orizz), w = (20 + f * 120); ctx.fillRect(lan.x - w / 2, y, w, 1.5 + f * 2); } }
         /* navi con i fanali, peschereccio con la lampara */
         navi.forEach(n => { n.x += n.dir * n.v * dt; if (n.x > W + 100) n.x = -100; if (n.x < -100) n.x = W + 100; nave(ctx, n, t); });
