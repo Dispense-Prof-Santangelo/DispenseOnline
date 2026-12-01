@@ -71,8 +71,34 @@
   });
 
   /* ---------- briciole di pane ---------- */
+  /* schede Teoria / Esercizi nella barra (tema moderno) */
+  const schedeBarra = document.createElement("nav");
+  schedeBarra.className = "schede"; schedeBarra.setAttribute("aria-label", "Sezione del capitolo"); schedeBarra.hidden = true;
+  barra.appendChild(schedeBarra);
+  function schede(cap, es) {
+    schedeBarra.hidden = false;
+    schedeBarra.innerHTML = `<a href="#${cap.id}"${es ? "" : ' aria-current="page"'}>Teoria</a><a class="es" href="#${cap.id}-esercizi"${es ? ' aria-current="page"' : ""}>Esercizi</a>`;
+  }
+  /* barra in basso sul cellulare: paragrafo precedente, indice, paragrafo successivo */
+  function navBasso(es) {
+    const nav = document.createElement("nav");
+    nav.className = "nav-basso"; nav.setAttribute("aria-label", "Navigazione del capitolo");
+    nav.innerHTML = `<button type="button" class="nb-prec" aria-label="Paragrafo precedente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="nb-indice" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>${es ? "Gruppi di esercizi" : "Indice"}</span></button>
+      <button type="button" class="nb-succ" aria-label="Paragrafo successivo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`;
+    app.appendChild(nav);
+    const ind = app.querySelector(".indice-laterale"), bI = nav.querySelector(".nb-indice");
+    const sezioni = () => [...app.querySelectorAll("section.paragrafo[id]:not(.seguito)")];
+    const attuale = () => { const s = sezioni(); let k = 0; s.forEach((x, i) => { if (x.getBoundingClientRect().top < 130) k = i; }); return k; };
+    const vai = d => { const s = sezioni(); const k = Math.max(0, Math.min(s.length - 1, attuale() + d)); s[k].scrollIntoView({ behavior: "smooth" }); };
+    nav.querySelector(".nb-prec").addEventListener("click", () => vai(-1));
+    nav.querySelector(".nb-succ").addEventListener("click", () => vai(1));
+    const apri = on => { ind.classList.toggle("aperto", on); bI.setAttribute("aria-expanded", on); };
+    bI.addEventListener("click", () => apri(!ind.classList.contains("aperto")));
+    ind.addEventListener("click", e => { if (e.target.closest("a") && innerWidth <= 860) apri(false); });
+  }
   function imposta(voci) {
-    barra.classList.remove("nascosta");
+    barra.classList.remove("nascosta"); schedeBarra.hidden = true;
     voci = [["Inizio", "#home"]].concat(voci);
     briciole.innerHTML = voci.map((v, i) => i < voci.length - 1 ? `<a href="${v[1]}">${v[0]}</a><span class="sep">›</span>` : `<b>${v[0]}</b>`).join("");
   }
@@ -247,6 +273,7 @@
         <button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="Capitolo ${cap.numero} - ${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button></div></aside>
       <article>${testata(cap, false)}${corpoTeoria(cap)}</article></div>`;
     attivaRiquadri(app); attivaAnimazioni(app); collegaIndice(app);
+    schede(cap, false); navBasso(false);
   }
   /* teoria: storia (apertura) + paragrafi + teoria in sintesi (chiusura) */
   function corpoTeoria(cap) {
@@ -335,7 +362,7 @@
   function esercizi(cap) {
     imposta(briciolePrima(cap).concat([[`Cap. ${cap.numero} · Esercizi`, "#" + cap.id + "-esercizi"]]));
     const E = cap.esercizi, FIN = cap.finali || [];
-    app.innerHTML = `<div class="capitolo">
+    app.innerHTML = `<div class="capitolo pag-esercizi">
       <aside class="indice-laterale"><h4>Esercizi · Cap. ${cap.numero}</h4><ol>${cap.paragrafi.map(p => `<li><a href="#${cap.id}-esercizi" data-vai="e-${p.id}"><b>${p.n}</b>${p.titolo}</a>${segmenti(E[p.id]).some(g => g.punto) ? `<ol>${segmenti(E[p.id]).filter(g => g.punto).map((g, i, t) => `<li><a href="#${cap.id}-esercizi" data-vai="punto-${p.id}${g.n ? "-" + g.n : ""}">${t.length > 1 ? "Controlla cosa sai · " + g.punto : "Controlla cosa sai"}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}
         ${FIN.map(f => `<li><a href="#${cap.id}-esercizi" data-vai="fin-${f.id}"><b>✦</b>${f.titolo}</a></li>`).join("")}</ol>
         <div class="azioni"><a class="bottone b-teoria" href="#${cap.id}">‹ Torna alla teoria</a></div></aside>
@@ -348,6 +375,7 @@
       s.classList.toggle("vis", on); b.setAttribute("aria-expanded", on); b.textContent = on ? "Nascondi svolgimento e soluzione" : "Mostra svolgimento e soluzione";
     }));
     collegaIndice(app, ".paragrafo");
+    schede(cap, true); navBasso(true);
   }
 
 

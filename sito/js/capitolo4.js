@@ -395,7 +395,7 @@ I due risultati sono diversi, quindi la posizione delle parentesi cambia il sign
 <p class="formula"><span class="compl"><i>p</i> ∧ <i>q</i></span> ≡ <span class="compl"><i>p</i></span> ∨ <span class="compl"><i>q</i></span> &emsp; <span class="compl"><i>p</i> ∨ <i>q</i></span> ≡ <span class="compl"><i>p</i></span> ∧ <span class="compl"><i>q</i></span></p>
 <p class="formula"><i>p</i> → <i>q</i> ≡ <span class="compl"><i>p</i></span> ∨ <i>q</i> &emsp; <span class="compl"><i>p</i> → <i>q</i></span> ≡ <i>p</i> ∧ <span class="compl"><i>q</i></span> &emsp; <i>p</i> ↔ <i>q</i> ≡ (<i>p</i> → <i>q</i>) ∧ (<i>q</i> → <i>p</i>)</p></div>
 <h3>Le proprietà dei connettivi</h3>
-<p>Con le tavole di verità si controllano anche le proprietà di ∧ e ∨, che sono le stesse dell'intersezione e dell'unione (§ 3). Indichiamo con V una proposizione sempre vera e con F una sempre falsa.</p>
+<p>Con le tavole di verità si controllano anche le proprietà di ∧ e ∨, che sono le stesse dell'intersezione e dell'unione (paragrafo 3). Indichiamo con V una proposizione sempre vera e con F una sempre falsa.</p>
 <table class="tab"><tr><th>Proprietà</th><th>Congiunzione</th><th>Disgiunzione</th></tr>
 <tr><td>commutativa</td><td><i>p</i> ∧ <i>q</i> ≡ <i>q</i> ∧ <i>p</i></td><td><i>p</i> ∨ <i>q</i> ≡ <i>q</i> ∨ <i>p</i></td></tr>
 <tr><td>associativa</td><td>(<i>p</i> ∧ <i>q</i>) ∧ <i>r</i> ≡ <i>p</i> ∧ (<i>q</i> ∧ <i>r</i>)</td><td>(<i>p</i> ∨ <i>q</i>) ∨ <i>r</i> ≡ <i>p</i> ∨ (<i>q</i> ∨ <i>r</i>)</td></tr>

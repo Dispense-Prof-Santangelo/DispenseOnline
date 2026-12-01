@@ -781,3 +781,166 @@ html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sf
   #app .esercizio .testo,#app .esercizio .voci li,#app .svolgimento>div{overflow-x:auto;overflow-y:hidden}
   #app .esercizio table{display:block;max-width:100%;overflow-x:auto}
 }
+
+/* ======================================================================
+   TEMA MODERNO (01/12/2026, approvato dal docente) — solo sullo schermo.
+   I PDF (stampa) restano nello stile «libro classico» delle regole sopra.
+   Testo in Literata con cifre e formule in STIX Two, interfaccia in Inter.
+   ====================================================================== */
+@media screen{
+  :root{
+    --serif:'Testo','Literata',Georgia,serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    --carta:#ffffff; --sfondo:#f7f5f0; --bordo:#e4dfd4; --filetto:#ece7dc; --testo:#1c2330; --testo-2:#4a5361;
+    --blu-chiaro:#eef3fb; --verde-chiaro:#f1f7f3; --giallo-chiaro:#fdf6e3; --r:14px; --r-s:10px;
+  }
+  body{background:var(--sfondo);color:var(--testo);font-family:var(--serif);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  i,var{font-family:'STIX Two','STIX Two Text','Cambria Math','Times New Roman',serif}
+  .eq,.formula,.passo-expr,.mat{font-family:'Testo','STIX Two',serif}
+
+  /* barra superiore */
+  .barra{background:#fff;border-bottom:1px solid var(--bordo);min-height:64px;box-sizing:border-box;padding:0 80px 0 28px;gap:24px;box-shadow:none}
+  .logo{font-family:var(--sans);font-size:1rem;color:var(--testo)}
+  .logo-segno{border-radius:8px;font-family:var(--serif)}
+  .briciole{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .briciole a{color:var(--testo-2);text-decoration:underline;text-decoration-color:#cfc8b9;text-underline-offset:3px}
+  .briciole a:hover{color:var(--blu)}
+  .briciole b{color:var(--testo);font-weight:600}
+  .briciole span.sep{opacity:1;color:#9a9282;margin:0 6px}
+  .schede{display:flex;gap:4px;padding:4px;background:#efebe3;border-radius:10px;margin-left:auto;font-family:var(--sans)}
+  .schede a{padding:7px 18px;border-radius:7px;font-weight:600;font-size:.85rem;color:var(--testo-2);text-decoration:none}
+  .schede a[aria-current=page]{background:#fff;color:var(--blu);box-shadow:0 1px 2px rgba(28,35,48,.14)}
+  .schede a.es[aria-current=page]{color:var(--arancio)}
+  .legg-bottone{top:11px;right:20px;bottom:auto;width:42px;height:42px;border:1px solid #d6d0c3;border-radius:10px;background:#fff;color:var(--testo);box-shadow:none;font-family:'Testo',serif}
+  .legg-pannello{top:64px;bottom:auto;border:1px solid var(--bordo);border-radius:var(--r);box-shadow:0 12px 32px rgba(28,35,48,.18)}
+  .legg-pannello .riga-bottoni button,.legg-pannello select{border-radius:8px}
+
+  /* pulsanti */
+  .bottone{border-radius:var(--r-s);padding:10px 16px;font-family:var(--sans);font-weight:600;border-width:1px}
+  .b-teoria{border-color:var(--blu)}
+  .b-pdf{background:#fff;color:var(--testo);border-color:#d6d0c3}
+
+  /* pagina del capitolo */
+  .capitolo{grid-template-columns:270px minmax(0,780px);gap:56px;max-width:1180px;padding:40px 28px 100px}
+  .indice-laterale{top:84px;font-family:var(--sans);font-size:.88rem}
+  .indice-laterale h4{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--testo-2);border:0;margin:0 0 10px}
+  .indice-laterale ol{border:0}
+  .indice-laterale li a{display:flex;gap:12px;padding:8px 12px;border-radius:8px;border:0;color:var(--testo-2);line-height:1.4}
+  .indice-laterale li a b{min-width:16px;color:var(--testo)}
+  .indice-laterale li a:hover{background:#efebe3;color:var(--testo)}
+  .indice-laterale li a.attivo{background:#e6edf8;color:#163a7a;font-weight:600}
+  .indice-laterale .azioni{flex-direction:column;gap:8px;margin-top:18px}
+  .testata-capitolo{background:transparent;border:0;padding:0 0 8px;margin-bottom:36px}
+  .testata-capitolo .grande{display:none}
+  .testata-capitolo .cap{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--blu)}
+  .testata-capitolo h1{font-family:var(--serif);font-size:2.6rem;line-height:1.15;letter-spacing:-.01em;margin:8px 0 10px;color:var(--testo)}
+  .testata-capitolo p{font-size:1.1rem;color:var(--testo-2);font-style:normal}
+  .paragrafo{background:transparent;border:0;padding:0;margin:0 0 64px;scroll-margin-top:84px}
+  .paragrafo>h2:not(.punto-testa h2,.finale-testa h2){font-size:2rem;line-height:1.2;color:var(--testo);border:0;padding:0;margin:0 0 18px;display:flex;align-items:baseline;gap:14px}
+  .paragrafo>h2:not(.punto-testa h2,.finale-testa h2) .num{font-family:var(--sans);font-size:.95rem;font-weight:700;color:#fff;background:var(--blu);border-radius:8px;min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:center}
+  .paragrafo h3{font-size:1.3rem;color:var(--testo);border:0}
+  .paragrafo.ex>h2:not(.punto-testa h2,.finale-testa h2) .num{background:var(--arancio);color:#fff}
+  .paragrafo.storia>h2:not(.punto-testa h2,.finale-testa h2) .num,.paragrafo.sintesi>h2:not(.punto-testa h2,.finale-testa h2) .num{background:#8a6a2f;color:#fff;font-family:'STIX Two',serif}
+  .paragrafo.storia{background:#fbf6ea;border:1px solid #eadfc6;border-radius:var(--r);padding:28px 32px}
+  .mostra-svolg::before{content:none}
+  .paragrafo p,.paragrafo li{text-wrap:pretty}
+
+  /* riquadri della teoria: schede colorate, riconoscibili da colore ed etichetta */
+  .definizione,.regola,.attenzione,.esempio,.approfondimento{font-family:var(--serif);font-size:1rem;border:1px solid;border-radius:var(--r);padding:18px 22px;margin:22px 0}
+  .definizione{background:#fff;border-color:#dfe6f2}
+  .regola{background:#fff;border-color:#dfe6f2;box-shadow:inset 0 3px 0 var(--blu)}
+  .attenzione{background:var(--giallo-chiaro);border-color:#efdfb0}
+  .esempio{background:var(--verde-chiaro);border-color:#d3e6da}
+  .approfondimento{background:#faf6ee;border-color:#e6d9bf}
+  .definizione>b:first-child,.regola>b:first-child,.attenzione>b:first-child,.esempio>b:first-child{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
+  .definizione>b:first-child,.regola>b:first-child{color:var(--blu)}
+  .attenzione>b:first-child{color:#7a5400}
+  .esempio>b:first-child{color:#17663f}
+  .formula{background:#fff;border:1px solid var(--filetto);border-radius:var(--r-s);padding:12px 16px}
+  table.tab-segni th{border-radius:0}
+
+  /* curiosità e altri riquadri apribili */
+  .riquadro{border:1px solid #e2dcef;border-radius:var(--r);background:#fff;overflow:hidden}
+  .riquadro-testa{padding:14px 18px}
+  .icona-tonda{border-radius:10px}
+  .riquadro-tipo{font-family:var(--sans);letter-spacing:.08em}
+  .riquadro-freccia{font-family:var(--sans);font-weight:600;font-size:.8rem;background:#f3effa;padding:6px 10px;border-radius:8px}
+  .anim{border:1px solid var(--bordo);border-radius:var(--r);padding:20px 22px;box-shadow:0 1px 2px rgba(28,35,48,.05)}
+  .anim-titolo{font-family:var(--sans);font-size:.75rem;letter-spacing:.08em}
+  .lettura{border-left:0;border-radius:var(--r-s);background:var(--sfondo)}
+  .passo-expr{border-radius:var(--r-s);background:var(--sfondo)}
+  .fig-testo,figure{border-radius:var(--r-s)}
+  .storia .linea-tempo{border-left-color:#d9cdb5}
+  .sint-blocco{border-radius:var(--r)}
+
+  /* esercizi: ogni esercizio è una scheda */
+  .capitolo.pag-esercizi{--sfondo-es:#f4f7fa}
+  body:has(.pag-esercizi){background:#f4f7fa}
+  .barra-esercizi{background:#fff;border:1px solid #dde5ee;border-radius:var(--r-s);padding:10px 14px}
+  .gruppo{margin-top:28px}
+  .gruppo>h3{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--arancio);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  .gruppo>h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--arancio)}
+  .istruzione{color:var(--testo-2)}
+  .esercizio{background:#fff;border:1px solid #dde5ee;border-radius:var(--r);padding:18px 20px;margin:12px 0;grid-template-columns:48px minmax(0,1fr);gap:16px}
+  .esercizio .nr{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .esercizio .nr span{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:#e3eef7;color:#185a8a;font-family:var(--sans);font-weight:700;font-size:1rem}
+  .esercizio .punti{font-size:.7rem;letter-spacing:1.5px;color:var(--arancio)}
+  .esercizio .testo{margin-top:2px}
+  .tag{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.06em;background:#eef2f6;color:#3a4553;padding:4px 8px;border-radius:6px;vertical-align:2px;margin-right:6px}
+  .esercizio ol.voci li,.opzioni li,.associa li{font-size:1.02rem}
+  .vf span{border-radius:6px}
+  .opzioni .lettera{border-radius:6px}
+  .mostra-svolg{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;border:1px solid #cfe0ee;border-radius:var(--r-s);background:#fff;color:#185a8a;font-family:var(--sans);font-weight:600;font-size:.88rem;padding:11px 14px;min-height:44px}
+  .mostra-svolg::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+  .mostra-svolg[aria-expanded=true]{background:#f4f9fd}
+  .mostra-svolg[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-3px)}
+  .svolgimento>div{border-left:0;border-radius:var(--r-s);background:#f4f9fd;margin-top:8px}
+  .sol-finale{border-top-color:#d6e6f3}
+  .sol-finale>b:first-child{font-family:var(--sans);color:#185a8a}
+  .box-es{border:1px solid #cfe0ee;border-radius:var(--r);background:#fff;overflow:hidden}
+  .box-es .box-titolo{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;padding:12px 18px}
+  .box-es .box-corpo{padding:16px 20px}
+  .paragrafo.ex.punto{background:#fff;border:1px solid #dde5ee;border-radius:var(--r);padding:24px 26px}
+  .punto-testa span{font-family:var(--sans);letter-spacing:.08em}
+  .finale-testa{border-bottom:0}
+  .paragrafo.finale .esercizio{box-shadow:none}
+
+  /* indici dei capitoli */
+  .lista-capitoli{border-top:0;display:flex;flex-direction:column;gap:10px}
+  .capitolo-riga{background:#fff;border:1px solid var(--bordo);border-radius:var(--r);padding:16px 18px}
+  .capitolo-riga .n{border-radius:10px}
+  .parte{font-family:var(--sans);letter-spacing:.08em}
+  .stato-cap{border-radius:6px;font-family:var(--sans)}
+  .carta-anno{border-radius:var(--r);border-top-width:6px}
+  .bottone-matematica,.bottone-tema{border-radius:var(--r)}
+  .bottone-matematica::after,.bottone-tema::after{border-radius:10px}
+
+  /* barra in basso (solo cellulare): paragrafo precedente, indice, paragrafo successivo */
+  .nav-basso{display:none}
+}
+@media screen and (max-width:860px){
+  .barra{min-height:56px;padding:8px 64px 8px 12px;gap:8px 12px;flex-wrap:wrap}
+  .legg-bottone{top:7px;right:10px}
+  .briciole{order:3;width:100%;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .schede{order:4;width:100%;margin:0}
+  .schede a{flex:1;text-align:center;padding:9px 0}
+  .capitolo{padding:20px 16px 110px;gap:0}
+  .indice-laterale{display:none}
+  .indice-laterale.aperto{display:block;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:72vh;overflow:auto;background:#fff;border:0;border-radius:18px 18px 0 0;padding:20px 18px 96px;box-shadow:0 -12px 32px rgba(28,35,48,.22)}
+  .indice-laterale.aperto h4::after{content:"Chiudi"}
+  .indice-laterale.aperto>ol{display:block}
+  .testata-capitolo h1{font-size:1.9rem}
+  .paragrafo{margin-bottom:48px}
+  .paragrafo>h2:not(.punto-testa h2,.finale-testa h2){font-size:1.6rem}
+  .definizione,.regola,.attenzione,.esempio,.approfondimento{padding:16px 16px}
+  .esercizio{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}
+  .esercizio .nr{flex-direction:row;align-items:center;gap:10px}
+  .esercizio .nr span{width:36px;height:36px;font-size:.95rem}
+  .paragrafo.ex.punto{padding:18px 14px}
+  .paragrafo.storia{padding:18px 16px}
+  #app table{display:block;max-width:100%;overflow-x:auto}
+  .nav-basso{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:#1c2330;border-radius:16px;padding:8px;gap:6px;box-shadow:0 8px 24px rgba(28,35,48,.28)}
+  .nav-basso button{border:0;background:transparent;color:#fff;font-family:var(--sans);font-weight:600;font-size:.95rem;border-radius:10px;min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  .nav-basso .nb-indice{flex:1;background:#2c3646}
+  .legg-pannello{top:60px;right:10px}
+}
+@media print{.nav-basso,.schede,.legg-bottone{display:none!important}}
