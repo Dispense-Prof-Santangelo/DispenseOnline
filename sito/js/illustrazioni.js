@@ -505,6 +505,61 @@
     ${T8(80,54,": 7 : 11 : 13",13,A)}${T8(80,80,"= 365",18,V,"middle","700")}
     ${T8(80,106,"1001 = 7 · 11 · 13",11,K)}`);
 
+  /* ---- CAPITOLO 9: frazioni algebriche ---- */
+  /* perché non si divide per 0 */
+  I.diviso0 = s(`<rect width="160" height="120" fill="${C}"/>
+    ${T8(80,30,"12 : 4 = 3",15,B)}${T8(80,48,"perché 3 · 4 = 12",10,K)}
+    ${T8(80,78,"12 : 0 = ?",15,R,"middle","700")}${T8(80,96,"? · 0 = 12   impossibile",10,K)}
+    <line x1="20" y1="60" x2="140" y2="60" stroke="${L}" stroke-width="1.5"/>`);
+  /* la nave ferma per una divisione per 0 */
+  I.yorktown = s(`<rect width="160" height="120" fill="#e7eef6"/><rect y="84" width="160" height="36" fill="#9fbad6"/>
+    <path d="M18 84 L30 98 L132 98 L144 84 Z" fill="#5d6673"/><rect x="48" y="66" width="56" height="18" fill="#7b8491"/>
+    <rect x="64" y="50" width="22" height="16" fill="#7b8491"/><line x1="75" y1="26" x2="75" y2="50" stroke="#5d6673" stroke-width="2"/>
+    <rect x="96" y="24" width="50" height="28" rx="3" fill="#fff" stroke="${R}" stroke-width="1.6"/>
+    ${T8(121,43,"x : 0",13,R,"middle","700")}
+    ${T8(30,22,"1997",11,K,"middle","700")}`);
+  /* semplificazioni fortunate */
+  I.anomala = s(`<rect width="160" height="120" fill="${C}"/>
+    <text x="54" y="44" font-size="24" text-anchor="middle" font-family="serif" fill="${K}">1<tspan fill="${R}">6</tspan></text>
+    <line x1="34" y1="54" x2="74" y2="54" stroke="${K}" stroke-width="2"/>
+    <text x="54" y="80" font-size="24" text-anchor="middle" font-family="serif" fill="${K}"><tspan fill="${R}">6</tspan>4</text>
+    <line x1="58" y1="24" x2="70" y2="46" stroke="${R}" stroke-width="2"/><line x1="40" y1="60" x2="52" y2="82" stroke="${R}" stroke-width="2"/>
+    ${T8(96,64,"=",22,K)}
+    <text x="126" y="48" font-size="22" text-anchor="middle" font-family="serif" fill="${V}">1</text><line x1="114" y1="56" x2="138" y2="56" stroke="${V}" stroke-width="2"/>
+    <text x="126" y="80" font-size="22" text-anchor="middle" font-family="serif" fill="${V}">4</text>
+    ${T8(80,108,"giusto per fortuna",11,A)}`);
+  /* frazioni egizie */
+  I.egizia = s(`<rect width="160" height="120" fill="#f1e3bf"/><rect x="8" y="10" width="144" height="100" fill="#ead7a6" stroke="#b9975b"/>
+    <ellipse cx="44" cy="40" rx="20" ry="10" fill="none" stroke="${K}" stroke-width="2"/><circle cx="44" cy="40" r="5" fill="${K}"/>
+    <path d="M30 50 q4 10 -2 18 M52 50 l2 16" stroke="${K}" stroke-width="2" fill="none"/>
+    ${T8(110,38,"3/4 =",12,K)}${T8(110,58,"1/2 + 1/4",13,B,"middle","700")}
+    ${T8(80,90,"1/n = 1/(n+1) + 1/(n(n+1))",9,A)}`);
+  /* prodotto telescopico */
+  I.telescopio = s(`<rect width="160" height="120" fill="${C}"/>
+    <path d="M14 70 L120 40 L124 54 L18 84 Z" fill="${B}"/><path d="M120 40 L146 33 L148 45 L124 54 Z" fill="${A}"/>
+    <path d="M40 80 L30 112 M40 80 L52 112" stroke="${K}" stroke-width="2"/>
+    ${T8(80,22,"2/1 · 3/2 · 4/3 · … = n + 1",10,K)}`);
+  /* esponenti negativi nelle unità di misura */
+  I.unita = s(`<rect width="160" height="120" fill="${C}"/>
+    <path d="M30 86 A50 50 0 0 1 130 86" fill="none" stroke="${K}" stroke-width="3"/>
+    ${[0,1,2,3,4,5,6].map(k=>{const a=Math.PI*(1-k/6);return `<line x1="${80+42*Math.cos(a)}" y1="${86-42*Math.sin(a)}" x2="${80+50*Math.cos(a)}" y2="${86-50*Math.sin(a)}" stroke="${K}" stroke-width="2"/>`;}).join("")}
+    <line x1="80" y1="86" x2="112" y2="58" stroke="${R}" stroke-width="3"/><circle cx="80" cy="86" r="4" fill="${K}"/>
+    ${T8(80,108,"m · s",14,B,"middle","700")}<text x="99" y="101" font-size="9" fill="${B}" font-family="serif">−1</text>`);
+  /* frazione continua */
+  I.frazcontinua = s(`<rect width="160" height="120" fill="${C}"/>
+    ${T8(30,62,"1 +",14,K)}<line x1="44" y1="57" x2="150" y2="57" stroke="${K}" stroke-width="1.4"/>${T8(97,50,"1",13,K)}
+    ${T8(60,80,"1 +",12,K)}<line x1="72" y1="76" x2="150" y2="76" stroke="${K}" stroke-width="1.2"/>${T8(111,70,"1",11,K)}
+    ${T8(88,96,"1 +",11,K)}<line x1="99" y1="92" x2="150" y2="92" stroke="${K}" stroke-width="1"/>${T8(124,87,"1",10,K)}${T8(124,106,"1 + …",10,K)}
+    ${T8(80,22,"2, 3/2, 5/3, 8/5 … → 1,618…",10,A,"middle","700")}`);
+  /* la formula delle lenti */
+  I.lente = s(`<rect width="160" height="120" fill="${C}"/><line x1="6" y1="64" x2="154" y2="64" stroke="${L}" stroke-width="1.5"/>
+    <path d="M80 22 Q90 64 80 106 Q70 64 80 22 Z" fill="#cfe3f5" stroke="${B}" stroke-width="1.5"/>
+    <line x1="30" y1="64" x2="30" y2="40" stroke="${V}" stroke-width="3"/><path d="M30 36 l-4 7 h8 z" fill="${V}"/>
+    <path d="M30 40 L80 40 L140 92" stroke="${A}" stroke-width="1.3" fill="none"/><path d="M30 40 L140 92" stroke="${A}" stroke-width="1.3" fill="none" stroke-dasharray="3 2"/>
+    <line x1="140" y1="64" x2="140" y2="92" stroke="${R}" stroke-width="3"/>
+    <circle cx="108" cy="64" r="2.5" fill="${K}"/>${T8(108,76,"F",9,K)}
+    ${T8(80,116,"1/p + 1/q = 1/f",11,B,"middle","700")}`);
+
   /* ---- FOTO REALI (immagini solo illustrative): file in img/, licenze libere da Wikimedia Commons ----
      Le figure matematiche/geometriche restano disegni SVG qui sopra. */
   const FOTO = {

@@ -1285,5 +1285,112 @@
   };
 
 
+  /* 43 ─ Semplificare i fattori, non gli addendi: valore della frazione data e di quella «semplificata» al variare di x */
+  ANIM.semplifica = function (el, stampa) {
+    const I = v => `<i>${v}</i>`, x_ = I("x");
+    const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+    const ba = t => `<span class="canc f">${t}</span>`;
+    const P = [
+      { t: fr(`${x_}<sup>2</sup> − 1`, `${x_} − 1`), sc: fr(`(${x_} + 1)${ba(`(${x_} − 1)`)}`, ba(`${x_} − 1`)), r: `${x_} + 1`, ok: true,
+        n: x => [x * x - 1, x - 1], s: x => [x + 1, 1], ce: "C.E. " + x_ + " ≠ 1" },
+      { t: fr(`${x_}<sup>2</sup> + 2${x_}`, `${x_}<sup>2</sup> − 4`), sc: fr(`${x_}${ba(`(${x_} + 2)`)}`, `${ba(`(${x_} + 2)`)}(${x_} − 2)`), r: fr(x_, `${x_} − 2`), ok: true,
+        n: x => [x * x + 2 * x, x * x - 4], s: x => [x, x - 2], ce: "C.E. " + x_ + " ≠ −2 ∧ " + x_ + " ≠ 2" },
+      { t: fr(`${x_} + 3`, x_), sc: fr(`${ba(x_)} + 3`, ba(x_)), r: "3", ok: false,
+        n: x => [x + 3, x], s: x => [3, 1], ce: "C.E. " + x_ + " ≠ 0" },
+      { t: fr(`${x_} + 6`, `${x_} + 2`), sc: fr(`${ba(x_)} + 6`, `${ba(x_)} + 2`), r: fr("6", "2") + " = 3", ok: false,
+        n: x => [x + 6, x + 2], s: x => [3, 1], ce: "C.E. " + x_ + " ≠ −2" }];
+    let ip = 0, x = 2, sem = false;
+    const box = H("div", { style: "text-align:center;font-size:1.2rem;margin:6px 0 2px" }, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const mcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+    const num = v => (v < 0 ? "−" + (-v) : String(v));
+    const val = ([a, b]) => { if (b === 0) return null; let g = mcd(a, b); if (b < 0) g = -g; a /= g; b /= g; return b === 1 ? num(a) : (a < 0 ? "−" : "") + fr(Math.abs(a), b); };
+    bottone(com, "semplifica", () => { sem = !sem; disegna(); });
+    bottone(com, "altra frazione", () => { ip = (ip + 1) % P.length; sem = false; disegna(); }, true);
+    cursore(com, "x =", -5, 5, x, v => { x = v; disegna(); });
+    if (stampa) sem = true;
+    function disegna() {
+      const p = P[ip];
+      box.innerHTML = p.t + (sem ? " = " + p.sc + " = " + p.r : "") + `<div style="font-size:.85rem;color:#555;margin-top:4px">${p.ce}</div>`;
+      const a = val(p.n(x)), b = val(p.s(x));
+      let t = `Con ${x_} = ${num(x)} &emsp; la frazione data vale <b>${a === null ? "non esiste" : a}</b>`;
+      if (sem) t += `, quella semplificata vale <b>${b}</b>. `;
+      else t += ". Premi «semplifica».";
+      if (sem) {
+        if (!p.ok) t += a !== b ? `<b style="color:#c8373b">I valori sono diversi: si sono semplificati degli addendi, ed è sbagliato.</b>` : "Per questo valore i risultati coincidono per caso. Prova altri valori.";
+        else t += a === null ? "Qui la frazione data non esiste: il risultato vale solo nelle C.E." : `<b style="color:#1a7a50">I valori sono uguali: si sono semplificati dei fattori.</b>`;
+      }
+      lett.innerHTML = t;
+    }
+    disegna();
+  };
+
+  /* 44 ─ Somma di frazioni algebriche passo per passo (i passaggi arrivano dal generatore, nel data-passi) */
+  ANIM.stessoden = function (el, stampa) {
+    let D = []; try { D = JSON.parse(el.dataset.passi || "[]"); } catch (e) { D = []; }
+    if (!D.length) return;
+    let ie = 0, passo = 0;
+    const box = H("div", {}, el), com = H("div", { class: "comandi" }, el);
+    bottone(com, "passo successivo", () => { if (passo < D[ie].p.length) passo++; disegna(); });
+    bottone(com, "tutto", () => { passo = D[ie].p.length; disegna(); }, true);
+    bottone(com, "altro esempio", () => { ie = (ie + 1) % D.length; passo = 0; disegna(); }, true);
+    if (stampa) passo = D[0].p.length;
+    function disegna() {
+      const e = D[ie];
+      let h = `<p style="text-align:center;font-size:1.15rem;margin:4px 0 10px">${e.t}</p><ol class="passaggi">`;
+      e.p.forEach((q, k) => { if (k < passo) h += `<li${k === passo - 1 ? ' style="background:#eef4fb"' : ""}>${q[0]} &emsp; ${q[1]}</li>`; });
+      h += "</ol>";
+      if (passo === 0) h += '<div class="lettura">Premi «passo successivo» per vedere un passaggio alla volta.</div>';
+      else if (passo === e.p.length) h += '<div class="lettura"><b>Fatto.</b> Prova con «altro esempio».</div>';
+      box.innerHTML = h;
+    }
+    disegna();
+  };
+
+  /* 45 ─ Il grafico di una frazione algebrica: punti che mancano e grafici che si spezzano */
+  ANIM.buco = function (el, stampa) {
+    const I = v => `<i>${v}</i>`, x_ = I("x");
+    const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+    const F = [
+      { t: fr(`${x_}<sup>2</sup> − 3${x_} + 2`, `${x_} − 1`), f: x => x - 2, no: [1], as: [], s: `${x_} − 2` },
+      { t: fr(`${x_}<sup>2</sup> − 1`, `${x_} + 1`), f: x => x - 1, no: [-1], as: [], s: `${x_} − 1` },
+      { t: fr(`${x_} + 1`, `${x_} − 1`), f: x => (x + 1) / (x - 1), no: [1], as: [1], s: null },
+      { t: fr(`${x_}<sup>2</sup> + ${x_}`, `${x_}<sup>2</sup> − 1`), f: x => x / (x - 1), no: [-1, 1], as: [1], s: fr(x_, `${x_} − 1`) }];
+    let ip = 0, a = 2;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sa = cursore(com, "x =", -4, 4, a, v => { a = v; disegna(); });
+    bottone(com, "altra frazione", () => { ip = (ip + 1) % F.length; disegna(); }, true);
+    const num = v => { const r = Math.round(v * 100) / 100; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+    function disegna() {
+      box.innerHTML = ""; const W = 480, H_ = 300, s = svg(box, W, H_); s.style.maxWidth = "480px"; s.style.margin = "0 auto";
+      const P = F[ip], cx = W / 2, cy = H_ / 2, u = 52;
+      const X = x => cx + x * u, Y = y => cy - y * u;
+      for (let k = -4; k <= 4; k++) { S("line", { x1: X(k), y1: 6, x2: X(k), y2: H_ - 6, stroke: "#eef1f6" }, s);
+        if (k) S("text", { x: X(k), y: cy + 16, "font-size": 11, "text-anchor": "middle", fill: C.grigio }, s, num(k)); }
+      for (let k = -2; k <= 2; k++) { S("line", { x1: 6, y1: Y(k), x2: W - 6, y2: Y(k), stroke: "#eef1f6" }, s);
+        if (k) S("text", { x: cx - 8, y: Y(k) + 4, "font-size": 11, "text-anchor": "end", fill: C.grigio }, s, num(k)); }
+      S("line", { x1: 6, y1: cy, x2: W - 6, y2: cy, stroke: C.testo, "stroke-width": 1.4 }, s);
+      S("line", { x1: cx, y1: 4, x2: cx, y2: H_ - 4, stroke: C.testo, "stroke-width": 1.4 }, s);
+      P.as.forEach(z => S("line", { x1: X(z), y1: 4, x2: X(z), y2: H_ - 4, stroke: C.rosso, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, s));
+      let d = "", su = false;
+      for (let x = -4.6; x <= 4.6; x += 0.01) {
+        if (P.as.some(z => Math.abs(x - z) < 0.012)) { su = false; continue; }
+        const y = P.f(x); if (Math.abs(y) > 3.2) { su = false; continue; }
+        d += (su ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); su = true;
+      }
+      S("path", { d, fill: "none", stroke: C.blu, "stroke-width": 2.4 }, s);
+      P.no.filter(z => !P.as.includes(z)).forEach(z => S("circle", { cx: X(z), cy: Y(P.f(z)), r: 5, fill: "#fff", stroke: C.blu, "stroke-width": 2 }, s));
+      const escluso = P.no.includes(a);
+      if (!escluso) { const v = P.f(a); if (Math.abs(v) <= 3.2) S("circle", { cx: X(a), cy: Y(v), r: 6, fill: C.arancio }, s); }
+      else S("line", { x1: X(a), y1: 4, x2: X(a), y2: H_ - 4, stroke: C.arancio, "stroke-width": 1.5, "stroke-dasharray": "3 3" }, s);
+      const ce = P.no.map(z => `${x_} ≠ ${num(z)}`).join(" ∧ ");
+      let t = `<i>f</i>(${x_}) = ${P.t} &emsp; dominio ${ce}<br>`;
+      if (escluso) t += `<b style="color:#c8373b">Per ${x_} = ${num(a)} il denominatore vale 0: la funzione non esiste. </b>` +
+        (P.as.includes(a) ? "Vicino a questo valore la frazione diventa grandissima, in positivo o in negativo, e il grafico si spezza." : "Nel grafico manca solo un punto, segnato con un cerchietto vuoto.");
+      else t += `<i>f</i>(${num(a)}) = <b>${num(P.f(a))}</b>` + (P.s ? ` &emsp; Semplificando, <i>f</i>(${x_}) = ${P.s} per ogni ${x_} del dominio.` : "");
+      lett.innerHTML = t;
+    }
+    disegna();
+  };
+
   window.ANIM = ANIM;
 })();

@@ -46,7 +46,7 @@ window.SCUOLA = {
     autori: "",
     supervisore: "prof. Rocco Santangelo",   /* docente supervisore (art. 15, c. 2-bis, DL 112/2008) */
     scuola: "",
-    aggiornamento: "24/11/2026",
+    aggiornamento: "02/12/2026",
     licenza: "CC BY-SA 4.0",
     licenzaLink: "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
     segnalazioni: "",
@@ -62,7 +62,8 @@ window.SCUOLA = {
     cap5: "in revisione",
     cap6: "in revisione",
     cap7: "in revisione",
-    cap8: "in revisione"
+    cap8: "in revisione",
+    cap9: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -74,8 +75,8 @@ window.SCUOLA = {
       "scientifico-1": {
         pdf: "pdf/matematica-primo-anno.pdf", pdfNome: "Matematica - Primo anno.pdf",
         parti: [
-          { titolo: "Aritmetica e algebra", capitoli: ["cap1", "cap2", "cap3", "cap4", "cap5", "cap6", "cap7", "cap8",
-            { titolo: "Le frazioni algebriche" }, { titolo: "Le equazioni lineari" }, { titolo: "Le disequazioni lineari" }] },
+          { titolo: "Aritmetica e algebra", capitoli: ["cap1", "cap2", "cap3", "cap4", "cap5", "cap6", "cap7", "cap8", "cap9",
+            { titolo: "Le equazioni lineari" }, { titolo: "Le disequazioni lineari" }] },
           { titolo: "Dati e previsioni", capitoli: [{ titolo: "Introduzione alla statistica" }] },
           { titolo: "Geometria", capitoli: [{ titolo: "Enti geometrici fondamentali" }, { titolo: "I triangoli" },
             { titolo: "Perpendicolari e parallele" }, { titolo: "I parallelogrammi e i trapezi" }] }

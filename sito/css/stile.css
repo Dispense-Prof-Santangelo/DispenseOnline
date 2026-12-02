@@ -968,3 +968,9 @@ html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sf
   .legg-pannello{top:60px;right:10px}
 }
 @media print{.nav-basso,.schede,.legg-bottone{display:none!important}}
+
+/* ===== CAPITOLO 9: frazioni algebriche ===== */
+/* fattore semplificato: barrato con una linea poco inclinata (nessun valore scritto sopra) */
+.canc.f::after{transform:rotate(-14deg);top:52%;border-top-width:1.3px}
+.canc.f::before{content:none}
+.fr .canc{line-height:1.2}

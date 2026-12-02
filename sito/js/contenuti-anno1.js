@@ -30,7 +30,8 @@ window.LIBRO = {
           paragrafi: "Che cos'è un polinomio · Addizione e sottrazione · Moltiplicazione e divisione per un monomio · Somma per differenza e quadrato di un binomio · Quadrato di un trinomio e cubo di un binomio · Triangolo di Tartaglia · Espressioni · Modelli" },
         { n: 8,  id: "cap8", titolo: "La scomposizione in fattori", pronto: true,
           paragrafi: "Divisione fra polinomi · Ruffini e teorema del resto · Raccoglimenti · Differenza di quadrati · Quadrati di binomio e trinomio · Cubi · Trinomi somma e prodotto · Scomposizione con Ruffini · Strategia · MCD e mcm · Applicazioni" },
-        { n: 9,  titolo: "Le frazioni algebriche" },
+        { n: 9,  id: "cap9", titolo: "Le frazioni algebriche", pronto: true,
+          paragrafi: "Che cos'è una frazione algebrica · Condizioni di esistenza · Equivalenza e semplificazione · Addizione e sottrazione · Moltiplicazione e divisione · Potenze · Espressioni · Applicazioni" },
         { n: 10, titolo: "Le equazioni lineari" },
         { n: 11, titolo: "Le disequazioni lineari" }
       ]},
