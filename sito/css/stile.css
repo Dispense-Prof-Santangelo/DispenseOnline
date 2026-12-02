@@ -745,6 +745,28 @@ table.tab-prodotto td{background:#fff}
 .esercizio ol.voci.figure li{display:block}
 .esercizio ol.voci.figure svg{display:block;width:100%!important;max-width:300px!important;height:auto;margin:4px 0 0!important}
 
+/* ====== CAPITOLO 8 — scomposizione in fattori ====== */
+/* divisione fra polinomi in colonna: dividendo a sinistra, divisore e quoziente a destra */
+table.divpoli{border-collapse:collapse;margin:10px auto 14px;font-family:var(--serif);font-size:1.12rem}
+table.divpoli td{padding:2px 7px;text-align:right;white-space:nowrap;vertical-align:bottom}
+table.divpoli tr.sott td:not(.quo){color:#1f4fa3}
+table.divpoli tr.resto td.l{border-top:1.4px solid var(--testo)}
+table.divpoli td.dvs{border-left:2px solid var(--testo);border-bottom:2px solid var(--testo);text-align:left;padding-left:12px;min-width:90px}
+table.divpoli tr td.quo{border-left:2px solid var(--testo);text-align:left;padding-left:12px;color:#b8322f;font-weight:700}
+table.divpoli td.vuota{border:0}
+/* regola di Ruffini */
+table.ruffini{border-collapse:collapse;margin:10px auto 14px;font-family:var(--serif);font-size:1.12rem}
+table.ruffini td{min-width:46px;height:32px;padding:2px 8px;text-align:center;white-space:nowrap}
+table.ruffini tr td.ra{border-right:2px solid var(--testo);min-width:40px;color:#b8322f;font-weight:700}
+table.ruffini td.rr{border-left:2px solid var(--testo)}
+table.ruffini tr.rp td{border-bottom:2px solid var(--testo);color:#1f4fa3}
+table.ruffini tr.rq td{font-weight:700}
+table.ruffini tr.rq td.rr{color:#2a7a52}
+table.ruffini tr.rp td.ra{color:#b8322f}
+table.ruffini td:empty::after{content:"\00a0"}
+@media print{table.divpoli,table.ruffini,table.schema-scomp{break-inside:avoid;font-size:1rem}table.ruffini td{height:24px;min-width:38px}}
+@media screen and (max-width:600px){table.divpoli{font-size:.98rem}table.divpoli td{padding:2px 4px}table.ruffini td{min-width:34px;padding:2px 4px}}
+
 /* ---------- ACCESSIBILITÀ (L. 4/2004, WCAG 2.1 AA) ---------- */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .salta{position:absolute;left:8px;top:-60px;z-index:1000;background:var(--blu-scuro);color:#fff;padding:8px 14px;font-weight:700;text-decoration:none}

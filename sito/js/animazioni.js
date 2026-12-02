@@ -1168,5 +1168,122 @@
   };
 
 
+  /* 40 ─ Regola di Ruffini passo per passo: si abbassa, si moltiplica per a, si somma; l'ultimo numero è il resto = P(a) */
+  ANIM.ruffini = function (el, stampa) {
+    const PRESET = [[[2, -5, 0, 4], 2], [[1, 0, -3, 1, -5], -1], [[1, -2, -5, 6], 3], [[1, 0, 0, -8], 2], [[2, 3, -1, 5], -2]];
+    let ip = 0, a = PRESET[0][1], passo = 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const segno = n => (n < 0 ? "−" + (-n) : String(n));
+    const piu = n => (n > 0 ? "+" + n : segno(n));
+    const I = v => `<i>${v}</i>`;
+    function poli(c) {
+      const n = c.length - 1; let t = "";
+      c.forEach((k, i) => { if (!k) return; const e = n - i, ab = Math.abs(k);
+        t += (t ? (k < 0 ? " − " : " + ") : (k < 0 ? "−" : "")) + (ab === 1 && e > 0 ? "" : ab) + (e > 0 ? I("x") : "") + (e > 1 ? `<sup>${e}</sup>` : ""); });
+      return t || "0";
+    }
+    const div = () => (a === 0 ? I("x") : `${I("x")} ${a < 0 ? "+" : "−"} ${Math.abs(a)}`);
+    function conti() { const c = PRESET[ip][0], q = [c[0]], pr = [null];
+      for (let i = 1; i < c.length; i++) { pr.push(q[i - 1] * a); q.push(c[i] + q[i - 1] * a); } return { c, q, pr }; }
+    const sa = cursore(com, "a =", -4, 4, a, v => { a = v; passo = 0; disegna(); });
+    bottone(com, "passo successivo", () => { const n = PRESET[ip][0].length; if (passo < 2 * n - 1) passo++; disegna(); });
+    bottone(com, "tutto", () => { passo = 2 * PRESET[ip][0].length - 1; disegna(); }, true);
+    bottone(com, "altro polinomio", () => { ip = (ip + 1) % PRESET.length; a = PRESET[ip][1]; sa.value = a; sa.nextSibling.textContent = a; passo = 0; disegna(); }, true);
+    if (stampa) passo = 2 * PRESET[0][0].length - 1;
+    function disegna() {
+      const { c, q, pr } = conti(), n = c.length;
+      // passo 1 = abbasso il primo; poi per ogni colonna i ≥ 1: prodotto (2i), somma (2i + 1)
+      const vediP = i => passo >= 2 * i, vediQ = i => (i === 0 ? passo >= 1 : passo >= 2 * i + 1);
+      let h = '<table class="ruffini"><tr><td class="ra"></td>' + c.map((k, i) => `<td${i === n - 1 ? ' class="rr"' : ""}>${segno(k)}</td>`).join("") + "</tr>";
+      h += `<tr class="rp"><td class="ra">${segno(a)}</td>` + c.map((k, i) => `<td${i === n - 1 ? ' class="rr"' : ""}>${i && vediP(i) ? piu(pr[i]) : ""}</td>`).join("") + "</tr>";
+      h += '<tr class="rq"><td class="ra"></td>' + c.map((k, i) => `<td${i === n - 1 ? ' class="rr"' : ""}>${vediQ(i) ? segno(q[i]) : ""}</td>`).join("") + "</tr></table>";
+      box.innerHTML = `<p style="text-align:center;margin:4px 0">(${poli(c)}) : (${div()})</p>` + h;
+      let t;
+      if (passo === 0) t = "Si scrivono i coefficienti del dividendo, ordinato e completo, e a sinistra il numero <i>a</i>. Premi «passo successivo».";
+      else if (passo === 1) t = `Si abbassa il primo coefficiente, ${segno(q[0])}.`;
+      else { const i = Math.floor(passo / 2);
+        t = passo % 2 === 0 ? `Si moltiplica ${segno(q[i - 1])} per ${segno(a)} e si scrive il prodotto, ${segno(pr[i])}, nella colonna successiva.`
+          : `Si somma in colonna: ${segno(c[i])} + (${segno(pr[i])}) = ${segno(q[i])}.`; }
+      if (passo === 2 * n - 1) { const r = q[n - 1], qq = q.slice(0, n - 1);
+        t = `Quoziente ${poli(qq)}, resto <b>${segno(r)}</b>. Per il teorema del resto anche <i>P</i>(${segno(a)}) = ${segno(r)}. ` +
+          (r === 0 ? `<b style="color:#1a7a50">Il resto è 0: ${div()} è un fattore del polinomio.</b>` : "Il resto non è 0: la divisione non è esatta. Prova a cambiare <i>a</i>."); }
+      lett.innerHTML = t;
+    }
+    disegna();
+  };
+
+  /* 41 ─ Trinomio x² + sx + p con le tessere: se ci sono due numeri con somma s e prodotto p, le tessere formano un rettangolo */
+  ANIM.trinomio = function (el, stampa) {
+    let s_ = 5, p_ = 6;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    cursore(com, "s =", 2, 9, s_, v => { s_ = v; disegna(); });
+    cursore(com, "p =", 1, 20, p_, v => { p_ = v; disegna(); });
+    const I = v => `<tspan font-style="italic">${v}</tspan>`;
+    function disegna() {
+      box.innerHTML = ""; const W = 460, H_ = 250, s = svg(box, W, H_); s.style.maxWidth = "460px"; s.style.margin = "0 auto";
+      const X = 110, u = 17, x0 = 40, y0 = 14;
+      let m = 0; for (let k = 1; k < s_; k++) if (k * (s_ - k) === p_) { m = k; break; }
+      const quad = (x, y) => { S("rect", { x, y, width: X, height: X, fill: C.bluc, stroke: C.blu, "stroke-width": 1.6 }, s);
+        S("text", { x: x + X / 2, y: y + X / 2 + 6, "font-size": 18, "text-anchor": "middle", "font-family": "serif", fill: C.blu }, s).innerHTML = `${I("x")}²`; };
+      const str = (x, y, vert) => { S("rect", { x, y, width: vert ? u : X, height: vert ? X : u, fill: C.aranc, stroke: C.arancio, "stroke-width": 1.2 }, s);
+        S("text", { x: x + (vert ? u / 2 : X / 2), y: y + (vert ? X / 2 + 4 : u / 2 + 4), "font-size": 11, "text-anchor": "middle", "font-family": "serif", fill: C.arancio }, s).innerHTML = I("x"); };
+      const uno = (x, y) => S("rect", { x, y, width: u, height: u, fill: C.verdec, stroke: C.verde, "stroke-width": 1 }, s);
+      const tr = `${I("x")}² + ${s_}${I("x")} + ${p_}`;
+      if (m) {
+        const n = s_ - m;
+        quad(x0, y0);
+        for (let k = 0; k < m; k++) str(x0 + X + k * u, y0, true);
+        for (let k = 0; k < n; k++) str(x0, y0 + X + k * u, false);
+        for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) uno(x0 + X + i * u, y0 + X + j * u);
+        const Wt = X + m * u, Ht = X + n * u;
+        S("rect", { x: x0, y: y0, width: Wt, height: Ht, fill: "none", stroke: C.testo, "stroke-width": 2.4 }, s);
+        S("text", { x: x0 + Wt / 2, y: y0 + Ht + 22, "font-size": 15, "text-anchor": "middle", "font-family": "serif" }, s).innerHTML = `${I("x")} + ${m}`;
+        S("text", { x: x0 + Wt + 10, y: y0 + Ht / 2 + 5, "font-size": 15, "font-family": "serif" }, s).innerHTML = `${I("x")} + ${n}`;
+        lett.innerHTML = `${m} + ${n} = ${s_} e ${m} · ${n} = ${p_}. Le tessere formano un rettangolo di lati <i>x</i> + ${m} e <i>x</i> + ${n}.<br><i>x</i><sup>2</sup> + ${s_}<i>x</i> + ${p_} = <b>(<i>x</i> + ${m})(<i>x</i> + ${n})</b>`;
+      } else {
+        quad(x0, y0);
+        for (let k = 0; k < s_; k++) str(x0 + X + 14 + (k % 9) * (u + 4), y0 + Math.floor(k / 9) * (X + 6), true);
+        for (let k = 0; k < p_; k++) uno(x0 + (k % 10) * (u + 4), y0 + X + 20 + Math.floor(k / 10) * (u + 4));
+        lett.innerHTML = `Nessuna coppia di numeri naturali ha somma ${s_} e prodotto ${p_}: con le tessere di <i>x</i><sup>2</sup> + ${s_}<i>x</i> + ${p_} non si forma un rettangolo. Cambia <i>p</i> oppure <i>s</i>.`;
+      }
+      S("text", { x: W - 10, y: 22, "font-size": 15, "text-anchor": "end", "font-family": "serif", fill: C.testo }, s).innerHTML = tr;
+    }
+    disegna();
+  };
+
+  /* 42 ─ Gli zeri di un polinomio: il punto (a; P(a)) sul grafico, il resto della divisione per x − a e i fattori */
+  ANIM.zeri = function (el, stampa) {
+    const POL = [
+      { t: "<i>x</i><sup>3</sup> − 7<i>x</i> + 6", f: x => x * x * x - 7 * x + 6, z: [-3, 1, 2], sc: "(<i>x</i> + 3)(<i>x</i> − 1)(<i>x</i> − 2)" },
+      { t: "<i>x</i><sup>3</sup> − 3<i>x</i><sup>2</sup> − <i>x</i> + 3", f: x => x * x * x - 3 * x * x - x + 3, z: [-1, 1, 3], sc: "(<i>x</i> + 1)(<i>x</i> − 1)(<i>x</i> − 3)" },
+      { t: "<i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − <i>x</i> − 2", f: x => x * x * x - x * x - x - 2, z: [2], sc: "(<i>x</i> − 2)(<i>x</i><sup>2</sup> + <i>x</i> + 1)" }];
+    let ip = 0, a = 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sa = cursore(com, "a =", -4, 4, a, v => { a = v; disegna(); });
+    bottone(com, "altro polinomio", () => { ip = (ip + 1) % POL.length; disegna(); }, true);
+    const num = v => (v < 0 ? "−" + (-v) : String(v));
+    function disegna() {
+      box.innerHTML = ""; const W = 480, H_ = 300, s = svg(box, W, H_); s.style.maxWidth = "480px"; s.style.margin = "0 auto";
+      const P = POL[ip], cx = W / 2, cy = H_ / 2, ux = 52, uy = 6;
+      const X = x => cx + x * ux, Y = y => cy - y * uy;
+      for (let k = -4; k <= 4; k++) { S("line", { x1: X(k), y1: 10, x2: X(k), y2: H_ - 10, stroke: "#eef1f6" }, s);
+        S("text", { x: X(k), y: cy + 16, "font-size": 11, "text-anchor": "middle", fill: C.grigio }, s, num(k)); }
+      S("line", { x1: 8, y1: cy, x2: W - 8, y2: cy, stroke: C.testo, "stroke-width": 1.4 }, s);
+      S("line", { x1: cx, y1: 6, x2: cx, y2: H_ - 6, stroke: C.testo, "stroke-width": 1.4 }, s);
+      let d = ""; for (let x = -4.4; x <= 4.4; x += 0.02) { const y = Math.max(-26, Math.min(26, P.f(x))); d += (d ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); }
+      S("path", { d, fill: "none", stroke: C.blu, "stroke-width": 2.4 }, s);
+      P.z.forEach(z => S("circle", { cx: X(z), cy: cy, r: 5, fill: "#fff", stroke: C.verde, "stroke-width": 2.4 }, s));
+      const v = P.f(a), yv = Math.max(-26, Math.min(26, v));
+      S("line", { x1: X(a), y1: cy, x2: X(a), y2: Y(yv), stroke: C.arancio, "stroke-width": 2, "stroke-dasharray": "5 4" }, s);
+      S("circle", { cx: X(a), cy: Y(yv), r: 6, fill: v === 0 ? C.verde : C.arancio }, s);
+      const div = a === 0 ? "<i>x</i>" : `<i>x</i> ${a < 0 ? "+" : "−"} ${Math.abs(a)}`;
+      lett.innerHTML = `<i>P</i>(<i>x</i>) = ${P.t} &emsp; <i>P</i>(${num(a)}) = <b>${num(v)}</b> = resto della divisione per ${div}.<br>` +
+        (v === 0 ? `<b style="color:#1a7a50">${num(a)} è uno zero: il grafico tocca l'asse <i>x</i> e ${div} è un fattore.</b> &emsp; <i>P</i>(<i>x</i>) = ${P.sc}`
+          : "Muovi <i>a</i> fino a un punto in cui il grafico incontra l'asse <i>x</i>.");
+    }
+    disegna();
+  };
+
+
   window.ANIM = ANIM;
 })();

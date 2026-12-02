@@ -28,7 +28,8 @@ window.LIBRO = {
           paragrafi: "Dalle parole alle lettere · Che cos'è un monomio · Addizione e sottrazione · Moltiplicazione e potenza · Divisione · Espressioni · MCD e mcm · Modelli" },
         { n: 7,  id: "cap7", titolo: "I polinomi e i prodotti notevoli", pronto: true,
           paragrafi: "Che cos'è un polinomio · Addizione e sottrazione · Moltiplicazione e divisione per un monomio · Somma per differenza e quadrato di un binomio · Quadrato di un trinomio e cubo di un binomio · Triangolo di Tartaglia · Espressioni · Modelli" },
-        { n: 8,  titolo: "La scomposizione in fattori" },
+        { n: 8,  id: "cap8", titolo: "La scomposizione in fattori", pronto: true,
+          paragrafi: "Divisione fra polinomi · Ruffini e teorema del resto · Raccoglimenti · Differenza di quadrati · Quadrati di binomio e trinomio · Cubi · Trinomi somma e prodotto · Scomposizione con Ruffini · Strategia · MCD e mcm · Applicazioni" },
         { n: 9,  titolo: "Le frazioni algebriche" },
         { n: 10, titolo: "Le equazioni lineari" },
         { n: 11, titolo: "Le disequazioni lineari" }

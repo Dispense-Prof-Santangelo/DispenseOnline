@@ -61,7 +61,8 @@ window.SCUOLA = {
     cap4: "in revisione",
     cap5: "in revisione",
     cap6: "in revisione",
-    cap7: "in revisione"
+    cap7: "in revisione",
+    cap8: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -73,7 +74,7 @@ window.SCUOLA = {
       "scientifico-1": {
         pdf: "pdf/matematica-primo-anno.pdf", pdfNome: "Matematica - Primo anno.pdf",
         parti: [
-          { titolo: "Aritmetica e algebra", capitoli: ["cap1", "cap2", "cap3", "cap4", "cap5", "cap6", "cap7", { titolo: "La scomposizione in fattori" },
+          { titolo: "Aritmetica e algebra", capitoli: ["cap1", "cap2", "cap3", "cap4", "cap5", "cap6", "cap7", "cap8",
             { titolo: "Le frazioni algebriche" }, { titolo: "Le equazioni lineari" }, { titolo: "Le disequazioni lineari" }] },
           { titolo: "Dati e previsioni", capitoli: [{ titolo: "Introduzione alla statistica" }] },
           { titolo: "Geometria", capitoli: [{ titolo: "Enti geometrici fondamentali" }, { titolo: "I triangoli" },

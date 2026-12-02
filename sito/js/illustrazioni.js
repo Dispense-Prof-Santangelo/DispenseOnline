@@ -425,6 +425,86 @@
     ${[[14,96],[40,18],[118,22],[146,92]].map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${k%3?"#fff":B}" stroke="${B}" stroke-width="1.6"/>`).join("")}
     <text x="80" y="112" font-size="10" text-anchor="middle" font-family="serif" fill="${K}">coefficienti 1 · 3 · 3 · 1</text>`);
 
+  /* ---- capitolo 8 ---- */
+  const T8 = (x, y, t, sz, col, an, w) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}>${t}</text>`;
+  const it8 = v => `<tspan font-style="italic">${v}</tspan>`;
+  /* divisione in colonna di 1394 per 11 accanto a quella fra polinomi */
+  I.divcolonna = s(`<rect width="160" height="120" fill="${C}"/>
+    ${T8(30,26,"1394",13)}<line x1="52" y1="14" x2="52" y2="44" stroke="${K}" stroke-width="1.3"/><line x1="52" y1="30" x2="76" y2="30" stroke="${K}" stroke-width="1.3"/>
+    ${T8(64,26,"11",12)}${T8(64,42,"126",11,R,"middle","700")}
+    ${T8(30,46,"29",11,B)}${T8(34,62,"74",11,B)}${T8(38,78,"8",12,V,"middle","700")}${T8(26,96,"resto 8",9,V)}
+    <line x1="84" y1="10" x2="84" y2="104" stroke="${L}" stroke-width="1.4"/>
+    ${T8(122,30,`${it8("x")}³ + 3${it8("x")}² + 9${it8("x")} + 4`,9)}${T8(122,46,`: (${it8("x")} + 1)`,9)}
+    ${T8(122,66,`${it8("x")}² + 2${it8("x")} + 7`,10,R,"middle","700")}${T8(122,84,"resto −3",9,V)}
+    ${T8(80,116,`con ${it8("x")} = 10 · 1394 = 11 · 127 − 3`,9,A)}`);
+  /* la tabella di Ruffini con una penna d'oca */
+  I.ruffini = s(`<rect width="160" height="120" fill="${C}"/>
+    <rect x="8" y="16" width="100" height="72" fill="#fff" stroke="${L}" stroke-width="1.2"/>
+    <line x1="26" y1="22" x2="26" y2="82" stroke="${K}" stroke-width="1.6"/><line x1="83" y1="22" x2="83" y2="82" stroke="${K}" stroke-width="1.6"/>
+    <line x1="16" y1="62" x2="104" y2="62" stroke="${K}" stroke-width="1.6"/>
+    ${[["2","−5","0","4"],["","4","−2","−4"],["2","−1","−2","0"]].map((r,i)=>r.map((c,j)=>T8(37+j*19+(j===3?6:0),38+i*21,c,11,i===1?B:(i===2&&j===3?V:K),"middle",i===2?"700":"")).join("")).join("")}
+    ${T8(18,59,"2",11,R,"middle","700")}
+    <path d="M154 8 C136 24 124 48 118 74 L116 88 L123 76 C132 54 144 30 156 12 Z" fill="#fff" stroke="${K}" stroke-width="1.2"/>
+    <line x1="154" y1="10" x2="117" y2="88" stroke="${K}" stroke-width="1"/>
+    ${T8(60,108,"Modena, 1804",10,K,"middle","700")}`);
+  /* RSA: moltiplicare è facile, scomporre è difficile */
+  I.rsa = s(`<rect width="160" height="120" fill="${C}"/>
+    ${T8(40,30,"61 · 53",13,B,"middle","700")}<path d="M66 26 h40" stroke="${V}" stroke-width="2"/><path d="M106 26 l-7 -4 v8 z" fill="${V}"/>${T8(132,30,"3233",13,K,"middle","700")}
+    ${T8(86,18,"facile",9,V)}
+    ${T8(132,62,"3233",13,K,"middle","700")}<path d="M106 58 h-40" stroke="${R}" stroke-width="2" stroke-dasharray="4 3"/><path d="M66 58 l7 -4 v8 z" fill="${R}"/>${T8(40,62,"? · ?",13,R,"middle","700")}
+    ${T8(86,50,"difficile",9,R)}
+    <path d="M70 92 V84 a10 10 0 0 1 20 0 V92" fill="none" stroke="${K}" stroke-width="4"/><rect x="64" y="90" width="32" height="24" fill="${G}"/><circle cx="80" cy="100" r="3" fill="${K}"/><rect x="79" y="100" width="2" height="7" fill="${K}"/>`);
+  /* Fermat: 899 = 30² − 1² come quadrato meno quadratino */
+  I.fermat = s(`<rect width="160" height="120" fill="${C}"/>
+    <rect x="16" y="14" width="80" height="80" fill="#cfdcf5" stroke="${B}" stroke-width="1.4"/><rect x="88" y="14" width="8" height="8" fill="#fff" stroke="${R}" stroke-dasharray="2 2"/>
+    ${T8(56,58,"30²",14,B,"middle","700")}${T8(92,10,"1²",8,R)}
+    ${T8(128,44,"899 =",11)}${T8(128,60,"31 · 29",12,R,"middle","700")}
+    ${T8(80,112,"899 = 30² − 1² = (30 + 1)(30 − 1)",9)}`);
+  /* al-Khwarizmi: il quadrato completato x² + 10x + 25 */
+  I.alkhwarizmi = s(`<rect width="160" height="120" fill="${C}"/>
+    <rect x="30" y="12" width="60" height="60" fill="#cfdcf5" stroke="${B}" stroke-width="1.4"/>${T8(60,46,`${it8("x")}²`,13,B)}
+    <rect x="90" y="12" width="26" height="60" fill="${"#fbd9bf"}" stroke="${A}" stroke-width="1.2"/>${T8(103,46,`5${it8("x")}`,9,A)}
+    <rect x="30" y="72" width="60" height="26" fill="${"#fbd9bf"}" stroke="${A}" stroke-width="1.2"/>${T8(60,89,`5${it8("x")}`,9,A)}
+    <rect x="90" y="72" width="26" height="26" fill="#fff" stroke="${R}" stroke-width="1.4" stroke-dasharray="3 2"/>${T8(103,89,"25",9,R,"middle","700")}
+    ${T8(80,114,`${it8("x")}² + 10${it8("x")} + 25 = (${it8("x")} + 5)²`,9)}`);
+  /* la sfida fra Tartaglia e Fiore: due fogli con 30 problemi */
+  I.disfida = s(`<rect width="160" height="120" fill="${C}"/>
+    ${[0,1].map(k=>`<rect x="${14+k*76}" y="16" width="56" height="74" fill="#fff" stroke="${k?A:B}" stroke-width="1.4" transform="rotate(${k?4:-4} ${42+k*76} 53)"/>
+    ${[0,1,2,3,4,5].map(r=>`<line x1="${22+k*76}" y1="${30+r*10}" x2="${62+k*76}" y2="${30+r*10}" stroke="${L}" stroke-width="1.2" transform="rotate(${k?4:-4} ${42+k*76} 53)"/>`).join("")}
+    ${T8(42+k*76,30,"30",10,k?A:B,"middle","700")}`).join("")}
+    ${T8(80,58,"contro",9,K,"middle","700")}${T8(80,108,`${it8("x")}³ + ${it8("px")} = ${it8("q")} &#160;·&#160; Venezia, 1535`,9)}`);
+  /* Viète: somma e prodotto degli zeri */
+  I.viete = s(`<rect width="160" height="120" fill="${C}"/>
+    ${T8(80,24,`${it8("x")}² − 7${it8("x")} + 12 = (${it8("x")} − 3)(${it8("x")} − 4)`,10)}
+    <rect x="22" y="40" width="50" height="30" fill="#cfdcf5" stroke="${B}"/>${T8(47,60,"3 + 4 = 7",9,B,"middle","700")}
+    <rect x="88" y="40" width="50" height="30" fill="${"#fbd9bf"}" stroke="${A}"/>${T8(113,60,"3 · 4 = 12",9,A,"middle","700")}
+    ${T8(47,86,"somma",9,B)}${T8(113,86,"prodotto",9,A)}${T8(80,110,"gli zeri sono 3 e 4",9,R)}`);
+  /* un polinomio di terzo grado incontra l'asse x al massimo tre volte */
+  I.gauss = s(`<rect width="160" height="120" fill="${C}"/>
+    <line x1="8" y1="64" x2="152" y2="64" stroke="${K}" stroke-width="1.2"/><line x1="80" y1="8" x2="80" y2="112" stroke="${K}" stroke-width="1.2"/>
+    <path d="M14 112 C30 30 52 20 66 50 S100 110 116 70 S136 20 146 10" fill="none" stroke="${B}" stroke-width="2.6"/>
+    ${[[25.5,64],[69,64],[123,64]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="${V}" stroke-width="2"/>`).join("")}
+    ${T8(118,104,"3 zeri",10,V,"middle","700")}${T8(36,20,"grado 3",10,B)}`);
+  /* Sophie Germain: quaderni di nascosto e la sua identità */
+  I.germain = s(`<rect width="160" height="120" fill="${C}"/>
+    <rect x="18" y="20" width="52" height="68" fill="#fff" stroke="${B}" stroke-width="1.4"/><rect x="18" y="20" width="8" height="68" fill="${B}"/>
+    ${[0,1,2,3,4].map(r=>`<line x1="32" y1="${34+r*11}" x2="64" y2="${34+r*11}" stroke="${L}" stroke-width="1.2"/>`).join("")}
+    ${T8(44,100,"M. Le Blanc",9,K,"middle","700")}
+    ${T8(116,40,`${it8("a")}⁴ + 4${it8("b")}⁴ =`,10)}${T8(116,58,`(${it8("a")}² + 2${it8("ab")} + 2${it8("b")}²)`,8,B)}${T8(116,72,`· (${it8("a")}² − 2${it8("ab")} + 2${it8("b")}²)`,8,A)}
+    ${T8(116,100,"1776 – 1831",9,R)}`);
+  /* algoritmo di Euclide: 84 e 36 */
+  I.stevin = s(`<rect width="160" height="120" fill="${C}"/>
+    <rect x="12" y="20" width="84" height="36" fill="#cfdcf5" stroke="${B}" stroke-width="1.2"/>
+    ${[0,1].map(k=>`<rect x="${12+k*36}" y="20" width="36" height="36" fill="none" stroke="${B}" stroke-width="1.2"/>`).join("")}
+    <rect x="84" y="20" width="12" height="12" fill="${"#fbd9bf"}" stroke="${A}"/><rect x="84" y="32" width="12" height="12" fill="${"#fbd9bf"}" stroke="${A}"/><rect x="84" y="44" width="12" height="12" fill="${"#fbd9bf"}" stroke="${A}"/>
+    ${T8(54,70,"84 × 36",10)}${T8(130,30,"84 = 36 · 2 + 12",8)}${T8(130,44,"36 = 12 · 3 + 0",8)}${T8(130,62,"MCD = 12",10,A,"middle","700")}
+    ${T8(80,96,"lo stesso con i polinomi",10,B)}${T8(80,110,"Stevin, 1585",9,K)}`);
+  /* il trucco del numero ripetuto */
+  I.trucco1001 = s(`<rect width="160" height="120" fill="${C}"/>
+    ${T8(80,30,"365 365",20,B,"middle","700")}
+    ${T8(80,54,": 7 : 11 : 13",13,A)}${T8(80,80,"= 365",18,V,"middle","700")}
+    ${T8(80,106,"1001 = 7 · 11 · 13",11,K)}`);
+
   /* ---- FOTO REALI (immagini solo illustrative): file in img/, licenze libere da Wikimedia Commons ----
      Le figure matematiche/geometriche restano disegni SVG qui sopra. */
   const FOTO = {
