@@ -1195,12 +1195,12 @@
       // passo 1 = abbasso il primo; poi per ogni colonna i ≥ 1: prodotto (2i), somma (2i + 1)
       const vediP = i => passo >= 2 * i, vediQ = i => (i === 0 ? passo >= 1 : passo >= 2 * i + 1);
       let h = '<table class="ruffini"><tr><td class="ra"></td>' + c.map((k, i) => `<td${i === n - 1 ? ' class="rr"' : ""}>${segno(k)}</td>`).join("") + "</tr>";
-      h += `<tr class="rp"><td class="ra">${segno(a)}</td>` + c.map((k, i) => `<td${i === n - 1 ? ' class="rr"' : ""}>${i && vediP(i) ? piu(pr[i]) : ""}</td>`).join("") + "</tr>";
+      h += `<tr class="rp"><td class="ra">${segno(a)}</td>` + c.map((k, i) => `<td${i === n - 1 ? ' class="rr"' : ""}>${i && vediP(i) ? piu(pr[i]) : (i === 0 && passo === 1 ? '<span style="display:block;color:#c8373b;font-size:2em;font-weight:700;line-height:.9" aria-label="si abbassa">↓</span>' : "")}</td>`).join("") + "</tr>";
       h += '<tr class="rq"><td class="ra"></td>' + c.map((k, i) => `<td${i === n - 1 ? ' class="rr"' : ""}>${vediQ(i) ? segno(q[i]) : ""}</td>`).join("") + "</tr></table>";
       box.innerHTML = `<p style="text-align:center;margin:4px 0">(${poli(c)}) : (${div()})</p>` + h;
       let t;
       if (passo === 0) t = "Si scrivono i coefficienti del dividendo, ordinato e completo, e a sinistra il numero <i>a</i>. Premi «passo successivo».";
-      else if (passo === 1) t = `Si abbassa il primo coefficiente, ${segno(q[0])}.`;
+      else if (passo === 1) t = `Si abbassa il primo coefficiente, ${segno(q[0])}, come indica la freccia: si riscrive uguale nell'ultima riga.`;
       else { const i = Math.floor(passo / 2);
         t = passo % 2 === 0 ? `Si moltiplica ${segno(q[i - 1])} per ${segno(a)} e si scrive il prodotto, ${segno(pr[i])}, nella colonna successiva.`
           : `Si somma in colonna: ${segno(c[i])} + (${segno(pr[i])}) = ${segno(q[i])}.`; }
