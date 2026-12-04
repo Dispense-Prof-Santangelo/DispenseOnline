@@ -974,3 +974,32 @@ html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sf
 .canc.f::after{transform:rotate(-14deg);top:52%;border-top-width:1.3px}
 .canc.f::before{content:none}
 .fr .canc{line-height:1.2}
+
+/* ===== VOCI DEGLI ESERCIZI E CONSEGNE (decisioni del docente, 04/12/2026) ===== */
+/* 4 voci: tutte in fila se brevi (c4), altrimenti a coppie (c2); 6 voci: a terne se brevi (c3), altrimenti a coppie */
+.esercizio ol.voci.col{display:grid;gap:6px 26px}
+.esercizio ol.voci.col li{display:block;min-width:0}
+.esercizio ol.voci.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.esercizio ol.voci.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.esercizio ol.voci.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media screen and (max-width:620px){
+  .esercizio ol.voci.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .esercizio ol.voci.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .esercizio ol.voci.c2{grid-template-columns:1fr}
+}
+/* consegna comune a più esercizi consecutivi */
+p.istruzione.consegna{margin:16px 0 6px}
+p.istruzione.consegna b{font-family:var(--sans);font-size:.82em;color:#185a8a;letter-spacing:.02em}
+
+/* ===== LE BASI: fascia blu piena con il numero grande (scelta del docente, 04/12/2026) ===== */
+.box-es.box-fondamentali{border:2px solid #123f63!important;background:#e8f2fb!important}
+.box-es.box-fondamentali .box-titolo{background:#123f63!important;color:#fff!important;font-family:var(--sans);font-size:1rem!important;font-weight:700;letter-spacing:0!important;display:flex;align-items:center;gap:14px;padding:8px 18px!important}
+.box-es.box-fondamentali .lb-num{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;background:#fff;color:#123f63;font:800 1.5rem/1 var(--sans);min-width:46px;height:46px}
+.box-es.box-fondamentali .lb-num small{font-size:.5rem;font-weight:700;letter-spacing:.08em;margin-bottom:2px}
+@media print{
+  .box-es.box-fondamentali{border:1.5px solid #123f63!important;background:#e8f2fb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .box-es.box-fondamentali .box-titolo{padding:5px 12px!important;font-size:10.5pt!important}
+  .box-es.box-fondamentali .lb-num{min-width:34px;height:34px;font-size:15pt}
+  /* Ripasso delle basi, Mettiti alla prova e Prova di verifica iniziano su una pagina nuova */
+  section.finale{break-before:page;page-break-before:always}
+}

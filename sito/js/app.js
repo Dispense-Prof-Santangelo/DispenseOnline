@@ -305,7 +305,7 @@
     let fig = "";
     if (e.f) fig = e.f.startsWith("<svg") ? `<div class="fig ${e.f.includes('viewBox="0 0 520') ? "larga" : e.f.includes("data-media") ? "media" : ""}">${e.f}</div>` : (ILL[e.f] ? `<div class="fig icona">${ILL[e.f]}</div>` : "");
     const caselle = `<span class="vf"><span>V</span><span>F</span></span>`;
-    const voci = e.v ? `<ol class="voci ${e.v.some(x => /<svg/.test(x)) ? "figure" : (e.vi && !e.vf ? "affiancate" : "")}">${e.v.map((x, i) => `<li><span><b>${"abcdefghijklmn"[i]}.</b> ${x}</span>${e.vf ? caselle : ""}</li>`).join("")}</ol>` : "";
+    const voci = e.v ? `<ol class="voci ${e.v.some(x => /<svg/.test(x)) ? "figure" : (e.col && !e.vf ? "col c" + e.col : (e.vi && !e.vf ? "affiancate" : ""))}">${e.v.map((x, i) => `<li><span><b>${"abcdefghijklmn"[i]}.</b> ${x}</span>${e.vf ? caselle : ""}</li>`).join("")}</ol>` : "";
     const opzioni = e.o ? `<ol class="opzioni">${e.o.map((x, i) => `<li><span class="lettera">${"ABCDE"[i]}</span><span>${x}</span></li>`).join("")}</ol>` : "";
     const assoc = e.assoc ? `<div class="associa"><ol>${e.assoc.sx.map(x => `<li>${x}</li>`).join("")}</ol><ol type="a">${e.assoc.dx.map(x => `<li>${x}</li>`).join("")}</ol></div>` : "";
     const svolg = (e.p ? `<ul class="passi">${e.p.map(x => `<li><span class="eq">${x}</span></li>`).join("")}</ul>` : "") + (e.sv ? `<p>${e.sv}</p>` : "");
@@ -320,14 +320,18 @@
                ((e.tag && PROBLEMI.test(e.tag)) || (e.t || "").replace(/<[^>]+>/g, "").length > 110)) ris = e.s;
     }
     const risultato = ris ? `<span class="ris">[${ris}]</span>` : "";
-    return `<div class="esercizio"><div class="nr"><span>${nr}</span><b class="punti" title="${LIV[e.l]}">${PALLINI(e.l)}</b></div><div class="corpo">
+    const cons = e.cons ? `<p class="istruzione consegna"><b>${e.consN > 1 ? `Esercizi da ${nr} a ${nr + e.consN - 1}` : `Esercizio ${nr}`}</b> &ensp; ${e.cons}</p>` : "";
+    return `${cons}<div class="esercizio"><div class="nr"><span>${nr}</span><b class="punti" title="${LIV[e.l]}">${PALLINI(e.l)}</b></div><div class="corpo">
       ${fig}${(e.t || e.tag) ? `<p class="testo">${tag}${e.t || ""}${risultato}</p>` : risultato}${voci}${opzioni}${assoc}${punti}
       ${stampa ? "" : `<button class="mostra-svolg" aria-expanded="false">Mostra svolgimento e soluzione</button>
       <div class="svolgimento"><div>${svolg}<div class="sol-finale"><b>Soluzione</b>${e.s}</div></div></div>`}
     </div></div>`;
   }
   function htmlBox(b, stampa) {
-    return `<div class="box-es box-${b.tipo}"><div class="box-titolo">${b.titolo}</div><div class="box-corpo">${b.html}</div>${b.sol && !stampa ? `<button class="mostra-svolg" aria-expanded="false">Mostra svolgimento e soluzione</button><div class="svolgimento"><div><div class="sol-finale">${b.sol}</div></div></div>` : ""}</div>`;
+    /* LE BASI: fascia blu con il numero grande (scelta del docente, 04/12/2026) */
+    const mb = b.tipo === "fondamentali" && /^LE BASI (\d+)\s*[—–-]\s*(.*)$/s.exec(b.titolo);
+    const tit = mb ? `<span class="lb-num"><small>LE BASI</small>${mb[1]}</span><span class="lb-tit">${mb[2]}</span>` : b.titolo;
+    return `<div class="box-es box-${b.tipo}"><div class="box-titolo">${tit}</div><div class="box-corpo">${b.html}</div>${b.sol && !stampa ? `<button class="mostra-svolg" aria-expanded="false">Mostra svolgimento e soluzione</button><div class="svolgimento"><div><div class="sol-finale">${b.sol}</div></div></div>` : ""}</div>`;
   }
   function htmlGruppi(gruppi, contatore, idBase, stampa) {
     return gruppi.map((g, j) => {
