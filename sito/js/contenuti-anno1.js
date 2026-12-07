@@ -43,7 +43,7 @@ window.LIBRO = {
       ]},
       { titolo: "Geometria", capitoli: [
         { n: "G1", id: "g1", titolo: "Enti geometrici fondamentali", pronto: true,
-          paragrafi: "Dalla realtà alla geometria · Postulati di appartenenza e d'ordine · Semirette, segmenti, poligonali · Angoli · Congruenza · Angoli retti, complementari e supplementari · Misure · Poligoni" },
+          paragrafi: "Dalla realtà alla geometria · Postulati di appartenenza e d'ordine · Semirette, segmenti, poligonali · Angoli · Congruenza · Tipi di angoli e loro coppie · Angoli opposti al vertice · Misure · Poligoni" },
         { n: "G2", id: "g2", titolo: "I triangoli", pronto: true,
           paragrafi: "Classificazione ed elementi · Primo criterio · Secondo criterio · Triangolo isoscele ed equilatero · Terzo criterio · Disuguaglianze nei triangoli · Come si costruisce una dimostrazione" },
         { n: "G3", id: "g3", titolo: "Perpendicolari e parallele", pronto: true,

@@ -806,12 +806,20 @@
     <path d="M40 86 L112 50 M93 86 L112 50 M40 86 H93" stroke="${B}" stroke-width="1.6" fill="none"/>
     <path d="M40 86 L112 50" stroke="${B}" stroke-width="1.6" fill="none"/><path d="M40 90 L112 112 M93 90 L112 112" stroke="${V}" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
     ${TG2(26,110,"riva",9,K)}${TG2(130,24,"nave",9,K)}`);
-  /* il ponte degli asini */
-  I.g2_ponte = sG2("g2_ponte", `<rect width="160" height="120" fill="#e8f3fb"/><path d="M0 100 Q80 92 160 100 V120 H0 Z" fill="#8fc0e0"/>
-    <path d="M14 98 Q80 40 146 98 L146 104 L14 104 Z" fill="#c9b79c" stroke="#8b7355" stroke-width="1.5"/><path d="M40 104 Q80 66 120 104 Z" fill="#8fc0e0"/>
-    <path d="M60 46 L80 14 L100 46 Z M60 46 L54 56 M100 46 L106 56 M60 46 L106 56 M100 46 L54 56" stroke="${B}" stroke-width="1.4" fill="none"/>
-    <ellipse cx="28" cy="80" rx="11" ry="7" fill="#8a8a8a"/><circle cx="17" cy="72" r="5" fill="#8a8a8a"/><path d="M14 66 l-2 -7 M18 66 l1 -7" stroke="#6a6a6a" stroke-width="2"/>
-    <path d="M21 86 v9 M34 86 v9" stroke="#6a6a6a" stroke-width="2.2"/>${TG2(80,62,"I, 5",9,K)}`);
+  /* il ponte degli asini: la figura di Euclide (Elementi I, 5), triangolo isoscele con i lati prolungati; i due triangoli
+     esterni FBC e GCB, colorati, sotto la base BC formano la struttura del «ponte». Coordinate simmetriche: AB = AC, AF = AG */
+  I.g2_ponte = sG2("g2_ponte", `<rect width="160" height="120" fill="${C}"/>
+    <path d="M39.75 87.5 L57 56 L103 56 Z" fill="#1f4fa3" fill-opacity=".20"/>
+    <path d="M120.25 87.5 L103 56 L57 56 Z" fill="#c8621f" fill-opacity=".20"/>
+    <path d="M80 14 L57 56 L103 56 Z" fill="#e6dfcf" fill-opacity=".55"/>
+    <path d="M57 56 L60.36 49.86 A7 7 0 0 1 64 56 Z" fill="#d6eedf"/><path d="M60.36 49.86 A7 7 0 0 1 64 56" fill="none" stroke="${V}" stroke-width="1.2"/><path d="M103 56 L96 56 A7 7 0 0 1 99.64 49.86 Z" fill="#d6eedf"/><path d="M96 56 A7 7 0 0 1 99.64 49.86" fill="none" stroke="${V}" stroke-width="1.2"/>
+    <path d="M32.16 101.36 L80 14 L127.84 101.36" fill="none" stroke="${K}" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M39.75 87.5 L103 56" stroke="${B}" stroke-width="1.7"/><path d="M120.25 87.5 L57 56" stroke="${A}" stroke-width="1.7"/>
+    <path d="M57 56 L103 56" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M65.52 33.37 L71.48 36.63" stroke="${R}" stroke-width="1.3"/><path d="M88.52 36.63 L94.48 33.37" stroke="${R}" stroke-width="1.3"/><path d="M46.02 68.98 L51.98 72.24 M44.77 71.26 L50.73 74.52" stroke="${R}" stroke-width="1.3"/><path d="M108.02 72.24 L113.98 68.98 M109.27 74.52 L115.23 71.26" stroke="${R}" stroke-width="1.3"/>
+    <circle cx="80" cy="14" r="1.5" fill="${K}"/><circle cx="57" cy="56" r="1.5" fill="${K}"/><circle cx="103" cy="56" r="1.5" fill="${K}"/><circle cx="39.75" cy="87.5" r="1.5" fill="${K}"/><circle cx="120.25" cy="87.5" r="1.5" fill="${K}"/><circle cx="32.16" cy="101.36" r="1.5" fill="${K}"/><circle cx="127.84" cy="101.36" r="1.5" fill="${K}"/>
+    ${TG2(80,10,"A",9.5,K)}${TG2(49.5,55,"B",9.5,K)}${TG2(110.5,55,"C",9.5,K)}${TG2(32,87,"F",9.5,K)}${TG2(128,87,"G",9.5,K)}${TG2(25,103.5,"D",9.5,K)}${TG2(135,103.5,"E",9.5,K)}
+    ${TG2(80,116,"Euclide, Elementi I, 5 · pons asinorum",8,K,"middle","italic")}`);
   /* triangoli rigidi: capriata e bicicletta */
   I.g2_capriata = sG2("g2_capriata", `<rect width="160" height="120" fill="${C}"/>
     <rect x="12" y="62" width="62" height="44" fill="#f3e2c4" stroke="#a58a5f"/><path d="M6 64 L43 28 L80 64 Z" fill="none" stroke="${V}" stroke-width="3"/>

@@ -1810,23 +1810,46 @@
     for (let k = 0; k < n; k++) { const C = g1pol(M, (k - (n - 1) / 2) * 6, d); g1seg(s, g1pol(C, 8, d + 75), g1pol(C, 8, d + 255), col || G1.ink, 2); }
   }
   function g1semiretta(s, O, d, L, col, sw, anima) { return g1seg(s, O, g1pol(O, L, d), col, sw, null, anima); }
-  /* costruzione passo passo: base(s) disegna i dati, ogni passo p.d(s, nuovo, anima) aggiunge archi e rette; in stampa tutti i passi */
-  function g1passi(el, stampa, W, Hh, chiave, intro, base, passi) {
-    el.classList.add("g1-anim");
-    const box = H("div", {}, el), testo = H("div", { class: "g1-passo lettura" }, el), com = H("div", { class: "comandi" }, el);
-    let k = stampa ? passi.length : 0;
-    const prec = bottone(com, "‹ Passo precedente", () => { if (k > 0) { k--; disegna(false); } }, true);
-    const succ = bottone(com, "Passo successivo ›", () => { if (k < passi.length) { k++; disegna(true); } });
-    bottone(com, "Ricomincia", () => { k = 0; disegna(false); }, true);
-    function disegna(anima) {
-      box.innerHTML = ""; const s = svg(box, W, Hh); s.setAttribute("data-d", "anim-" + chiave);
-      base(s, k);
-      for (let i = 0; i < k; i++) passi[i].d(s, i === k - 1, anima && i === k - 1);
-      if (stampa) testo.innerHTML = "<ol>" + passi.map(p => `<li>${p.t}</li>`).join("") + "</ol>";
-      else testo.innerHTML = k === 0 ? `<b class="n">◦</b>${intro}` : `<b class="n">${k}.</b>${passi[k - 1].t}` + (k === passi.length ? " <b>Fine della costruzione.</b>" : "");
-      prec.disabled = k === 0; succ.disabled = k === passi.length;
+  /* zona passo passo comune (costruzioni e dimostrazioni; correzioni del docente 07/12 sera):
+     figura in alto, sotto i pulsanti fermi, sotto l'elenco di TUTTI i passaggi, sempre visibile.
+     k = −1 prima di cominciare (e nel PDF) → passaggi tutti neri, figura completa; k = 0…n−1 → passaggio corrente evidenziato
+     (fondo azzurrino, filetto blu), quelli già fatti neri, quelli da fare grigi; all'ultimo passo tutti neri.
+     disegna(s, k, anima) disegna la figura del passo k (k = −1 figura completa). */
+  function g1passopasso(el, stampa, o) {
+    el.classList.add("g1-anim", "g1-pp");
+    const box = H("div", { class: "g1-pp-fig" }, el), com = H("div", { class: "comandi g1-pp-comandi" }, el);
+    if (o.intro) H("p", { class: "g1-pp-intro" }, el, o.intro);
+    const lista = H("ol", { class: "g1-pp-lista" }, el);
+    o.testi.forEach(t => H("li", {}, lista, t));
+    const n = o.testi.length;
+    let k = -1;
+    /* pulsanti uguali in tutti i capitoli di geometria: «◀ Passo precedente», «Passo successivo ▶» e il contatore «Passaggio k di n»;
+       dal primo passaggio «Passo precedente» torna alla figura completa con tutti i passaggi neri */
+    const prec = bottone(com, "◀ Passo precedente", () => { if (k > -1) { k--; mostra(false); } }, true);
+    const succ = bottone(com, "Passo successivo ▶", () => { if (k < n - 1) { k++; mostra(true); } });
+    const cont = H("span", { class: "g1-pp-cont", "aria-live": "polite" }, com);
+    function mostra(anima) {
+      box.innerHTML = ""; const s = svg(box, o.W, o.H); s.setAttribute("data-d", "anim-" + o.chiave); s.setAttribute("data-passo", k);
+      o.disegna(s, k, anima);
+      [...lista.children].forEach((li, i) => {
+        li.className = k < 0 ? "" : i < k ? "fatto" : i === k ? "attivo" : "dafare";
+        if (i === k) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+      el.classList.toggle("g1-pp-via", k >= 0);
+      prec.disabled = k < 0; succ.disabled = k >= n - 1;
+      cont.textContent = `Passaggio ${k + 1} di ${n}`;
     }
-    disegna(false);
+    mostra(false);
+    if (stampa) [prec, succ].forEach(b => b.disabled = true);
+  }
+  /* costruzione passo passo: base(s) disegna i dati, ogni passo p.d(s, nuovo, anima) aggiunge archi e rette (il passo corrente in rosso) */
+  function g1passi(el, stampa, W, Hh, chiave, intro, base, passi) {
+    g1passopasso(el, stampa, { W, H: Hh, chiave, intro, testi: passi.map((p, i) => p.t + (i === passi.length - 1 ? " <b>Fine della costruzione.</b>" : "")),
+      disegna: (s, k, anima) => {
+        base(s, k);
+        const fino = k < 0 ? passi.length - 1 : k;
+        for (let i = 0; i <= fino; i++) passi[i].d(s, i === k, anima && i === k);
+      } });
   }
 
   /* G1-1 ─ Copiare un segmento con il compasso */
@@ -1851,13 +1874,13 @@
              g1punto(s, O, "O", 235); g1lab(s, 240, 230, "A", G1.ink, 17); g1lab(s, 145, 60, "B", G1.ink, 17);
              g1semiretta(s, O2, 0, 205, G1.ink, 2); g1punto(s, O2, "O′", 250); g1lab(s, 492, 232, "A′", G1.ink, 17); },
       [{ t: "Si punta il compasso in O e si traccia un arco che taglia i due lati dell'angolo nei punti P e Q.",
-         d: (s, nuovo, an) => { g1arco(s, O, r, -12, a + 14, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P, "P", 315, G1.ink, 20); g1punto(s, Q, "Q", 100, G1.ink, 20); } },
+         d: (s, nuovo, an) => { g1arco(s, O, r, -12, a + 14, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P, "P", 315, G1.ink, 20); g1punto(s, Q, "Q", 95, G1.ink, 24); } },
        { t: "Con la stessa apertura si punta in O′ e si traccia un arco che taglia la semiretta nel punto P′.",
          d: (s, nuovo, an) => { g1arco(s, O2, r, -12, a + 22, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P2, "P′", 315, G1.ink, 20); } },
        { t: "Si apre il compasso puntando una punta in P e l'altra in Q, cioè con apertura PQ.",
          d: (s, nuovo, an) => g1seg(s, P, Q, nuovo ? G1.c1 : G1.gr, 1.8, "5 4", an) },
        { t: "Con apertura PQ si punta in P′ e si traccia un arco che taglia il primo arco nel punto Q′.",
-         d: (s, nuovo, an) => { const d0 = g1dir(P2, Q2); g1arco(s, P2, rq, d0 - 20, d0 + 20, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, Q2, "Q′", 100, G1.ink, 20); } },
+         d: (s, nuovo, an) => { const d0 = g1dir(P2, Q2); g1arco(s, P2, rq, d0 - 20, d0 + 20, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, Q2, "Q′", 95, G1.ink, 24); } },
        { t: "Si traccia con la riga la semiretta O′Q′. L'angolo ∠A′O′B′ è congruente a ∠AOB (gli archetti uguali lo ricordano).",
          d: (s, nuovo, an) => { g1semiretta(s, O2, a, 200, G1.c2, 2.4, an); g1settore(s, O2, 34, 0, a, G1.c1l); g1arco(s, O2, 34, 0, a, G1.c1, 2); g1lab(s, 400, 60, "B′", G1.c2, 17); } }]);
   };
@@ -1886,11 +1909,11 @@
     g1passi(el, stampa, 520, 250, "g1_bisettrice", "Vogliamo dividere l'angolo ∠AOB in due angoli congruenti, cioè tracciarne la bisettrice.",
       s => { g1semiretta(s, O, 0, 430, G1.ink, 2); g1semiretta(s, O, a, 235, G1.ink, 2); g1punto(s, O, "O", 225); g1lab(s, 480, 238, "A", G1.ink, 17); g1lab(s, 200, 18, "B", G1.ink, 17); },
       [{ t: "Si punta il compasso in O e si traccia un arco che taglia i lati nei punti P e Q.",
-         d: (s, nuovo, an) => { g1arco(s, O, r1, -8, a + 8, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P, "P", 315, G1.ink, 20); g1punto(s, Q, "Q", 170, G1.ink, 22); } },
+         d: (s, nuovo, an) => { g1arco(s, O, r1, -8, a + 8, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P, "P", 315, G1.ink, 20); g1punto(s, Q, "Q", 200, G1.ink, 22); } },
        { t: "Si punta in P e si traccia un arco dentro l'angolo.",
          d: (s, nuovo, an) => { const d0 = g1dir(P, R); g1arco(s, P, r2, d0 - 18, d0 + 18, nuovo ? G1.c1 : G1.gr, 1.8, an); } },
        { t: "Con la stessa apertura si punta in Q e si traccia un arco che taglia il precedente nel punto R.",
-         d: (s, nuovo, an) => { const d0 = g1dir(Q, R); g1arco(s, Q, r2, d0 - 18, d0 + 18, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, R, "R", b + 90); } },
+         d: (s, nuovo, an) => { const d0 = g1dir(Q, R); g1arco(s, Q, r2, d0 - 18, d0 + 18, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, R, "R", b + 90, G1.ink, 25); } },
        { t: "Si traccia con la riga la semiretta OR. È la bisettrice, quindi ∠AOR ≅ ∠ROB (lo dimostreremo nel capitolo G2).",
          d: (s, nuovo, an) => { g1semiretta(s, O, b, 420, G1.c2, 2.4, an); g1arco(s, O, 46, 1, b - 1.5, G1.c1, 2); g1arco(s, O, 46, b + 1.5, a - 1, G1.c1, 2);
                                  [b / 2, (a + b) / 2].forEach(d => g1seg(s, g1pol(O, 40, d), g1pol(O, 52, d), G1.c1, 2)); } }]);
@@ -1949,37 +1972,27 @@
 
   /* G1-7 ─ La dimostrazione del teorema degli angoli opposti al vertice, riga per riga */
   ANIM.g1_dimopposti = function (el, stampa) {
+    const FINE = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
     const P = [
       ["Ipotesi → α e β sono opposti al vertice. Tesi → α ≅ β.", { a: 1, b: 1 }],
       ["Si considera l'angolo γ, adiacente sia ad α sia a β.", { g: 1 }],
       ["α e γ sono adiacenti, quindi α + γ è un angolo piatto (definizione di angoli adiacenti).", { a: 1, g: 1, r: 1 }],
       ["β e γ sono adiacenti, quindi β + γ è un angolo piatto (stesso motivo).", { b: 1, g: 1, s: 1 }],
       ["α e β sono supplementari dello stesso angolo γ (i due passaggi precedenti).", { a: 1, b: 1, g: 1 }],
-      ["Supplementari dello stesso angolo sono congruenti, quindi α ≅ β. Come volevasi dimostrare.", { a: 1, b: 1, fine: 1 }]];
-    let k = stampa ? P.length - 1 : 0;
-    el.classList.add("g1-anim");
-    const box = H("div", {}, el), lista = H("ol", { class: "g1-dimlista" }, el), com = H("div", { class: "comandi" }, el);
-    P.forEach(p => H("li", {}, lista, p[0]));
-    const prec = bottone(com, "‹ Passo precedente", () => { if (k > 0) { k--; disegna(); } }, true);
-    const succ = bottone(com, "Passo successivo ›", () => { if (k < P.length - 1) { k++; disegna(); } });
-    bottone(com, "Ricomincia", () => { k = 0; disegna(); }, true);
-    function disegna() {
-      box.innerHTML = ""; const s = svg(box, 520, 250); s.setAttribute("data-d", "anim-g1_dimopposti");
-      const O = [260, 125], th = 50, h = P[k][1];
-      const fa = h.fine ? G1.c1l : "#fbf0c4";
-      if (h.a) g1settore(s, O, 60, 0, th, fa); if (h.b) g1settore(s, O, 60, 180, 180 + th, fa); if (h.g) g1settore(s, O, 54, th, 180, G1.c2l);
-      g1seg(s, [12, 125], [508, 125], h.r ? G1.c3 : G1.ink, h.r ? 4 : 2.2);
-      g1seg(s, g1pol(O, 280, th), g1pol(O, 280, th + 180), h.s ? G1.c3 : G1.ink, h.s ? 4 : 2.2);
-      g1arco(s, O, 44, 0, th, G1.c1, 2); g1arco(s, O, 44, 180, 180 + th, G1.c1, 2); g1arco(s, O, 38, th, 180, G1.c2, 2); g1arco(s, O, 33, th, 180, G1.c2, 2);
-      const La = g1pol(O, 78, th / 2), Lb = g1pol(O, 78, 180 + th / 2), Lg = g1pol(O, 72, 115);
-      g1lab(s, La[0], La[1], "α", G1.c1, 20, 700); g1lab(s, Lb[0], Lb[1], "β", G1.c1, 20, 700); g1lab(s, Lg[0], Lg[1], "γ", G1.c2, 20, 700);
-      g1lab(s, 495, 110, "r", G1.ink, 18, null, true); const Ls = g1pol(O, 140, th); g1lab(s, Ls[0] + 14, Ls[1], "s", G1.ink, 18, null, true);
-      g1punto(s, O, "O", 290, G1.ink, 20);
-      [...lista.children].forEach((li, i) => { li.className = i < k ? "fatto" : i === k ? "attivo" : ""; });
-      if (stampa) [...lista.children].forEach(li => { li.className = "fatto"; });
-      prec.disabled = k === 0; succ.disabled = k === P.length - 1;
-    }
-    disegna();
+      ["Supplementari dello stesso angolo sono congruenti, quindi α ≅ β." + FINE, { a: 1, b: 1, fine: 1 }]];
+    g1passopasso(el, stampa, { W: 520, H: 250, chiave: "g1_dimopposti", testi: P.map(p => p[0]),
+      disegna: (s, k) => {
+        const O = [260, 125], th = 50, h = k < 0 ? {} : P[k][1];
+        const fa = h.fine ? G1.c1l : "#fbf0c4";
+        if (h.a) g1settore(s, O, 60, 0, th, fa); if (h.b) g1settore(s, O, 60, 180, 180 + th, fa); if (h.g) g1settore(s, O, 54, th, 180, G1.c2l);
+        g1seg(s, [12, 125], [508, 125], h.r ? G1.c3 : G1.ink, h.r ? 4 : 2.2);
+        g1seg(s, g1pol(O, 280, th), g1pol(O, 280, th + 180), h.s ? G1.c3 : G1.ink, h.s ? 4 : 2.2);
+        g1arco(s, O, 44, 0, th, G1.c1, 2); g1arco(s, O, 44, 180, 180 + th, G1.c1, 2); g1arco(s, O, 38, th, 180, G1.c2, 2); g1arco(s, O, 33, th, 180, G1.c2, 2);
+        const La = g1pol(O, 78, th / 2), Lb = g1pol(O, 78, 180 + th / 2), Lg = g1pol(O, 72, 115);
+        g1lab(s, La[0], La[1], "α", G1.c1, 20, 700); g1lab(s, Lb[0], Lb[1], "β", G1.c1, 20, 700); g1lab(s, Lg[0], Lg[1], "γ", G1.c2, 20, 700);
+        g1lab(s, 495, 110, "r", G1.ink, 18, null, true); const Ls = g1pol(O, 140, th); g1lab(s, Ls[0] + 14, Ls[1], "s", G1.ink, 18, null, true);
+        g1punto(s, O, "O", 290, G1.ink, 20);
+      } });
   };
 
   /* G1-8 ─ Figura convessa o concava: i punti P e Q si trascinano */
@@ -2058,36 +2071,43 @@
      data-fig = figura SVG (generata da teoria_capG2.py, con i gruppi data-el); data-passi = JSON [{t, p, on, nuovi}]:
      t testo del passaggio, p perché, on elementi da evidenziare, nuovi elementi che compaiono in quel passaggio. */
   ANIM.g2_dim = function (el, stampa) {
+    /* Tutti i passaggi sono sempre visibili. Prima di cominciare (e nel PDF) sono tutti neri e la figura è completa;
+       dal primo «Passo successivo» il passaggio corrente è evidenziato, quelli fatti sono neri, quelli da fare grigi.
+       I pulsanti stanno fra la figura e l'elenco e non si spostano: l'altezza dell'insieme non cambia. */
     let passi = []; try { passi = JSON.parse(el.dataset.passi || "[]"); } catch (e) { passi = []; }
     const box = H("div", { class: "g2-dimbox" }, el);
     const fig = H("div", { class: "g2-dimfig" }, box, el.dataset.fig || "");
-    const ol = H("ol", { class: "g2-passi" }, box);
-    const li = passi.map((q, i) => H("li", {}, ol, `${q.t}${q.p ? ` <span class="perche">${q.p}</span>` : ""}`));
-    const lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const dx = H("div", { class: "g2-dimdx" }, box);
+    const com = H("div", { class: "comandi g2-dimcom" }, dx);
+    const ol = H("ol", { class: "g2-passi" }, dx);
+    const FINE = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
+    const li = passi.map((q, i) => H("li", i === passi.length - 1 ? { class: "g2-ultimo" } : {}, ol,
+      `${q.t}${q.p ? ` <span class="perche">${q.p}</span>` : ""}${i === passi.length - 1 ? FINE : ""}`));
+    if (!stampa) H("div", { class: "lettura g2-dimlett" }, el, "Premi «Passo successivo». A ogni passaggio si colorano sulla figura gli elementi che usa; i passaggi ancora da fare sono in grigio.");
     const s = fig.querySelector("svg");
     /* figure larghe (due triangoli affiancati): la figura sta sopra i passaggi, a tutta larghezza, per restare leggibile */
     const vb = s && s.viewBox && s.viewBox.baseVal;
     if (vb && vb.height && vb.width / vb.height > 1.7) box.classList.add("g2-largo");
     const gruppi = s ? [...s.querySelectorAll("[data-el]")] : [], etich = s ? [...s.querySelectorAll("[data-lab]")] : [];
     const nasce = {}; passi.forEach((q, i) => (q.nuovi || []).forEach(n => { if (!(n in nasce)) nasce[n] = i + 1; }));
-    let k = stampa ? passi.length : 0;
+    let k = 0;
     const bp = bottone(com, "◀ Passo precedente", () => { if (k > 0) { k--; mostra(); } }, true);
     const bs = bottone(com, "Passo successivo ▶", () => { if (k < passi.length) { k++; mostra(); } });
-    bottone(com, "Tutta la dimostrazione", () => { k = passi.length; mostra(); }, true);
+    const stato = H("span", { class: "g2-dimstato", "aria-live": "polite" }, com);
     function mostra() {
-      const on = k > 0 && k <= passi.length && !stampa ? (passi[k - 1].on || []) : [];
-      etich.forEach(g => { const n = g.dataset.lab; g.style.display = !(n in nasce) || nasce[n] <= k ? "" : "none"; });
+      const on = k > 0 ? (passi[k - 1].on || []) : [];
+      /* k = 0 → figura completa; poi compaiono le costruzioni man mano che i passaggi le introducono */
+      const c = n => k === 0 || !(n in nasce) || nasce[n] <= k;
+      etich.forEach(g => { g.style.display = c(g.dataset.lab) ? "" : "none"; });
       gruppi.forEach(g => {
-        const n = g.dataset.el, vis = !(n in nasce) || nasce[n] <= k;
-        g.style.display = vis ? "" : "none";
+        const n = g.dataset.el;
+        g.style.display = c(n) ? "" : "none";
         g.classList.toggle("g2-on", on.includes(n));
         g.classList.toggle("g2-off", on.length > 0 && !on.includes(n));
       });
-      li.forEach((x, i) => { x.className = stampa ? "" : (i < k - 1 || k === passi.length) ? "g2-fatto" : i === k - 1 ? "g2-ora" : "g2-dopo"; });
+      li.forEach((x, i) => { x.classList.toggle("g2-ora", k > 0 && i === k - 1); x.classList.toggle("g2-dopo", k > 0 && i > k - 1); });
       bp.disabled = k === 0; bs.disabled = k === passi.length;
-      lett.innerHTML = stampa ? "" : k === 0 ? "Sulla figura sono segnate le ipotesi. Premi «Passo successivo». A ogni passaggio si colorano gli elementi che usa."
-        : k === passi.length ? `<b>Fatto.</b> Tutti i ${passi.length} passaggi sono giustificati, quindi la tesi è dimostrata.`
-        : `Passaggio <b>${k}</b> di ${passi.length}.`;
+      stato.textContent = `Passaggio ${k} di ${passi.length}`;
     }
     mostra();
   };
@@ -2161,7 +2181,8 @@
   /* G2-3 ─ Costruire un triangolo dati i tre lati, con riga e compasso, passo per passo */
   ANIM.g2_costruzione = function (el, stampa) {
     let a = 6, b = 5, c = 7, k = stampa ? 5 : 0;
-    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el), com2 = H("div", { class: "comandi" }, el);
+    /* i pulsanti stanno subito sotto la figura, così non si spostano quando cambia la spiegazione */
+    const box = H("div", {}, el), com = H("div", { class: "comandi" }, el), lett = H("div", { class: "lettura" }, el), com2 = H("div", { class: "comandi" }, el);
     const W = 560, H0 = 300, sc = 26;
     const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_costruzione"); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
     const bp = bottone(com, "◀ Passo precedente", () => { if (k > 0) { k--; disegna(); } }, true);
@@ -2334,9 +2355,12 @@
   const g3pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy - r * Math.sin(deg * Math.PI / 180)];
   function g3arco(s, cx, cy, r, d1, d2, col, fill) {   // angolo da d1 a d2 (gradi, verso antiorario, d2 > d1)
     const [x1, y1] = g3pol(cx, cy, r, d1), [x2, y2] = g3pol(cx, cy, r, d2), big = d2 - d1 > 180 ? 1 : 0;
-    if (fill) S("path", { d: `M${cx} ${cy} L${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2} Z`, fill, "fill-opacity": 0.7 }, s);
-    S("path", { d: `M${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2}`, fill: "none", stroke: col, "stroke-width": 2 }, s);
+    const out = [];
+    if (fill) out.push(S("path", { d: `M${cx} ${cy} L${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2} Z`, fill, "fill-opacity": 0.7 }, s));
+    out.push(S("path", { d: `M${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2}`, fill: "none", stroke: col, "stroke-width": 2 }, s));
+    return out;
   }
+  const G3_FINE = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
   function g3txt(s, x, y, t, col, sz, it, w) {
     return S("text", { x, y, "font-size": sz || 15, "text-anchor": "middle", fill: col || C.testo, "font-family": "serif", "font-style": it ? "italic" : "normal", "font-weight": w || 400,
       "paint-order": "stroke", stroke: "#fff", "stroke-width": 3, "stroke-linejoin": "round" }, s, t);
@@ -2345,6 +2369,26 @@
   /* G3-1 ─ Costruzioni e dimostrazioni passo passo (figura e passaggi preparati da teoria_capG3.py in window.G3_PASSI).
      Costruzioni: gli elementi con data-k="sN" compaiono al passo N. Dimostrazioni: a ogni passaggio si evidenziano
      gli elementi della figura che quel passaggio usa (data-k), gli altri si attenuano. */
+  /* Correzioni del 07/12 sera: l'elenco dei passaggi è sempre tutto visibile. Prima di cominciare (passo 0) i passaggi
+     sono tutti neri e la figura è completa; dal primo «Passo successivo» il passaggio corrente è evidenziato (fondo
+     azzurrino, filetto blu), quelli fatti sono neri, quelli da fare grigi. I pulsanti stanno sotto la figura, sopra
+     l'elenco, e la riga di stato ha sempre la stessa altezza (tutti i testi possibili sono impilati nella stessa cella
+     e se ne vede uno solo): nulla si sposta da un passo all'altro. */
+  /* «Passaggio k di n» accanto ai pulsanti: tutti i testi sono impilati nella stessa cella (se ne vede uno), così la
+     larghezza non cambia e i pulsanti non si spostano */
+  function g3stato(com, n) {
+    const st = H("span", { class: "g3-stato", "aria-live": "polite" }, com);
+    const sp = [...Array(n + 1)].map((_, k) => H("span", {}, st, `Passaggio ${k} di ${n}`));
+    return k => sp.forEach((x, i) => { x.classList.toggle("g3-vis", i === k); x.setAttribute("aria-hidden", i === k ? "false" : "true"); });
+  }
+  function g3lista(ol, passo, n) {
+    ol.classList.toggle("g3-avviato", passo > 0);
+    [...ol.children].forEach((li, i) => {
+      li.classList.toggle("g3-ora", passo === i + 1);
+      li.classList.toggle("g3-dopo", passo > 0 && i + 1 > passo);
+      if (passo === i + 1) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+  }
   ANIM.g3_passi = function (el, stampa) {
     const D = (window.G3_PASSI || {})[el.dataset.id]; if (!D) return;
     const costr = D.tipo === "costr", n = D.passi.length;
@@ -2353,34 +2397,26 @@
     const fig = H("div", { class: "g3-pfig" }, corpo, D.svg);
     const s = fig.querySelector("svg");
     if (D.ip) H("div", { class: "g3-iptesi" }, corpo, `<p><b>Ipotesi</b><span>${D.ip}</span></p><p><b>Tesi</b><span>${D.tesi}</span></p>`);
+    let passo = 0, mostra = () => {}, indietro = null, avanti = null;
+    if (!stampa) {
+      const com = H("div", { class: "comandi g3-com" }, el);
+      indietro = bottone(com, "◀ Passo precedente", () => { if (passo > 0) passo--; disegna(); }, true);
+      avanti = bottone(com, "Passo successivo ▶", () => { if (passo < n) passo++; disegna(); });
+      mostra = g3stato(com, n);
+    }
     const ol = H("ol", { class: "g3-lista" }, el, D.passi.map(p => `<li>${p.t}</li>`).join(""));
-    const lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    let passo = 0;
-    const indietro = bottone(com, "‹ Passo precedente", () => { if (passo > 0) passo--; disegna(); }, true);
-    const avanti = bottone(com, "Passo successivo ›", () => { if (passo < n) passo++; disegna(); });
-    if (!costr) bottone(com, "Tutta la dimostrazione", () => { passo = 0; disegna(); }, true);
-    else bottone(com, "Ricomincia", () => { passo = 0; disegna(); }, true);
     const el_k = [...s.querySelectorAll("[data-k]")];
     function disegna() {
-      const fine = stampa;
       el_k.forEach(e => {
         const ks = e.dataset.k.split(" "), st = ks.map(k => /^s\d+$/.test(k) ? +k.slice(1) : 0).reduce((a, b) => Math.max(a, b), 0);
-        const ev = !fine && passo > 0 && (costr ? st === passo : (D.passi[passo - 1].ev || []).some(k => ks.includes(k)));
-        e.style.display = costr && !fine && st > passo ? "none" : "";
+        const ev = passo > 0 && (costr ? st === passo : (D.passi[passo - 1].ev || []).some(k => ks.includes(k)));
+        e.style.display = costr && passo > 0 && st > passo ? "none" : "";     // passo 0: figura completa
         e.classList.toggle("g3-on", ev);
       });
-      s.classList.toggle("g3-attivo", !fine && !costr && passo > 0);
-      [...ol.children].forEach((li, i) => {
-        li.classList.toggle("g3-ora", !fine && passo === i + 1);
-        li.hidden = !fine && (costr ? i >= passo : passo > 0 && i >= passo);
-      });
-      ol.hidden = !fine && costr && passo === 0;
-      indietro.disabled = passo === 0; avanti.disabled = passo === n;
-      lett.innerHTML = fine ? "" : passo === 0
-        ? (costr ? (D.inizio || "") + " Premi «Passo successivo» per eseguire la costruzione un passo alla volta."
-                 : "Premi «Passo successivo» per seguire la dimostrazione un passaggio alla volta: sulla figura si illuminano gli elementi che quel passaggio usa.")
-        : `<b>Passo ${passo} di ${n}.</b> <span class="sr-only">${D.passi[passo - 1].t}</span>` + (passo === n && D.fine ? ` <b style="color:#1a7a50">${D.fine}</b>` : "");
-      if (fine) lett.remove();
+      s.classList.toggle("g3-attivo", !costr && passo > 0);
+      g3lista(ol, passo, n);
+      if (indietro) { indietro.disabled = passo === 0; avanti.disabled = passo === n; }
+      mostra(passo);
     }
     disegna();
   };
@@ -2418,63 +2454,169 @@
   };
 
   /* G3-3 ─ La somma degli angoli interni di un triangolo: si «ritagliano» gli angoli in A e in B e si appoggiano in C sulla parallela ad AB */
+  /* controllo automatico «nessuna etichetta coperta»: il riquadro di un testo (ridotto di 1 px) non deve essere
+     attraversato da nessun segmento dell'elenco né toccare un altro riquadro. Segmento [x1, y1, x2, y2]. */
+  function g3taglia(sg, r) {
+    let t0 = 0, t1 = 1; const dx = sg[2] - sg[0], dy = sg[3] - sg[1];
+    for (const [p, q] of [[-dx, sg[0] - r.x0], [dx, r.x1 - sg[0]], [-dy, sg[1] - r.y0], [dy, r.y1 - sg[1]]]) {
+      if (Math.abs(p) < 1e-9) { if (q <= 0) return false; }
+      else { const t = q / p; if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t); if (t0 >= t1) return false; }
+    }
+    return true;
+  }
+  function g3riq(t, m) {
+    let b = null; try { b = t.getBBox(); } catch (e) { b = null; }
+    if (!b || !b.width) {      // figura non ancora nella pagina: misura stimata dal testo
+      const fs = +t.getAttribute("font-size") || 14, w = 0.6 * fs * t.textContent.length;
+      b = { x: +t.getAttribute("x") - w / 2, y: +t.getAttribute("y") - 0.75 * fs, width: w, height: 0.95 * fs };
+    }
+    return { x0: b.x + m, y0: b.y + m, x1: b.x + b.width - m, y1: b.y + b.height - m };
+  }
+  function g3libero(t, segs, riq) {
+    const r = g3riq(t, 1);
+    if (segs.some(sg => g3taglia(sg, r))) return false;
+    return !riq.some(q => r.x0 < q.x1 && q.x0 < r.x1 && r.y0 < q.y1 && q.y0 < r.y1);
+  }
+  /* etichetta di un angolo di vertice p sulla bisettrice (direzione d): parte dal raggio r0 e si allontana finché è
+     libera; se non lo è mai resta a r0 e viene contata in s.dataset.g3coperte (lo legge il controllo con Playwright) */
+  function g3etAng(s, p, d, t, col, r0, segs, riq, sz) {
+    let el = null;
+    for (let r = r0; r <= r0 + 70; r += 4) {
+      const q = g3pol(p[0], p[1], r, d);
+      if (el) el.remove();
+      el = g3txt(s, q[0], q[1] + 5, t, col, sz || 14, false, 700);
+      if (g3libero(el, segs, riq)) { riq.push(g3riq(el, 0)); return el; }
+    }
+    el.remove(); const q = g3pol(p[0], p[1], r0, d); el = g3txt(s, q[0], q[1] + 5, t, col, sz || 14, false, 700);
+    s.dataset.g3coperte = (+(s.dataset.g3coperte || 0) + 1); riq.push(g3riq(el, 0)); return el;
+  }
+
+  /* Correzioni del 07/12 sera: i quattro passaggi sono sempre tutti visibili sotto i pulsanti (passaggio corrente
+     evidenziato, da fare in grigio, □ alla fine); al passo 0 figura completa; pulsanti fermi. */
   ANIM.g3_somma = function (el, stampa) {
-    let a = 55, b = 65, passo = stampa ? 4 : 0;
-    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el), com2 = H("div", { class: "comandi" }, el);
+    let a = 55, b = 65, passo = 0;
+    el.classList.add("g3-somma");
+    const box = H("div", {}, el), com = H("div", { class: "comandi" }, el), com2 = stampa ? null : H("div", { class: "comandi g3-com" }, el);
     const fmt = v => v + "°";
-    const ra = g3range(com, "angolo in A", 20, 110, 1, a, v => { a = Math.min(v, 150 - b); ra.imposta(a); disegna(); }, fmt);
-    const rb = g3range(com, "angolo in B", 20, 110, 1, b, v => { b = Math.min(v, 150 - a); rb.imposta(b); disegna(); }, fmt);
-    const ind = bottone(com2, "‹ Passo precedente", () => { if (passo > 0) passo--; disegna(); }, true);
-    const av = bottone(com2, "Passo successivo ›", () => { if (passo < 4) passo++; disegna(); });
-    const T = ["Il triangolo ABC con i suoi tre angoli. Muovi i cursori e il triangolo cambia forma.",
-      "Si traccia per C la retta parallela ad AB (esiste ed è unica, per il quinto postulato).",
+    const ra = g3range(com, "angolo in A", 30, 110, 1, a, v => { a = Math.min(v, 150 - b); ra.imposta(a); disegna(); }, fmt);
+    const rb = g3range(com, "angolo in B", 30, 110, 1, b, v => { b = Math.min(v, 150 - a); rb.imposta(b); disegna(); }, fmt);
+    let ind = null, av = null, mostra = () => {};
+    if (!stampa) {
+      ind = bottone(com2, "◀ Passo precedente", () => { if (passo > 0) passo--; disegna(); }, true);
+      av = bottone(com2, "Passo successivo ▶", () => { if (passo < 4) passo++; disegna(); });
+      mostra = g3stato(com2, 4);
+    }
+    const T = ["Si traccia per C la retta parallela ad AB (esiste ed è unica, per il quinto postulato).",
       "L'angolo in A si «ritaglia» e si appoggia in C, a sinistra. È alterno interno all'angolo in A, rispetto alle parallele e alla trasversale AC, quindi è congruente.",
       "Lo stesso si fa con l'angolo in B, a destra, che è alterno interno all'angolo in B rispetto alla trasversale BC.",
-      "In C i tre angoli sono uno accanto all'altro e formano un angolo piatto. Quindi la somma è 180°."];
+      "In C i tre angoli sono uno accanto all'altro e formano un angolo piatto. Quindi la somma è 180°." + G3_FINE];
+    const ol = H("ol", { class: "g3-lista" }, el, T.map(t => `<li>${t}</li>`).join(""));
+    const lett = H("div", { class: "lettura" }, el);
     function disegna() {
       box.innerHTML = ""; const W = 520, Hh = 270, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
       s.setAttribute("data-d", "anim-g3_somma");
+      const dp = passo === 0 ? 4 : passo;          // passo 0: figura completa
       // vertice C dagli angoli in A e in B (vale anche con un angolo ottuso), poi la figura si adatta al riquadro
       const g = 180 - a - b, aR = a * Math.PI / 180, bR = b * Math.PI / 180, tt = Math.sin(bR) / Math.sin(aR + bR);
       const cx = tt * Math.cos(aR), cy = tt * Math.sin(aR), x0 = Math.min(0, cx), x1 = Math.max(1, cx);
       const k = Math.min(440 / (x1 - x0), 190 / cy), X0 = 260 - (x0 + x1) / 2 * k;
       const PA = [X0, 238], PB = [X0 + k, 238], PC = [X0 + cx * k, 238 - cy * k];
+      const on = [];                                // elementi evidenziati nel passo corrente
       S("polygon", { points: `${PA} ${PB} ${PC}`, fill: "#f7f5f0", stroke: C.testo, "stroke-width": 2 }, s);
-      g3arco(s, PA[0], PA[1], 30, 0, a, C.rosso, "#f6d5d5"); g3arco(s, PB[0], PB[1], 30, 180 - b, 180, C.blu, "#d6e2f6");
-      g3arco(s, PC[0], PC[1], 26, 180 + a, 360 - b, C.verde, "#cdebdc");
-      if (passo >= 1) S("line", { x1: 10, y1: PC[1], x2: 510, y2: PC[1], stroke: C.viola, "stroke-width": 2, "stroke-dasharray": passo === 1 ? "6 4" : "" }, s);
-      if (passo >= 2) g3arco(s, PC[0], PC[1], 30, 180, 180 + a, C.rosso, "#f6d5d5");
-      if (passo >= 3) g3arco(s, PC[0], PC[1], 30, 360 - b, 360, C.blu, "#d6e2f6");
-      const et = (p, d, t, col) => { const q = g3pol(p[0], p[1], Math.min(48, k * 0.42), d); g3txt(s, q[0], q[1] + 5, t, col, 14, false, 700); };
-      et(PA, a / 2, a + "°", C.rosso); et(PB, 180 - b / 2, b + "°", C.blu); et(PC, 270 + (a - b) / 2, g + "°", C.verde);
-      if (passo >= 2) et(PC, 180 + a / 2, a + "°", C.rosso);
-      if (passo >= 3) et(PC, 360 - b / 2, b + "°", C.blu);
-      g3txt(s, PA[0] - 12, PA[1] + 20, "A", C.testo, 17, false, 700); g3txt(s, PB[0] + 12, PB[1] + 20, "B", C.testo, 17, false, 700); g3txt(s, PC[0], PC[1] - 12, "C", C.testo, 17, false, 700);
-      ind.disabled = passo === 0; av.disabled = passo === 4;
-      lett.innerHTML = `<b>Passo ${passo} di 4.</b> ${T[passo]}<br>${a}° + ${b}° + ${g}° = <b>${a + b + g}°</b>`;
+      const aA = g3arco(s, PA[0], PA[1], 30, 0, a, C.rosso, "#f6d5d5"), aB = g3arco(s, PB[0], PB[1], 30, 180 - b, 180, C.blu, "#d6e2f6");
+      const aC = g3arco(s, PC[0], PC[1], 26, 180 + a, 360 - b, C.verde, "#cdebdc");
+      const segs = [[...PA, ...PB], [...PB, ...PC], [...PC, ...PA]];
+      if (dp >= 1) { const l = S("line", { x1: 10, y1: PC[1], x2: 510, y2: PC[1], stroke: C.viola, "stroke-width": 2, "stroke-dasharray": dp === 1 ? "6 4" : "" }, s); segs.push([10, PC[1], 510, PC[1]]); if (passo === 1) on.push(l); }
+      if (dp >= 2) { const x = g3arco(s, PC[0], PC[1], 30, 180, 180 + a, C.rosso, "#f6d5d5"); if (passo === 2) on.push(...x, ...aA); }
+      if (dp >= 3) { const x = g3arco(s, PC[0], PC[1], 30, 360 - b, 360, C.blu, "#d6e2f6"); if (passo === 3) on.push(...x, ...aB); }
+      if (passo === 4) on.push(...aC);
+      // lettere dei vertici, poi le ampiezze (si allontanano dal vertice finché nessuna linea le attraversa)
+      const riq = [];
+      [[PA[0] - 12, PA[1] + 20, "A"], [PB[0] + 12, PB[1] + 20, "B"], [PC[0], PC[1] - 12, "C"]].forEach(([x, y, t]) => riq.push(g3riq(g3txt(s, x, y, t, C.testo, 17, false, 700), 0)));
+      const r0 = Math.min(44, k * 0.38);
+      g3etAng(s, PA, a / 2, a + "°", C.rosso, r0, segs, riq); g3etAng(s, PB, 180 - b / 2, b + "°", C.blu, r0, segs, riq);
+      g3etAng(s, PC, 270 + (a - b) / 2, g + "°", C.verde, Math.min(40, r0), segs, riq);
+      if (dp >= 2) g3etAng(s, PC, 180 + a / 2, a + "°", C.rosso, 44, segs, riq);
+      if (dp >= 3) g3etAng(s, PC, 360 - b / 2, b + "°", C.blu, 44, segs, riq);
+      on.forEach(e => e.classList.add("g3-on"));
+      g3lista(ol, passo, 4);
+      if (ind) { ind.disabled = passo === 0; av.disabled = passo === 4; }
+      mostra(passo);
+      lett.innerHTML = `${a}° + ${b}° + ${g}° = <b>${a + b + g}°</b>`;
     }
     disegna();
   };
 
   /* G3-4 ─ Somma degli angoli interni di un poligono convesso: diagonali da un vertice, n − 2 triangoli */
+  /* Vertici del poligono con n lati: un po' irregolare, ma con un controllo automatico. Ogni angolo interno deve stare
+     fra (angolo del poligono regolare − 25°) e min(160°, angolo regolare + 12°), quindi è sempre lontano da 180° (mai
+     tre vertici quasi allineati), e ogni lato deve essere almeno il 70% del lato del poligono regolare. Se una forma non
+     passa il controllo, l'irregolarità si riduce fino al poligono regolare, che lo passa sempre. */
+  const G3_SCARTO = [0, 7, -5, 6, -7, 4, -6, 7, -4, 5, -6, 3], G3_RAGGIO = [0, 0.07, -0.05, 0.04, -0.07, 0.06, -0.03, 0.05, -0.06, 0.03, -0.05, 0.06];
+  function g3angoliPol(v) {
+    const n = v.length;
+    return v.map((p, k) => {
+      const a = v[(k + n - 1) % n], b = v[(k + 1) % n];
+      const u = [a[0] - p[0], a[1] - p[1]], w = [b[0] - p[0], b[1] - p[1]];
+      const c = (u[0] * w[0] + u[1] * w[1]) / (Math.hypot(...u) * Math.hypot(...w));
+      const conv = (u[0] * w[1] - u[1] * w[0]);            // segno: tutti uguali se il poligono è convesso
+      return { ang: Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI, conv };
+    });
+  }
+  function g3poligonoOk(v) {
+    const n = v.length, reg = 180 * (n - 2) / n, lmin = 0.7 * 2 * Math.sin(Math.PI / n);
+    const A = g3angoliPol(v), R = Math.max(...v.map(p => Math.hypot(p[0], p[1])));
+    if (!(A.every(x => x.conv > 0) || A.every(x => x.conv < 0))) return false;
+    if (A.some(x => x.ang < reg - 25 || x.ang > Math.min(160, reg + 12))) return false;
+    return v.every((p, k) => Math.hypot(p[0] - v[(k + 1) % n][0], p[1] - v[(k + 1) % n][1]) / R >= lmin);
+  }
+  function g3verticiPol(n) {
+    for (let f = 1; f >= -1e-9; f -= 0.1) {
+      const v = [...Array(n)].map((_, k) => g3pol(0, 0, 1 + f * G3_RAGGIO[k], 90 + 360 * k / n + f * G3_SCARTO[k] * Math.min(1, 6 / n) * (n > 4 ? 1 : 0.6)));
+      if (g3poligonoOk(v) || f < 0.05) return { v, f: Math.max(0, f) };
+    }
+  }
   ANIM.g3_poligono = function (el, stampa) {
     let n = stampa ? 7 : 6;
-    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const box = H("div", {}, el), com = H("div", { class: "comandi" }, el), lett = H("div", { class: "lettura" }, el);
     g3range(com, "numero dei lati n", 3, 12, 1, n, v => { n = v; disegna(); }, v => String(v));
     const COL = ["#f6d5d5", "#d6e2f6", "#cdebdc", "#e3d9f5", "#fbe0cc", "#fbefc4"];
     function disegna() {
       box.innerHTML = ""; const W = 520, Hh = 280, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
       s.setAttribute("data-d", "anim-g3_poligono");
-      const cx = 260, cy = 140, R = 118;
-      const v = [...Array(n)].map((_, k) => { const d = -90 - 360 * k / n + (k % 2 ? 9 : -6) * (n > 4 ? 1 : 0.4) * (k ? 1 : 0); return g3pol(cx, cy, R * (1.08 - 0.06 * (k % 3)), -d - 180 + 90); });
+      const cx = 260, cy = 140, R = 118, P0 = g3verticiPol(n);
+      const v = P0.v.map(p => [cx + R * p[0], cy + R * p[1]]);   // g3pol ha già la y verso il basso
+      const A = g3angoliPol(v);
+      s.dataset.g3angoli = A.map(x => x.ang.toFixed(1)).join(" ");   // per il controllo con Playwright
+      s.dataset.g3irregolare = P0.f.toFixed(1);
+      const nums = [];
       for (let k = 1; k < n - 1; k++) {
         S("polygon", { points: `${v[0]} ${v[k]} ${v[k + 1]}`, fill: COL[(k - 1) % 6], stroke: "none" }, s);
-        const gx = (v[0][0] + v[k][0] + v[k + 1][0]) / 3, gy = (v[0][1] + v[k][1] + v[k + 1][1]) / 3;
-        g3txt(s, gx, gy + 5, String(k), C.testo, 14, false, 700);
+        // il numero del triangolo va nell'incentro (il punto più lontano dai tre lati), grande quanto il cerchio inscritto
+        const P = [v[0], v[k], v[k + 1]], l = [0, 1, 2].map(i => Math.hypot(P[(i + 1) % 3][0] - P[(i + 2) % 3][0], P[(i + 1) % 3][1] - P[(i + 2) % 3][1]));
+        const per = l[0] + l[1] + l[2], ix = (l[0] * P[0][0] + l[1] * P[1][0] + l[2] * P[2][0]) / per, iy = (l[0] * P[0][1] + l[1] * P[1][1] + l[2] * P[2][1]) / per;
+        const area = Math.abs((P[1][0] - P[0][0]) * (P[2][1] - P[0][1]) - (P[2][0] - P[0][0]) * (P[1][1] - P[0][1])) / 2, ri = 2 * area / per;
+        const mx = (P[1][0] + P[2][0]) / 2, my = (P[1][1] + P[2][1]) / 2;   // verso il lato opposto il triangolo è più largo
+        nums.push([ix, iy, k, Math.max(10, Math.min(14, Math.round(ri * 1.45))), mx, my]);
       }
       for (let k = 2; k < n - 1; k++) S("line", { x1: v[0][0], y1: v[0][1], x2: v[k][0], y2: v[k][1], stroke: C.rosso, "stroke-width": 1.8, "stroke-dasharray": "6 4" }, s);
       S("polygon", { points: v.map(p => p.join(",")).join(" "), fill: "none", stroke: C.testo, "stroke-width": 2.2 }, s);
       v.forEach((p, k) => S("circle", { cx: p[0], cy: p[1], r: k ? 3.5 : 5, fill: k ? C.testo : C.rosso }, s));
+      // numeri sopra le linee; controllo automatico: nessun lato o diagonale attraversa il numero
+      const segs = v.map((p, k) => [...p, ...v[(k + 1) % n]]).concat(v.slice(2, n - 1).map(q => [...v[0], ...q]));
+      let coperte = 0;
+      // controllo automatico: si prova l'incentro, poi punti più vicini al lato opposto, poi caratteri più piccoli
+      nums.forEach(([x, y, k, sz, mx, my]) => {
+        let t = null;
+        for (const z of [sz, 12, 11, 10].filter(z => z <= sz)) for (const f of [0, 0.15, 0.3, 0.45, 0.6]) {
+          if (t && g3libero(t, segs, [])) break;
+          if (t) t.remove();
+          const qx = x + (mx - x) * f, qy = y + (my - y) * f;
+          t = g3txt(s, qx, qy + z * 0.36, String(k), C.testo, z, false, 700);
+        }
+        if (!g3libero(t, segs, [])) coperte++;
+      });
+      s.dataset.g3coperte = coperte;
       lett.innerHTML = `Poligono convesso con <b>${n}</b> lati. ` + (n === 3 ? `Dal vertice rosso non parte nessuna diagonale, perché il poligono è già un triangolo. ` : n === 4 ? `Dal vertice rosso parte 1 diagonale, che lo divide in <b>2</b> triangoli. ` : `Le diagonali che partono dal vertice rosso sono ${n - 3} e lo dividono in <b>${n - 2}</b> triangoli. `) +
         `Gli angoli dei triangoli formano, tutti insieme, gli angoli del poligono, quindi<br>somma degli angoli interni = (${n} − 2) · 180° = ${n - 2} · 180° = <b>${(n - 2) * 180}°</b>.`;
     }
@@ -2564,7 +2706,10 @@
     return g;
   }
 
-  /* G4-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G4_PASSI, scritti da teoria_capG4.py) */
+  /* G4-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G4_PASSI, scritti da teoria_capG4.py).
+     L'elenco dei passaggi è sempre tutto visibile. Prima di cominciare (passo 0) la figura è completa e i passaggi sono neri;
+     poi il passaggio corrente è evidenziato, quelli fatti sono neri, quelli da fare grigi. I pulsanti stanno sopra l'elenco,
+     quindi non si spostano. Nelle dimostrazioni il quadratino □ chiude l'ultima riga (D.fine è un'eventuale nota finale). */
   ANIM.g4_passi = function (el, stampa) {
     const D = (window.G4_PASSI || {})[el.dataset.chiave]; if (!D) return;
     const box = H("div", {}, el); box.innerHTML = D.svg;
@@ -2574,32 +2719,31 @@
       const t = e.matches("line, polyline") ? [e] : [...e.querySelectorAll("line, polyline")];
       t.forEach(x => { if (!x.dataset.sw) x.dataset.sw = x.getAttribute("stroke-width") || "1"; x.setAttribute("stroke-width", on ? +x.dataset.sw * 1.7 : x.dataset.sw); });
     }
-    const voce = (p, k, cl) => `<li class="${cl}">${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}</li>`;
-    if (stampa) {
-      H(D.tipo === "dim" ? "ol" : "ol", { class: "g4-elenco" }, el, D.passi.map((p, k) => voce(p, k, "fatto stampa")).join(""));
-      if (D.fine) H("p", { class: "g4-cvd" }, el, D.fine);
-      return;
-    }
-    let i = 1;
-    const elenco = D.tipo === "dim" ? H("ol", { class: "g4-elenco" }, el) : null;
-    const riga = D.tipo === "dim" ? null : H("div", { class: "g4-passo", "aria-live": "polite" }, el);
-    const fine = D.fine ? H("p", { class: "g4-cvd" }, el, D.fine) : null;
-    const com = H("div", { class: "comandi" }, el);
-    const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 1) { i--; mostra(); } }, true);
+    const qd = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
+    const dim = D.tipo === "dim";
+    const ultimo = k => dim && !D.fine && k === n - 1;
+    const voce = (p, k) => `<li${ultimo(k) ? ' class="g4-fine"' : ""}>${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}${ultimo(k) ? qd : ""}</li>`;
+    const corpo = D.passi.map(voce).join("");
+    const nota = D.fine ? `<p class="g4-nota${dim ? " g4-fine" : ""}">${D.fine}${dim ? qd : ""}</p>` : "";
+    if (stampa) { H("ol", { class: "g4-elenco" }, el, corpo); if (nota) H("div", {}, el, nota); return; }
+    let i = 0;
+    const com = H("div", { class: "comandi g4-comandi" }, el);
+    const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 0) { i--; mostra(); } }, true);
     const avanti = bottone(com, "Passo successivo ▶", () => { if (i < n) { i++; mostra(); } });
-    const cont = H("span", { style: "color:#566079" }, com);
-    if (elenco) elenco.setAttribute("aria-live", "polite");
+    const cont = H("span", { class: "g4-conta", "aria-live": "polite" }, com);
+    const elenco = H("ol", { class: "g4-elenco" }, el, corpo);
+    if (nota) H("div", {}, el, nota);
+    const voci = [...elenco.children];
     function mostra() {
       els.forEach(e => {
         const p = +(e.dataset.p || 0), h = (e.dataset.h || "").split(" ").filter(Boolean).map(Number);
-        e.style.visibility = p > i ? "hidden" : "";
-        const on = h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g4-sfondo"));
+        e.style.visibility = i > 0 && p > i ? "hidden" : "";
+        const on = i > 0 && h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g4-sfondo"));
       });
-      if (elenco) elenco.innerHTML = D.passi.map((p, k) => voce(p, k, k + 1 < i ? "fatto" : k + 1 === i ? "ora" : "")).join("");
-      if (riga) riga.innerHTML = `<b>Passo ${i}.</b> ${D.passi[i - 1][0]}${D.passi[i - 1][1] ? ` <span class="perche">${D.passi[i - 1][1]}</span>` : ""}`;
-      if (fine) fine.style.visibility = i === n ? "" : "hidden";
-      cont.textContent = `passo ${i} di ${n}`;
-      indietro.disabled = i === 1; avanti.disabled = i === n;
+      voci.forEach((v, k) => { v.classList.toggle("ora", k + 1 === i); v.classList.toggle("dafare", i > 0 && k + 1 > i); });
+      if (i > 0) voci[i - 1].setAttribute("aria-current", "step"); voci.forEach((v, k) => { if (k + 1 !== i) v.removeAttribute("aria-current"); });
+      cont.textContent = `Passaggio ${i} di ${n}`;
+      indietro.disabled = i === 0; avanti.disabled = i === n;
       indietro.style.opacity = indietro.disabled ? .5 : 1; avanti.style.opacity = avanti.disabled ? .5 : 1;
     }
     mostra();

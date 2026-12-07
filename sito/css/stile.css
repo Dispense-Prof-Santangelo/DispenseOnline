@@ -1122,17 +1122,25 @@ table.g1-ipotesi td{border:1px solid #c9d3e6;padding:6px 10px;background:#fff}
 .g1-dim ol.passaggi{counter-reset:g1p}
 .g1-dim ol.passaggi>li{counter-increment:g1p}
 .g1-dim ol.passaggi>li::before{content:counter(g1p) ". ";font-weight:700;color:var(--blu,#1f4fa3)}
-.g1-cvd{text-align:right;font-style:italic;margin:4px 0 0;font-size:.95rem}
+.g1-dim ol.passaggi>li:last-child .perche::after,.g1-dim ol.passaggi>li:last-child::after{content:"";display:block;clear:both}
+/* fine della dimostrazione: quadratino vuoto □ a destra sull'ultima riga (teoria, svolgimenti, animazioni, PDF) */
+.fine-dim{float:right;margin-left:.8em;font-family:'STIX Two','STIX Two Text','Times New Roman',serif;font-style:normal;font-weight:400;font-size:1.05rem;line-height:inherit;color:var(--testo,#1c2333)}
 table.tab.g1-tab{width:auto;margin:12px auto}
 table.tab.g1-tab td,table.tab.g1-tab th{text-align:center}
 /* animazioni del capitolo */
 .g1-anim svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;touch-action:none}
-.g1-anim .g1-passo{font-family:var(--sans);font-size:.95rem;min-height:2.6em}
-.g1-anim .g1-passo b.n{display:inline-block;min-width:1.6em;color:var(--blu,#1f4fa3)}
-.g1-anim ol.g1-dimlista{margin:8px 0 0;padding-left:1.6em;font-family:var(--sans);font-size:.92rem}
-.g1-anim ol.g1-dimlista li{padding:2px 6px;color:#9a9486}
-.g1-anim ol.g1-dimlista li.fatto{color:var(--testo,#1c2333)}
-.g1-anim ol.g1-dimlista li.attivo{background:#fbf0c4;color:var(--testo,#1c2333);font-weight:700}
+/* zone passo passo (costruzioni e dimostrazioni): pulsanti fermi sotto la figura, sotto l'elenco di tutti i passaggi sempre visibile;
+   prima di cominciare tutti neri; poi passaggio corrente su fondo azzurrino con filetto blu, già fatti neri, da fare grigi */
+.g1-pp .g1-pp-comandi{margin:10px 0 6px}
+.g1-pp .comandi button:disabled{opacity:.45;cursor:default}
+.g1-pp .g1-pp-cont{font-family:var(--sans);font-size:.88rem;color:#566079;font-variant-numeric:tabular-nums}
+.g1-pp .g1-pp-intro{font-family:var(--sans);font-size:.92rem;margin:6px 0 2px;color:var(--testo,#1c2333)}
+.g1-pp ol.g1-pp-lista{margin:4px 0 0;padding-left:1.9em;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+.g1-pp ol.g1-pp-lista>li{padding:3px 8px;margin:1px 0;border-left:3px solid transparent;color:var(--testo,#1c2333)}
+.g1-pp ol.g1-pp-lista>li.dafare{color:#6f7782}
+.g1-pp ol.g1-pp-lista>li.attivo{background:#eef2f9;border-left-color:var(--blu,#1f4fa3);color:var(--testo,#1c2333)}
+.g1-pp ol.g1-pp-lista>li::after{content:"";display:block;clear:both}
+.g1-pp ol.g1-pp-lista .fine-dim{font-size:1rem}
 .g1-anim .g1-traccia{stroke-dasharray:var(--g1l);stroke-dashoffset:var(--g1l);animation:g1disegna .9s ease forwards}
 @keyframes g1disegna{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.g1-anim .g1-traccia{animation:none;stroke-dashoffset:0}}
@@ -1188,7 +1196,9 @@ table.g2-it td{padding:6px 12px;border:1px solid var(--bordo);line-height:1.7}
 .g2-dim .passaggi>li{counter-increment:g2p;line-height:1.6;padding-left:2em;position:relative}
 .g2-dim .passaggi>li::before{content:counter(g2p) ".";position:absolute;left:0;font-weight:700;color:var(--blu)}
 .g2-compl{padding-left:1.8em;margin:6px 0}.g2-compl li{line-height:1.6}
-.g2-cvd{display:block;text-align:right;font-style:italic;color:var(--testo-2);font-size:.9em}
+/* fine della dimostrazione: quadratino vuoto □ allineato a destra sull'ultima riga (non va mai a capo da solo) */
+.g2-dim .passaggi>li.g2-ultimo,.g2-passi li.g2-ultimo{padding-right:1.7em}
+.g2-dim .fine-dim,.g2-passi .fine-dim{position:absolute;right:.15em;bottom:.12em;font-family:'STIX Two','Times New Roman',serif;font-style:normal;font-weight:400;font-size:1.05em;line-height:1.5;color:var(--testo)}
 .esercizio .g2-dim{padding:8px 12px;margin:8px 0}
 .esercizio figure.g2-fig{margin:8px auto}
 .g2-tabcrit{border-collapse:collapse;margin:12px auto;font-family:var(--serif);font-size:.97rem;background:#fff}
@@ -1203,11 +1213,16 @@ table.g2-it td{padding:6px 12px;border:1px solid var(--bordo);line-height:1.7}
 .g2-dimfig svg{max-width:100%!important}
 .g2-dimbox.g2-largo{grid-template-columns:minmax(0,1fr)}
 .g2-dimbox.g2-largo .g2-dimfig svg{width:min(100%,560px)!important;margin:0 auto}
+.g2-dimdx{min-width:0}
+.g2-dimcom.comandi{margin:0 0 8px;gap:10px 14px}
+.g2-dimstato{font-size:.85rem;color:var(--testo-2);min-width:8.5em}
+.g2-dimlett.lettura{font-size:.9rem}
 .g2-passi{margin:0;padding-left:1.6em;font-family:var(--serif);font-size:.97rem}
-.g2-passi li{padding:4px 6px;margin:2px 0;line-height:1.5;transition:background .25s,color .25s}
+/* passaggi sempre tutti visibili: neri prima di cominciare; poi corrente evidenziato, fatti neri, da fare grigi */
+.g2-passi li{position:relative;padding:4px 6px 4px 8px;margin:2px 0;line-height:1.5;border-left:3px solid transparent;color:var(--testo);transition:background .25s,color .25s}
 .g2-passi li .perche{display:block;font-size:.9em;font-style:italic;color:#5b5446}
-.g2-passi li.g2-dopo{color:#a7a091}.g2-passi li.g2-dopo .perche{color:#b9b3a6}
-.g2-passi li.g2-ora{background:#fdf3d6;outline:1px solid #e8cf86}
+.g2-passi li.g2-ora{background:#eef2f9;border-left-color:#1f4fa3;color:var(--testo)}
+.g2-passi li.g2-dopo,.g2-passi li.g2-dopo .perche,.g2-passi li.g2-dopo .fine-dim{color:#6f7782}
 svg [data-el]{transition:opacity .25s}
 svg .g2-off{opacity:.22}
 svg .g2-on line,svg .g2-on polygon,svg .g2-on path{stroke-width:3.6px}
@@ -1249,13 +1264,24 @@ figure.g3-f figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo
 .g3-iptesi{flex:1 1 220px;font-family:var(--serif)}
 .g3-iptesi p{margin:4px 0;padding:6px 10px;background:var(--sfondo,#f7f5f0);border:1px solid var(--bordo)}
 .g3-iptesi b{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blu)}
-ol.g3-lista{margin:10px 0 4px;padding-left:1.6em;font-family:var(--serif);line-height:1.6}
-ol.g3-lista li{padding:3px 6px;margin:2px 0}
-ol.g3-lista li.g3-ora{background:#fff4cc;outline:1px solid #e8c95a}
+/* correzioni del 07/12 sera: elenco sempre tutto visibile; corrente azzurrino con filetto blu, fatti neri, da fare grigi;
+   pulsanti fermi sotto la figura e sopra l'elenco; riga di stato ad altezza fissa (testi impilati nella stessa cella) */
+ol.g3-lista{margin:6px 0 4px;padding-left:1.6em;font-family:var(--serif);line-height:1.6}
+ol.g3-lista li{padding:3px 8px;margin:2px 0;border-left:3px solid transparent;transition:background-color .2s,color .2s}
+ol.g3-lista li.g3-ora{background:#eef2f9;border-left-color:var(--blu,#1f4fa3);color:var(--testo,#1c2333)}
+ol.g3-lista li.g3-dopo,ol.g3-lista li.g3-dopo *{color:#6f7782!important}
 ol.g3-lista .perche{display:block;font-size:.9em;color:#5b5446;font-style:italic;line-height:1.4}
-.g3-passi svg .g3-on{filter:drop-shadow(0 0 2px #e8a400) drop-shadow(0 0 2px #e8a400)}
+.g3-passi svg .g3-on,.g3-somma svg .g3-on{filter:drop-shadow(0 0 2px #e8a400) drop-shadow(0 0 2px #e8a400)}
 .g3-passi svg.g3-attivo [data-k]:not(.g3-on){opacity:.28}
-.g3-passi .comandi button:disabled{opacity:.4}
+.g3-passi .comandi button:disabled,.g3-somma .comandi button:disabled{opacity:.4}
+.g3-com{margin-top:8px}
+.g3-stato{display:inline-grid;vertical-align:middle;font-family:var(--sans);font-size:.92rem;color:var(--testo-2);margin-left:6px;white-space:nowrap}
+.g3-stato>span{grid-area:1/1;visibility:hidden}
+.g3-stato>span.g3-vis{visibility:visible}
+/* fine della dimostrazione: quadratino vuoto allineato a destra sull'ultima riga */
+.fine-dim{float:right;margin-left:.6em;font-style:normal;font-weight:400;color:var(--testo,#1c2333);font-family:var(--serif);line-height:inherit}
+ol.g3-lista li.g3-dopo .fine-dim{color:#6f7782!important}
+@media (prefers-reduced-motion:reduce){ol.g3-lista li{transition:none}}
 /* ipotesi e tesi negli esercizi */
 table.g3-it{border-collapse:collapse;margin:6px 0;font-family:var(--serif)}
 table.g3-it th,table.g3-it td{border:1px solid var(--bordo);padding:3px 10px;text-align:left;vertical-align:top}
@@ -1275,7 +1301,9 @@ table.tab.g3-tab td,table.tab.g3-tab th{text-align:center;padding:4px 10px}
   .anim.g3-passi svg{max-height:55mm}
   .g3-pfig{max-width:75mm}
   ol.g3-lista{line-height:1.4;font-size:10pt}
-  ol.g3-lista li{padding:1px 4px;margin:0}
+  ol.g3-lista li{padding:1px 4px;margin:0;background:none!important;border-left-color:transparent!important}
+  ol.g3-lista li.g3-dopo,ol.g3-lista li.g3-dopo *{color:inherit!important}
+  .g3-stato,.g3-com{display:none!important}
 }
 @media screen and (max-width:600px){
   figure.g3-f{padding:6px}
@@ -1307,8 +1335,12 @@ table.g4-it td{padding:6px 10px;border:1px solid var(--bordo);line-height:1.55}
 .g4-dim{margin:10px 0 18px;padding:12px 18px 10px;background:#fff;border:1px solid var(--bordo);border-left:0;font-family:var(--serif);clear:both}
 .g4-dim>b:first-child{display:block;font-family:var(--sans);font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--blu-scuro);margin-bottom:4px}
 .g4-dim ol.passaggi{margin:4px 0}
-.g4-cvd{margin:6px 0 0;font-style:italic}
-.g4-cvd::after{content:" ■";font-style:normal;color:var(--blu-scuro)}
+/* fine della dimostrazione: quadratino vuoto □ a destra, sull'ultima riga (spazio riservato, non va a capo da solo) */
+.g4-fine{position:relative;padding-right:1.7em}
+.g4-fine>.fine-dim{position:absolute;right:0;bottom:0;font-style:normal;font-weight:400;font-size:1.15rem;line-height:1.3;color:var(--testo);font-family:'Libro Serif','Times New Roman',serif}
+.g4-elenco li.g4-fine,.g4-elenco .g4-fine{padding-right:1.9em}
+.g4-elenco .g4-fine>.fine-dim{right:6px;bottom:2px}
+.g4-nota{margin:6px 0 0;font-family:var(--serif)}
 /* tabella delle proprietà */
 table.g4-tab td:first-child{text-align:left}
 table.g4-tab td,table.g4-tab th{text-align:center}
@@ -1318,14 +1350,14 @@ table.g4-tab td,table.g4-tab th{text-align:center}
 .anim .g4-svg .g4-sfondo{fill-opacity:0;transition:fill-opacity .25s}
 .anim .g4-svg .g4-sfondo.on{fill-opacity:.85}
 .anim .g4-svg .on:not(.g4-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
+/* passi delle dimostrazioni e delle costruzioni: elenco sempre visibile; corrente evidenziato, fatti neri, da fare grigi */
+.g4-comandi{margin:10px 0 0}
+.g4-conta{color:#566079;font-family:var(--serif);min-width:9.5em;display:inline-block}
 .g4-elenco{margin:10px 0 0;padding-left:1.6em;font-family:var(--serif);font-size:1rem}
-.g4-elenco li{margin:3px 0;padding:2px 6px;color:#9a9384;transition:color .2s,background .2s}
-.g4-elenco li.fatto{color:var(--testo)}
-.g4-elenco li.ora{color:var(--testo);background:#fff6d6;outline:1px solid #f2d27a}
+.g4-elenco li{margin:3px 0;padding:2px 6px;color:var(--testo);border-left:3px solid transparent;transition:color .2s,background .2s}
 .g4-elenco li .perche{display:block;font-size:.9em;font-style:italic;color:#5b5446}
-.g4-elenco li:not(.ora):not(.stampa) .perche{display:none}
-.g4-passo{font-family:var(--serif);font-size:1.02rem;min-height:3.2em;margin:8px 0 0;padding:6px 10px;background:#fff6d6;border:1px solid #f2d27a}
-.g4-passo .perche{display:block;font-size:.9em;font-style:italic;color:#5b5446}
+.g4-elenco li.dafare,.g4-elenco li.dafare .perche{color:#6f7782}
+.g4-elenco li.ora{color:var(--testo);background:#eef2f9;border-left-color:#1f4fa3}
 .anim .g4-vertice{cursor:grab}
 .anim .g4-vertice:focus{outline:none}
 .anim .g4-vertice:focus circle.g4-maniglia{stroke:#f2b705;stroke-width:4}
