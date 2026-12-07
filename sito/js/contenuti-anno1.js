@@ -45,7 +45,7 @@ window.LIBRO = {
         { n: "G1", id: "g1", titolo: "Enti geometrici fondamentali", pronto: true,
           paragrafi: "Dalla realtà alla geometria · Postulati di appartenenza e d'ordine · Semirette, segmenti, poligonali · Angoli · Congruenza · Tipi di angoli e loro coppie · Angoli opposti al vertice · Misure · Poligoni" },
         { n: "G2", id: "g2", titolo: "I triangoli", pronto: true,
-          paragrafi: "Classificazione ed elementi · Primo criterio · Secondo criterio · Triangolo isoscele ed equilatero · Terzo criterio · Disuguaglianze nei triangoli · Come si costruisce una dimostrazione" },
+          paragrafi: "Classificazione ed elementi · Primo criterio · Secondo criterio · Triangolo isoscele ed equilatero · Terzo criterio · Angolo esterno, altezze e disuguaglianze · Come si costruisce una dimostrazione" },
         { n: "G3", id: "g3", titolo: "Perpendicolari e parallele", pronto: true,
           paragrafi: "Rette perpendicolari · Rette parallele · Angoli dei triangoli e dei poligoni · Triangoli rettangoli · Asse e bisettrice come luoghi" },
         { n: "G4", id: "g4", titolo: "I parallelogrammi e i trapezi", pronto: true,

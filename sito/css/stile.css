@@ -1110,6 +1110,9 @@ figure.g1-fig figcaption{font-family:var(--sans);font-size:.8rem;color:var(--tes
 .g1-riga figure.g1-fig{flex:1 1 170px;margin:0;max-width:230px}
 .g1-fianco{display:flex;gap:16px;align-items:center}
 .g1-fianco-testo{flex:1 1 auto;min-width:0}
+.g1-post .g1-semplice{margin:.55em 0 .1em;padding-top:.45em;border-top:1px dashed #d8c47a;font-size:.96em}
+.g1-post .g1-semplice b{color:#8f6a00;font-weight:700}
+.g1-post ul{margin:.3em 0}
 .g1-fianco figure.g1-fig{flex:0 0 270px;margin:0}
 .g1-teorema .g1-enunciato{font-style:italic;font-weight:700;margin:4px 0 10px}
 .g1-it{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}

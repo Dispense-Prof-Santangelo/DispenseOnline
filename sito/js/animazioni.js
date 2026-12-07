@@ -2080,10 +2080,14 @@
     const dx = H("div", { class: "g2-dimdx" }, box);
     const com = H("div", { class: "comandi g2-dimcom" }, dx);
     const ol = H("ol", { class: "g2-passi" }, dx);
-    const FINE = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
-    const li = passi.map((q, i) => H("li", i === passi.length - 1 ? { class: "g2-ultimo" } : {}, ol,
+    /* data-tipo="costruzione": costruzione con riga e compasso, stessi pulsanti e colori, senza il quadratino di fine dimostrazione */
+    const costr = el.dataset.tipo === "costruzione";
+    const FINE = costr ? "" : '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
+    const li = passi.map((q, i) => H("li", i === passi.length - 1 && !costr ? { class: "g2-ultimo" } : {}, ol,
       `${q.t}${q.p ? ` <span class="perche">${q.p}</span>` : ""}${i === passi.length - 1 ? FINE : ""}`));
-    if (!stampa) H("div", { class: "lettura g2-dimlett" }, el, "Premi «Passo successivo». A ogni passaggio si colorano sulla figura gli elementi che usa; i passaggi ancora da fare sono in grigio.");
+    if (!stampa) H("div", { class: "lettura g2-dimlett" }, el, costr
+      ? "Premi «Passo successivo». A ogni passo si disegna un arco o una retta; i passi ancora da fare sono in grigio."
+      : "Premi «Passo successivo». A ogni passaggio si colorano sulla figura gli elementi che usa; i passaggi ancora da fare sono in grigio.");
     const s = fig.querySelector("svg");
     /* figure larghe (due triangoli affiancati): la figura sta sopra i passaggi, a tutta larghezza, per restare leggibile */
     const vb = s && s.viewBox && s.viewBox.baseVal;
@@ -2107,7 +2111,7 @@
       });
       li.forEach((x, i) => { x.classList.toggle("g2-ora", k > 0 && i === k - 1); x.classList.toggle("g2-dopo", k > 0 && i > k - 1); });
       bp.disabled = k === 0; bs.disabled = k === passi.length;
-      stato.textContent = `Passaggio ${k} di ${passi.length}`;
+      stato.textContent = `${costr ? "Passo" : "Passaggio"} ${k} di ${passi.length}`;
     }
     mostra();
   };
