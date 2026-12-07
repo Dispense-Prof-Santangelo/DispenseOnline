@@ -732,6 +732,210 @@
     ${[0,1,2].map(k=>`<rect x="${112+k*10}" y="92" width="9" height="8" fill="#fff" stroke="${V}"/>`).join("")}
     ${TS1(126,72,"campione",9,V,"middle","700")}${TS1(126,84,"scelto bene",9,V,"middle","700")}${TS1(80,20,"1936",12,K,"middle","700")}`);
   /* ==== FINE CAPITOLO S1 ==== */
+  /* ==== CAPITOLO G1 ==== */
+  const sG1 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG1 = (x, y, t, sz, col, an, w, it) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}${it?` font-style="italic"`:""}>${t}</text>`;
+  /* Hilbert: tavolo, sedia e boccale al posto di punto, retta e piano */
+  I.g1_hilbert = sG1("g1_hilbert", `<rect width="160" height="120" fill="${C}"/><rect y="100" width="160" height="20" fill="${L}"/>
+    <rect x="8" y="64" width="44" height="6" fill="#8a5a2b"/><rect x="12" y="70" width="4" height="30" fill="#8a5a2b"/><rect x="44" y="70" width="4" height="30" fill="#8a5a2b"/>
+    <rect x="66" y="48" width="5" height="52" fill="#a8743e"/><rect x="66" y="74" width="26" height="5" fill="#a8743e"/><rect x="87" y="79" width="5" height="21" fill="#a8743e"/><rect x="66" y="79" width="5" height="21" fill="#a8743e"/>
+    <rect x="112" y="62" width="26" height="36" rx="2" fill="${G}" stroke="#b08a10"/><rect x="112" y="56" width="26" height="9" rx="4" fill="#fff" stroke="${L}"/>
+    <path d="M138 68 h8 a5 5 0 0 1 5 5 v10 a5 5 0 0 1 -5 5 h-8" fill="none" stroke="#b08a10" stroke-width="3"/>
+    ${TG1(30,56,"punto",10,B,"middle","700")}${TG1(79,40,"retta",10,B,"middle","700")}${TG1(126,48,"piano",10,B,"middle","700")}${TG1(80,16,"Hilbert, 1891",11,K,"middle","700")}`);
+  /* Euclide: il rotolo degli Elementi */
+  I.g1_euclide = sG1("g1_euclide", `<rect width="160" height="120" fill="${C}"/>
+    <rect x="22" y="14" width="96" height="92" fill="#f1e3bf" stroke="#b9975b"/><rect x="14" y="10" width="12" height="100" rx="6" fill="#d8c08a" stroke="#b9975b"/><rect x="114" y="10" width="12" height="100" rx="6" fill="#d8c08a" stroke="#b9975b"/>
+    ${TG1(70,32,"ΣΤΟΙΧΕΙΑ",11,K,"middle","700")}<circle cx="40" cy="62" r="2.5" fill="${K}"/><line x1="52" y1="70" x2="78" y2="54" stroke="${K}" stroke-width="1.6"/>
+    <circle cx="96" cy="64" r="11" fill="none" stroke="${B}" stroke-width="1.6"/><circle cx="96" cy="64" r="1.6" fill="${B}"/>
+    <line x1="34" y1="84" x2="106" y2="84" stroke="${L}" stroke-width="2"/><line x1="34" y1="94" x2="96" y2="94" stroke="${L}" stroke-width="2"/>
+    ${TG1(145,56,"Euclide",9,K,"middle","700")}${TG1(145,70,"300 a.C.",8,K)}`);
+  /* l'elastico intorno ai chiodi: l'inviluppo convesso */
+  I.g1_elastico = sG1("g1_elastico", `<rect width="160" height="120" fill="#c9a26b"/><rect x="6" y="6" width="148" height="108" fill="#d8b47c"/>
+    <polygon points="22,70 44,24 104,16 140,46 132,96 66,104" fill="none" stroke="${R}" stroke-width="3" stroke-linejoin="round"/>
+    ${[[22,70],[44,24],[104,16],[140,46],[132,96],[66,104],[60,58],[90,70],[100,44],[76,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#7d8088" stroke="#4f525a"/>`).join("")}`);
+  /* riga e compasso */
+  I.g1_compasso = sG1("g1_compasso", `<rect width="160" height="120" fill="${C}"/>
+    <path d="M40 96 A44 44 0 0 1 104 66" fill="none" stroke="${B}" stroke-width="2"/>
+    <line x1="60" y1="20" x2="40" y2="96" stroke="#5d6673" stroke-width="4"/><line x1="60" y1="20" x2="100" y2="88" stroke="#5d6673" stroke-width="4"/>
+    <circle cx="60" cy="18" r="6" fill="${G}" stroke="#b08a10"/><path d="M100 88 l3 8" stroke="${K}" stroke-width="2"/>
+    <rect x="18" y="104" width="124" height="10" fill="#e9d8a6" stroke="#b9975b"/><line x1="112" y1="40" x2="150" y2="40" stroke="${K}" stroke-width="1.6"/>
+    <circle cx="112" cy="40" r="2" fill="${K}"/><circle cx="150" cy="40" r="2" fill="${K}"/>`);
+  /* Talete: le rette incidenti e la piramide */
+  I.g1_talete = sG1("g1_talete", `<rect width="160" height="120" fill="#e7eef6"/><rect y="92" width="160" height="28" fill="#e9d8a6"/>
+    <path d="M86 92 L116 42 L146 92 Z" fill="${G}" stroke="#b08a10"/><path d="M146 92 L156 104 L100 104 L86 92 Z" fill="#b9a678" opacity=".6"/>
+    <line x1="8" y1="40" x2="88" y2="96" stroke="${K}" stroke-width="2"/><line x1="8" y1="96" x2="88" y2="40" stroke="${K}" stroke-width="2"/>
+    <path d="M60.4 75.5 A12 12 0 0 1 60.4 60.5" fill="none" stroke="${R}" stroke-width="2"/><path d="M35.6 60.5 A12 12 0 0 1 35.6 75.5" fill="none" stroke="${R}" stroke-width="2"/>
+    ${TG1(80,18,"Talete, VI secolo a.C.",10,K,"middle","700")}`);
+  /* i Babilonesi: tavoletta cuneiforme e cerchio di 360° */
+  I.g1_babilonesi = sG1("g1_babilonesi", `<rect width="160" height="120" fill="${C}"/>
+    <rect x="12" y="18" width="62" height="84" rx="8" fill="#c79a66" stroke="#8a5a2b"/>
+    ${[0,1,2,3,4,5].map(r=>[0,1,2].map(c=>`<path d="M${22+c*16} ${30+r*12} l6 0 l-3 7 z" fill="#7a4e24"/>`).join("")).join("")}
+    <circle cx="116" cy="58" r="32" fill="#fff" stroke="${B}" stroke-width="1.6"/>
+    ${[...Array(12)].map((_,k)=>`<line x1="116" y1="58" x2="${(116+32*Math.cos(k*Math.PI/6)).toFixed(1)}" y2="${(58-32*Math.sin(k*Math.PI/6)).toFixed(1)}" stroke="${L}" stroke-width="1"/>`).join("")}
+    ${TG1(116,108,"360°",13,B,"middle","700")}`);
+  /* le strette di mano: otto amici ai vertici di un ottagono */
+  I.g1_strette = (() => { const Q = [...Array(8)].map((_, k) => [80 + 40 * Math.cos(Math.PI / 2 + k * Math.PI / 4), 54 - 40 * Math.sin(Math.PI / 2 + k * Math.PI / 4)]);
+    let li = ""; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) li += `<line x1="${Q[i][0].toFixed(1)}" y1="${Q[i][1].toFixed(1)}" x2="${Q[j][0].toFixed(1)}" y2="${Q[j][1].toFixed(1)}" stroke="${(j - i === 1 || j - i === 7) ? K : B}" stroke-width="${(j - i === 1 || j - i === 7) ? 1.6 : 0.8}"/>`;
+    const col = [R, A, G, V, B, P, R, A];
+    return sG1("g1_strette", `<rect width="160" height="120" fill="${C}"/>${li}${Q.map((p, k) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="${col[k]}" stroke="#fff"/>`).join("")}${TG1(80,112,"8 + 20 = 28 strette di mano",10,K,"middle","700")}`); })();
+  /* ==== FINE CAPITOLO G1 ==== */
+  /* ==== CAPITOLO G2 ==== */
+  const sG2 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG2 = (x, y, t, sz, col, an, st) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${st?` font-style="${st}"`:""}>${t}</text>`;
+  /* isoscele e scaleno: gambe uguali e gambe zoppe */
+  I.g2_gambe = sG2("g2_gambe", `<rect width="160" height="120" fill="${C}"/>
+    <path d="M18 92 L44 22 L70 92 Z" fill="#dbe6f7" stroke="${B}" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="38" cy="44" r="2.2" fill="${K}"/><circle cx="50" cy="44" r="2.2" fill="${K}"/><path d="M38 54 q6 5 12 0" stroke="${K}" fill="none" stroke-width="1.4"/>
+    <path d="M18 92 l-4 8 h9 M70 92 l4 8 h-9" stroke="${K}" stroke-width="2" fill="none"/>
+    <path d="M90 92 L132 30 L150 80 Z" fill="#fbe3cf" stroke="${A}" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="128" cy="54" r="2.2" fill="${K}"/><circle cx="138" cy="56" r="2.2" fill="${K}"/><path d="M128 66 q6 -4 11 1" stroke="${K}" fill="none" stroke-width="1.4"/>
+    <path d="M90 92 l-4 8 h9 M150 80 l3 20 h-8" stroke="${K}" stroke-width="2" fill="none"/>
+    ${TG2(44,114,"ìsos + skèlos",10,B,"middle","italic")}${TG2(122,114,"skalenòs",10,A,"middle","italic")}`);
+  /* Euclide e Hilbert: la sovrapposizione diventa un assioma */
+  I.g2_hilbert = sG2("g2_hilbert", `<rect width="160" height="120" fill="${C}"/>
+    <rect x="10" y="22" width="56" height="70" fill="#f1e3bf" stroke="#b9975b"/><ellipse cx="10" cy="57" rx="4" ry="35" fill="#e3cd97" stroke="#b9975b"/><ellipse cx="66" cy="57" rx="4" ry="35" fill="#e3cd97" stroke="#b9975b"/>
+    <path d="M22 72 L38 40 L54 72 Z" fill="none" stroke="${K}" stroke-width="1.6"/>${TG2(38,86,"Euclide",9,K)}
+    <path d="M72 56 h14 l-4 -4 M86 56 l-4 4" stroke="${R}" stroke-width="2" fill="none"/>
+    <rect x="94" y="20" width="56" height="74" fill="${B}"/><rect x="98" y="24" width="48" height="66" fill="#fff"/>
+    <path d="M106 70 L122 40 L138 70 Z" fill="#dbe6f7" stroke="${B}" stroke-width="1.6"/>${TG2(122,84,"1899",11,B,"middle")}
+    ${TG2(80,112,"«applicare» → assioma",10,K)}`);
+  /* Talete e la distanza della nave */
+  I.g2_talete = sG2("g2_talete", `<rect width="160" height="120" fill="#cfe6f5"/><path d="M0 74 Q40 70 80 76 T160 72 V120 H0 Z" fill="#e9dcb4"/>
+    <path d="M112 30 v18 M112 30 l12 16 h-12 Z" stroke="${K}" fill="#fff" stroke-width="1.2"/><path d="M100 48 h26 l-4 6 h-18 Z" fill="${A}"/>
+    <circle cx="40" cy="86" r="3.5" fill="${R}"/><rect x="92" y="82" width="3" height="10" fill="${K}"/>
+    <path d="M40 86 L112 50 M93 86 L112 50 M40 86 H93" stroke="${B}" stroke-width="1.6" fill="none"/>
+    <path d="M40 86 L112 50" stroke="${B}" stroke-width="1.6" fill="none"/><path d="M40 90 L112 112 M93 90 L112 112" stroke="${V}" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+    ${TG2(26,110,"riva",9,K)}${TG2(130,24,"nave",9,K)}`);
+  /* il ponte degli asini */
+  I.g2_ponte = sG2("g2_ponte", `<rect width="160" height="120" fill="#e8f3fb"/><path d="M0 100 Q80 92 160 100 V120 H0 Z" fill="#8fc0e0"/>
+    <path d="M14 98 Q80 40 146 98 L146 104 L14 104 Z" fill="#c9b79c" stroke="#8b7355" stroke-width="1.5"/><path d="M40 104 Q80 66 120 104 Z" fill="#8fc0e0"/>
+    <path d="M60 46 L80 14 L100 46 Z M60 46 L54 56 M100 46 L106 56 M60 46 L106 56 M100 46 L54 56" stroke="${B}" stroke-width="1.4" fill="none"/>
+    <ellipse cx="28" cy="80" rx="11" ry="7" fill="#8a8a8a"/><circle cx="17" cy="72" r="5" fill="#8a8a8a"/><path d="M14 66 l-2 -7 M18 66 l1 -7" stroke="#6a6a6a" stroke-width="2"/>
+    <path d="M21 86 v9 M34 86 v9" stroke="#6a6a6a" stroke-width="2.2"/>${TG2(80,62,"I, 5",9,K)}`);
+  /* triangoli rigidi: capriata e bicicletta */
+  I.g2_capriata = sG2("g2_capriata", `<rect width="160" height="120" fill="${C}"/>
+    <rect x="12" y="62" width="62" height="44" fill="#f3e2c4" stroke="#a58a5f"/><path d="M6 64 L43 28 L80 64 Z" fill="none" stroke="${V}" stroke-width="3"/>
+    <path d="M43 28 V64 M43 64 L24 46 M43 64 L62 46" stroke="#8b5a2b" stroke-width="2"/><rect x="36" y="82" width="12" height="24" fill="#8b5a2b"/>
+    <circle cx="100" cy="92" r="14" fill="none" stroke="${K}" stroke-width="2"/><circle cx="146" cy="92" r="14" fill="none" stroke="${K}" stroke-width="2"/>
+    <path d="M100 92 L118 92 L112 68 Z M118 92 L140 68 L112 68 M140 68 L146 92" stroke="${V}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+    <path d="M108 64 h10 M140 68 l-2 -8 h8" stroke="${K}" stroke-width="2" fill="none"/>`);
+  /* il sentiero che taglia l'angolo */
+  I.g2_sentiero = sG2("g2_sentiero", `<rect width="160" height="120" fill="#a8d08d"/>
+    <path d="M14 0 V106 H160" stroke="#b9b9b9" stroke-width="12" fill="none"/>
+    <path d="M22 14 L150 98" stroke="#9b7a4f" stroke-width="7" fill="none" stroke-linecap="round"/>
+    ${[0,1,2,3,4,5,6].map(k=>`<ellipse cx="${36+k*17}" cy="${23+k*11.2}" rx="2" ry="1.2" fill="#6b4f2c"/>`).join("")}
+    ${TG2(100,50,"più corto",10,"#3d2a12")}`);
+  /* gli Elementi a stampa, 1482 */
+  I.g2_elementi = sG2("g2_elementi", `<rect width="160" height="120" fill="${C}"/><rect x="26" y="8" width="108" height="106" fill="#fbf3dc" stroke="#b9975b"/>
+    ${[0,1,2,3,4,5,6,7,8,9].map(k=>`<line x1="34" y1="${30+k*8}" x2="102" y2="${30+k*8}" stroke="#a89f8a" stroke-width="2"/>`).join("")}
+    <path d="M108 40 L124 40 L116 26 Z" fill="none" stroke="${R}" stroke-width="1.4"/><circle cx="116" cy="62" r="8" fill="none" stroke="${R}" stroke-width="1.4"/>
+    <path d="M108 96 L124 96 L110 80 Z" fill="none" stroke="${R}" stroke-width="1.4"/>${TG2(68,22,"1482",11,R,"middle")}`);
+  /* ==== FINE CAPITOLO G2 ==== */
+  /* ==== CAPITOLO G3 ==== */
+  const sG3 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG3 = (x, y, t, sz, col, an, w) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||"#1c2333"}"${w?` font-weight="${w}"`:""}>${t}</text>`;
+  /* la squadra 3-4-5 di Vitruvio e il filo a piombo */
+  I.g3_vitruvio = sG3("g3_vitruvio", `<rect width="160" height="120" fill="#f4efe3"/>
+    <path d="M14 100 L94 100 L14 40 Z" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linejoin="round"/>
+    ${[1,2,3].map(k=>`<line x1="${14+k*20}" y1="96" x2="${14+k*20}" y2="104" stroke="#f4efe3" stroke-width="1.5"/>`).join("")}
+    ${[1,2].map(k=>`<line x1="10" y1="${100-k*20}" x2="18" y2="${100-k*20}" stroke="#f4efe3" stroke-width="1.5"/>`).join("")}
+    <path d="M14 88 h12 v12" fill="none" stroke="#c8373b" stroke-width="1.8"/>
+    ${TG3(54,114,"4",11,"#1c2333","middle","700")}${TG3(6,74,"3",11,"#1c2333","middle","700")}${TG3(60,64,"5",11,"#1c2333","middle","700")}
+    ${[0,1,2,3,4,5].map(r=>[0,1].map(c=>`<rect x="${118+c*16+(r%2)*8}" y="${14+r*14}" width="16" height="14" fill="#c97b5a" stroke="#f4efe3"/>`).join("")).join("")}
+    <line x1="112" y1="8" x2="112" y2="80" stroke="#1c2333" stroke-width="1"/><path d="M106 80 h12 l-6 12 z" fill="#6b6b6b"/>`);
+  /* il quinto postulato: pergamena degli Elementi e meridiani */
+  I.g3_euclide = sG3("g3_euclide", `<rect width="160" height="120" fill="#eef2f7"/>
+    <rect x="10" y="14" width="88" height="92" fill="#f1e2bf" stroke="#a88b4f" stroke-width="2"/>
+    ${TG3(54,30,"ELEMENTI",10,"#6d5332","middle","700")}
+    <line x1="18" y1="52" x2="92" y2="46" stroke="#1f4fa3" stroke-width="2"/><line x1="18" y1="86" x2="92" y2="74" stroke="#1f4fa3" stroke-width="2"/>
+    <line x1="34" y1="98" x2="66" y2="36" stroke="#1c2333" stroke-width="1.6"/>
+    <circle cx="128" cy="64" r="24" fill="#cfe3f5" stroke="#1f4fa3" stroke-width="1.5"/>
+    <ellipse cx="128" cy="64" rx="9" ry="24" fill="none" stroke="#1f4fa3" stroke-width="1"/><ellipse cx="128" cy="64" rx="18" ry="24" fill="none" stroke="#1f4fa3" stroke-width="1"/>
+    <line x1="104" y1="64" x2="152" y2="64" stroke="#c8373b" stroke-width="1.2"/><circle cx="128" cy="40" r="2.5" fill="#c8373b"/>`);
+  /* il favo delle api */
+  I.g3_api = sG3("g3_api", `<rect width="160" height="120" fill="#fff8e6"/>
+    ${[...Array(4)].map((_,r)=>[...Array(5)].map((_,c)=>{const x=22+c*30+(r%2)*15,y=20+r*26,p=[0,1,2,3,4,5].map(k=>`${(x+15*Math.cos(Math.PI/6+k*Math.PI/3)).toFixed(1)},${(y+15*Math.sin(Math.PI/6+k*Math.PI/3)).toFixed(1)}`).join(" ");
+      return `<polygon points="${p}" fill="${(r*5+c)%3===0?"#f2a33a":"#f7d56b"}" stroke="#b8860b" stroke-width="1.6"/>`;}).join("")).join("")}
+    <ellipse cx="128" cy="98" rx="11" ry="7" fill="#f4c430" stroke="#1c2333"/><path d="M122 92 v12 M128 91 v14 M134 92 v12" stroke="#1c2333" stroke-width="2.2"/>
+    <ellipse cx="124" cy="88" rx="6" ry="4" fill="#ffffff" opacity=".85"/><ellipse cx="134" cy="88" rx="6" ry="4" fill="#ffffff" opacity=".85"/><circle cx="140" cy="98" r="3.5" fill="#1c2333"/>`);
+  /* il soldato che misura il fiume con la visiera */
+  I.g3_cappello = sG3("g3_cappello", `<rect width="160" height="120" fill="#eaf4e4"/>
+    <rect x="70" y="84" width="90" height="36" fill="#8fc3e8"/><rect x="0" y="84" width="70" height="36" fill="#b9d89a"/>
+    <line x1="40" y1="84" x2="40" y2="40" stroke="#1f4fa3" stroke-width="6"/><circle cx="40" cy="34" r="7" fill="#f1c9a5"/>
+    <path d="M31 30 h18 l6 3 h-24 z" fill="#1c2333"/><rect x="33" y="22" width="14" height="9" fill="#1c2333"/>
+    <line x1="42" y1="34" x2="150" y2="84" stroke="#c8373b" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="38" y1="34" x2="2" y2="84" stroke="#c8373b" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="150" cy="84" r="3" fill="#c8373b"/><circle cx="2" cy="84" r="3" fill="#c8373b"/>`);
+  /* riga, compasso e l'angolo diviso in tre */
+  I.g3_compasso = sG3("g3_compasso", `<rect width="160" height="120" fill="#f7f5f0"/>
+    <rect x="10" y="96" width="120" height="10" fill="#e0c48a" stroke="#8a6a3a"/>
+    <line x1="40" y1="12" x2="22" y2="86" stroke="#555" stroke-width="3.5"/><line x1="40" y1="12" x2="62" y2="84" stroke="#555" stroke-width="3.5"/>
+    <circle cx="40" cy="12" r="5" fill="#1f4fa3"/><path d="M58 80 l6 10 l-1 -12 z" fill="#1c2333"/>
+    <path d="M92 86 L150 86 M92 86 L130 30" stroke="#1c2333" stroke-width="2" fill="none"/>
+    <path d="M92 86 L148 64 M92 86 L142 46" stroke="#6b47b8" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>
+    ${TG3(132,24,"?",26,"#c8373b","middle","700")}`);
+  /* ==== FINE CAPITOLO G3 ==== */
+  /* ==== CAPITOLO G4 ==== */
+  const sG4 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG4 = (x, y, t, sz, col, an, w) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}>${t}</text>`;
+  const PG4 = pts => pts.map(p => p.map(v => +v.toFixed(1)).join(",")).join(" ");
+  /* la lampada da scrivania: due parallelogrammi articolati */
+  I.g4_lampada = sG4("g4_lampada", `<rect width="160" height="120" fill="${C}"/><rect y="104" width="160" height="16" fill="${L}"/>
+    <rect x="22" y="98" width="40" height="7" rx="2" fill="${K}"/>
+    <polygon points="${PG4([[38,98],[46,98],[80,52],[72,52]])}" fill="none" stroke="${B}" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="${PG4([[72,52],[80,52],[124,36],[116,36]])}" fill="none" stroke="${B}" stroke-width="3" stroke-linejoin="round"/>
+    ${[[38,98],[46,98],[72,52],[80,52],[116,36],[124,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${K}"/>`).join("")}
+    <polygon points="108,40 136,40 144,62 100,62" fill="${A}"/><path d="M104 66 l-8 22 M122 66 v26 M140 66 l8 22" stroke="${G}" stroke-width="2" stroke-dasharray="3 3"/>`);
+  /* il muratore controlla le diagonali */
+  I.g4_muratore = sG4("g4_muratore", `<rect width="160" height="120" fill="#d8e7c6"/>
+    <polygon points="28,30 132,30 132,94 28,94" fill="none" stroke="${K}" stroke-width="1.4"/>
+    <line x1="28" y1="30" x2="132" y2="94" stroke="${R}" stroke-width="1.8" stroke-dasharray="5 3"/><line x1="132" y1="30" x2="28" y2="94" stroke="${R}" stroke-width="1.8" stroke-dasharray="5 3"/>
+    ${[[28,30],[132,30],[132,94],[28,94]].map(([x,y])=>`<rect x="${x-3}" y="${y-8}" width="6" height="12" fill="#8a5a2b"/>`).join("")}
+    ${TG4(80,18,"d<tspan font-size='7' dy='2'>1</tspan><tspan dy='-2'> = d</tspan><tspan font-size='7' dy='2'>2</tspan>",13,R,"middle","700")}${TG4(80,112,"stessa lunghezza → rettangolo",9,K)}`);
+  /* il cric a rombo */
+  I.g4_cric = sG4("g4_cric", `<rect width="160" height="120" fill="${C}"/><rect y="110" width="160" height="10" fill="${L}"/>
+    <path d="M8 34 Q14 12 50 10 L118 10 Q150 12 154 34 Z" fill="#9aa4b8"/><circle cx="36" cy="34" r="11" fill="${K}"/><circle cx="126" cy="34" r="11" fill="${K}"/>
+    <rect x="70" y="34" width="20" height="5" fill="${K}"/>
+    <polygon points="80,40 112,74 80,106 48,74" fill="none" stroke="#5d6673" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="40" y1="74" x2="128" y2="74" stroke="${B}" stroke-width="2.4"/><path d="M128 74 h10 v-12 h8" fill="none" stroke="${B}" stroke-width="2.4"/>
+    <rect x="62" y="106" width="36" height="5" fill="${K}"/>
+    <line x1="80" y1="44" x2="80" y2="102" stroke="${R}" stroke-width="1.3" stroke-dasharray="3 3"/>`);
+  /* le tre piastrellature regolari */
+  I.g4_piastrelle = sG4("g4_piastrelle", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    const clip = (id, x) => `<clipPath id="g4cl${id}"><rect x="${x}" y="22" width="46" height="62"/></clipPath>`;
+    t += `<defs>${clip(1, 4)}${clip(2, 57)}${clip(3, 110)}</defs>`;
+    let a = "";
+    for (let r = -1; r < 8; r++) for (let c = -1; c < 7; c++) { const x = 4 + c * 10 + (r % 2 ? 5 : 0), y = 22 + r * 8.66;
+      a += `<polygon points="${PG4([[x,y],[x+10,y],[x+5,y+8.66]])}" fill="${(r+c)%2?"#dbe6f7":"#fff"}" stroke="${B}" stroke-width=".8"/><polygon points="${PG4([[x+10,y],[x+5,y+8.66],[x+15,y+8.66]])}" fill="#bcd0ef" stroke="${B}" stroke-width=".8"/>`; }
+    let b = "";
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) b += `<rect x="${57 + c * 10}" y="${22 + r * 10}" width="10" height="10" fill="${(r+c)%2?"#fbe3cf":"#fff"}" stroke="${A}" stroke-width=".8"/>`;
+    let h = "";
+    const R6 = 6;
+    for (let r = -1; r < 8; r++) for (let c = -1; c < 6; c++) { const cx = 110 + c * R6 * 1.5, cy = 22 + r * R6 * Math.sqrt(3) + (c % 2 ? R6 * Math.sqrt(3) / 2 : 0);
+      h += `<polygon points="${PG4([0,1,2,3,4,5].map(k=>[cx+R6*Math.cos(k*Math.PI/3), cy+R6*Math.sin(k*Math.PI/3)]))}" fill="${(r+c)%3?"#d6ede0":"#fff"}" stroke="${V}" stroke-width=".8"/>`; }
+    t += `<g clip-path="url(#g4cl1)">${a}</g><g clip-path="url(#g4cl2)">${b}</g><g clip-path="url(#g4cl3)">${h}</g>`;
+    t += `<rect x="4" y="22" width="46" height="62" fill="none" stroke="${K}"/><rect x="57" y="22" width="46" height="62" fill="none" stroke="${K}"/><rect x="110" y="22" width="46" height="62" fill="none" stroke="${K}"/>`;
+    return t + TG4(27,100,"6 × 60°",10,B,"middle","700") + TG4(80,100,"4 × 90°",10,A,"middle","700") + TG4(133,100,"3 × 120°",10,V,"middle","700") + TG4(80,14,"360°",11,K,"middle","700");
+  })());
+  /* il tavolino: trapézion */
+  I.g4_tavolino = sG4("g4_tavolino", `<rect width="160" height="120" fill="${C}"/><rect y="106" width="160" height="14" fill="${L}"/>
+    <polygon points="44,46 116,46 140,106 20,106" fill="#fbe3cf" stroke="none"/>
+    <rect x="36" y="40" width="88" height="8" fill="#8a5a2b"/>
+    <polygon points="44,48 52,48 30,106 22,106" fill="#a0703f"/><polygon points="108,48 116,48 138,106 130,106" fill="#a0703f"/>
+    <line x1="38" y1="80" x2="122" y2="80" stroke="#a0703f" stroke-width="3"/>
+    ${TG4(80,26,"τραπέζιον",14,K,"middle","700")}`);
+  /* il foglio a righe divide il cartoncino in 7 parti */
+  I.g4_righe = sG4("g4_righe", (() => {
+    let t = `<rect width="160" height="120" fill="#fff"/>`;
+    for (let k = 0; k <= 9; k++) t += `<line x1="0" y1="${15 + k * 10}" x2="160" y2="${15 + k * 10}" stroke="#9db8e6" stroke-width="1"/>`;
+    const a = 55 * Math.PI / 180, S0 = [52, 95], E0 = [52 + 70 / Math.tan(a), 25], n = [Math.sin(a) * 40, Math.cos(a) * 40];
+    t += `<polygon points="${PG4([S0, E0, [E0[0]+n[0], E0[1]+n[1]], [S0[0]+n[0], S0[1]+n[1]]])}" fill="#fbe3cf" fill-opacity=".9" stroke="${A}" stroke-width="1.6"/>`;
+    for (let k = 1; k < 7; k++) { const y = 95 - k * 10, x = S0[0] + (95 - y) / Math.tan(a);
+      t += `<line x1="${x.toFixed(1)}" y1="${y}" x2="${(x + n[0]).toFixed(1)}" y2="${(y + n[1]).toFixed(1)}" stroke="${R}" stroke-width="1" stroke-dasharray="2 2"/><circle cx="${x.toFixed(1)}" cy="${y}" r="2" fill="${R}"/>`; }
+    return t + TG4(132,14,"7 parti",11,R,"middle","700");
+  })());
+  /* ==== FINE CAPITOLO G4 ==== */
   /* ==== NUOVE ILLUSTRAZIONI: un blocco per capitolo, sopra questa riga ==== */
   Object.entries(FOTO).forEach(([k, f]) => { I[k] = `<img class="foto" src="img/${k}.jpg" alt="${f[0]}" title="Foto: ${f[1]}, ${f[2]}, Wikimedia Commons">`; });
   window.CREDITI_FOTO = FOTO;

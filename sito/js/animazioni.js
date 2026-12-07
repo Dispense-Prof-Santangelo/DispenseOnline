@@ -1758,6 +1758,1033 @@
     disegna();
   };
   /* ==== FINE CAPITOLO S1 ==== */
+  /* ==== CAPITOLO G1 ==== */
+  /* strumenti comuni del capitolo G1 (nomi con g1 davanti) */
+  const G1 = { ink: "#2a2620", c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", gr: "#8a8f99", c1l: "#f8dcdc", c2l: "#dbe6f7", c3l: "#d5efe1", c4l: "#e8e0f7" };
+  const g1pol = (O, r, d) => [O[0] + r * Math.cos(d * Math.PI / 180), O[1] - r * Math.sin(d * Math.PI / 180)];
+  const g1dir = (A, B) => ((Math.atan2(-(B[1] - A[1]), B[0] - A[0]) * 180 / Math.PI) + 360) % 360;
+  const g1dist = (A, B) => Math.hypot(B[0] - A[0], B[1] - A[1]);
+  const g1gr = v => String(Math.round(v)) + "°";
+  function g1cerchi(O1, r1, O2, r2) {
+    const d = g1dist(O1, O2), a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+    const ux = (O2[0] - O1[0]) / d, uy = (O2[1] - O1[1]) / d, P = [O1[0] + a * ux, O1[1] + a * uy];
+    return [[P[0] - h * uy, P[1] + h * ux], [P[0] + h * uy, P[1] - h * ux]];
+  }
+  function g1traccia(e, anima) {
+    if (!anima || !e.getTotalLength) return e;
+    const L = Math.ceil(e.getTotalLength()) + 2; e.style.setProperty("--g1l", L); e.classList.add("g1-traccia"); return e;
+  }
+  function g1seg(s, A, B, col, sw, dash, anima) {
+    const e = S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: col || G1.ink, "stroke-width": sw || 2.2, "stroke-linecap": "round" }, s);
+    if (dash) e.setAttribute("stroke-dasharray", dash);
+    return g1traccia(e, anima);
+  }
+  function g1arco(s, O, r, a1, a2, col, sw, anima, dash) {
+    while (a2 < a1) a2 += 360;
+    const P = g1pol(O, r, a1), Q = g1pol(O, r, a2), M = g1pol(O, r, (a1 + a2) / 2);
+    /* un arco di 360° (angolo giro) ha gli estremi coincidenti: si disegna in due metà, altrimenti sparisce */
+    const d = a2 - a1 >= 359.9 ? `M${P[0]} ${P[1]} A${r} ${r} 0 0 0 ${M[0]} ${M[1]} A${r} ${r} 0 0 0 ${Q[0]} ${Q[1]}`
+                              : `M${P[0]} ${P[1]} A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${Q[0]} ${Q[1]}`;
+    const e = S("path", { d, fill: "none", stroke: col || G1.gr, "stroke-width": sw || 1.6 }, s);
+    if (dash) e.setAttribute("stroke-dasharray", dash);
+    return g1traccia(e, anima);
+  }
+  function g1settore(s, O, r, a1, a2, fill) {
+    while (a2 < a1) a2 += 360;
+    if (a2 - a1 >= 359.9) return S("circle", { cx: O[0], cy: O[1], r, fill }, s);
+    const P = g1pol(O, r, a1), Q = g1pol(O, r, a2);
+    return S("path", { d: `M${O[0]} ${O[1]} L${P[0]} ${P[1]} A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${Q[0]} ${Q[1]} Z`, fill }, s);
+  }
+  function g1lab(s, x, y, t, col, size, peso, corsivo) {
+    const e = S("text", { x, y: y + (size || 16) * 0.35, "font-size": size || 16, "text-anchor": "middle", fill: col || G1.ink, "font-family": "serif" }, s, t);
+    if (peso) e.setAttribute("font-weight", peso);
+    if (corsivo) e.setAttribute("font-style", "italic");
+    return e;
+  }
+  function g1punto(s, P, nome, ang, col, d) {
+    S("circle", { cx: P[0], cy: P[1], r: 4, fill: col || G1.ink }, s);
+    if (nome) { const L = g1pol(P, d || 17, ang === undefined ? 45 : ang); g1lab(s, L[0], L[1], nome, col || G1.ink, 17); }
+  }
+  function g1tacca(s, A, B, n, col) {
+    const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], d = g1dir(A, B);
+    for (let k = 0; k < n; k++) { const C = g1pol(M, (k - (n - 1) / 2) * 6, d); g1seg(s, g1pol(C, 8, d + 75), g1pol(C, 8, d + 255), col || G1.ink, 2); }
+  }
+  function g1semiretta(s, O, d, L, col, sw, anima) { return g1seg(s, O, g1pol(O, L, d), col, sw, null, anima); }
+  /* costruzione passo passo: base(s) disegna i dati, ogni passo p.d(s, nuovo, anima) aggiunge archi e rette; in stampa tutti i passi */
+  function g1passi(el, stampa, W, Hh, chiave, intro, base, passi) {
+    el.classList.add("g1-anim");
+    const box = H("div", {}, el), testo = H("div", { class: "g1-passo lettura" }, el), com = H("div", { class: "comandi" }, el);
+    let k = stampa ? passi.length : 0;
+    const prec = bottone(com, "‹ Passo precedente", () => { if (k > 0) { k--; disegna(false); } }, true);
+    const succ = bottone(com, "Passo successivo ›", () => { if (k < passi.length) { k++; disegna(true); } });
+    bottone(com, "Ricomincia", () => { k = 0; disegna(false); }, true);
+    function disegna(anima) {
+      box.innerHTML = ""; const s = svg(box, W, Hh); s.setAttribute("data-d", "anim-" + chiave);
+      base(s, k);
+      for (let i = 0; i < k; i++) passi[i].d(s, i === k - 1, anima && i === k - 1);
+      if (stampa) testo.innerHTML = "<ol>" + passi.map(p => `<li>${p.t}</li>`).join("") + "</ol>";
+      else testo.innerHTML = k === 0 ? `<b class="n">◦</b>${intro}` : `<b class="n">${k}.</b>${passi[k - 1].t}` + (k === passi.length ? " <b>Fine della costruzione.</b>" : "");
+      prec.disabled = k === 0; succ.disabled = k === passi.length;
+    }
+    disegna(false);
+  }
+
+  /* G1-1 ─ Copiare un segmento con il compasso */
+  ANIM.g1_copiasegmento = function (el, stampa) {
+    const A = [70, 60], B = [250, 60], C = [90, 175], r = g1dist(A, B), D = [C[0] + r, C[1]];
+    g1passi(el, stampa, 520, 235, "g1_copiasegmento", "Vogliamo disegnare sulla semiretta di origine C un segmento CD congruente al segmento AB.",
+      s => { g1seg(s, A, B, G1.c2, 3); g1punto(s, A, "A", 270); g1punto(s, B, "B", 320, G1.ink, 22); g1semiretta(s, C, 0, 410, G1.ink, 2); g1punto(s, C, "C", 270); },
+      [{ t: "Si apre il compasso puntando una punta in A e l'altra in B. L'apertura del compasso è lunga come AB.",
+         d: (s, nuovo, an) => { g1arco(s, A, r, -18, 18, nuovo ? G1.c1 : G1.gr, 1.8, an); g1seg(s, A, B, nuovo ? G1.c1 : G1.c2, 3); } },
+       { t: "Senza cambiare l'apertura si punta il compasso in C e si traccia un arco che taglia la semiretta.",
+         d: (s, nuovo, an) => g1arco(s, C, r, -22, 22, nuovo ? G1.c1 : G1.gr, 1.8, an) },
+       { t: "Il punto D in cui l'arco taglia la semiretta è il punto cercato, e CD ≅ AB (le tacche uguali lo ricordano).",
+         d: (s, nuovo, an) => { g1seg(s, C, D, G1.c2, 3.2, null, an); g1punto(s, D, "D", 320, G1.c2, 22); g1tacca(s, A, B, 1, G1.c2); g1tacca(s, C, D, 1, G1.c2); } }]);
+  };
+
+  /* G1-2 ─ Copiare un angolo con riga e compasso */
+  ANIM.g1_copiaangolo = function (el, stampa) {
+    const O = [50, 215], a = 50, r = 95, O2 = [300, 215];
+    const P = g1pol(O, r, 0), Q = g1pol(O, r, a), P2 = g1pol(O2, r, 0), Q2 = g1pol(O2, r, a), rq = g1dist(P, Q);
+    g1passi(el, stampa, 520, 250, "g1_copiaangolo", "Vogliamo copiare l'angolo ∠AOB in modo che abbia il vertice in O′ e un lato sulla semiretta O′A′.",
+      s => { g1semiretta(s, O, 0, 210, G1.ink, 2); g1semiretta(s, O, a, 200, G1.ink, 2); g1settore(s, O, 34, 0, a, G1.c1l); g1arco(s, O, 34, 0, a, G1.c1, 2);
+             g1punto(s, O, "O", 235); g1lab(s, 240, 230, "A", G1.ink, 17); g1lab(s, 145, 60, "B", G1.ink, 17);
+             g1semiretta(s, O2, 0, 205, G1.ink, 2); g1punto(s, O2, "O′", 250); g1lab(s, 492, 232, "A′", G1.ink, 17); },
+      [{ t: "Si punta il compasso in O e si traccia un arco che taglia i due lati dell'angolo nei punti P e Q.",
+         d: (s, nuovo, an) => { g1arco(s, O, r, -12, a + 14, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P, "P", 315, G1.ink, 20); g1punto(s, Q, "Q", 100, G1.ink, 20); } },
+       { t: "Con la stessa apertura si punta in O′ e si traccia un arco che taglia la semiretta nel punto P′.",
+         d: (s, nuovo, an) => { g1arco(s, O2, r, -12, a + 22, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P2, "P′", 315, G1.ink, 20); } },
+       { t: "Si apre il compasso puntando una punta in P e l'altra in Q, cioè con apertura PQ.",
+         d: (s, nuovo, an) => g1seg(s, P, Q, nuovo ? G1.c1 : G1.gr, 1.8, "5 4", an) },
+       { t: "Con apertura PQ si punta in P′ e si traccia un arco che taglia il primo arco nel punto Q′.",
+         d: (s, nuovo, an) => { const d0 = g1dir(P2, Q2); g1arco(s, P2, rq, d0 - 20, d0 + 20, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, Q2, "Q′", 100, G1.ink, 20); } },
+       { t: "Si traccia con la riga la semiretta O′Q′. L'angolo ∠A′O′B′ è congruente a ∠AOB (gli archetti uguali lo ricordano).",
+         d: (s, nuovo, an) => { g1semiretta(s, O2, a, 200, G1.c2, 2.4, an); g1settore(s, O2, 34, 0, a, G1.c1l); g1arco(s, O2, 34, 0, a, G1.c1, 2); g1lab(s, 400, 60, "B′", G1.c2, 17); } }]);
+  };
+
+  /* G1-3 ─ Il punto medio di un segmento */
+  ANIM.g1_puntomedio = function (el, stampa) {
+    const A = [110, 135], B = [410, 135], r = 180, [D, C] = g1cerchi(A, r, B, r), M = [260, 135];
+    const aA = g1dir(A, C), aB = g1dir(B, C);
+    g1passi(el, stampa, 520, 270, "g1_puntomedio", "Vogliamo trovare il punto medio del segmento AB usando solo la riga e il compasso.",
+      s => { g1seg(s, A, B, G1.ink, 3); g1punto(s, A, "A", 200); g1punto(s, B, "B", 340); },
+      [{ t: "Si punta il compasso in A con un'apertura maggiore della metà di AB e si tracciano due archi, uno sopra e uno sotto il segmento.",
+         d: (s, nuovo, an) => { g1arco(s, A, r, aA - 12, aA + 12, nuovo ? G1.c1 : G1.gr, 1.8, an); g1arco(s, A, r, -aA - 12, -aA + 12, nuovo ? G1.c1 : G1.gr, 1.8, an); } },
+       { t: "Con la stessa apertura si punta in B e si tracciano altri due archi, che tagliano i primi nei punti C e D.",
+         d: (s, nuovo, an) => { g1arco(s, B, r, aB - 12, aB + 12, nuovo ? G1.c1 : G1.gr, 1.8, an); g1arco(s, B, r, 360 - aB - 12, 360 - aB + 12, nuovo ? G1.c1 : G1.gr, 1.8, an);
+                                 g1punto(s, C, "C", 10, G1.ink, 30); g1punto(s, D, "D", 350, G1.ink, 30); } },
+       { t: "Si traccia con la riga la retta CD, che taglia il segmento AB nel punto M.",
+         d: (s, nuovo, an) => { g1seg(s, [C[0], C[1] - 12], [D[0], D[1] + 12], nuovo ? G1.c1 : G1.gr, 1.8, null, an); g1punto(s, M, "M", 315, G1.c1); } },
+       { t: "M è il punto medio di AB, cioè AM ≅ MB. Perché la costruzione funziona lo dimostreremo nel capitolo G2.",
+         d: (s, nuovo, an) => { g1seg(s, A, M, G1.c2, 3.4); g1seg(s, M, B, G1.c2, 3.4); g1tacca(s, A, M, 1, G1.c2); g1tacca(s, M, B, 1, G1.c2); g1punto(s, M, null, 0, G1.c1); } }]);
+  };
+
+  /* G1-4 ─ La bisettrice di un angolo */
+  ANIM.g1_bisettrice = function (el, stampa) {
+    const O = [70, 220], a = 64, r1 = 120, P = g1pol(O, r1, 0), Q = g1pol(O, r1, a), r2 = 110;
+    const R = g1cerchi(P, r2, Q, r2).sort((u, v) => g1dist(O, v) - g1dist(O, u))[0], b = g1dir(O, R);
+    g1passi(el, stampa, 520, 250, "g1_bisettrice", "Vogliamo dividere l'angolo ∠AOB in due angoli congruenti, cioè tracciarne la bisettrice.",
+      s => { g1semiretta(s, O, 0, 430, G1.ink, 2); g1semiretta(s, O, a, 235, G1.ink, 2); g1punto(s, O, "O", 225); g1lab(s, 480, 238, "A", G1.ink, 17); g1lab(s, 200, 18, "B", G1.ink, 17); },
+      [{ t: "Si punta il compasso in O e si traccia un arco che taglia i lati nei punti P e Q.",
+         d: (s, nuovo, an) => { g1arco(s, O, r1, -8, a + 8, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, P, "P", 315, G1.ink, 20); g1punto(s, Q, "Q", 170, G1.ink, 22); } },
+       { t: "Si punta in P e si traccia un arco dentro l'angolo.",
+         d: (s, nuovo, an) => { const d0 = g1dir(P, R); g1arco(s, P, r2, d0 - 18, d0 + 18, nuovo ? G1.c1 : G1.gr, 1.8, an); } },
+       { t: "Con la stessa apertura si punta in Q e si traccia un arco che taglia il precedente nel punto R.",
+         d: (s, nuovo, an) => { const d0 = g1dir(Q, R); g1arco(s, Q, r2, d0 - 18, d0 + 18, nuovo ? G1.c1 : G1.gr, 1.8, an); g1punto(s, R, "R", b + 90); } },
+       { t: "Si traccia con la riga la semiretta OR. È la bisettrice, quindi ∠AOR ≅ ∠ROB (lo dimostreremo nel capitolo G2).",
+         d: (s, nuovo, an) => { g1semiretta(s, O, b, 420, G1.c2, 2.4, an); g1arco(s, O, 46, 1, b - 1.5, G1.c1, 2); g1arco(s, O, 46, b + 1.5, a - 1, G1.c1, 2);
+                                 [b / 2, (a + b) / 2].forEach(d => g1seg(s, g1pol(O, 40, d), g1pol(O, 52, d), G1.c1, 2)); } }]);
+  };
+
+  /* G1-5 ─ La somma di due angoli consecutivi */
+  ANIM.g1_somma = function (el, stampa) {
+    let al = 40, be = 30;
+    el.classList.add("g1-anim");
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const ra = cursore(com, "α", 5, 180, al, v => { al = v; if (al + be > 360) { be = 360 - al; rb.value = be; rb.nextSibling.textContent = be; } disegna(); });
+    const rb = cursore(com, "β", 5, 180, be, v => { be = v; if (al + be > 360) { be = 360 - al; rb.value = be; rb.nextSibling.textContent = be; } disegna(); });
+    if (stampa) { al = 70; be = 60; }
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, 400, 290); s.style.maxWidth = "440px"; s.setAttribute("data-d", "anim-g1_somma");
+      const O = [200, 148], t = al + be;
+      g1settore(s, O, 70, 0, al, G1.c2l); g1settore(s, O, 70, al, t, G1.c1l);
+      g1arco(s, O, 104, 0, t, G1.c3, 2.4);
+      g1semiretta(s, O, 0, 190, G1.ink, 2.2); g1semiretta(s, O, al, 112, G1.ink, 2.2); g1semiretta(s, O, t, 112, G1.ink, 2.2);
+      g1arco(s, O, 40, 0, al, G1.c2, 2); g1arco(s, O, 34, al, t, G1.c1, 2); g1arco(s, O, 30, al, t, G1.c1, 2);
+      const La = g1pol(O, 56, al / 2), Lb = g1pol(O, 56, al + be / 2), Lt = g1pol(O, 134, t / 2);
+      g1lab(s, La[0], La[1], "α", G1.c2, 18, 700); g1lab(s, Lb[0], Lb[1], "β", G1.c1, 18, 700); g1lab(s, Lt[0], Lt[1], "α + β", G1.c3, 15, 700);
+      g1punto(s, O, "O", t < 340 ? (t + 360) / 2 : 270, G1.ink, t < 340 ? 18 : 86);   // nella parte di piano libera fra α + β e il primo lato
+      const tipo = t < 90 ? "acuto" : t === 90 ? "retto" : t < 180 ? "ottuso" : t === 180 ? "piatto" : t < 360 ? "concavo" : "giro";
+      lett.innerHTML = `α = <b>${al}°</b>, β = <b>${be}°</b>. La somma α + β = <b style="color:${G1.c3}">${t}°</b> è un angolo <b>${tipo}</b>.` +
+        (t === 180 ? " In questo caso α e β sono adiacenti, cioè supplementari." : t === 90 ? " In questo caso α e β sono complementari." : t === 360 ? " In questo caso α e β sono esplementari." : "");
+    }
+    disegna();
+  };
+
+  /* G1-6 ─ Gli angoli opposti al vertice restano congruenti mentre una retta ruota */
+  ANIM.g1_opposti = function (el, stampa) {
+    let th = 50;
+    el.classList.add("g1-anim");
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    cursore(com, "inclinazione della retta s", 10, 170, th, v => { th = v; disegna(); });
+    if (stampa) th = 35;
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, 520, 260); s.setAttribute("data-d", "anim-g1_opposti");
+      const O = [260, 130];
+      g1settore(s, O, 46, 0, th, G1.c1l); g1settore(s, O, 46, 180, 180 + th, G1.c1l);
+      g1settore(s, O, 32, th, 180, G1.c2l); g1settore(s, O, 32, 180 + th, 360, G1.c2l);
+      g1seg(s, [12, 130], [508, 130], G1.ink, 2.2); const P1 = g1pol(O, 300, th), P2 = g1pol(O, 300, th + 180);
+      g1seg(s, P1, P2, G1.ink, 2.2);
+      g1arco(s, O, 46, 0, th, G1.c1, 2); g1arco(s, O, 46, 180, 180 + th, G1.c1, 2);
+      g1arco(s, O, 32, th, 180, G1.c2, 2); g1arco(s, O, 27, th, 180, G1.c2, 2); g1arco(s, O, 32, 180 + th, 360, G1.c2, 2); g1arco(s, O, 27, 180 + th, 360, G1.c2, 2);
+      const t = [[th / 2, "α", G1.c1, th], [180 + th / 2, "β", G1.c1, th], [(th + 180) / 2, "γ", G1.c2, 180 - th], [(th + 540) / 2, "δ", G1.c2, 180 - th]];
+      t.forEach(([d, n, c, v]) => { const L = g1pol(O, v < 30 ? 96 : 76, d); g1lab(s, L[0], L[1], `${n} = ${v}°`, c, 15, 700); });
+      g1lab(s, 495, 114, "r", G1.ink, 17, null, true); const Ls = g1pol(O, 120, th); g1lab(s, Ls[0] + 14, Ls[1], "s", G1.ink, 17, null, true);
+      g1punto(s, O, null);
+      lett.innerHTML = `α = β = <b style="color:${G1.c1}">${th}°</b> &emsp; γ = δ = <b style="color:${G1.c2}">${180 - th}°</b> &emsp; α + γ = ${th}° + ${180 - th}° = 180°. ` +
+        (th === 90 ? "Le rette formano quattro angoli retti." : "Gli angoli cambiano, ma quelli opposti al vertice restano congruenti.");
+    }
+    disegna();
+  };
+
+  /* G1-7 ─ La dimostrazione del teorema degli angoli opposti al vertice, riga per riga */
+  ANIM.g1_dimopposti = function (el, stampa) {
+    const P = [
+      ["Ipotesi → α e β sono opposti al vertice. Tesi → α ≅ β.", { a: 1, b: 1 }],
+      ["Si considera l'angolo γ, adiacente sia ad α sia a β.", { g: 1 }],
+      ["α e γ sono adiacenti, quindi α + γ è un angolo piatto (definizione di angoli adiacenti).", { a: 1, g: 1, r: 1 }],
+      ["β e γ sono adiacenti, quindi β + γ è un angolo piatto (stesso motivo).", { b: 1, g: 1, s: 1 }],
+      ["α e β sono supplementari dello stesso angolo γ (i due passaggi precedenti).", { a: 1, b: 1, g: 1 }],
+      ["Supplementari dello stesso angolo sono congruenti, quindi α ≅ β. Come volevasi dimostrare.", { a: 1, b: 1, fine: 1 }]];
+    let k = stampa ? P.length - 1 : 0;
+    el.classList.add("g1-anim");
+    const box = H("div", {}, el), lista = H("ol", { class: "g1-dimlista" }, el), com = H("div", { class: "comandi" }, el);
+    P.forEach(p => H("li", {}, lista, p[0]));
+    const prec = bottone(com, "‹ Passo precedente", () => { if (k > 0) { k--; disegna(); } }, true);
+    const succ = bottone(com, "Passo successivo ›", () => { if (k < P.length - 1) { k++; disegna(); } });
+    bottone(com, "Ricomincia", () => { k = 0; disegna(); }, true);
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, 520, 250); s.setAttribute("data-d", "anim-g1_dimopposti");
+      const O = [260, 125], th = 50, h = P[k][1];
+      const fa = h.fine ? G1.c1l : "#fbf0c4";
+      if (h.a) g1settore(s, O, 60, 0, th, fa); if (h.b) g1settore(s, O, 60, 180, 180 + th, fa); if (h.g) g1settore(s, O, 54, th, 180, G1.c2l);
+      g1seg(s, [12, 125], [508, 125], h.r ? G1.c3 : G1.ink, h.r ? 4 : 2.2);
+      g1seg(s, g1pol(O, 280, th), g1pol(O, 280, th + 180), h.s ? G1.c3 : G1.ink, h.s ? 4 : 2.2);
+      g1arco(s, O, 44, 0, th, G1.c1, 2); g1arco(s, O, 44, 180, 180 + th, G1.c1, 2); g1arco(s, O, 38, th, 180, G1.c2, 2); g1arco(s, O, 33, th, 180, G1.c2, 2);
+      const La = g1pol(O, 78, th / 2), Lb = g1pol(O, 78, 180 + th / 2), Lg = g1pol(O, 72, 115);
+      g1lab(s, La[0], La[1], "α", G1.c1, 20, 700); g1lab(s, Lb[0], Lb[1], "β", G1.c1, 20, 700); g1lab(s, Lg[0], Lg[1], "γ", G1.c2, 20, 700);
+      g1lab(s, 495, 110, "r", G1.ink, 18, null, true); const Ls = g1pol(O, 140, th); g1lab(s, Ls[0] + 14, Ls[1], "s", G1.ink, 18, null, true);
+      g1punto(s, O, "O", 290, G1.ink, 20);
+      [...lista.children].forEach((li, i) => { li.className = i < k ? "fatto" : i === k ? "attivo" : ""; });
+      if (stampa) [...lista.children].forEach(li => { li.className = "fatto"; });
+      prec.disabled = k === 0; succ.disabled = k === P.length - 1;
+    }
+    disegna();
+  };
+
+  /* G1-8 ─ Figura convessa o concava: i punti P e Q si trascinano */
+  ANIM.g1_convessa = function (el, stampa) {
+    const FIG = {
+      convessa: [[70, 210], [80, 80], [220, 30], [400, 60], [450, 190], [260, 245]],
+      concava: [[50, 235], [70, 40], [230, 150], [400, 30], [460, 240], [250, 205]] };
+    const PRESET = { convessa: [[[120, 180], [380, 90]], [[100, 100], [400, 170]], [[240, 60], [260, 225]]],
+                     concava: [[[100, 90], [400, 90]], [[100, 200], [400, 200]], [[120, 160], [330, 210]]] };
+    let tipo = stampa ? "concava" : "convessa", ip = 0, Pp = PRESET[tipo][0].map(p => p.slice()), drag = -1;
+    el.classList.add("g1-anim");
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const bt = bottone(com, "mostra la figura concava", () => { tipo = tipo === "convessa" ? "concava" : "convessa"; bt.textContent = tipo === "convessa" ? "mostra la figura concava" : "mostra la figura convessa"; ip = 0; Pp = PRESET[tipo][0].map(p => p.slice()); disegna(); });
+    bottone(com, "un'altra coppia di punti", () => { ip = (ip + 1) % PRESET[tipo].length; Pp = PRESET[tipo][ip].map(p => p.slice()); disegna(); }, true);
+    const dentro = (P, pol) => { let c = false; for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) { const [xi, yi] = pol[i], [xj, yj] = pol[j];
+      if ((yi > P[1]) !== (yj > P[1]) && P[0] < xi + (P[1] - yi) * (xj - xi) / (yj - yi)) c = !c; } return c; };
+    let s, gseg, cerchi = [], etich = [];
+    function disegna() {
+      box.innerHTML = ""; s = svg(box, 520, 270); s.setAttribute("data-d", "anim-g1_convessa");
+      const pol = FIG[tipo], col = tipo === "convessa" ? G1.c3 : G1.c1, fill = tipo === "convessa" ? G1.c3l : G1.c1l;
+      S("polygon", { points: pol.map(p => p.join(",")).join(" "), fill, stroke: col, "stroke-width": 2.4 }, s);
+      gseg = S("g", {}, s); cerchi = []; etich = [];
+      Pp.forEach((p, i) => { const c = S("circle", { cx: p[0], cy: p[1], r: 11, fill: G1.c2, stroke: "#fff", "stroke-width": 3, class: "g1-trascina" }, s);
+        c.addEventListener("pointerdown", e => { drag = i; c.setPointerCapture(e.pointerId); e.preventDefault(); });
+        c.addEventListener("pointermove", e => { if (drag !== i) return; const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse());
+          Pp[i] = [Math.max(10, Math.min(510, q.x)), Math.max(10, Math.min(260, q.y))]; aggiorna(); });
+        c.addEventListener("pointerup", () => { drag = -1; });
+        cerchi.push(c); etich.push(g1lab(s, 0, 0, "PQ"[i], G1.c2, 18, 700)); });
+      aggiorna();
+    }
+    function aggiorna() {
+      const pol = FIG[tipo]; gseg.innerHTML = "";
+      const N = 160; let fuori = 0, k0 = 0, stato = null;
+      const pt = t => [Pp[0][0] + (Pp[1][0] - Pp[0][0]) * t / N, Pp[0][1] + (Pp[1][1] - Pp[0][1]) * t / N];
+      const tratto = (a, b, ok) => S("line", { x1: pt(a)[0], y1: pt(a)[1], x2: pt(b)[0], y2: pt(b)[1], stroke: ok ? G1.c2 : G1.c1, "stroke-width": ok ? 3 : 3.4, "stroke-dasharray": ok ? "" : "6 4" }, gseg);
+      for (let t = 0; t < N; t++) {
+        const ok = dentro(pt(t + 0.5), pol); if (!ok) fuori++;
+        if (stato === null) stato = ok;
+        if (ok !== stato) { tratto(k0, t, stato); k0 = t; stato = ok; }
+      }
+      tratto(k0, N, stato);
+      Pp.forEach((p, i) => { cerchi[i].setAttribute("cx", p[0]); cerchi[i].setAttribute("cy", p[1]); etich[i].setAttribute("x", p[0] + 18); etich[i].setAttribute("y", p[1] - 12); });
+      const dP = dentro(Pp[0], pol), dQ = dentro(Pp[1], pol);
+      lett.innerHTML = !(dP && dQ) ? `Il punto ${!dP ? "P" : "Q"} è fuori dalla figura. Trascinalo dentro.`
+        : fuori ? `Il segmento PQ <b style="color:${G1.c1}">esce dalla figura</b> (parte rossa tratteggiata). Basta questa coppia di punti per dire che la figura è <b>concava</b>.`
+        : `Il segmento PQ è <b style="color:${G1.c2}">tutto dentro la figura</b>. ` + (tipo === "convessa" ? "Prova con altri punti. Per questa figura succede sempre, perché è convessa." : "Prova altri punti, per esempio uno per ogni «punta» della figura.");
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G1 ==== */
+  /* ==== CAPITOLO G2 ==== */
+  const g2fermo = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const g2n = (v, d) => { const k = Math.pow(10, d === undefined ? 1 : d), r = Math.round(v * k) / k; return String(r).replace(".", ","); };
+  const g2ang = (A, V, B) => { const u = [A[0] - V[0], A[1] - V[1]], w = [B[0] - V[0], B[1] - V[1]];
+    const c = (u[0] * w[0] + u[1] * w[1]) / (Math.hypot(...u) * Math.hypot(...w)); return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI; };
+  const g2d = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]);
+  const g2piede = (P, A, B) => { const d = [B[0] - A[0], B[1] - A[1]], t = ((P[0] - A[0]) * d[0] + (P[1] - A[1]) * d[1]) / (d[0] * d[0] + d[1] * d[1]); return [A[0] + d[0] * t, A[1] + d[1] * t, t]; };
+  const g2int = (A, B, C, D) => { const r = [B[0] - A[0], B[1] - A[1]], s = [D[0] - C[0], D[1] - C[1]], den = r[0] * s[1] - r[1] * s[0];
+    if (Math.abs(den) < 1e-9) return null; const t = ((C[0] - A[0]) * s[1] - (C[1] - A[1]) * s[0]) / den; return [A[0] + r[0] * t, A[1] + r[1] * t]; };
+  function g2etichetta(s, P, testo, cen, col) {
+    const d = [P[0] - cen[0], P[1] - cen[1]], n = Math.hypot(...d) || 1;
+    return S("text", { x: P[0] + d[0] / n * 28, y: P[1] + d[1] / n * 28 + 6, "font-size": 16, "text-anchor": "middle", fill: col || C.testo, "font-family": "'STIX Two','Times New Roman',serif" }, s, testo);
+  }
+  /* trascinamento di un punto in un svg (mouse, dito, penna) */
+  function g2trascina(s, cerchio, cb) {
+    cerchio.style.cursor = "grab"; cerchio.style.touchAction = "none";
+    cerchio.addEventListener("pointerdown", e => {
+      e.preventDefault(); cerchio.setPointerCapture(e.pointerId);
+      const muovi = ev => { const pt = s.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse()); cb(q.x, q.y); };
+      const fine = () => { cerchio.removeEventListener("pointermove", muovi); cerchio.removeEventListener("pointerup", fine); cerchio.removeEventListener("pointercancel", fine); };
+      cerchio.addEventListener("pointermove", muovi); cerchio.addEventListener("pointerup", fine); cerchio.addEventListener("pointercancel", fine);
+    });
+  }
+
+  /* G2-1 ─ Dimostrazione che si colora riga per riga.
+     data-fig = figura SVG (generata da teoria_capG2.py, con i gruppi data-el); data-passi = JSON [{t, p, on, nuovi}]:
+     t testo del passaggio, p perché, on elementi da evidenziare, nuovi elementi che compaiono in quel passaggio. */
+  ANIM.g2_dim = function (el, stampa) {
+    let passi = []; try { passi = JSON.parse(el.dataset.passi || "[]"); } catch (e) { passi = []; }
+    const box = H("div", { class: "g2-dimbox" }, el);
+    const fig = H("div", { class: "g2-dimfig" }, box, el.dataset.fig || "");
+    const ol = H("ol", { class: "g2-passi" }, box);
+    const li = passi.map((q, i) => H("li", {}, ol, `${q.t}${q.p ? ` <span class="perche">${q.p}</span>` : ""}`));
+    const lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const s = fig.querySelector("svg");
+    /* figure larghe (due triangoli affiancati): la figura sta sopra i passaggi, a tutta larghezza, per restare leggibile */
+    const vb = s && s.viewBox && s.viewBox.baseVal;
+    if (vb && vb.height && vb.width / vb.height > 1.7) box.classList.add("g2-largo");
+    const gruppi = s ? [...s.querySelectorAll("[data-el]")] : [], etich = s ? [...s.querySelectorAll("[data-lab]")] : [];
+    const nasce = {}; passi.forEach((q, i) => (q.nuovi || []).forEach(n => { if (!(n in nasce)) nasce[n] = i + 1; }));
+    let k = stampa ? passi.length : 0;
+    const bp = bottone(com, "◀ Passo precedente", () => { if (k > 0) { k--; mostra(); } }, true);
+    const bs = bottone(com, "Passo successivo ▶", () => { if (k < passi.length) { k++; mostra(); } });
+    bottone(com, "Tutta la dimostrazione", () => { k = passi.length; mostra(); }, true);
+    function mostra() {
+      const on = k > 0 && k <= passi.length && !stampa ? (passi[k - 1].on || []) : [];
+      etich.forEach(g => { const n = g.dataset.lab; g.style.display = !(n in nasce) || nasce[n] <= k ? "" : "none"; });
+      gruppi.forEach(g => {
+        const n = g.dataset.el, vis = !(n in nasce) || nasce[n] <= k;
+        g.style.display = vis ? "" : "none";
+        g.classList.toggle("g2-on", on.includes(n));
+        g.classList.toggle("g2-off", on.length > 0 && !on.includes(n));
+      });
+      li.forEach((x, i) => { x.className = stampa ? "" : (i < k - 1 || k === passi.length) ? "g2-fatto" : i === k - 1 ? "g2-ora" : "g2-dopo"; });
+      bp.disabled = k === 0; bs.disabled = k === passi.length;
+      lett.innerHTML = stampa ? "" : k === 0 ? "Sulla figura sono segnate le ipotesi. Premi «Passo successivo». A ogni passaggio si colorano gli elementi che usa."
+        : k === passi.length ? `<b>Fatto.</b> Tutti i ${passi.length} passaggi sono giustificati, quindi la tesi è dimostrata.`
+        : `Passaggio <b>${k}</b> di ${passi.length}.`;
+    }
+    mostra();
+  };
+
+  /* G2-2 ─ Altezze, mediane e bisettrici in un triangolo con i vertici da trascinare */
+  ANIM.g2_punti = function (el, stampa) {
+    const W = 520, H0 = 330;
+    const PRE = { acutangolo: [[120, 270], [430, 270], [250, 60]], rettangolo: [[120, 270], [420, 270], [120, 80]], ottusangolo: [[220, 200], [460, 200], [170, 70]] };
+    let P = PRE.acutangolo.map(x => x.slice()), tipo = "altezze";
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_punti"); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.touchAction = "none";
+    const gT = S("g", {}, s), gL = S("g", {}, s), gE = S("g", {}, s), gV = S("g", {}, s);
+    const COL = { altezze: C.verde, mediane: C.rosso, bisettrici: C.blu };
+    const bt = {};
+    ["altezze", "mediane", "bisettrici"].forEach(t => { bt[t] = bottone(com, t, () => { tipo = t; disegna(); }, t !== tipo); });
+    Object.keys(PRE).forEach(n => bottone(com, n, () => { P = PRE[n].map(x => x.slice()); disegna(); }, true));
+    const vert = P.map((_, i) => { const c = S("circle", { r: 11, fill: "#fff", stroke: C.testo, "stroke-width": 2 }, gV); c.setAttribute("aria-label", "vertice " + "ABC"[i]);
+      g2trascina(s, c, (x, y) => { P[i] = [Math.max(20, Math.min(W - 20, x)), Math.max(20, Math.min(H0 - 20, y))]; disegna(); }); return c; });
+    function linea(g, A, B, col, w, dash) { return S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: col, "stroke-width": w, "stroke-dasharray": dash || "", "stroke-linecap": "round" }, g); }
+    function disegna() {
+      [gL, gT, gE].forEach(g => (g.innerHTML = ""));
+      Object.entries(bt).forEach(([t, b]) => b.className = t === tipo ? "" : "secondario");
+      const [A, B, Cc] = P, nomi = ["A", "B", "C"], col = COL[tipo];
+      S("polygon", { points: P.map(q => q.join(",")).join(" "), fill: "#eef3fb", stroke: C.testo, "stroke-width": 2.4, "stroke-linejoin": "round" }, gT);
+      const cen = [(A[0] + B[0] + Cc[0]) / 3, (A[1] + B[1] + Cc[1]) / 3];
+      const ang = [g2ang(B, A, Cc), g2ang(A, B, Cc), g2ang(A, Cc, B)];
+      let esterne = 0;
+      for (let i = 0; i < 3; i++) {
+        const V = P[i], Q = P[(i + 1) % 3], R = P[(i + 2) % 3];
+        if (tipo === "altezze") {
+          const [hx, hy, t] = g2piede(V, Q, R), Hh = [hx, hy];
+          if (t < -0.001 || t > 1.001) { esterne++; const E = t < 0 ? Q : R; linea(gL, E, Hh, C.grigio, 1.6, "6 5"); }
+          linea(gL, V, Hh, col, 2.4);
+          const u = [Q[0] - R[0], Q[1] - R[1]], nu = Math.hypot(...u) || 1, w = [V[0] - hx, V[1] - hy], nw = Math.hypot(...w) || 1;
+          if (nw > 14) { const a = [u[0] / nu * 9, u[1] / nu * 9], b = [w[0] / nw * 9, w[1] / nw * 9], sg = (t > 0.5 ? 1 : -1);
+            S("path", { d: `M${hx + sg * a[0]} ${hy + sg * a[1]} l${b[0]} ${b[1]} l${-sg * a[0]} ${-sg * a[1]}`, fill: "none", stroke: col, "stroke-width": 1.5 }, gL); }
+          S("circle", { cx: hx, cy: hy, r: 3.5, fill: col }, gL);
+        } else if (tipo === "mediane") {
+          const M = [(Q[0] + R[0]) / 2, (Q[1] + R[1]) / 2]; linea(gL, V, M, col, 2.4); S("circle", { cx: M[0], cy: M[1], r: 3.5, fill: col }, gL);
+          [[Q, M], [M, R]].forEach(([X, Y]) => { const m = [(X[0] + Y[0]) / 2, (X[1] + Y[1]) / 2], d = [Y[0] - X[0], Y[1] - X[1]], n = Math.hypot(...d) || 1;
+            linea(gL, [m[0] - d[1] / n * 6, m[1] + d[0] / n * 6], [m[0] + d[1] / n * 6, m[1] - d[0] / n * 6], col, 2); });
+        } else {
+          const a = g2d(V, Q), b = g2d(V, R), D = [Q[0] + (R[0] - Q[0]) * a / (a + b), Q[1] + (R[1] - Q[1]) * a / (a + b)];
+          linea(gL, V, D, col, 2.4); S("circle", { cx: D[0], cy: D[1], r: 3.5, fill: col }, gL);
+          const dirQ = Math.atan2(Q[1] - V[1], Q[0] - V[0]), dirR = Math.atan2(R[1] - V[1], R[0] - V[0]);
+          [[dirQ, Math.atan2(D[1] - V[1], D[0] - V[0])], [Math.atan2(D[1] - V[1], D[0] - V[0]), dirR]].forEach(([u1, u2], j) => {
+            const rr = 20 + j * 0 , p1 = [V[0] + rr * Math.cos(u1), V[1] + rr * Math.sin(u1)], p2 = [V[0] + rr * Math.cos(u2), V[1] + rr * Math.sin(u2)];
+            let dd = u2 - u1; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
+            S("path", { d: `M${p1[0]} ${p1[1]} A${rr} ${rr} 0 0 ${dd > 0 ? 1 : 0} ${p2[0]} ${p2[1]}`, fill: "none", stroke: col, "stroke-width": 1.6 }, gL); });
+        }
+      }
+      /* punto comune delle tre linee */
+      let O;
+      if (tipo === "altezze") { const h1 = g2piede(A, B, Cc), h2 = g2piede(B, Cc, A); O = g2int(A, h1, B, h2); }
+      else if (tipo === "mediane") O = cen;
+      else { const a = g2d(B, Cc), b = g2d(A, Cc), c = g2d(A, B); O = [(a * A[0] + b * B[0] + c * Cc[0]) / (a + b + c), (a * A[1] + b * B[1] + c * Cc[1]) / (a + b + c)]; }
+      if (O && O[0] > -200 && O[0] < W + 200) S("circle", { cx: O[0], cy: O[1], r: 5, fill: "#fff", stroke: col, "stroke-width": 2.4 }, gE);
+      P.forEach((q, i) => { vert[i].setAttribute("cx", q[0]); vert[i].setAttribute("cy", q[1]); g2etichetta(gE, q, nomi[i], cen); });
+      const max = Math.max(...ang), tri = Math.abs(max - 90) < 1.5 ? "rettangolo" : max > 90 ? "ottusangolo" : "acutangolo";
+      const nome = { altezze: "le tre altezze", mediane: "le tre mediane", bisettrici: "le tre bisettrici" }[tipo];
+      let t = `Angoli ≈ ${ang.map(x => Math.round(x) + "°").join(", ")} → triangolo <b>${tri}</b>. Disegnate ${nome} (in colore); il cerchietto bianco è il punto in cui si incontrano le rette che le contengono. `;
+      if (tipo === "altezze") t += tri === "ottusangolo" ? `Due altezze cadono <b>fuori</b> dal triangolo, e per disegnarle bisogna prolungare i lati (tratteggio grigio).` :
+        tri === "rettangolo" ? "Due altezze sono i cateti, e si incontrano nel vertice dell'angolo retto." : "Tutte e tre le altezze sono interne al triangolo.";
+      else if (tipo === "mediane") t += "Ogni mediana unisce un vertice al punto medio del lato opposto (tacche uguali). Le mediane sono sempre interne.";
+      else t += "Ogni bisettrice divide un angolo in due parti congruenti. Le bisettrici sono sempre interne.";
+      lett.innerHTML = t + (stampa ? "" : " Trascina i vertici.");
+    }
+    disegna();
+  };
+
+  /* G2-3 ─ Costruire un triangolo dati i tre lati, con riga e compasso, passo per passo */
+  ANIM.g2_costruzione = function (el, stampa) {
+    let a = 6, b = 5, c = 7, k = stampa ? 5 : 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el), com2 = H("div", { class: "comandi" }, el);
+    const W = 560, H0 = 300, sc = 26;
+    const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_costruzione"); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+    const bp = bottone(com, "◀ Passo precedente", () => { if (k > 0) { k--; disegna(); } }, true);
+    const bs = bottone(com, "Passo successivo ▶", () => { if (k < 5) { k++; disegna(); } });
+    const rng = (et, v0, cb) => cursore(com2, et, 1, 12, v0, v => { cb(v); disegna(); });
+    rng("lato a (BC) =", a, v => a = v); rng("lato b (CA) =", b, v => b = v); rng("lato c (AB) =", c, v => c = v);
+    const TXT = ["Si devono costruire i lati <b>a</b> = BC, <b>b</b> = CA e <b>c</b> = AB (le lunghezze si cambiano con i cursori).",
+      "Passo 1 · Con la riga si disegna il segmento <b>AB</b> lungo <b>c</b>.",
+      "Passo 2 · Si punta il compasso in <b>A</b> con apertura <b>b</b> e si traccia un arco, i cui punti distano b da A.",
+      "Passo 3 · Si punta il compasso in <b>B</b> con apertura <b>a</b> e si traccia un secondo arco, i cui punti distano a da B.",
+      "Passo 4 · Il punto <b>C</b> in cui gli archi si incontrano dista b da A e a da B.",
+      "Passo 5 · Con la riga si uniscono C con A e con B, e il triangolo ABC ha i lati richiesti."];
+    function disegna() {
+      s.innerHTML = "";
+      const ok = a < b + c && b < a + c && c < a + b, uguale = !ok && (a === b + c || b === a + c || c === a + b);
+      const ox = (W - c * sc) / 2, oy = 235, A = [ox, oy], B = [ox + c * sc, oy];
+      const x = (b * b + c * c - a * a) / (2 * c), yy = Math.sqrt(Math.max(0, b * b - x * x)), Cc = [ox + x * sc, oy - yy * sc];
+      for (let gx = 10; gx < W; gx += sc) S("line", { x1: gx, y1: 8, x2: gx, y2: H0 - 8, stroke: "#eef1f6" }, s);
+      for (let gy = 235 % sc; gy < H0; gy += sc) S("line", { x1: 8, y1: gy, x2: W - 8, y2: gy, stroke: "#eef1f6" }, s);
+      if (k >= 2) S("path", { d: `M${A[0] - b * sc} ${A[1]} A${b * sc} ${b * sc} 0 0 1 ${A[0] + b * sc} ${A[1]}`, fill: "none", stroke: C.blu, "stroke-width": 1.5, "stroke-dasharray": k === 2 ? "" : "5 4", opacity: k === 2 ? 1 : .75 }, s);
+      if (k >= 3) S("path", { d: `M${B[0] - a * sc} ${B[1]} A${a * sc} ${a * sc} 0 0 1 ${B[0] + a * sc} ${B[1]}`, fill: "none", stroke: C.verde, "stroke-width": 1.5, "stroke-dasharray": k === 3 ? "" : "5 4", opacity: k === 3 ? 1 : .75 }, s);
+      if (k >= 1) { S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: C.rosso, "stroke-width": 3, "stroke-linecap": "round" }, s);
+        S("text", { x: (A[0] + B[0]) / 2, y: oy + 22, "font-size": 15, "text-anchor": "middle", fill: C.rosso, "font-style": "italic", "font-family": "serif" }, s, "c = " + c); }
+      if (k >= 4 && (ok || uguale)) {
+        S("circle", { cx: Cc[0], cy: Cc[1], r: 5, fill: C.testo }, s);
+        if (k >= 5) { S("polygon", { points: [A, B, Cc].map(q => q.join(",")).join(" "), fill: ok ? "rgba(31,79,163,.10)" : "none", stroke: C.testo, "stroke-width": 2.4, "stroke-linejoin": "round" }, s);
+          S("line", { x1: A[0], y1: A[1], x2: Cc[0], y2: Cc[1], stroke: C.blu, "stroke-width": 3 }, s); S("line", { x1: B[0], y1: B[1], x2: Cc[0], y2: Cc[1], stroke: C.verde, "stroke-width": 3 }, s);
+          S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: C.rosso, "stroke-width": 3 }, s); }
+        if (ok) S("text", { x: Cc[0], y: Cc[1] - 12, "font-size": 16, "text-anchor": "middle", fill: C.testo, "font-family": "serif" }, s, "C");
+      }
+      [[A, "A", -1], [B, "B", 1]].forEach(([q, n, d]) => { S("circle", { cx: q[0], cy: q[1], r: 4, fill: C.testo }, s); S("text", { x: q[0] + d * 14, y: q[1] + 6, "font-size": 16, "text-anchor": "middle", fill: C.testo, "font-family": "serif" }, s, n); });
+      let t = TXT[k];
+      if (k >= 4 && !ok) {
+        const lmax = Math.max(a, b, c), altri = a + b + c - lmax;
+        t = uguale ? `Gli archi si toccano in un solo punto, che sta <b>sul segmento AB</b>, perché il lato più lungo (${lmax}) è uguale alla somma degli altri due (${altri}) e il «triangolo» si schiaccia in un segmento. <b>Il triangolo non esiste.</b>`
+          : `Gli archi <b>non si incontrano</b>, perché il lato più lungo (${lmax}) è maggiore della somma degli altri due (${altri}). <b>Il triangolo non esiste.</b> È la disuguaglianza triangolare del paragrafo 6.`;
+      } else if (k === 5) t += " Controllo → " + [a, b, c].map((v, i) => `${v} < ${[b, c, a][i]} + ${[c, a, b][i]}`).join(", ") + ".";
+      lett.innerHTML = t; bp.disabled = k === 0; bs.disabled = k === 5;
+    }
+    disegna();
+  };
+
+  /* G2-4 ─ Due triangoli congruenti: il movimento rigido che li sovrappone (traslazione, rotazione, ribaltamento) */
+  ANIM.g2_sovrapponi = function (el, stampa) {
+    const COPPIE = [
+      { T: [[60, 250], [210, 250], [100, 130]], ruota: 28, ribalta: false },
+      { T: [[60, 250], [210, 250], [100, 130]], ruota: -20, ribalta: true }];
+    let ic = 0, t = stampa ? 1 : 0, corsa = null;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const W = 520, H0 = 300, s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_sovrapponi"); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+    const bv = bottone(com, "Sovrapponi ▶", () => anima(1)), br = bottone(com, "Ricomincia", () => { cancelAnimationFrame(corsa); t = 0; disegna(); }, true);
+    bottone(com, "Altra coppia", () => { cancelAnimationFrame(corsa); ic = 1 - ic; t = 0; disegna(); }, true);
+    /* triangolo di partenza e triangolo di arrivo (calcolato con lo stesso movimento: congruenti davvero) */
+    function arrivo(cp) {
+      const [A] = cp.T, cx = 135, cy = 200, ang = cp.ruota * Math.PI / 180;
+      return cp.T.map(([x, y]) => { let X = x - cx, Y = y - cy; if (cp.ribalta) X = -X; return [Math.cos(ang) * X - Math.sin(ang) * Y + 385, Math.sin(ang) * X + Math.cos(ang) * Y + 150]; });
+    }
+    function posa(cp, u) {
+      /* u da 0 a 1: prima il ribaltamento (se serve), poi la rotazione, poi la traslazione */
+      const cx = 135, cy = 200, fr = cp.ribalta ? Math.min(1, u * 3) : 1, ur = cp.ribalta ? Math.max(0, (u - 1 / 3) * 1.5) : u;
+      const ang = cp.ruota * Math.PI / 180 * Math.min(1, ur * 2), tr = Math.max(0, ur * 2 - 1);
+      return cp.T.map(([x, y]) => { let X = x - cx, Y = y - cy; if (cp.ribalta) X = X * Math.cos(Math.PI * fr);
+        return [Math.cos(ang) * X - Math.sin(ang) * Y + cx + (385 - cx) * tr, Math.sin(ang) * X + Math.cos(ang) * Y + cy + (150 - cy) * tr]; });
+    }
+    function tri(P, fill, stroke, dash, nomi, segni) {
+      S("polygon", { points: P.map(q => q.join(",")).join(" "), fill, stroke, "stroke-width": 2.4, "stroke-dasharray": dash || "", "stroke-linejoin": "round" }, s);
+      if (segni) [[0, 1, 1], [1, 2, 2], [2, 0, 3]].forEach(([i, j, n]) => { const m = [(P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2], d = [P[j][0] - P[i][0], P[j][1] - P[i][1]], L = Math.hypot(...d);
+        for (let q = 0; q < n; q++) { const o = (q - (n - 1) / 2) * 5, c = [m[0] + d[0] / L * o, m[1] + d[1] / L * o];
+          S("line", { x1: c[0] - d[1] / L * 6, y1: c[1] + d[0] / L * 6, x2: c[0] + d[1] / L * 6, y2: c[1] - d[0] / L * 6, stroke: C.rosso, "stroke-width": 2 }, s); } });
+      const cen = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3];
+      if (nomi) P.forEach((q, i) => g2etichetta(s, q, nomi[i], cen, stroke));
+    }
+    function disegna() {
+      s.innerHTML = ""; const cp = COPPIE[ic], R = arrivo(cp), P = posa(cp, t);
+      tri(R, "rgba(26,122,80,.10)", C.verde, "", ["A′", "B′", "C′"], true);
+      if (t > 0 && t < 1) tri(cp.T, "none", C.grigio, "5 4");
+      tri(P, t >= 1 ? "rgba(31,79,163,.18)" : "rgba(31,79,163,.12)", C.blu, "", ["A", "B", "C"], true);
+      lett.innerHTML = t === 0 ? `Due triangoli con i lati congruenti a due a due (stesse tacche). ${cp.ribalta ? "Questa volta il secondo è «girato al contrario»." : ""} Premi «Sovrapponi».`
+        : t < 1 ? (cp.ribalta && t < 1 / 3 ? "<b>Ribaltamento</b>. Il triangolo si capovolge, come una figura ritagliata che si gira dall'altra parte." : "<b>Rotazione</b> e <b>traslazione</b>. Il triangolo si muove senza deformarsi.")
+        : `Il triangolo ABC coincide con A′B′C′, perché <b>A</b> va su <b>A′</b>, <b>B</b> su <b>B′</b>, <b>C</b> su <b>C′</b>. Con un movimento rigido${cp.ribalta ? " (qui serve anche il ribaltamento)" : ""} i due triangoli si sovrappongono, quindi sono <b>congruenti</b>, ΔABC ≅ ΔA′B′C′.`;
+      bv.disabled = t >= 1; br.disabled = t === 0;
+    }
+    function anima() {
+      if (g2fermo()) { t = 1; disegna(); return; }
+      const t0 = performance.now(), dur = COPPIE[ic].ribalta ? 3600 : 2600;
+      const passo = now => { t = Math.min(1, (now - t0) / dur); disegna(); if (t < 1) corsa = requestAnimationFrame(passo); };
+      corsa = requestAnimationFrame(passo);
+    }
+    disegna();
+  };
+
+  /* G2-5 ─ Le disuguaglianze nel triangolo: lato maggiore e angolo maggiore, angolo esterno, disuguaglianza triangolare */
+  ANIM.g2_disug = function (el, stampa) {
+    const W = 520, H0 = 320, sc = 40;
+    let P = [[110, 260], [400, 260], [190, 90]];
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_disug"); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.touchAction = "none";
+    const g = S("g", {}, s), gV = S("g", {}, s);
+    let modo = "lati";
+    const bl = bottone(com, "lati e angoli opposti", () => { modo = "lati"; disegna(); }), be = bottone(com, "angolo esterno", () => { modo = "esterno"; disegna(); }, true);
+    const RANGO = [C.rosso, C.viola, C.blu];
+    const vert = P.map((_, i) => { const c = S("circle", { r: 11, fill: "#fff", stroke: C.testo, "stroke-width": 2 }, gV); c.setAttribute("aria-label", "vertice " + "ABC"[i]);
+      g2trascina(s, c, (x, y) => { P[i] = [Math.max(25, Math.min(W - 25, x)), Math.max(25, Math.min(H0 - 25, y))]; disegna(); }); return c; });
+    function arco(V, A, B, r, col, fill) {
+      const u1 = Math.atan2(A[1] - V[1], A[0] - V[0]), u2 = Math.atan2(B[1] - V[1], B[0] - V[0]); let dd = u2 - u1; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
+      const p1 = [V[0] + r * Math.cos(u1), V[1] + r * Math.sin(u1)], p2 = [V[0] + r * Math.cos(u2), V[1] + r * Math.sin(u2)];
+      S("path", { d: `M${V[0]} ${V[1]} L${p1[0]} ${p1[1]} A${r} ${r} 0 0 ${dd > 0 ? 1 : 0} ${p2[0]} ${p2[1]} Z`, fill: fill || "none", stroke: col, "stroke-width": 2 }, g);
+      return [V[0] + (r + 16) * Math.cos(u1 + dd / 2), V[1] + (r + 16) * Math.sin(u1 + dd / 2)];
+    }
+    function disegna() {
+      g.innerHTML = ""; bl.className = modo === "lati" ? "" : "secondario"; be.className = modo === "esterno" ? "" : "secondario";
+      const [A, B, Cc] = P, cen = [(A[0] + B[0] + Cc[0]) / 3, (A[1] + B[1] + Cc[1]) / 3];
+      const lati = [g2d(B, Cc) / sc, g2d(Cc, A) / sc, g2d(A, B) / sc], ang = [g2ang(B, A, Cc), g2ang(A, B, Cc), g2ang(A, Cc, B)];
+      const ord = [0, 1, 2].sort((i, j) => lati[j] - lati[i]), col = [];
+      ord.forEach((i, r) => col[i] = RANGO[r]);
+      if (modo === "lati") {
+        S("polygon", { points: P.map(q => q.join(",")).join(" "), fill: "#f5f7fb", stroke: "none" }, g);
+        [[1, 2, 0], [2, 0, 1], [0, 1, 2]].forEach(([i, j, o]) => {
+          S("line", { x1: P[i][0], y1: P[i][1], x2: P[j][0], y2: P[j][1], stroke: col[o], "stroke-width": 3.5, "stroke-linecap": "round" }, g);
+          const m = [(P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2], d = [m[0] - cen[0], m[1] - cen[1]], n = Math.hypot(...d) || 1;
+          S("text", { x: m[0] + d[0] / n * 18, y: m[1] + d[1] / n * 18 + 5, "font-size": 14, "text-anchor": "middle", fill: col[o], "font-weight": 700 }, g, g2n(lati[o]));
+          const q = arco(P[o], P[(o + 1) % 3], P[(o + 2) % 3], 24, col[o], col[o] + "22"), dq = [cen[0] - P[o][0], cen[1] - P[o][1]], nq = Math.hypot(...dq) || 1;
+          S("text", { x: P[o][0] + dq[0] / nq * 46, y: P[o][1] + dq[1] / nq * 46 + 5, "font-size": 13, "text-anchor": "middle", fill: col[o], "font-weight": 700 }, g, Math.round(ang[o]) + "°");
+        });
+        const nm = "ABC", lt = ["BC", "CA", "AB"];
+        lett.innerHTML = `Lati dal più lungo al più corto → ${ord.map(i => `<b style="color:${col[i]}">${lt[i]} = ${g2n(lati[i])}</b>`).join(" &gt; ")}. ` +
+          `Angoli opposti → ${ord.map(i => `<b style="color:${col[i]}">∠${nm[i]} ≈ ${Math.round(ang[i])}°</b>`).join(" &gt; ")}. Lo stesso colore indica un lato e l'angolo opposto. <b>A lato maggiore si oppone angolo maggiore</b>. ` +
+          `Disuguaglianza triangolare → ${g2n(lati[ord[0]])} &lt; ${g2n(lati[ord[1]])} + ${g2n(lati[ord[2]])} = ${g2n(lati[ord[1]] + lati[ord[2]])}.` + (stampa ? "" : " Trascina i vertici.");
+      } else {
+        const d = [Cc[0] - B[0], Cc[1] - B[1]], n = Math.hypot(...d), D = [Cc[0] + d[0] / n * 90, Cc[1] + d[1] / n * 90];
+        S("polygon", { points: P.map(q => q.join(",")).join(" "), fill: "#f5f7fb", stroke: C.testo, "stroke-width": 2.4, "stroke-linejoin": "round" }, g);
+        S("line", { x1: Cc[0], y1: Cc[1], x2: D[0], y2: D[1], stroke: C.grigio, "stroke-width": 2, "stroke-dasharray": "6 5" }, g);
+        S("text", { x: D[0] + d[0] / n * 12, y: D[1] + d[1] / n * 12 + 5, "font-size": 15, "text-anchor": "middle", fill: C.testo, "font-family": "serif" }, g, "D");
+        const est = 180 - ang[2];
+        const qe = arco(Cc, A, D, 26, C.rosso, "rgba(200,55,59,.15)");
+        const qa = arco(A, B, Cc, 26, C.blu, "rgba(31,79,163,.15)"), qb = arco(B, Cc, A, 26, C.verde, "rgba(26,122,80,.15)");
+        S("text", { x: qe[0], y: qe[1] + 5, "font-size": 13, "text-anchor": "middle", fill: C.rosso, "font-weight": 700 }, g, Math.round(est) + "°");
+        S("text", { x: qa[0], y: qa[1] + 5, "font-size": 13, "text-anchor": "middle", fill: C.blu, "font-weight": 700 }, g, Math.round(ang[0]) + "°");
+        S("text", { x: qb[0], y: qb[1] + 5, "font-size": 13, "text-anchor": "middle", fill: C.verde, "font-weight": 700 }, g, Math.round(ang[1]) + "°");
+        lett.innerHTML = `L'angolo esterno <b style="color:${C.rosso}">∠ACD ≈ ${Math.round(est)}°</b> è maggiore di ciascuno degli angoli interni non adiacenti, <b style="color:${C.blu}">∠A ≈ ${Math.round(ang[0])}°</b> e <b style="color:${C.verde}">∠B ≈ ${Math.round(ang[1])}°</b>, comunque si muovano i vertici.` + (stampa ? "" : " Trascina i vertici.");
+      }
+      P.forEach((q, i) => { vert[i].setAttribute("cx", q[0]); vert[i].setAttribute("cy", q[1]); g2etichetta(g, q, "ABC"[i], cen); });
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G2 ==== */
+  /* ==== CAPITOLO G3 ==== */
+  const g3n = v => { const r = Math.round(v * 10) / 10; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  function g3range(comandi, etichetta, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, comandi, etichetta + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(val) : g3n(val));
+    r.addEventListener("input", () => { o.textContent = fmt ? fmt(+r.value) : g3n(+r.value); cb(+r.value); });
+    r.imposta = v => { r.value = v; o.textContent = fmt ? fmt(v) : g3n(v); };
+    return r;
+  }
+  /* trascinamento di un punto in un svg: cb riceve le coordinate nel sistema della viewBox */
+  /* s può essere una funzione che restituisce la svg corrente (la figura si ridisegna durante il trascinamento) */
+  function g3trascina(s, el, cb) {
+    const svgOra = () => (typeof s === "function" ? s() : s);
+    const pos = e => { const q = svgOra(), p = q.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(q.getScreenCTM().inverse()); };
+    el.style.cursor = "grab"; el.style.touchAction = "none";
+    el.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      const muovi = ev => { const p = pos(ev); cb(p.x, p.y); };
+      const fine = () => { window.removeEventListener("pointermove", muovi); window.removeEventListener("pointerup", fine); window.removeEventListener("pointercancel", fine); };
+      window.addEventListener("pointermove", muovi); window.addEventListener("pointerup", fine); window.addEventListener("pointercancel", fine);
+    });
+  }
+  const g3pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy - r * Math.sin(deg * Math.PI / 180)];
+  function g3arco(s, cx, cy, r, d1, d2, col, fill) {   // angolo da d1 a d2 (gradi, verso antiorario, d2 > d1)
+    const [x1, y1] = g3pol(cx, cy, r, d1), [x2, y2] = g3pol(cx, cy, r, d2), big = d2 - d1 > 180 ? 1 : 0;
+    if (fill) S("path", { d: `M${cx} ${cy} L${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2} Z`, fill, "fill-opacity": 0.7 }, s);
+    S("path", { d: `M${x1} ${y1} A${r} ${r} 0 ${big} 0 ${x2} ${y2}`, fill: "none", stroke: col, "stroke-width": 2 }, s);
+  }
+  function g3txt(s, x, y, t, col, sz, it, w) {
+    return S("text", { x, y, "font-size": sz || 15, "text-anchor": "middle", fill: col || C.testo, "font-family": "serif", "font-style": it ? "italic" : "normal", "font-weight": w || 400,
+      "paint-order": "stroke", stroke: "#fff", "stroke-width": 3, "stroke-linejoin": "round" }, s, t);
+  }
+
+  /* G3-1 ─ Costruzioni e dimostrazioni passo passo (figura e passaggi preparati da teoria_capG3.py in window.G3_PASSI).
+     Costruzioni: gli elementi con data-k="sN" compaiono al passo N. Dimostrazioni: a ogni passaggio si evidenziano
+     gli elementi della figura che quel passaggio usa (data-k), gli altri si attenuano. */
+  ANIM.g3_passi = function (el, stampa) {
+    const D = (window.G3_PASSI || {})[el.dataset.id]; if (!D) return;
+    const costr = D.tipo === "costr", n = D.passi.length;
+    el.classList.add("g3-passi", costr ? "g3-costr" : "g3-dimo");
+    const corpo = H("div", { class: "g3-corpo" }, el);
+    const fig = H("div", { class: "g3-pfig" }, corpo, D.svg);
+    const s = fig.querySelector("svg");
+    if (D.ip) H("div", { class: "g3-iptesi" }, corpo, `<p><b>Ipotesi</b><span>${D.ip}</span></p><p><b>Tesi</b><span>${D.tesi}</span></p>`);
+    const ol = H("ol", { class: "g3-lista" }, el, D.passi.map(p => `<li>${p.t}</li>`).join(""));
+    const lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    let passo = 0;
+    const indietro = bottone(com, "‹ Passo precedente", () => { if (passo > 0) passo--; disegna(); }, true);
+    const avanti = bottone(com, "Passo successivo ›", () => { if (passo < n) passo++; disegna(); });
+    if (!costr) bottone(com, "Tutta la dimostrazione", () => { passo = 0; disegna(); }, true);
+    else bottone(com, "Ricomincia", () => { passo = 0; disegna(); }, true);
+    const el_k = [...s.querySelectorAll("[data-k]")];
+    function disegna() {
+      const fine = stampa;
+      el_k.forEach(e => {
+        const ks = e.dataset.k.split(" "), st = ks.map(k => /^s\d+$/.test(k) ? +k.slice(1) : 0).reduce((a, b) => Math.max(a, b), 0);
+        const ev = !fine && passo > 0 && (costr ? st === passo : (D.passi[passo - 1].ev || []).some(k => ks.includes(k)));
+        e.style.display = costr && !fine && st > passo ? "none" : "";
+        e.classList.toggle("g3-on", ev);
+      });
+      s.classList.toggle("g3-attivo", !fine && !costr && passo > 0);
+      [...ol.children].forEach((li, i) => {
+        li.classList.toggle("g3-ora", !fine && passo === i + 1);
+        li.hidden = !fine && (costr ? i >= passo : passo > 0 && i >= passo);
+      });
+      ol.hidden = !fine && costr && passo === 0;
+      indietro.disabled = passo === 0; avanti.disabled = passo === n;
+      lett.innerHTML = fine ? "" : passo === 0
+        ? (costr ? (D.inizio || "") + " Premi «Passo successivo» per eseguire la costruzione un passo alla volta."
+                 : "Premi «Passo successivo» per seguire la dimostrazione un passaggio alla volta: sulla figura si illuminano gli elementi che quel passaggio usa.")
+        : `<b>Passo ${passo} di ${n}.</b> <span class="sr-only">${D.passi[passo - 1].t}</span>` + (passo === n && D.fine ? ` <b style="color:#1a7a50">${D.fine}</b>` : "");
+      if (fine) lett.remove();
+    }
+    disegna();
+  };
+
+  /* G3-2 ─ Due rette tagliate da una trasversale: la retta a ruota, gli angoli alterni interni sono congruenti solo quando a ∥ b */
+  ANIM.g3_trasversale = function (el, stampa) {
+    let delta = stampa ? 0 : -12;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const fmt = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + "°";
+    const rr = g3range(com, "rotazione della retta a", -30, 30, 1, delta, v => { delta = v; disegna(); }, fmt);
+    bottone(com, "rendi a parallela a b", () => { delta = 0; rr.imposta(0); disegna(); }, true);
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 290, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-g3_trasversale");
+      const phi = 60, Pb = [220, 225], L = 130, Pa = g3pol(Pb[0], Pb[1], L, phi);
+      const lin = (p, d, col, w, nome, lato) => { const a = g3pol(p[0], p[1], 600, d), b = g3pol(p[0], p[1], 600, d + 180);
+        S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: col, "stroke-width": w }, s);
+        if (nome) { const q = g3pol(p[0], p[1], lato, d); g3txt(s, q[0] + (nome === "t" ? 14 : 0), q[1] - 10, nome, col, 17, true); } };
+      lin(Pb, phi, C.testo, 1.8, "t", 200); lin(Pb, 0, C.blu, 2.2, "b", 270); lin(Pa, delta, delta === 0 ? C.verde : C.arancio, 2.2, "a", Math.min(200, 85 / Math.max(0.01, Math.abs(Math.sin(delta * Math.PI / 180)))));
+      const alfa = phi - delta, beta = phi, coni = 120 + delta;
+      g3arco(s, Pa[0], Pa[1], 34, 180 + delta, 240, C.rosso, C.aranc);
+      g3arco(s, Pb[0], Pb[1], 34, 0, 60, C.rosso, C.aranc);
+      g3arco(s, Pa[0], Pa[1], 24, 240, 360 + delta, C.viola, C.violac);
+      const qa = g3pol(Pa[0], Pa[1], 54, 210 + delta / 2), qb = g3pol(Pb[0], Pb[1], 54, 30), qc = g3pol(Pa[0], Pa[1], 42, 300 + delta / 2);
+      g3txt(s, qa[0], qa[1] + 5, alfa + "°", C.rosso, 15, false, 700); g3txt(s, qb[0], qb[1] + 5, beta + "°", C.rosso, 15, false, 700);
+      g3txt(s, qc[0] + 8, qc[1] + 5, coni + "°", C.viola, 13, false, 700);
+      [Pa, Pb].forEach(p => S("circle", { cx: p[0], cy: p[1], r: 4, fill: C.testo }, s));
+      if (delta !== 0) g3txt(s, delta < 0 ? 440 : 80, 270, delta < 0 ? "si incontrano a destra →" : "← si incontrano a sinistra", C.arancio, 13, false, 700);
+      lett.innerHTML = `Gli angoli alterni interni <b style="color:#c8373b">${alfa}°</b> e <b style="color:#c8373b">${beta}°</b> ` +
+        (delta === 0 ? `<b style="color:#1a7a50">sono congruenti e le rette <i>a</i> e <i>b</i> sono parallele.</b>` : `non sono congruenti e le rette <i>a</i> e <i>b</i> non sono parallele.`) +
+        `<br>Coniugati interni a destra della trasversale <span style="color:#6b47b8">${coni}°</span> + ${beta}° = <b>${coni + beta}°</b>` +
+        (delta === 0 ? " (supplementari)." : `, una somma ${coni + beta < 180 ? "minore" : "maggiore"} di 180°. Le rette si incontrano dalla parte ${coni + beta < 180 ? "destra" : "sinistra"}, dove i coniugati hanno somma minore di 180°.`);
+    }
+    disegna();
+  };
+
+  /* G3-3 ─ La somma degli angoli interni di un triangolo: si «ritagliano» gli angoli in A e in B e si appoggiano in C sulla parallela ad AB */
+  ANIM.g3_somma = function (el, stampa) {
+    let a = 55, b = 65, passo = stampa ? 4 : 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el), com2 = H("div", { class: "comandi" }, el);
+    const fmt = v => v + "°";
+    const ra = g3range(com, "angolo in A", 20, 110, 1, a, v => { a = Math.min(v, 150 - b); ra.imposta(a); disegna(); }, fmt);
+    const rb = g3range(com, "angolo in B", 20, 110, 1, b, v => { b = Math.min(v, 150 - a); rb.imposta(b); disegna(); }, fmt);
+    const ind = bottone(com2, "‹ Passo precedente", () => { if (passo > 0) passo--; disegna(); }, true);
+    const av = bottone(com2, "Passo successivo ›", () => { if (passo < 4) passo++; disegna(); });
+    const T = ["Il triangolo ABC con i suoi tre angoli. Muovi i cursori e il triangolo cambia forma.",
+      "Si traccia per C la retta parallela ad AB (esiste ed è unica, per il quinto postulato).",
+      "L'angolo in A si «ritaglia» e si appoggia in C, a sinistra. È alterno interno all'angolo in A, rispetto alle parallele e alla trasversale AC, quindi è congruente.",
+      "Lo stesso si fa con l'angolo in B, a destra, che è alterno interno all'angolo in B rispetto alla trasversale BC.",
+      "In C i tre angoli sono uno accanto all'altro e formano un angolo piatto. Quindi la somma è 180°."];
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 270, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-g3_somma");
+      // vertice C dagli angoli in A e in B (vale anche con un angolo ottuso), poi la figura si adatta al riquadro
+      const g = 180 - a - b, aR = a * Math.PI / 180, bR = b * Math.PI / 180, tt = Math.sin(bR) / Math.sin(aR + bR);
+      const cx = tt * Math.cos(aR), cy = tt * Math.sin(aR), x0 = Math.min(0, cx), x1 = Math.max(1, cx);
+      const k = Math.min(440 / (x1 - x0), 190 / cy), X0 = 260 - (x0 + x1) / 2 * k;
+      const PA = [X0, 238], PB = [X0 + k, 238], PC = [X0 + cx * k, 238 - cy * k];
+      S("polygon", { points: `${PA} ${PB} ${PC}`, fill: "#f7f5f0", stroke: C.testo, "stroke-width": 2 }, s);
+      g3arco(s, PA[0], PA[1], 30, 0, a, C.rosso, "#f6d5d5"); g3arco(s, PB[0], PB[1], 30, 180 - b, 180, C.blu, "#d6e2f6");
+      g3arco(s, PC[0], PC[1], 26, 180 + a, 360 - b, C.verde, "#cdebdc");
+      if (passo >= 1) S("line", { x1: 10, y1: PC[1], x2: 510, y2: PC[1], stroke: C.viola, "stroke-width": 2, "stroke-dasharray": passo === 1 ? "6 4" : "" }, s);
+      if (passo >= 2) g3arco(s, PC[0], PC[1], 30, 180, 180 + a, C.rosso, "#f6d5d5");
+      if (passo >= 3) g3arco(s, PC[0], PC[1], 30, 360 - b, 360, C.blu, "#d6e2f6");
+      const et = (p, d, t, col) => { const q = g3pol(p[0], p[1], Math.min(48, k * 0.42), d); g3txt(s, q[0], q[1] + 5, t, col, 14, false, 700); };
+      et(PA, a / 2, a + "°", C.rosso); et(PB, 180 - b / 2, b + "°", C.blu); et(PC, 270 + (a - b) / 2, g + "°", C.verde);
+      if (passo >= 2) et(PC, 180 + a / 2, a + "°", C.rosso);
+      if (passo >= 3) et(PC, 360 - b / 2, b + "°", C.blu);
+      g3txt(s, PA[0] - 12, PA[1] + 20, "A", C.testo, 17, false, 700); g3txt(s, PB[0] + 12, PB[1] + 20, "B", C.testo, 17, false, 700); g3txt(s, PC[0], PC[1] - 12, "C", C.testo, 17, false, 700);
+      ind.disabled = passo === 0; av.disabled = passo === 4;
+      lett.innerHTML = `<b>Passo ${passo} di 4.</b> ${T[passo]}<br>${a}° + ${b}° + ${g}° = <b>${a + b + g}°</b>`;
+    }
+    disegna();
+  };
+
+  /* G3-4 ─ Somma degli angoli interni di un poligono convesso: diagonali da un vertice, n − 2 triangoli */
+  ANIM.g3_poligono = function (el, stampa) {
+    let n = stampa ? 7 : 6;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    g3range(com, "numero dei lati n", 3, 12, 1, n, v => { n = v; disegna(); }, v => String(v));
+    const COL = ["#f6d5d5", "#d6e2f6", "#cdebdc", "#e3d9f5", "#fbe0cc", "#fbefc4"];
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 280, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-g3_poligono");
+      const cx = 260, cy = 140, R = 118;
+      const v = [...Array(n)].map((_, k) => { const d = -90 - 360 * k / n + (k % 2 ? 9 : -6) * (n > 4 ? 1 : 0.4) * (k ? 1 : 0); return g3pol(cx, cy, R * (1.08 - 0.06 * (k % 3)), -d - 180 + 90); });
+      for (let k = 1; k < n - 1; k++) {
+        S("polygon", { points: `${v[0]} ${v[k]} ${v[k + 1]}`, fill: COL[(k - 1) % 6], stroke: "none" }, s);
+        const gx = (v[0][0] + v[k][0] + v[k + 1][0]) / 3, gy = (v[0][1] + v[k][1] + v[k + 1][1]) / 3;
+        g3txt(s, gx, gy + 5, String(k), C.testo, 14, false, 700);
+      }
+      for (let k = 2; k < n - 1; k++) S("line", { x1: v[0][0], y1: v[0][1], x2: v[k][0], y2: v[k][1], stroke: C.rosso, "stroke-width": 1.8, "stroke-dasharray": "6 4" }, s);
+      S("polygon", { points: v.map(p => p.join(",")).join(" "), fill: "none", stroke: C.testo, "stroke-width": 2.2 }, s);
+      v.forEach((p, k) => S("circle", { cx: p[0], cy: p[1], r: k ? 3.5 : 5, fill: k ? C.testo : C.rosso }, s));
+      lett.innerHTML = `Poligono convesso con <b>${n}</b> lati. ` + (n === 3 ? `Dal vertice rosso non parte nessuna diagonale, perché il poligono è già un triangolo. ` : n === 4 ? `Dal vertice rosso parte 1 diagonale, che lo divide in <b>2</b> triangoli. ` : `Le diagonali che partono dal vertice rosso sono ${n - 3} e lo dividono in <b>${n - 2}</b> triangoli. `) +
+        `Gli angoli dei triangoli formano, tutti insieme, gli angoli del poligono, quindi<br>somma degli angoli interni = (${n} − 2) · 180° = ${n - 2} · 180° = <b>${(n - 2) * 180}°</b>.`;
+    }
+    disegna();
+  };
+
+  /* G3-5 ─ Asse e bisettrice come luoghi: il punto P si sposta sul luogo (e fuori), le due distanze restano uguali solo sul luogo */
+  ANIM.g3_luogo = function (el, stampa) {
+    const bis = el.dataset.modo === "bisettrice";
+    let t = bis ? 4.5 : 2.5, o = 0;
+    const omax = () => bis ? Math.min(1.5, Math.round(t * Math.tan(28 * Math.PI / 180) * 10) / 10) : 1.5;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const rt = g3range(com, bis ? "P lungo la bisettrice" : "P lungo l'asse", bis ? 1.5 : -3, bis ? 6 : 4, 0.1, t, v => { t = v; o = Math.max(-omax(), Math.min(omax(), o)); ro.imposta(o); disegna(); });
+    const ro = g3range(com, "P fuori dal luogo", -1.5, 1.5, 0.1, o, v => { o = Math.max(-omax(), Math.min(omax(), v)); if (o !== v) ro.imposta(o); disegna(); });
+    bottone(com, "riporta P sul luogo", () => { o = 0; ro.imposta(0); disegna(); }, true);
+    const u = 40;
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", bis ? "anim-g3_luogo_bis" : "anim-g3_luogo_asse");
+      const X = (x, y) => [70 + x * u, 250 - y * u];
+      const seg = (p, q, col, w, d) => S("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, "stroke-width": w || 2, "stroke-dasharray": d || "" }, s);
+      const pt = (p, nome, dx, dy, col) => { S("circle", { cx: p[0], cy: p[1], r: 4, fill: col || C.testo }, s); g3txt(s, p[0] + dx, p[1] + dy, nome, col || C.testo, 17, false, 700); };
+      const quad = (v, a, b) => { const ua = [(a[0] - v[0]), (a[1] - v[1])], ub = [(b[0] - v[0]), (b[1] - v[1])], la = Math.hypot(...ua), lb = Math.hypot(...ub), k = 11;
+        const p1 = [v[0] + ua[0] / la * k, v[1] + ua[1] / la * k], p3 = [v[0] + ub[0] / lb * k, v[1] + ub[1] / lb * k], p2 = [p1[0] + ub[0] / lb * k, p1[1] + ub[1] / lb * k];
+        S("path", { d: `M${p1} L${p2} L${p3}`, fill: "none", stroke: C.testo, "stroke-width": 1.4 }, s); };
+      let d1, d2, Pp, testo;
+      if (!bis) {
+        const A = [1.5, 0], B = [7.5, 0], M = [4.5, 0], P = [4.5 + o, t];
+        seg(X(4.5, -1.2), X(4.5, 5.2), C.verde, 2, "7 4"); g3txt(s, X(4.5, 5.2)[0] + 14, X(4.5, 5.2)[1] + 6, "asse", C.verde, 14, true);
+        seg(X(...A), X(...B), C.testo, 2.4); quad(X(...M), X(...B), X(4.5, 1));
+        [[2.8, 0], [6.2, 0]].forEach(c => seg(X(c[0], -0.17), X(c[0], 0.17), C.testo, 1.8));
+        Pp = X(...P); d1 = Math.hypot(P[0] - A[0], P[1] - A[1]); d2 = Math.hypot(P[0] - B[0], P[1] - B[1]);
+        seg(Pp, X(...A), C.rosso, 2.2); seg(Pp, X(...B), C.blu, 2.2);
+        pt(X(...A), "A", -14, 6); pt(X(...B), "B", 14, 6); pt(X(...M), "M", 12, 20);
+        testo = ["PA", "PB"];
+      } else {
+        const O = [0, 0], a1 = 0, a2 = 64, bb = 32, rad = d => d * Math.PI / 180;
+        const P = [t * Math.cos(rad(bb)) - o * Math.sin(rad(bb)), t * Math.sin(rad(bb)) + o * Math.cos(rad(bb))];
+        const Hh2 = [P[0], 0], k = P[0] * Math.cos(rad(a2)) + P[1] * Math.sin(rad(a2)), K = [k * Math.cos(rad(a2)), k * Math.sin(rad(a2))];
+        seg(X(0, 0), X(10.4, 0), C.testo, 2.2); seg(X(0, 0), X(6.6 * Math.cos(rad(a2)), 6.6 * Math.sin(rad(a2))), C.testo, 2.2);
+        seg(X(0, 0), X(10 * Math.cos(rad(bb)), 10 * Math.sin(rad(bb))), C.verde, 2, "7 4");
+        const eb = X(10 * Math.cos(rad(bb)), 10 * Math.sin(rad(bb))); g3txt(s, eb[0] - 30, eb[1] + 2, "bisettrice", C.verde, 14, true);
+        Pp = X(...P); d1 = Math.hypot(P[0] - Hh2[0], P[1]); d2 = Math.hypot(P[0] - K[0], P[1] - K[1]);
+        seg(Pp, X(...Hh2), C.rosso, 2.2); seg(Pp, X(...K), C.blu, 2.2);
+        quad(X(...Hh2), X(0, 0), Pp); quad(X(...K), X(0, 0), Pp);
+        pt(X(0, 0), "O", -14, 6); pt(X(...Hh2), "H", 0, 22, C.rosso); pt(X(...K), "K", -14, -4, C.blu);
+        testo = ["PH", "PK"];
+      }
+      const ok = Math.abs(o) < 0.05;
+      const cP = S("circle", { cx: Pp[0], cy: Pp[1], r: 9, fill: ok ? C.verde : C.arancio, stroke: "#fff", "stroke-width": 2 }, s);
+      g3txt(s, Pp[0] + 16, Pp[1] - 10, "P", C.testo, 17, false, 700);
+      g3trascina(() => box.querySelector("svg"), cP, (x, y) => {
+        const mx = (x - 70) / u, my = (250 - y) / u;
+        if (!bis) { t = Math.max(-3, Math.min(4, Math.round(my * 10) / 10)); o = Math.max(-1.5, Math.min(1.5, Math.round((mx - 4.5) * 10) / 10)); }
+        else { const rad = Math.PI * 32 / 180; t = Math.max(1.5, Math.min(6, Math.round((mx * Math.cos(rad) + my * Math.sin(rad)) * 10) / 10)); o = Math.max(-omax(), Math.min(omax(), Math.round((-mx * Math.sin(rad) + my * Math.cos(rad)) * 10) / 10)); }
+        rt.imposta(t); ro.imposta(o); disegna();
+      });
+      lett.innerHTML = `<span style="color:#c8373b">${testo[0]} = ${g3n(d1)} cm</span> &emsp; <span style="color:#1f4fa3">${testo[1]} = ${g3n(d2)} cm</span><br>` +
+        (ok ? `<b style="color:#1a7a50">P è sul${bis ? "la bisettrice" : "l'asse"}, quindi le due distanze sono uguali, dovunque si trovi P.</b>`
+            : `P è fuori dal${bis ? "la bisettrice" : "l'asse"} e le due distanze sono diverse. P è più vicino ${bis ? (d1 < d2 ? "al lato OH" : "al lato OK") : (d1 < d2 ? "ad A" : "a B")}.`) +
+        " Puoi anche trascinare il punto P con il mouse o con il dito.";
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G3 ==== */
+  /* ==== CAPITOLO G4 ==== */
+  const g4n = (v, d) => { const k = Math.pow(10, d === undefined ? 1 : d); return String(Math.round(v * k) / k).replace(".", ",").replace("-", "−"); };
+  const g4col = { k: "#2a2620", c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", o: "#b4501a", g: "#8a8577" };
+  const g4luce = { c1: "#f6d5d5", c2: "#dbe6f7", c3: "#d6ede0", c4: "#e6ddf6", o: "#fbe3cf", g: "#eeeae0" };
+  /* trascinamento di un punto in un svg (mouse, dito e tastiera); mosso(x, y) riceve le coordinate del viewBox */
+  function g4trascina(s, g, mosso, passoTastiera) {
+    let attivo = false;
+    const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+    g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
+    const fine = () => { attivo = false; };
+    g.addEventListener("pointerup", fine); g.addEventListener("pointercancel", fine);
+    g.addEventListener("keydown", e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d) return; e.preventDefault(); mosso(d[0] * passoTastiera, d[1] * passoTastiera, true);
+    });
+  }
+  function g4maniglia(s, nome, col) {
+    const g = S("g", { class: "g4-vertice", tabindex: 0, role: "button", "aria-label": "punto " + nome + ": trascinalo o usa le frecce" }, s);
+    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 6.5, fill: "#fff", stroke: col || g4col.k, "stroke-width": 2.5, class: "g4-maniglia" }, g);
+    return g;
+  }
+
+  /* G4-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G4_PASSI, scritti da teoria_capG4.py) */
+  ANIM.g4_passi = function (el, stampa) {
+    const D = (window.G4_PASSI || {})[el.dataset.chiave]; if (!D) return;
+    const box = H("div", {}, el); box.innerHTML = D.svg;
+    const s = box.querySelector("svg"); s.classList.add("g4-svg");
+    const els = [...s.querySelectorAll("[data-p], [data-h]")], n = D.passi.length;
+    function spessore(e, on) {
+      const t = e.matches("line, polyline") ? [e] : [...e.querySelectorAll("line, polyline")];
+      t.forEach(x => { if (!x.dataset.sw) x.dataset.sw = x.getAttribute("stroke-width") || "1"; x.setAttribute("stroke-width", on ? +x.dataset.sw * 1.7 : x.dataset.sw); });
+    }
+    const voce = (p, k, cl) => `<li class="${cl}">${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}</li>`;
+    if (stampa) {
+      H(D.tipo === "dim" ? "ol" : "ol", { class: "g4-elenco" }, el, D.passi.map((p, k) => voce(p, k, "fatto stampa")).join(""));
+      if (D.fine) H("p", { class: "g4-cvd" }, el, D.fine);
+      return;
+    }
+    let i = 1;
+    const elenco = D.tipo === "dim" ? H("ol", { class: "g4-elenco" }, el) : null;
+    const riga = D.tipo === "dim" ? null : H("div", { class: "g4-passo", "aria-live": "polite" }, el);
+    const fine = D.fine ? H("p", { class: "g4-cvd" }, el, D.fine) : null;
+    const com = H("div", { class: "comandi" }, el);
+    const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 1) { i--; mostra(); } }, true);
+    const avanti = bottone(com, "Passo successivo ▶", () => { if (i < n) { i++; mostra(); } });
+    const cont = H("span", { style: "color:#566079" }, com);
+    if (elenco) elenco.setAttribute("aria-live", "polite");
+    function mostra() {
+      els.forEach(e => {
+        const p = +(e.dataset.p || 0), h = (e.dataset.h || "").split(" ").filter(Boolean).map(Number);
+        e.style.visibility = p > i ? "hidden" : "";
+        const on = h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g4-sfondo"));
+      });
+      if (elenco) elenco.innerHTML = D.passi.map((p, k) => voce(p, k, k + 1 < i ? "fatto" : k + 1 === i ? "ora" : "")).join("");
+      if (riga) riga.innerHTML = `<b>Passo ${i}.</b> ${D.passi[i - 1][0]}${D.passi[i - 1][1] ? ` <span class="perche">${D.passi[i - 1][1]}</span>` : ""}`;
+      if (fine) fine.style.visibility = i === n ? "" : "hidden";
+      cont.textContent = `passo ${i} di ${n}`;
+      indietro.disabled = i === 1; avanti.disabled = i === n;
+      indietro.style.opacity = indietro.disabled ? .5 : 1; avanti.style.opacity = avanti.disabled ? .5 : 1;
+    }
+    mostra();
+  };
+
+  /* G4-2 ─ Che quadrilatero è? Vertici trascinabili sulla griglia e diagramma delle famiglie */
+  ANIM.g4_famiglie = function (el, stampa) {
+    const PR = { parallelogramma: [[1, 1], [6, 1], [8, 5], [3, 5]], rettangolo: [[1, 1], [8, 1], [8, 5], [1, 5]], rombo: [[1, 3], [4, 1], [7, 3], [4, 5]],
+      quadrato: [[2, 1], [6, 1], [6, 5], [2, 5]], "trapezio isoscele": [[1, 1], [9, 1], [7, 5], [3, 5]], qualsiasi: [[1, 1], [7, 2], [8, 5], [2, 6]] };
+    let V = PR.parallelogramma.map(p => p.slice());
+    const NX = 10, NY = 6, L = 34, O = 22, X = x => O + x * L, Y = y => O + (NY - y) * L;
+    const box = H("div", {}, el);
+    const s = svg(box, NX * L + 2 * O, NY * L + 2 * O); s.classList.add("g4-svg"); s.setAttribute("data-d", "anim-g4-famiglie");
+    for (let x = 0; x <= NX; x++) for (let y = 0; y <= NY; y++) S("circle", { cx: X(x), cy: Y(y), r: 1.6, fill: "#c9c2b2" }, s);
+    const poli = S("polygon", { fill: g4luce.c2, "fill-opacity": .6, stroke: "none" }, s);
+    const diag = [0, 1].map(() => S("line", { stroke: g4col.g, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s));
+    const lati = [0, 1, 2, 3].map(() => S("line", { "stroke-width": 3, "stroke-linecap": "round" }, s));
+    const nomi = "ABCD".split("").map(t => S("text", { "font-size": 16, "font-family": "serif", "text-anchor": "middle", fill: g4col.k }, s, t));
+    const man = "ABCD".split("").map((t, k) => g4maniglia(s, t));
+    const lett = H("div", { class: "lettura" }, el);
+    const d = H("div", {}, el);
+    const sd = svg(d, 520, 240); sd.classList.add("g4-svg"); sd.setAttribute("data-d", "anim-g4-famiglie-diagramma"); sd.style.maxWidth = "420px";
+    const z = {};
+    S("rect", { x: 4, y: 4, width: 512, height: 232, rx: 10, fill: "#faf7f0", stroke: g4col.k, "stroke-width": 1.6 }, sd);
+    z.trapezio = S("ellipse", { cx: 88, cy: 140, rx: 70, ry: 52, fill: g4luce.o, stroke: g4col.o, "stroke-width": 1.8 }, sd);
+    z.parallelogramma = S("rect", { x: 176, y: 34, width: 330, height: 192, rx: 40, fill: g4luce.c2, stroke: g4col.c2, "stroke-width": 1.8 }, sd);
+    z.rettangolo = S("ellipse", { cx: 300, cy: 148, rx: 92, ry: 58, fill: g4luce.c1, "fill-opacity": .75, stroke: g4col.c1, "stroke-width": 1.8 }, sd);
+    z.rombo = S("ellipse", { cx: 398, cy: 148, rx: 92, ry: 58, fill: g4luce.c4, "fill-opacity": .75, stroke: g4col.c4, "stroke-width": 1.8 }, sd);
+    [["quadrilateri", 18, 26, g4col.k, "start"], ["trapezi", 88, 128, g4col.o], ["parallelogrammi", 341, 58, g4col.c2], ["rettangoli", 262, 153, g4col.c1], ["rombi", 440, 153, g4col.c4], ["quadrati", 349, 153, g4col.c3]]
+      .forEach(([t, x, y, c, a]) => S("text", { x, y, "font-size": t === "quadrati" ? 14 : 16, "font-family": "serif", fill: c, "text-anchor": a || "middle", "font-weight": 700 }, sd, t));
+    const stella = S("circle", { r: 9, fill: "#f2b705", stroke: g4col.k, "stroke-width": 1.5 }, sd);
+    const POS = { qualsiasi: [470, 19], trapezio: [88, 160], parallelogramma: [205, 100], rettangolo: [252, 172], rombo: [446, 172], quadrato: [349, 172] };
+    const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], cr = (a, b) => a[0] * b[1] - a[1] * b[0], dot = (a, b) => a[0] * b[0] + a[1] * b[1], q = a => dot(a, a);
+    function tipo() {
+      const [A, B, C, D] = V, ab = sub2(B, A), bc = sub2(C, B), cd = sub2(D, C), da = sub2(A, D);
+      const c = [cr(ab, bc), cr(bc, cd), cr(cd, da), cr(da, ab)];
+      if (!(c.every(x => x > 0) || c.every(x => x < 0))) return ["nessuno", "ABCD non è un quadrilatero convesso (oppure tre vertici sono allineati). Sposta un vertice."];
+      const p1 = cr(ab, cd) === 0, p2 = cr(bc, da) === 0;
+      if (p1 && p2) {
+        const ret = dot(ab, bc) === 0, rom = q(ab) === q(bc);
+        if (ret && rom) return ["quadrato", "ABCD è un <b>quadrato</b>, cioè un parallelogramma con gli angoli retti e i lati congruenti. È anche rettangolo e rombo."];
+        if (ret) return ["rettangolo", "ABCD è un <b>rettangolo</b>, cioè un parallelogramma con gli angoli retti. I lati consecutivi non sono congruenti, quindi non è un quadrato."];
+        if (rom) return ["rombo", "ABCD è un <b>rombo</b>, cioè un parallelogramma con i quattro lati congruenti. Gli angoli non sono retti, quindi non è un quadrato."];
+        return ["parallelogramma", "ABCD è un <b>parallelogramma</b>, perché AB ∥ DC e AD ∥ BC. Non ha angoli retti e i lati consecutivi non sono congruenti."];
+      }
+      if (p1 || p2) {
+        const [l1, l2] = p1 ? [bc, da] : [ab, cd], base = p1 ? ab : bc;
+        const iso = q(l1) === q(l2), ret = dot(l1, base) === 0 || dot(l2, base) === 0;
+        return ["trapezio", `ABCD è un <b>trapezio${iso ? " isoscele" : ret ? " rettangolo" : ""}</b>, perché ha due soli lati paralleli, ${p1 ? "AB ∥ DC" : "AD ∥ BC"}.`];
+      }
+      return ["qualsiasi", "ABCD è un <b>quadrilatero</b> senza lati paralleli."];
+    }
+    function ang(k) { const P = V[k], A = V[(k + 3) % 4], B = V[(k + 1) % 4], a = sub2(A, P), b = sub2(B, P);
+      return Math.acos(dot(a, b) / Math.sqrt(q(a) * q(b))) * 180 / Math.PI; }
+    function disegna() {
+      const P = V.map(([x, y]) => [X(x), Y(y)]), [t, txt] = tipo();
+      poli.setAttribute("points", P.map(p => p.join(",")).join(" "));
+      poli.setAttribute("fill", t === "trapezio" ? g4luce.o : t === "qualsiasi" || t === "nessuno" ? "#ece6d8" : g4luce.c2);
+      [[0, 2], [1, 3]].forEach(([a, b], k) => { diag[k].setAttribute("x1", P[a][0]); diag[k].setAttribute("y1", P[a][1]); diag[k].setAttribute("x2", P[b][0]); diag[k].setAttribute("y2", P[b][1]); });
+      lati.forEach((l, k) => { const a = P[k], b = P[(k + 1) % 4]; l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]);
+        l.setAttribute("stroke", k % 2 ? g4col.c2 : g4col.c1); });
+      const cx = P.reduce((a, p) => a + p[0], 0) / 4, cy = P.reduce((a, p) => a + p[1], 0) / 4;
+      nomi.forEach((e, k) => { const dx = P[k][0] - cx, dy = P[k][1] - cy, l = Math.hypot(dx, dy) || 1; e.setAttribute("x", P[k][0] + dx / l * 20); e.setAttribute("y", P[k][1] + dy / l * 20 + 5); });
+      man.forEach((g, k) => g.setAttribute("transform", `translate(${P[k][0]} ${P[k][1]})`));
+      Object.entries(z).forEach(([k, e]) => e.setAttribute("stroke-width", (t === k || (k === "parallelogramma" && ["rettangolo", "rombo", "quadrato"].includes(t)) || ((k === "rettangolo" || k === "rombo") && t === "quadrato")) ? 4 : 1.8));
+      const ps = POS[t] || POS.qualsiasi; stella.setAttribute("cx", ps[0]); stella.setAttribute("cy", ps[1]); stella.style.visibility = t === "nessuno" ? "hidden" : "";
+      const lat = V.map((p, k) => Math.sqrt(q(sub2(V[(k + 1) % 4], p))));
+      lett.innerHTML = txt + (t === "nessuno" ? "" : `<br>Lati AB = ${g4n(lat[0])}, BC = ${g4n(lat[1])}, CD = ${g4n(lat[2])}, DA = ${g4n(lat[3])} (quadretti) &emsp; angoli ∠A = ${g4n(ang(0), 0)}°, ∠B = ${g4n(ang(1), 0)}°, ∠C = ${g4n(ang(2), 0)}°, ∠D = ${g4n(ang(3), 0)}°.`);
+    }
+    man.forEach((g, k) => g4trascina(s, g, (x, y, tast) => {
+      let nx, ny;
+      if (tast) { nx = V[k][0] + x; ny = V[k][1] - y; } else { nx = Math.round((x - O) / L); ny = NY - Math.round((y - O) / L); }
+      nx = Math.max(0, Math.min(NX, nx)); ny = Math.max(0, Math.min(NY, ny));
+      if (V.some((p, j) => j !== k && p[0] === nx && p[1] === ny)) return;
+      if (nx !== V[k][0] || ny !== V[k][1]) { V[k] = [nx, ny]; disegna(); }
+    }, 1));
+    if (!stampa) {
+      const com = H("div", { class: "comandi g4-pulsanti" }, el);
+      Object.keys(PR).forEach(k => bottone(com, k, () => { V = PR[k].map(p => p.slice()); disegna(); }, true));
+    }
+    disegna();
+  };
+
+  /* G4-3 ─ Teorema del fascio: la trasversale si sposta, i segmenti restano congruenti */
+  ANIM.g4_fascio = function (el, stampa) {
+    const W = 460, Hh = 300, YS = [60, 120, 180, 240], U = 40;
+    let P = [330, 22], Q = [420, 278];
+    const T0 = [[70, 22], [120, 278]];
+    const box = H("div", {}, el); const s = svg(box, W, Hh); s.classList.add("g4-svg"); s.setAttribute("data-d", "anim-g4-fascio");
+    YS.forEach((y, k) => { S("line", { x1: 10, y1: y, x2: W - 10, y2: y, stroke: g4col.c2, "stroke-width": 1.8 }, s); S("text", { x: W - 8, y: y - 6, "font-size": 15, "font-style": "italic", "font-family": "serif", "text-anchor": "end", fill: g4col.c2 }, s, "abcd"[k]); });
+    const inter = (A, B, y) => [A[0] + (B[0] - A[0]) * (y - A[1]) / (B[1] - A[1]), y];
+    const t0 = S("line", { x1: T0[0][0], y1: T0[0][1], x2: T0[1][0], y2: T0[1][1], stroke: g4col.k, "stroke-width": 2 }, s);
+    S("text", { x: T0[0][0] - 6, y: T0[0][1] + 12, "font-size": 15, "font-style": "italic", "font-family": "serif", "text-anchor": "end" }, s, "t");
+    const tt = S("line", { stroke: g4col.c1, "stroke-width": 2.4 }, s);
+    const etT = S("text", { "font-size": 15, "font-style": "italic", "font-family": "serif", fill: g4col.c1 }, s, "t′");
+    const g0 = S("g", {}, s), g1 = S("g", {}, s);
+    function tacche(g, pts, col) {
+      g.innerHTML = "";
+      for (let k = 0; k < 3; k++) { const a = pts[k], b = pts[k + 1], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+        S("line", { x1: m[0] - u[1] * 7, y1: m[1] + u[0] * 7, x2: m[0] + u[1] * 7, y2: m[1] - u[0] * 7, stroke: col, "stroke-width": 2 }, g);
+        pts.forEach(p => S("circle", { cx: p[0], cy: p[1], r: 3, fill: col }, g)); }
+    }
+    tacche(g0, YS.map(y => inter(T0[0], T0[1], y)), g4col.k);
+    const mP = g4maniglia(s, "superiore della trasversale", g4col.c1), mQ = g4maniglia(s, "inferiore della trasversale", g4col.c1);
+    const lett = H("div", { class: "lettura" }, el);
+    function disegna() {
+      tt.setAttribute("x1", P[0]); tt.setAttribute("y1", P[1]); tt.setAttribute("x2", Q[0]); tt.setAttribute("y2", Q[1]);
+      etT.setAttribute("x", P[0] + 8); etT.setAttribute("y", P[1] + 12);
+      const pts = YS.map(y => inter(P, Q, y)); tacche(g1, pts, g4col.c1);
+      mP.setAttribute("transform", `translate(${P[0]} ${P[1]})`); mQ.setAttribute("transform", `translate(${Q[0]} ${Q[1]})`);
+      const l = pts.slice(1).map((p, k) => Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]) / U);
+      const l0 = Math.hypot(T0[1][0] - T0[0][0], T0[1][1] - T0[0][1]) * 60 / 256 / U;
+      lett.innerHTML = `Su <i>t</i> i tre segmenti misurano ${g4n(l0)} cm ciascuno. Su <i>t</i>′ misurano <b>${l.map(x => g4n(x)).join(" cm, ")} cm</b>. ` +
+        "In generale sono diversi da quelli di <i>t</i>, ma sono sempre congruenti fra loro. Trascina gli estremi rossi di <i>t</i>′.";
+    }
+    g4trascina(s, mP, (x, y, tast) => { P = [Math.max(150, Math.min(W - 20, tast ? P[0] + x : x)), 22]; disegna(); }, 6);
+    g4trascina(s, mQ, (x, y, tast) => { Q = [Math.max(150, Math.min(W - 20, tast ? Q[0] + x : x)), 278]; disegna(); }, 6);
+    disegna();
+  };
+
+  /* G4-4 ─ Teorema del punto medio nel triangolo e nel trapezio */
+  ANIM.g4_puntomedio = function (el, stampa) {
+    const W = 460, Hh = 290, U = 40;
+    let modo = "triangolo";
+    let T = { A: [150, 40], B: [50, 250], C: [400, 250] }, Z = { A: [40, 250], B: [420, 250], C: [310, 80], D: [140, 80] };
+    const box = H("div", {}, el); const s = svg(box, W, Hh); s.classList.add("g4-svg"); s.setAttribute("data-d", "anim-g4-puntomedio");
+    const fondo = S("polygon", { fill: g4luce.c2, "fill-opacity": .6, stroke: g4col.k, "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
+    const base = S("line", { stroke: g4col.c2, "stroke-width": 3.2 }, s), base2 = S("line", { stroke: g4col.c2, "stroke-width": 3.2 }, s);
+    const mn = S("line", { stroke: g4col.c1, "stroke-width": 3.2 }, s);
+    const segni = S("g", {}, s);
+    const et = {}; ["A", "B", "C", "D", "M", "N"].forEach(n => et[n] = S("text", { "font-size": 16, "font-family": "serif", "text-anchor": "middle", fill: n === "M" || n === "N" ? g4col.c1 : g4col.k }, s, n));
+    const man = {}; ["A", "B", "C", "D"].forEach(n => man[n] = g4maniglia(s, n));
+    const lett = H("div", { class: "lettura" }, el);
+    const med = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], lun = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]) / U;
+    function tacca(g, a, b, n) { const m = med(a, b), l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+      for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 5, c = [m[0] + u[0] * o, m[1] + u[1] * o];
+        S("line", { x1: c[0] - u[1] * 7, y1: c[1] + u[0] * 7, x2: c[0] + u[1] * 7, y2: c[1] - u[0] * 7, stroke: g4col.k, "stroke-width": 2 }, g); } }
+    function lab(n, p, c) { const dx = p[0] - c[0], dy = p[1] - c[1], l = Math.hypot(dx, dy) || 1; et[n].setAttribute("x", p[0] + dx / l * 20); et[n].setAttribute("y", p[1] + dy / l * 20 + 5); }
+    const linea = (e, a, b) => { e.setAttribute("x1", a[0]); e.setAttribute("y1", a[1]); e.setAttribute("x2", b[0]); e.setAttribute("y2", b[1]); };
+    function disegna() {
+      segni.innerHTML = "";
+      if (modo === "triangolo") {
+        const { A, B, C } = T, M = med(A, B), N = med(A, C), c = med(med(A, B), C);
+        fondo.setAttribute("points", [A, B, C].map(p => p.join(",")).join(" "));
+        linea(base, B, C); base2.style.display = "none"; linea(mn, M, N);
+        tacca(segni, A, M, 1); tacca(segni, M, B, 1); tacca(segni, A, N, 2); tacca(segni, N, C, 2);
+        [["A", A], ["B", B], ["C", C], ["M", M], ["N", N]].forEach(([n, p]) => lab(n, p, c)); et.D.style.display = "none"; man.D.style.display = "none";
+        ["A", "B", "C"].forEach(n => man[n].setAttribute("transform", `translate(${T[n][0]} ${T[n][1]})`));
+        const a1 = Math.atan2(N[1] - M[1], N[0] - M[0]) * 180 / Math.PI, a2 = Math.atan2(C[1] - B[1], C[0] - B[0]) * 180 / Math.PI;
+        lett.innerHTML = `MN = <b>${g4n(lun(M, N), 2)}</b> cm &emsp; BC = <b>${g4n(lun(B, C), 2)}</b> cm &emsp; MN : BC = <b>${g4n(lun(M, N) / lun(B, C), 2)}</b><br>` +
+          `Inclinazione di MN ${g4n(-a1, 0)}°, di BC ${g4n(-a2, 0)}°. Sono uguali, quindi MN ∥ BC. Trascina i vertici del triangolo.`;
+      } else {
+        const { A, B, C, D } = Z, M = med(A, D), N = med(B, C), c = med(med(A, B), med(C, D));
+        fondo.setAttribute("points", [A, B, C, D].map(p => p.join(",")).join(" "));
+        linea(base, A, B); base2.style.display = ""; linea(base2, D, C); linea(mn, M, N);
+        tacca(segni, A, M, 1); tacca(segni, M, D, 1); tacca(segni, B, N, 2); tacca(segni, N, C, 2);
+        [["A", A], ["B", B], ["C", C], ["D", D], ["M", M], ["N", N]].forEach(([n, p]) => lab(n, p, c)); et.D.style.display = ""; man.D.style.display = "";
+        ["A", "B", "C", "D"].forEach(n => man[n].setAttribute("transform", `translate(${Z[n][0]} ${Z[n][1]})`));
+        lett.innerHTML = `AB = <b>${g4n(lun(A, B), 2)}</b> cm &emsp; DC = <b>${g4n(lun(D, C), 2)}</b> cm &emsp; MN = <b>${g4n(lun(M, N), 2)}</b> cm<br>` +
+          `(AB + DC) : 2 = <b>${g4n((lun(A, B) + lun(D, C)) / 2, 2)}</b> cm. Trascina i vertici: le basi restano parallele e MN è sempre la semisomma delle basi.`;
+      }
+    }
+    const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+    ["A", "B", "C", "D"].forEach(n => g4trascina(s, man[n], (x, y, tast) => {
+      if (modo === "triangolo") {
+        const p = tast ? [T[n][0] + x, T[n][1] + y] : [x, y]; const np = [lim(p[0], 15, W - 15), lim(p[1], 15, Hh - 15)];
+        const o = ["A", "B", "C"].filter(k => k !== n).map(k => T[k]);
+        const area = Math.abs((o[0][0] - np[0]) * (o[1][1] - np[1]) - (o[1][0] - np[0]) * (o[0][1] - np[1]));
+        if (area > 3000) { T[n] = np; disegna(); }
+      } else {
+        const p = tast ? [Z[n][0] + x, Z[n][1] + y] : [x, y];
+        if (n === "A") Z.A = [lim(p[0], 15, Z.B[0] - 60), Z.A[1]];
+        if (n === "B") Z.B = [lim(p[0], Z.A[0] + 60, W - 15), Z.B[1]];
+        if (n === "D") { const yy = lim(p[1], 25, Z.A[1] - 60); Z.D = [lim(p[0], 15, Z.C[0] - 40), yy]; Z.C = [Z.C[0], yy]; }
+        if (n === "C") { const yy = lim(p[1], 25, Z.A[1] - 60); Z.C = [lim(p[0], Z.D[0] + 40, W - 15), yy]; Z.D = [Z.D[0], yy]; }
+        disegna();
+      }
+    }, 6));
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      const b = bottone(com, "passa al trapezio", () => { modo = modo === "triangolo" ? "trapezio" : "triangolo"; b.textContent = modo === "triangolo" ? "passa al trapezio" : "torna al triangolo"; disegna(); }, true);
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G4 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();

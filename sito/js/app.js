@@ -137,7 +137,8 @@
   const revisionata = id => S.stato[id] === "revisionata";
   const pronto = id => typeof id === "string" && L.capitoli[id];
   function capitoliVisibili(p, studenti) {
-    return p.parti.map(pt => ({ titolo: pt.titolo, capitoli: pt.capitoli.map((c, k) => ({ c, k }))
+    let g = 0; /* numero del capitolo nell'indice: progressivo su tutto il piano (S1 → 12, G1 → 13…) */
+    return p.parti.map(pt => ({ titolo: pt.titolo, capitoli: pt.capitoli.map((c, k) => ({ c, k, g: ++g }))
       .filter(x => !studenti || (pronto(x.c) && revisionata(x.c))) })).filter(pt => pt.capitoli.length);
   }
   function contaRevisionati(p) { return p ? p.parti.reduce((s, pt) => s + pt.capitoli.filter(c => pronto(c) && revisionata(c)).length, 0) : 0; }
@@ -248,9 +249,9 @@
     pagina(tema || d.tema, `<div class="contenitore indice-tema">
       <div class="intestazione-anno"><div><h1>${d.nome}</h1><p>${sotto}</p></div>
         ${!studenti && p.pdf ? `<button class="bottone b-pdf" data-pdf="${p.pdf}" data-nome="${p.pdfNome || "Libro dell'anno.pdf"}">${ICONA_PDF} Scarica il libro dell'anno (PDF)</button>` : ""}</div>
-      ${parti.map(pt => `<h2 class="parte">${pt.titolo}</h2><div class="lista-capitoli">${pt.capitoli.map(({ c, k: pos }) => {
+      ${parti.map(pt => `<h2 class="parte">${pt.titolo}</h2><div class="lista-capitoli">${pt.capitoli.map(({ c, g: pos }) => {
         const st = `animation-delay:${(k++) * 0.05}s`, cap = pronto(c);
-        const n = cap ? cap.numero : pos + 1;
+        const n = cap ? cap.numero : pos; /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
         if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${c.titolo}</h3></div><span class="etichetta-presto">in preparazione</span></div>`;
         const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
         const par = (L.anno1.parti.flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
@@ -759,7 +760,7 @@
       const d = disciplina(r[3]);
       return d ? studentiIndice(pc, anno, d) : studentiAnno(pc, anno);
     }
-    const m = h.match(/^(cap\d+|s\d+)(-esercizi)?$/);
+    const m = h.match(/^(cap\d+|s\d+|g\d+)(-esercizi)?$/);
     if (m && L.capitoli[m[1]]) return m[2] ? esercizi(L.capitoli[m[1]]) : teoria(L.capitoli[m[1]]);
     copertina();
   }

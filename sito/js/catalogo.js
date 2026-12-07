@@ -66,7 +66,11 @@ window.SCUOLA = {
     cap9: "in revisione",
     cap10: "in revisione",
     cap11: "in revisione",
-    s1: "in revisione"
+    s1: "in revisione",
+    g1: "in revisione",
+    g2: "in revisione",
+    g3: "in revisione",
+    g4: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -81,8 +85,7 @@ window.SCUOLA = {
           { titolo: "Aritmetica e algebra", capitoli: ["cap1", "cap2", "cap3", "cap4", "cap5", "cap6", "cap7", "cap8", "cap9",
             "cap10", "cap11"] },
           { titolo: "Dati e previsioni", capitoli: ["s1"] },
-          { titolo: "Geometria", capitoli: [{ titolo: "Enti geometrici fondamentali" }, { titolo: "I triangoli" },
-            { titolo: "Perpendicolari e parallele" }, { titolo: "I parallelogrammi e i trapezi" }] }
+          { titolo: "Geometria", capitoli: ["g1", "g2", "g3", "g4"] }
         ] },
       "scienze-applicate-1": { usa: "scientifico-1" },
       "tred-1": { usa: "scientifico-1" }   // da verificare con la scansione del TRED
