@@ -32,11 +32,14 @@ window.LIBRO = {
           paragrafi: "Divisione fra polinomi · Ruffini e teorema del resto · Raccoglimenti · Differenza di quadrati · Quadrati di binomio e trinomio · Cubi · Trinomi somma e prodotto · Scomposizione con Ruffini · Strategia · MCD e mcm · Applicazioni" },
         { n: 9,  id: "cap9", titolo: "Le frazioni algebriche", pronto: true,
           paragrafi: "Che cos'è una frazione algebrica · Condizioni di esistenza · Equivalenza e semplificazione · Addizione e sottrazione · Moltiplicazione e divisione · Potenze · Espressioni · Applicazioni" },
-        { n: 10, titolo: "Le equazioni lineari" },
-        { n: 11, titolo: "Le disequazioni lineari" }
+        { n: 10, id: "cap10", titolo: "Le equazioni lineari", pronto: true,
+          paragrafi: "Identità ed equazioni · Princìpi di equivalenza · Equazioni numeriche intere · Equazioni di grado superiore scomponibili · Equazioni e problemi · Equazioni fratte · Equazioni letterali · Le equazioni al lavoro" },
+        { n: 11, id: "cap11", titolo: "Le disequazioni lineari", pronto: true,
+          paragrafi: "Disuguaglianze e intervalli · Disequazioni e princìpi di equivalenza · Disequazioni intere · Sistemi di disequazioni · Segno di un prodotto · Disequazioni fratte · Valori assoluti · Applicazioni" }
       ]},
       { titolo: "Dati e previsioni", capitoli: [
-        { n: 12, titolo: "Introduzione alla statistica" }
+        { n: "S1", id: "s1", titolo: "Introduzione alla statistica", pronto: true,
+          paragrafi: "L'indagine statistica · Frequenze · Rappresentazioni grafiche · Indici di posizione centrale · Indici di variabilità · Applicazioni" }
       ]},
       { titolo: "Geometria", capitoli: [
         { n: "G1", titolo: "Enti geometrici fondamentali" },

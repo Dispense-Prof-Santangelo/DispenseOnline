@@ -1392,5 +1392,372 @@
     disegna();
   };
 
+  /* ==== CAPITOLO 10 ==== */
+  /* 46 ─ L'equazione come una bilancia: si toglie la stessa cosa dai due piatti, poi si divide */
+  ANIM.bilancia = function (el, stampa) {
+    const EQ = [[3, 2, 1, 8], [2, 7, 0, 13], [4, 1, 2, 9], [5, 2, 2, 11], [3, 6, 1, 10]];
+    let ie = 0, st, msg = "";
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const I = v => `<i>${v}</i>`;
+    function reset() { const [a, b, c, d] = EQ[ie]; st = { a, b, c, d, div: false }; msg = "Ogni sacchetto blu contiene lo stesso numero <i>x</i> di cubetti. La bilancia è in equilibrio: i due piatti pesano lo stesso."; }
+    const membro = (k, n) => { const p = []; if (k) p.push((k === 1 ? "" : k) + I("x")); if (n || !k) p.push(String(n)); return p.join(" + "); };
+    bottone(com, "togli 1 cubetto da ogni piatto", () => {
+      if (st.b > 0 && st.d > 0) { st.b--; st.d--; msg = "Si è tolto 1 da entrambi i membri (primo principio): l'equilibrio resta."; }
+      else msg = "Un piatto non ha più cubetti sciolti: non si può togliere un cubetto da tutti e due."; disegna(); });
+    bottone(com, "togli 1 sacchetto da ogni piatto", () => {
+      if (st.a > 0 && st.c > 0) { st.a--; st.c--; msg = "Si è tolto " + I("x") + " da entrambi i membri (primo principio): l'equilibrio resta."; }
+      else msg = "Un piatto non ha sacchetti: non si può togliere un sacchetto da tutti e due."; disegna(); });
+    bottone(com, "dividi in parti uguali", () => {
+      if (st.a > 1 && st.b === 0 && st.c === 0 && st.d % st.a === 0) { msg = `Si dividono i due piatti in ${st.a} parti uguali (secondo principio): un sacchetto pesa ${st.d / st.a} cubetti.`; st.d = st.d / st.a; st.a = 1; }
+      else if (st.a === 1 && st.b === 0 && st.c === 0) msg = "Sul primo piatto c'è già un solo sacchetto: l'equazione è risolta.";
+      else msg = "Prima bisogna lasciare soltanto sacchetti su un piatto e soltanto cubetti sull'altro."; disegna(); });
+    bottone(com, "ricomincia", () => { reset(); disegna(); }, true);
+    bottone(com, "altra equazione", () => { ie = (ie + 1) % EQ.length; reset(); disegna(); }, true);
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 250, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      S("polygon", { points: `${W / 2 - 40},${Hh - 8} ${W / 2 + 40},${Hh - 8} ${W / 2},${Hh - 60}`, fill: C.grigio }, s);
+      S("line", { x1: W / 2, y1: Hh - 60, x2: W / 2, y2: 70, stroke: C.testo, "stroke-width": 4 }, s);
+      S("line", { x1: 40, y1: 70, x2: W - 40, y2: 70, stroke: C.testo, "stroke-width": 5 }, s);
+      S("circle", { cx: W / 2, cy: 70, r: 7, fill: C.testo }, s);
+      [[110, st.a, st.b], [W - 110, st.c, st.d]].forEach(([cx, k, n]) => {
+        S("line", { x1: cx - 70, y1: 70, x2: cx - 90, y2: 170, stroke: C.grigio }, s);
+        S("line", { x1: cx + 70, y1: 70, x2: cx + 90, y2: 170, stroke: C.grigio }, s);
+        S("path", { d: `M${cx - 100} 170 Q${cx} 196 ${cx + 100} 170 Z`, fill: C.bluc, stroke: C.blu, "stroke-width": 1.5 }, s);
+        let x0 = cx - 92, y0 = 146;
+        for (let i = 0; i < k; i++) { const g = S("g", {}, s); S("rect", { x: x0, y: y0 - 6, width: 26, height: 30, rx: 6, fill: C.blu }, g);
+          S("text", { x: x0 + 13, y: y0 + 14, "font-size": 15, "text-anchor": "middle", fill: "#fff", "font-style": "italic", "font-family": "serif" }, g, "x"); x0 += 30; }
+        for (let i = 0; i < n; i++) { if (x0 > cx + 80) { x0 = cx - 92; y0 -= 22; } S("rect", { x: x0, y: y0 + 4, width: 16, height: 16, fill: C.aranc, stroke: C.arancio }, s); x0 += 19; }
+      });
+      const fine = st.a === 1 && st.b === 0 && st.c === 0;
+      lett.innerHTML = `<b>${membro(st.a, st.b)} = ${membro(st.c, st.d)}</b> &emsp; ${msg}` + (fine ? ` <b style="color:#1a7a50">Soluzione ${I("x")} = ${st.d}.</b>` : "");
+    }
+    reset(); disegna();
+  };
+
+  /* 47 ─ Due veicoli che si vengono incontro: posizioni nel tempo e l'equazione v1·t + v2·t = d */
+  ANIM.incontro = function (el, stampa) {
+    let v1 = 18, v2 = 12, D = 60, tm = 60;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    cursore(com, "velocità da A (km/h)", 6, 30, v1, v => { v1 = v; disegna(); });
+    cursore(com, "velocità da B (km/h)", 6, 30, v2, v => { v2 = v; disegna(); });
+    cursore(com, "distanza (km)", 20, 90, D, v => { D = v; disegna(); });
+    const ct = cursore(com, "minuti", 0, 300, tm, v => { tm = v; disegna(); });
+    ct.step = 5;
+    const num = v => { const r = Math.round(v * 100) / 100; return String(r).replace(".", ","); };
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 150, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      const x0 = 40, x1 = W - 40, X = k => x0 + (x1 - x0) * k / D, t = tm / 60, T = D / (v1 + v2);
+      const p1 = Math.min(v1 * t, D), p2 = Math.max(D - v2 * t, 0), incontrati = t >= T - 1e-9;
+      S("line", { x1: x0, y1: 70, x2: x1, y2: 70, stroke: C.testo, "stroke-width": 3 }, s);
+      for (let k = 0; k <= D; k += 10) { S("line", { x1: X(k), y1: 64, x2: X(k), y2: 76, stroke: C.grigio }, s); S("text", { x: X(k), y: 92, "font-size": 11, "text-anchor": "middle", fill: C.grigio }, s, String(k)); }
+      S("text", { x: x0, y: 40, "font-size": 16, "text-anchor": "middle", fill: C.blu, "font-style": "italic", "font-weight": 700 }, s, "A");
+      S("text", { x: x1, y: 40, "font-size": 16, "text-anchor": "middle", fill: C.arancio, "font-style": "italic", "font-weight": 700 }, s, "B");
+      const q1 = incontrati ? v1 * T : p1, q2 = incontrati ? D - v2 * T : p2;
+      S("line", { x1: X(0), y1: 112, x2: X(q1), y2: 112, stroke: C.blu, "stroke-width": 4 }, s);
+      S("line", { x1: X(q2), y1: 122, x2: X(D), y2: 122, stroke: C.arancio, "stroke-width": 4 }, s);
+      S("circle", { cx: X(q1), cy: 70, r: 9, fill: C.blu }, s); S("circle", { cx: X(q2), cy: 70, r: 9, fill: C.arancio }, s);
+      if (incontrati) S("circle", { cx: X(v1 * T), cy: 70, r: 15, fill: "none", stroke: C.verde, "stroke-width": 3 }, s);
+      const fT = `${v1}<i>t</i> + ${v2}<i>t</i> = ${D} &emsp; → &emsp; ${v1 + v2}<i>t</i> = ${D} &emsp; → &emsp; <i>t</i> = ${num(T)} h = ${num(T * 60)} minuti`;
+      lett.innerHTML = `Dopo ${tm} minuti il primo ha fatto ${num(Math.min(v1 * t, v1 * T))} km, il secondo ${num(Math.min(v2 * t, v2 * T))} km. ` +
+        (incontrati ? `<b style="color:#1a7a50">Si sono incontrati a ${num(v1 * T)} km da <i>A</i>.</b>` : `Fra loro restano ${num(D - p1 - (D - p2))} km.`) + `<br>Equazione dell'incontro &emsp; ${fT}`;
+    }
+    disegna();
+  };
+
+  /* 48 ─ Due rette e l'equazione f(x) = g(x): punto di incontro, rette parallele o coincidenti */
+  ANIM.rette = function (el, stampa) {
+    let a = 2, b = -1, c = -1, d = 5;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    cursore(com, "a", -3, 3, a, v => { a = v; disegna(); }); cursore(com, "b", -4, 4, b, v => { b = v; disegna(); });
+    cursore(com, "c", -3, 3, c, v => { c = v; disegna(); }); cursore(com, "d", -4, 4, d, v => { d = v; disegna(); });
+    const n = v => (v < 0 ? "−" + (-v) : String(v));
+    const mcd = (p, q) => { p = Math.abs(p); q = Math.abs(q); while (q) [p, q] = [q, p % q]; return p || 1; };
+    const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = mcd(p, q); p /= g; q /= g; return q === 1 ? n(p) : (p < 0 ? "−" : "") + `<span class="fr"><span>${Math.abs(p)}</span><span>${q}</span></span>`; };
+    const lin = (m, q) => { let t = m === 0 ? "" : (m === 1 ? "" : m === -1 ? "−" : n(m)) + "<i>x</i>"; if (q || !t) t += (t ? (q < 0 ? " − " : " + ") + Math.abs(q) : n(q)); return t; };
+    function disegna() {
+      box.innerHTML = ""; const W = 360, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "380px"; s.style.margin = "0 auto";
+      const u = 24, cx = W / 2, cy = Hh / 2, X = x => cx + x * u, Y = y => cy - y * u;
+      for (let k = -7; k <= 7; k++) { S("line", { x1: X(k), y1: 0, x2: X(k), y2: Hh, stroke: "#eef1f6" }, s); }
+      for (let k = -6; k <= 6; k++) { S("line", { x1: 0, y1: Y(k), x2: W, y2: Y(k), stroke: "#eef1f6" }, s); }
+      S("line", { x1: 0, y1: cy, x2: W, y2: cy, stroke: C.testo, "stroke-width": 1.3 }, s); S("line", { x1: cx, y1: 0, x2: cx, y2: Hh, stroke: C.testo, "stroke-width": 1.3 }, s);
+      [-6, -4, -2, 2, 4, 6].forEach(k => { S("text", { x: X(k), y: cy + 14, "font-size": 10, "text-anchor": "middle", fill: C.grigio }, s, n(k)); S("text", { x: cx - 5, y: Y(k) + 4, "font-size": 10, "text-anchor": "end", fill: C.grigio }, s, n(k)); });
+      const retta = (m, q, col, w) => S("line", { x1: X(-8), y1: Y(m * -8 + q), x2: X(8), y2: Y(m * 8 + q), stroke: col, "stroke-width": w }, s);
+      retta(a, b, C.blu, 2.6); retta(c, d, C.arancio, a === c && b === d ? 6 : 2.4); if (a === c && b === d) retta(a, b, C.blu, 2.6);
+      const et = (m, q, nome, col) => { let xe = 6.2, ye = m * xe + q; if (Math.abs(ye) > 5.6) { ye = ye > 0 ? 5.6 : -5.6; xe = m ? (ye - q) / m : 6.2; } S("text", { x: X(xe) + 6, y: Y(ye) + 4, "font-size": 14, fill: col, "font-style": "italic", "font-weight": 700 }, s, nome); };
+      et(a, b, "f", C.blu); et(c, d, "g", C.arancio);
+      let t = `<i>f</i>(<i>x</i>) = ${lin(a, b)} &ensp; e &ensp; <i>g</i>(<i>x</i>) = ${lin(c, d)} &emsp; equazione ${lin(a, b)} = ${lin(c, d)}<br>`;
+      if (a !== c) {
+        const xs = (d - b) / (a - c), ys = a * xs + b;
+        if (Math.abs(xs) < 7.5 && Math.abs(ys) < 6.2) S("circle", { cx: X(xs), cy: Y(ys), r: 6, fill: C.rosso }, s);
+        S("line", { x1: X(xs), y1: cy, x2: X(xs), y2: Y(ys), stroke: C.rosso, "stroke-dasharray": "4 3" }, s);
+        t += `${lin(a - c, 0)} = ${n(d - b)} &emsp; → &emsp; <b><i>x</i> = ${fr(d - b, a - c)}</b>. Le rette si incontrano in un punto e l'equazione è determinata.`;
+      } else if (b !== d) t += `0<i>x</i> = ${n(d - b)}. Le rette sono <b>parallele</b> e non si incontrano, quindi l'equazione è <b>impossibile</b>.`;
+      else t += `0<i>x</i> = 0. Le rette <b>coincidono</b>, ogni <i>x</i> è soluzione, l'equazione è <b>indeterminata</b>.`;
+      lett.innerHTML = t;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 10 ==== */
+  /* ==== CAPITOLO 11 ==== */
+  /* 46 ─ Quando il verso cambia: due numeri a e b, poi si aggiunge k oppure si moltiplica per k */
+  ANIM.verso = function (el, stampa) {
+    const n = v => (v < 0 ? "−" + (-v) : String(v));
+    const rel = (p, q) => (p < q ? "&lt;" : p > q ? "&gt;" : "=");
+    let a = -2, b = 3, k = -2, op = "per";
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    cursore(com, "a =", -6, 6, a, v => { a = v; disegna(); });
+    cursore(com, "b =", -6, 6, b, v => { b = v; disegna(); });
+    cursore(com, "k =", -4, 4, k, v => { k = v; disegna(); });
+    bottone(com, "moltiplica per k", () => { op = "per"; disegna(); });
+    bottone(com, "aggiungi k", () => { op = "piu"; disegna(); }, true);
+    const W = 660, H0 = 170, X = v => 30 + (v + 24) * 12.5;
+    function retta(s, y, nome) {
+      S("line", { x1: 16, y1: y, x2: W - 12, y2: y, stroke: C.testo, "stroke-width": 1.4 }, s);
+      S("path", { d: `M${W - 6} ${y} l-10 -5 v10 z`, fill: C.testo }, s);
+      for (let t = -24; t <= 24; t += 2) {
+        S("line", { x1: X(t), y1: y - (t % 6 ? 3 : 6), x2: X(t), y2: y + (t % 6 ? 3 : 6), stroke: C.testo, "stroke-width": 1 }, s);
+        if (t % 6 === 0) S("text", { x: X(t), y: y + 19, "font-size": 11, "text-anchor": "middle", fill: C.grigio }, s, n(t));
+      }
+      S("text", { x: 16, y: y - 12, "font-size": 12, fill: C.grigio }, s, nome);
+    }
+    function punto(s, v, y, col, nome) {
+      S("circle", { cx: X(v), cy: y, r: 7, fill: col, stroke: "#fff", "stroke-width": 2 }, s);
+      S("text", { x: X(v), y: y - 13, "font-size": 15, "font-style": "italic", "font-family": "serif", "font-weight": 700, "text-anchor": "middle", fill: col }, s, nome);
+    }
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, W, H0); s.setAttribute("class", "dis-retta");
+      const a2 = op === "per" ? a * k : a + k, b2 = op === "per" ? b * k : b + k;
+      retta(s, 48, "prima"); retta(s, 128, op === "per" ? "dopo la moltiplicazione per k" : "dopo l'aggiunta di k");
+      [[a, a2, C.blu], [b, b2, C.arancio]].forEach(([p, q, col]) => S("line", { x1: X(p), y1: 56, x2: X(q), y2: 120, stroke: col, "stroke-width": 1.5, "stroke-dasharray": "4 4" }, s));
+      punto(s, a, 48, C.blu, "a"); punto(s, b, 48, C.arancio, "b");
+      punto(s, a2, 128, C.blu, op === "per" ? "ak" : "a + k"); punto(s, b2, 128, C.arancio, op === "per" ? "bk" : "b + k");
+      const r1 = rel(a, b), r2 = rel(a2, b2);
+      let t = `<i>a</i> = ${n(a)}, <i>b</i> = ${n(b)}, quindi <i>a</i> ${r1} <i>b</i>. &emsp; `;
+      t += op === "per" ? `Per <i>k</i> = ${n(k)} si ha <i>ak</i> = ${n(a2)} e <i>bk</i> = ${n(b2)}, quindi <i>ak</i> ${r2} <i>bk</i>.<br>`
+                        : `Per <i>k</i> = ${n(k)} si ha <i>a</i> + <i>k</i> = ${n(a2)} e <i>b</i> + <i>k</i> = ${n(b2)}, quindi <i>a</i> + <i>k</i> ${r2} <i>b</i> + <i>k</i>.<br>`;
+      if (a === b) t += "I due numeri sono uguali: restano uguali qualunque operazione si faccia.";
+      else if (op === "piu") t += "<b>Il verso resta.</b> Aggiungendo lo stesso numero i due punti si spostano insieme, della stessa quantità.";
+      else if (k > 0) t += "<b>Il verso resta.</b> Moltiplicando per un numero positivo le distanze cambiano, ma l'ordine no.";
+      else if (k < 0) t += '<b style="color:#c8373b">Il verso cambia.</b> Moltiplicando per un numero negativo la retta si capovolge, come in uno specchio.';
+      else t += "Moltiplicando per 0 i due numeri diventano uguali: per questo nei princìpi di equivalenza non si moltiplica mai per 0.";
+      lett.innerHTML = t;
+    }
+    disegna();
+  };
+
+  /* 47 ─ Il segno di un prodotto e di una frazione: si muove x e si leggono i segni dei fattori */
+  ANIM.quadrosegni = function (el, stampa) {
+    const it = '<tspan font-style="italic">x</tspan>';
+    const E = [
+      { t: "(<i>x</i> + 2)(3 − <i>x</i>)", fr: false, f: [{ n: `${it} + 2`, g: x => x + 2 }, { n: `3 − ${it}`, g: x => 3 - x }], fin: "prodotto" },
+      { t: "<i>x</i>(<i>x</i> − 1)(<i>x</i> + 3)", fr: false, f: [{ n: it, g: x => x }, { n: `${it} − 1`, g: x => x - 1 }, { n: `${it} + 3`, g: x => x + 3 }], fin: "prodotto" },
+      { t: '<span class="fr"><span><i>x</i> − 1</span><span><i>x</i> + 2</span></span>', fr: true, f: [{ n: `${it} − 1`, g: x => x - 1 }, { n: `${it} + 2`, g: x => x + 2, d: true }], fin: "frazione" },
+      { t: '<span class="fr"><span>2 − <i>x</i></span><span><i>x</i>(<i>x</i> + 4)</span></span>', fr: true, f: [{ n: `2 − ${it}`, g: x => 2 - x }, { n: it, g: x => x, d: true }, { n: `${it} + 4`, g: x => x + 4, d: true }], fin: "frazione" }];
+    let ie = 0, x = 1;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const l = H("label", {}, com, "<i>x</i> = "); const r = H("input", { type: "range", min: -6, max: 6, step: 0.5, value: x }, l); const o = H("output", {}, l, "1");
+    r.addEventListener("input", () => { x = +r.value; disegna(); });
+    bottone(com, "altra espressione", () => { ie = (ie + 1) % E.length; disegna(); }, true);
+    const num = v => (v < 0 ? "−" : "") + String(Math.abs(v)).replace(".", ",");
+    const W = 640, X = v => 140 + (v + 6) * 40;
+    function disegna() {
+      o.textContent = num(x);
+      const e = E[ie]; formula.innerHTML = e.t;
+      const zeri = [...new Set(e.f.map(q => { for (let z = -6; z <= 6; z += 0.5) if (q.g(z) === 0) return z; return null; }).filter(z => z !== null))].sort((p, q) => p - q);
+      const nr = e.f.length + 1, H_ = 46 + nr * 34;
+      box.innerHTML = ""; const s = svg(box, W, H_); s.setAttribute("class", "dis-retta");
+      S("line", { x1: 130, y1: 26, x2: W - 10, y2: 26, stroke: C.testo, "stroke-width": 1.3 }, s);
+      S("path", { d: `M${W - 4} 26 l-9 -4.5 v9 z`, fill: C.testo }, s);
+      zeri.forEach(z => { S("line", { x1: X(z), y1: 20, x2: X(z), y2: H_ - 6, stroke: C.grigio, "stroke-dasharray": "3 3" }, s);
+        S("text", { x: X(z), y: 15, "font-size": 13, "text-anchor": "middle", fill: C.testo }, s, num(z)); });
+      const prod = v => e.f.reduce((p, q) => (q.d ? p / q.g(v) : p * q.g(v)), 1);
+      const righe = e.f.map(q => ({ n: q.n, g: q.g, d: q.d })).concat([{ n: e.fin, g: prod, fin: true }]);
+      righe.forEach((q, j) => {
+        const y = 52 + j * 34;
+        const tx = S("text", { x: 122, y: y + 5, "font-size": 14, "text-anchor": "end", fill: C.testo, "font-weight": q.fin ? 700 : 400 }, s);
+        tx.innerHTML = q.n;
+        const bordi = [-6.4].concat(zeri, [6.4]);
+        for (let k = 0; k < bordi.length - 1; k++) {
+          const m = (bordi[k] + bordi[k + 1]) / 2, v = q.fin ? (e.f.some(w => w.d && w.g(m) === 0) ? 0 : prod(m)) : q.g(m);
+          const col = v > 0 ? C.verde : C.rosso;
+          S("line", { x1: X(Math.max(bordi[k], -6.2)) + 3, y1: y, x2: X(Math.min(bordi[k + 1], 6.2)) - 3, y2: y, stroke: col, "stroke-width": q.fin ? 6 : 4, opacity: q.fin ? 1 : .75 }, s);
+          S("text", { x: X(m), y: y - 7, "font-size": 15, "text-anchor": "middle", fill: col, "font-weight": 700 }, s, v > 0 ? "+" : "−");
+        }
+        zeri.forEach(z => {
+          const zf = !q.fin && q.g(z) === 0, nd = q.fin && e.f.some(w => w.d && w.g(z) === 0), zn = q.fin && !nd && prod(z) === 0;
+          if (zf || zn) { S("circle", { cx: X(z), cy: y, r: 9, fill: "#fff", stroke: C.testo }, s); S("text", { x: X(z), y: y + 4.5, "font-size": 13, "text-anchor": "middle", fill: C.testo }, s, "0"); }
+          if (nd) { S("circle", { cx: X(z), cy: y, r: 9, fill: "#fff", stroke: C.rosso }, s); S("text", { x: X(z), y: y + 4.5, "font-size": 13, "text-anchor": "middle", fill: C.rosso }, s, "∄"); }
+        });
+      });
+      S("line", { x1: X(x), y1: 22, x2: X(x), y2: H_ - 4, stroke: C.arancio, "stroke-width": 2.5 }, s);
+      S("circle", { cx: X(x), cy: 26, r: 6, fill: C.arancio }, s);
+      const vals = e.f.map(q => q.g(x));
+      const nonEs = e.f.some(q => q.d && q.g(x) === 0);
+      const parti = e.f.map((q, j) => `${q.n.replace(/<tspan font-style="italic">x<\/tspan>/g, "<i>x</i>")} = ${num(vals[j])} ${vals[j] > 0 ? "(+)" : vals[j] < 0 ? "(−)" : "(0)"}`);
+      let t = `Per <i>x</i> = ${num(x)} &emsp; ` + parti.join(", &ensp; ") + "<br>";
+      if (nonEs) t += `<b style="color:#c8373b">Il denominatore vale 0: la frazione non esiste.</b>`;
+      else {
+        const p = prod(x), neg = vals.filter(v => v < 0).length;
+        const chi = e.fr ? "la frazione" : "il prodotto";
+        const agg = p > 0 ? (e.fr ? "positiva" : "positivo") : (e.fr ? "negativa" : "negativo");
+        t += p === 0 ? `Un fattore del numeratore vale 0: ${chi} vale 0.` : `${neg} ${neg === 1 ? "fattore negativo" : "fattori negativi"}: ${chi} è <b>${agg}</b>.`;
+      }
+      lett.innerHTML = t;
+    }
+    disegna();
+  };
+
+  /* 48 ─ Il valore assoluto come distanza: |x − c| confrontato con r */
+  ANIM.assoluto = function (el, stampa) {
+    const n = v => (v < 0 ? "−" + (-v) : String(v));
+    const RELS = ["&lt;", "≤", "&gt;", "≥"];
+    let c = 1, r = 3, ir = 0;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    cursore(com, "c =", -4, 4, c, v => { c = v; disegna(); });
+    cursore(com, "r =", 0, 5, r, v => { r = v; disegna(); });
+    bottone(com, "cambia il simbolo", () => { ir = (ir + 1) % 4; disegna(); }, true);
+    const W = 660, X = v => 30 + (v + 10) * 30;
+    function disegna() {
+      const arg = c === 0 ? "<i>x</i>" : `<i>x</i> ${c > 0 ? "−" : "+"} ${Math.abs(c)}`;
+      formula.innerHTML = `|${arg}| ${RELS[ir]} ${r}`;
+      box.innerHTML = ""; const s = svg(box, W, 120); s.setAttribute("class", "dis-retta");
+      const y = 70;
+      S("line", { x1: 14, y1: y, x2: W - 10, y2: y, stroke: C.testo, "stroke-width": 1.3 }, s);
+      S("path", { d: `M${W - 4} ${y} l-9 -4.5 v9 z`, fill: C.testo }, s);
+      for (let t = -10; t <= 10; t++) {
+        S("line", { x1: X(t), y1: y - 4, x2: X(t), y2: y + 4, stroke: C.testo }, s);
+        if (t % 2 === 0) S("text", { x: X(t), y: y + 20, "font-size": 11, "text-anchor": "middle", fill: C.grigio }, s, n(t));
+      }
+      const L = c - r, R = c + r, piene = ir === 1 || ir === 3;
+      const seg = (p, q) => S("line", { x1: X(Math.max(p, -10.4)), y1: y, x2: X(Math.min(q, 10.4)), y2: y, stroke: C.blu, "stroke-width": 6 }, s);
+      const pall = (p, pieno) => S("circle", { cx: X(p), cy: y, r: 6, fill: pieno ? C.blu : "#fff", stroke: C.blu, "stroke-width": 2 }, s);
+      let sol = "";
+      if (ir < 2) {
+        if (r === 0) { if (ir === 1) { pall(c, true); sol = `solo <i>x</i> = ${n(c)}`; } else sol = "nessun punto: S = ∅"; }
+        else { seg(L, R); pall(L, piene); pall(R, piene); sol = `${n(L)} ${ir === 0 ? "&lt;" : "≤"} <i>x</i> ${ir === 0 ? "&lt;" : "≤"} ${n(R)}`; }
+      } else {
+        if (r === 0) { seg(-11, 11); if (ir === 2) { pall(c, false); sol = `tutti i punti tranne <i>x</i> = ${n(c)}`; } else sol = "tutti i punti: S = ℝ"; }
+        else { seg(-11, L); seg(R, 11); pall(L, piene); pall(R, piene); sol = `<i>x</i> ${ir === 2 ? "&lt;" : "≤"} ${n(L)} ∨ <i>x</i> ${ir === 2 ? "&gt;" : "≥"} ${n(R)}`; }
+      }
+      S("circle", { cx: X(c), cy: y, r: 4, fill: C.arancio }, s);
+      S("text", { x: X(c), y: y - 30, "font-size": 13, "font-weight": 700, "text-anchor": "middle", fill: C.arancio }, s, "c = " + n(c));
+      if (r > 0) {
+        [[L, c], [c, R]].forEach(([p, q]) => {
+          S("line", { x1: X(p) + 2, y1: y - 16, x2: X(q) - 2, y2: y - 16, stroke: C.arancio, "stroke-width": 1.4 }, s);
+          S("path", { d: `M${X(p) + 2} ${y - 16} l7 -4 v8 z M${X(q) - 2} ${y - 16} l-7 -4 v8 z`, fill: C.arancio }, s);
+          S("text", { x: (X(p) + X(q)) / 2, y: y - 21, "font-size": 12, "text-anchor": "middle", fill: C.arancio }, s, "r = " + r);
+        });
+      }
+      const frase = ["meno di", "al massimo", "più di", "almeno"][ir];
+      lett.innerHTML = `|${arg}| è la distanza di <i>x</i> dal punto ${n(c)}. La disequazione chiede i punti che distano da ${n(c)} ${frase} ${r}.<br>Soluzioni: <b>${sol}</b>`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 11 ==== */
+  /* ==== CAPITOLO S1 ==== */
+  const S1n = v => { const r = Math.round(v * 100) / 100; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  function S1range(comandi, etichetta, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, comandi, etichetta + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(val) : S1n(val));
+    r.addEventListener("input", () => { o.textContent = fmt ? fmt(+r.value) : S1n(+r.value); cb(+r.value); });
+    return r;
+  }
+
+  /* S1-1 ─ L'istogramma cambia con l'ampiezza delle classi (battiti al minuto di 40 ragazzi a riposo) */
+  ANIM.classi = function (el, stampa) {
+    const D = [62, 71, 68, 75, 80, 66, 73, 70, 58, 77, 69, 72, 84, 65, 74, 71, 79, 67, 63, 76, 70, 88, 72, 69, 61, 74, 78, 73, 66, 92, 71, 75, 68, 82, 70, 64, 76, 73, 69, 86];
+    const AMP = [2, 4, 5, 10, 20];
+    let ia = 2;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    S1range(com, "ampiezza delle classi", 0, AMP.length - 1, 1, ia, v => { ia = v; disegna(); }, v => AMP[v] + " battiti");
+    function disegna() {
+      box.innerHTML = ""; const W = 520, H_ = 250, s = svg(box, W, H_); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-classi");
+      const a = AMP[ia], lo = 50, hi = 100, x0 = 50, y0 = 210;
+      const nc = Math.ceil((hi - lo) / a), hiE = lo + nc * a, X = v => x0 + (v - lo) / (hiE - lo) * (W - x0 - 20), f = Array(nc).fill(0);
+      D.forEach(d => f[Math.floor((d - lo) / a)]++);
+      const fm = Math.max(...f), ymax = Math.max(4, Math.ceil(fm / 2) * 2), Y = v => y0 - v / ymax * 170;
+      const passo = ymax <= 10 ? 2 : ymax <= 20 ? 4 : 5;
+      for (let v = 0; v <= ymax; v += passo) { S("line", { x1: x0, y1: Y(v), x2: W - 10, y2: Y(v), stroke: "#e9e4d8" }, s);
+        S("text", { x: x0 - 7, y: Y(v) + 4, "font-size": 12, "text-anchor": "end", fill: C.testo }, s, v); }
+      f.forEach((q, k) => { if (q) S("rect", { x: X(lo + k * a), y: Y(q), width: X(lo + a) - X(lo), height: y0 - Y(q), fill: q === fm ? C.aranc : C.bluc, stroke: q === fm ? C.arancio : C.blu, "stroke-width": 1.4 }, s); });
+      for (let v = lo; v <= hiE; v += (a < 5 ? 10 : a)) { S("line", { x1: X(v), y1: y0, x2: X(v), y2: y0 + 4, stroke: C.testo }, s);
+        S("text", { x: X(v), y: y0 + 18, "font-size": 12, "text-anchor": "middle", fill: C.testo }, s, v); }
+      S("line", { x1: x0, y1: y0, x2: W - 10, y2: y0, stroke: C.testo, "stroke-width": 1.3 }, s);
+      S("line", { x1: x0, y1: y0, x2: x0, y2: 26, stroke: C.testo, "stroke-width": 1.3 }, s);
+      S("text", { x: x0 - 4, y: 18, "font-size": 12, fill: C.testo }, s, "ragazzi");
+      S("text", { x: W - 12, y: H_ - 6, "font-size": 12, "text-anchor": "end", fill: C.testo }, s, "battiti al minuto");
+      const mod = f.map((q, k) => q === fm ? `${lo + k * a} ⊢ ${lo + (k + 1) * a}` : null).filter(Boolean);
+      lett.innerHTML = `Con classi di ampiezza <b>${a}</b> le classi sono <b>${nc}</b>. ${mod.length > 1 ? "Classi modali" : "Classe modale"} <b>${mod.join(", ")}</b> (frequenza ${fm}, in arancione). ` +
+        (a <= 2 ? "Con classi troppo strette il grafico è pieno di buchi e di picchi casuali." : a >= 20 ? "Con classi troppo larghe si vede pochissimo, perché la maggior parte dei dati finisce in una sola classe." : "Con questa ampiezza si vede bene la forma dei dati, con molti valori fra 65 e 80 e pochi agli estremi.");
+    }
+    disegna();
+  };
+
+  /* S1-2 ─ La media come punto di equilibrio di un'asta */
+  ANIM.asta = function (el, stampa) {
+    const D = [2, 3, 5, 7, 8];
+    let fulcro = 3, sel = 4;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const rf = S1range(com, "appoggio", 0, 10, 0.5, fulcro, v => { fulcro = v; disegna(); });
+    const rv = S1range(com, "ultimo dato", 0, 10, 1, D[sel], v => { D[sel] = v; disegna(); });
+    bottone(com, "metti l'appoggio nella media", () => { fulcro = D.reduce((a, b) => a + b, 0) / D.length; rf.value = fulcro; rf.nextSibling.textContent = S1n(fulcro); disegna(); }, true);
+    if (stampa) fulcro = 5;
+    function disegna() {
+      box.innerHTML = ""; const W = 520, H_ = 220, s = svg(box, W, H_); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-asta");
+      const M = D.reduce((a, b) => a + b, 0) / D.length, sc = D.reduce((a, b) => a + (b - fulcro), 0);
+      const ang = Math.max(-7, Math.min(7, sc * 1.2)), cx = 40 + fulcro * 44, cy = 120;
+      const X = v => 40 + v * 44;
+      const g = S("g", { transform: `rotate(${ang} ${cx} ${cy})` }, s);
+      S("rect", { x: 22, y: cy - 6, width: 476, height: 6, fill: "#8a6a3a" }, g);
+      for (let v = 0; v <= 10; v++) { S("line", { x1: X(v), y1: cy - 6, x2: X(v), y2: cy, stroke: "#fff", "stroke-width": 1 }, g);
+        S("text", { x: X(v), y: cy + 16, "font-size": 11, "text-anchor": "middle", fill: C.grigio }, g, v); }
+      const cont = {};
+      D.forEach((d, k) => { const j = cont[d] = (cont[d] || 0) + 1;
+        S("rect", { x: X(d) - 11, y: cy - 6 - j * 22, width: 22, height: 20, fill: k === sel ? C.aranc : C.bluc, stroke: k === sel ? C.arancio : C.blu, "stroke-width": 1.5 }, g);
+        const scx = d - fulcro; S("text", { x: X(d), y: cy - 12 - (j - 1) * 22, "font-size": 10, "text-anchor": "middle", fill: C.testo }, g, (scx > 0 ? "+" : "") + S1n(scx)); });
+      S("path", { d: `M${cx} ${cy + 1} l-16 34 h32 z`, fill: C.verde }, s);
+      S("rect", { x: 10, y: cy + 35, width: 500, height: 4, fill: "#d8cfbd" }, s);
+      S("line", { x1: X(M), y1: 30, x2: X(M), y2: 50, stroke: C.rosso, "stroke-width": 2 }, s);
+      S("text", { x: X(M), y: 24, "font-size": 12, "text-anchor": "middle", fill: C.rosso, "font-weight": 700 }, s, "M = " + S1n(M));
+      const eq = Math.abs(sc) < 1e-9;
+      lett.innerHTML = `Dati ${D.map(S1n).join(", ")} &emsp; media M = <b>${S1n(M)}</b> &emsp; appoggio in <b>${S1n(fulcro)}</b>.<br>Sopra ogni peso c'è la sua distanza con il segno dall'appoggio. Somma = <b>${S1n(sc)}</b>. ` +
+        (eq ? `<b style="color:#1a7a50">L'asta è in equilibrio, perché l'appoggio è nella media e la somma degli scarti è 0.</b>` : `L'asta pende verso ${sc > 0 ? "destra" : "sinistra"}: sposta l'appoggio ${sc > 0 ? "a destra" : "a sinistra"}.`);
+    }
+    disegna();
+  };
+
+  /* S1-3 ─ Media e mediana con un valore anomalo */
+  ANIM.mediana = function (el, stampa) {
+    const B = [3, 4, 4, 5, 6, 6, 7, 8];
+    let ultimo = 9, dieci = false;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    S1range(com, "dato più grande", 9, 40, 1, ultimo, v => { ultimo = v; disegna(); });
+    const bt = bottone(com, "aggiungi un dato (5)", () => { dieci = !dieci; bt.textContent = dieci ? "togli il dato aggiunto" : "aggiungi un dato (5)"; disegna(); }, true);
+    if (stampa) ultimo = 30;
+    function disegna() {
+      box.innerHTML = ""; const W = 520, H_ = 170, s = svg(box, W, H_); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-mediana");
+      const d = B.concat(dieci ? [5] : [], [ultimo]).sort((a, b) => a - b), n = d.length;
+      const M = d.reduce((a, b) => a + b, 0) / n, Me = n % 2 ? d[(n - 1) / 2] : (d[n / 2 - 1] + d[n / 2]) / 2;
+      const X = v => 24 + v / 40 * 472, y0 = 130;
+      S("line", { x1: 14, y1: y0, x2: 506, y2: y0, stroke: C.testo, "stroke-width": 1.3 }, s);
+      for (let v = 0; v <= 40; v += 5) { S("line", { x1: X(v), y1: y0 - 4, x2: X(v), y2: y0 + 4, stroke: C.testo }, s);
+        S("text", { x: X(v), y: y0 + 18, "font-size": 11, "text-anchor": "middle", fill: C.testo }, s, v); }
+      const cont = {};
+      d.forEach(v => { const j = cont[v] = (cont[v] || 0) + 1;
+        S("circle", { cx: X(v), cy: y0 - 10 - (j - 1) * 14, r: 6, fill: v === ultimo && j === 1 && v > 8 ? C.aranc : C.bluc, stroke: v === ultimo && v > 8 ? C.arancio : C.blu, "stroke-width": 1.5 }, s); });
+      [[M, "M", C.rosso, 22], [Me, "Me", C.verde, 42]].forEach(([v, t, c, y]) => {
+        S("line", { x1: X(v), y1: y, x2: X(v), y2: y0, stroke: c, "stroke-width": 1.8, "stroke-dasharray": "5 3" }, s);
+        S("text", { x: X(v) + 4, y: y - 4, "font-size": 12, fill: c, "font-weight": 700 }, s, `${t} = ${S1n(v)}`); });
+      lett.innerHTML = `I ${n} dati sono ${d.join(", ")}.<br>Media M = <b>${S1n(M)}</b> &emsp; mediana Me = <b>${S1n(Me)}</b>. ` +
+        (ultimo > 15 ? "Il dato più grande è un valore anomalo, che tira la media verso destra, mentre la mediana non si sposta." : "Muovi il cursore, allontana il dato più grande e guarda che cosa succede alla media e alla mediana.");
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO S1 ==== */
+  /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();

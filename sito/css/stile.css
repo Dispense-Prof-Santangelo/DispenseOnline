@@ -1003,3 +1003,97 @@ p.istruzione.consegna b{font-family:var(--sans);font-size:.82em;color:#185a8a;le
   /* Ripasso delle basi, Mettiti alla prova e Prova di verifica iniziano su una pagina nuova */
   section.finale{break-before:page;page-break-before:always}
 }
+/* ==== CAPITOLO 10 ==== */
+/* equazioni negli svolgimenti della teoria: la formula va a capo tutta intera */
+.passaggi .f10{display:inline-block;max-width:100%}
+/* note degli svolgimenti degli esercizi (perché di ogni passaggio) */
+.svolgimento .n10{color:var(--testo-2);font-size:.88em;font-style:italic}
+/* esempi con una figura a fianco: il riquadro contiene tutta la figura */
+.esempio.e10{display:flow-root}
+/* svolgimenti delle equazioni nella teoria: righe più fitte nei PDF */
+@media print{.passaggi.p10 li{padding:.1em 0;line-height:1.6}}
+/* ==== FINE CAPITOLO 10 ==== */
+/* ==== CAPITOLO 11 ==== */
+/* sistemi con la parentesi graffa (le righe sono blocchi: gli apici restano a posto) */
+.sistema{display:inline-flex;align-items:stretch;vertical-align:middle;margin:3px .2em;white-space:nowrap}
+.sistema>.graffa{flex:none;width:.55em;margin-right:.18em;background-repeat:no-repeat;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2010%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8.5%201%20C4.5%201%205.5%208%205.5%2020%20L5.5%2040%20C5.5%2046%204%2050%201.5%2050%20C4%2050%205.5%2054%205.5%2060%20L5.5%2080%20C5.5%2092%204.5%2099%208.5%2099%22%20fill%3D%22none%22%20stroke%3D%22%232a2620%22%20stroke-width%3D%221.3%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")}
+.sistema>.righe{display:block}
+.sistema>.righe>span{display:block;line-height:1.75;text-align:left}
+.sistema>.righe>span:has(.fr){line-height:2.3}
+li:has(.sistema),p:has(.sistema){line-height:2.1}
+/* retta delle soluzioni e schema dei sistemi */
+svg.retta-dis{display:block;width:100%;max-width:360px;height:auto;margin:6px 0}
+svg.schema-dis{display:block;width:100%;max-width:440px;height:auto;margin:8px 0}
+.retta-box{margin:6px 0 4px}
+.retta-box svg{margin-left:auto;margin-right:auto}
+.esempio svg.retta-dis,.esempio svg.schema-dis{margin-left:auto;margin-right:auto}
+.esercizio .voci svg.retta-dis{max-width:300px}
+/* quadro dei segni: colonne degli intervalli larghe, colonne dei punti strette con la linea verticale */
+table.qsegni{border-collapse:collapse;margin:10px auto;font-family:var(--serif);font-size:1.02rem}
+table.qsegni th,table.qsegni td{padding:3px 4px;text-align:center;vertical-align:middle;line-height:1.5}
+table.qsegni th.nome{text-align:right;padding-right:12px;font-weight:400;white-space:nowrap;border-right:1px solid var(--bordo)}
+table.qsegni tr:first-child th,table.qsegni tr:first-child td{border-bottom:1.5px solid var(--testo);font-weight:600;color:var(--blu-scuro)}
+table.qsegni td.int{min-width:46px;font-size:1.15rem}
+table.qsegni .pt{width:30px;min-width:30px;background:linear-gradient(var(--testo),var(--testo)) no-repeat center/1.2px 100%}
+table.qsegni tr:first-child .pt{background:none;white-space:nowrap}
+table.qsegni td.pt span{display:inline-block;background:#fff;padding:1px 3px;line-height:1.15}
+table.qsegni tr.fin th,table.qsegni tr.fin td{border-top:1.5px solid var(--testo);font-weight:600}
+table.qsegni td.si{background-color:#f6e29a}
+table.qsegni td.pt.si{background:linear-gradient(var(--testo),var(--testo)) no-repeat center/1.2px 100%,#f6e29a}
+table.qsegni td.pt.si span{background:#f6e29a}
+.qsegni-box{overflow-x:auto;max-width:100%}
+@media print{table.qsegni{break-inside:avoid;font-size:10pt;margin:5px auto}table.qsegni td.int{min-width:34px}svg.schema-dis,svg.retta-dis{break-inside:avoid}}
+/* animazioni del capitolo 11 */
+.anim .dis-retta{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.anim .dis-scelta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.anim .dis-formula{text-align:center;font-family:var(--serif);font-size:1.2rem;margin:6px 0}
+.paragrafo .nw,.esercizio .nw,.sint-blocco .nw{white-space:nowrap}
+table.tab-prop td:nth-child(2),table.tab-prop td:nth-child(3){white-space:nowrap;font-family:var(--serif)}
+table.tab-simboli td:nth-child(odd){font-family:var(--serif);font-size:1.2rem;text-align:center}
+table.tab-int td:first-child,table.tab-int td:nth-child(2){font-family:var(--serif);white-space:nowrap}
+.piano-box{text-align:center;margin:10px 0 4px}
+.piano-box svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.piano-box .didascalia{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin:4px 0 0}
+/* ==== FINE CAPITOLO 11 ==== */
+/* ==== CAPITOLO S1 ==== */
+/* tabelle di frequenza nella teoria (class="tab tab-freq") e negli esercizi (class="tab-es tab-freq") */
+table.tab.tab-freq,table.tab-es.tab-freq{width:auto;margin:12px auto;border-collapse:collapse;font-family:var(--serif);font-size:1rem;border:0}
+table.tab.tab-freq th,table.tab.tab-freq td,table.tab-es.tab-freq th,table.tab-es.tab-freq td{border:1px solid var(--bordo);padding:4px 14px;text-align:center;white-space:nowrap}
+table.tab.tab-freq th,table.tab-es.tab-freq th{background:#e8eef8;color:var(--blu-scuro);font-weight:700}
+table.tab.tab-freq tr.tot td,table.tab-es.tab-freq tr.tot td{border-top:2px solid var(--blu-scuro);font-weight:700}
+table.tab.tab-freq td.ev,table.tab-es.tab-freq td.ev{background:#fdf3d6}
+table.tab.tab-freq.orizz th{text-align:left}
+table.tab-freq.dati td{min-width:2.2em;padding:3px 8px}
+.sint-blocco table.tab.tab-freq{font-size:.86rem;width:auto}
+/* figure dei grafici al centro della pagina */
+figure.fig-stat{margin:14px auto;padding:8px 10px;background:#fff;border:1px solid var(--bordo);max-width:470px;clear:both}
+figure.fig-stat.larga{max-width:600px}
+figure.fig-stat.stretta{max-width:340px}
+figure.fig-stat svg{display:block;width:100%;height:auto}
+figure.fig-stat figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
+.coppia-stat{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin:12px 0;clear:both}
+.coppia-stat figure.fig-stat{flex:1 1 240px;margin:0;max-width:330px}
+/* tacche dello spoglio: ogni gruppo di cinque è barrato */
+.tacche{font-family:var(--sans);letter-spacing:1px;white-space:nowrap}
+.tacche .g5{position:relative;display:inline-block;margin-right:7px}
+.tacche .g5::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;border-top:1.6px solid currentColor;transform:rotate(-22deg)}
+/* dati grezzi in fila */
+.dati-grezzi{font-family:var(--serif);line-height:1.9;word-spacing:4px;background:#fff;border:1px dashed var(--bordo);padding:6px 12px;margin:10px 0}
+/* formule del foglio elettronico (nella teoria) */
+.cella{font-family:'Courier New',monospace;font-size:.92em;background:#eef3ea;border:1px solid #c6d6bd;padding:0 4px;white-space:nowrap}
+@media print{
+  figure.fig-stat{break-inside:avoid;max-width:105mm;margin:6px auto;padding:4px 6px}
+  figure.fig-stat.larga{max-width:130mm}
+  figure.fig-stat.stretta{max-width:80mm}
+  .coppia-stat{break-inside:avoid}
+  .coppia-stat figure.fig-stat{max-width:78mm}
+  table.tab.tab-freq,table.tab-es.tab-freq{break-inside:avoid;font-size:9.5pt}
+  table.tab.tab-freq th,table.tab.tab-freq td,table.tab-es.tab-freq th,table.tab-es.tab-freq td{padding:2px 9px}
+}
+@media screen and (max-width:600px){
+  table.tab.tab-freq,table.tab-es.tab-freq{display:block;overflow-x:auto;max-width:100%}
+  figure.fig-stat{padding:6px}
+}
+table.tab-freq.testo th,table.tab-freq.testo td{white-space:normal;text-align:left}
+#app table.tab-freq{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+/* ==== FINE CAPITOLO S1 ==== */

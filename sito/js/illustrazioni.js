@@ -585,6 +585,154 @@
     bosco:        ["Luce del sole in un bosco", "Antoloji", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sunlight_in_the_forest.jpg"],
     clessidra:    ["Clessidra di legno", "S Sepp", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Wooden_hourglass_3.jpg"]
   };
+  /* ==== CAPITOLO 10 ==== */
+  /* il segno = di Recorde: due segmenti paralleli lunghissimi, come nel libro del 1557 */
+  I.uguale = s(`<rect width="160" height="120" fill="#f3ead6"/><rect x="14" y="12" width="132" height="96" fill="#efe2c4" stroke="#b9975b"/>
+    ${T8(80,34,`14${it8("x")} + 15`,12,K)}
+    <line x1="34" y1="54" x2="126" y2="54" stroke="${K}" stroke-width="2.2"/><line x1="34" y1="62" x2="126" y2="62" stroke="${K}" stroke-width="2.2"/>
+    ${T8(80,86,"71",12,K)}${T8(80,102,"1557",9,A,"middle","700")}`);
+  /* al-jabr e al-muqabala: la bilancia con i due piatti */
+  I.aljabr = s(`<rect width="160" height="120" fill="${C}"/>
+    <line x1="80" y1="30" x2="80" y2="100" stroke="${K}" stroke-width="3"/><path d="M62 104 h36 l-18 -12 z" fill="${K}"/>
+    <line x1="24" y1="30" x2="136" y2="30" stroke="${K}" stroke-width="3"/>
+    <path d="M24 30 L14 62 H46 Z" fill="none" stroke="${L}" stroke-width="1"/><path d="M136 30 L126 62 H158 Z" fill="none" stroke="${L}" stroke-width="1"/>
+    <path d="M8 62 Q30 74 52 62 Z" fill="${B}"/><path d="M114 62 Q136 74 158 62 Z" fill="${A}"/>
+    ${T8(30,56,`${it8("x")} − 4`,10,B)}${T8(136,56,"6",10,A)}
+    ${T8(80,16,"ciò che si fa a un piatto",9,K)}${T8(80,116,"si fa anche all'altro",9,K)}`);
+  /* l'età di Diofanto: la vita divisa in parti */
+  I.diofanto = s(`<rect width="160" height="120" fill="${C}"/>
+    <rect x="12" y="44" width="23.3" height="22" fill="${B}"/><rect x="35.3" y="44" width="11.7" height="22" fill="#6f8fd0"/>
+    <rect x="47" y="44" width="20" height="22" fill="${V}"/><rect x="67" y="44" width="8.3" height="22" fill="${G}"/>
+    <rect x="75.3" y="44" width="70" height="22" fill="${A}"/><rect x="145.3" y="44" width="2.7" height="22" fill="${R}"/>
+    <rect x="12" y="44" width="136" height="22" fill="none" stroke="${K}" stroke-width="1"/>
+    ${T8(23,38,"1/6",9,B)}${T8(41,38,"1/12",8,K)}${T8(57,38,"1/7",9,V)}${T8(71,80,"5",9,K)}${T8(110,38,"1/2",9,A)}${T8(146,80,"4",9,R)}
+    ${T8(80,104,`${it8("x")} = 84`,14,K,"middle","700")}`);
+  /* Galois: la lettera scritta alla luce di una candela */
+  I.galois = s(`<rect width="160" height="120" fill="#2b2f3a"/>
+    <rect x="34" y="40" width="84" height="66" fill="#f4ecd8" transform="rotate(-6 76 73)"/>
+    ${[0,1,2,3,4,5].map(k=>`<line x1="${44}" y1="${54+k*8}" x2="${k%2?100:106}" y2="${50+k*8}" stroke="#7a705c" stroke-width="1"/>`).join("")}
+    <rect x="124" y="64" width="10" height="38" fill="#efe6cf"/><path d="M129 50 q-6 8 0 14 q6 -6 0 -14 z" fill="${G}"/>
+    <circle cx="129" cy="58" r="16" fill="${G}" opacity=".18"/>
+    ${T8(48,26,"1832",12,"#f4ecd8","middle","700")}`);
+  /* il cane e la lepre di Alcuino */
+  I.alcuino = s(`<rect width="160" height="120" fill="#e8efe1"/><rect y="86" width="160" height="34" fill="#c9d9b6"/>
+    <g fill="#7a5a3a" stroke="#7a5a3a" stroke-linecap="round"><ellipse cx="38" cy="70" rx="20" ry="7"/><circle cx="60" cy="63" r="6"/><path d="M64 62 l9 2 l-8 4 z"/><path d="M56 58 l-3 -7 l6 4 z"/>
+    <line x1="24" y1="74" x2="14" y2="84" stroke-width="3"/><line x1="30" y1="75" x2="26" y2="86" stroke-width="3"/><line x1="48" y1="74" x2="58" y2="84" stroke-width="3"/><line x1="44" y1="75" x2="50" y2="86" stroke-width="3"/>
+    <path d="M18 68 q-10 -6 -12 -14" fill="none" stroke-width="3"/></g>
+    <g fill="#a39377" stroke="#a39377" stroke-linecap="round"><ellipse cx="124" cy="74" rx="12" ry="7"/><circle cx="136" cy="68" r="5"/><path d="M135 64 q-2 -14 2 -16 q2 6 1 16 z"/><path d="M138 64 q2 -13 6 -14 q0 7 -3 15 z"/>
+    <line x1="116" y1="78" x2="108" y2="84" stroke-width="3"/><line x1="130" y1="79" x2="134" y2="86" stroke-width="3"/><circle cx="111" cy="72" r="3" fill="#fff" stroke="none"/></g>
+    <path d="M70 62 q12 -20 26 0" stroke="${K}" stroke-dasharray="3 2" fill="none"/>
+    ${T8(83,46,"9",11,K,"middle","700")}${T8(124,58,"7",11,K,"middle","700")}
+    ${T8(80,108,"150 piedi di vantaggio",10,K)}`);
+  /* la strada del colle: salita e discesa */
+  I.salita = s(`<rect width="160" height="120" fill="#e7eef6"/>
+    <path d="M0 104 L80 34 L160 104 Z" fill="#a9c58c"/><path d="M8 104 L80 40 L152 104" stroke="#6d6250" stroke-width="3" fill="none"/>
+    <circle cx="44" cy="70" r="5" fill="${B}"/>${T8(30,60,"15 km/h",9,B)}
+    ${T8(124,62,"? km/h",10,R,"middle","700")}
+    ${T8(80,24,"media 30 km/h",11,K,"middle","700")}`);
+  /* Celsius e Fahrenheit d'accordo a −40 */
+  I.celsius = s(`<rect width="160" height="120" fill="${C}"/>
+    <rect x="52" y="12" width="14" height="84" rx="7" fill="#fff" stroke="${K}"/><circle cx="59" cy="100" r="10" fill="${R}"/><rect x="56" y="76" width="6" height="22" fill="${R}"/>
+    <rect x="94" y="12" width="14" height="84" rx="7" fill="#fff" stroke="${K}"/><circle cx="101" cy="100" r="10" fill="${R}"/><rect x="98" y="76" width="6" height="22" fill="${R}"/>
+    ${T8(40,80,"−40 °C",10,K,"end")}${T8(120,80,"−40 °F",10,K,"start")}
+    <line x1="44" y1="77" x2="116" y2="77" stroke="${B}" stroke-dasharray="3 2"/>
+    ${T8(59,8,"°C",9,K)}${T8(101,8,"°F",9,K)}`);
+  /* la regola dei due errori: due tentativi e la retta degli errori */
+  I.doppiafalsa = s(`<rect width="160" height="120" fill="${C}"/>
+    <line x1="14" y1="74" x2="150" y2="74" stroke="${K}" stroke-width="1.4"/><line x1="20" y1="10" x2="20" y2="112" stroke="${K}" stroke-width="1.4"/>
+    <line x1="30" y1="104" x2="146" y2="22" stroke="${B}" stroke-width="2"/>
+    <circle cx="48" cy="91" r="4" fill="${A}"/><circle cx="128" cy="35" r="4" fill="${A}"/><circle cx="72.4" cy="74" r="5" fill="#fff" stroke="${R}" stroke-width="2"/>
+    ${T8(48,108,"1° tentativo",8,A)}${T8(128,26,"2° tentativo",8,A,"end")}${T8(80,66,"errore 0",9,R,"start")}
+    ${T8(146,86,"tentativo",8,K,"end")}${T8(24,14,"errore",8,K,"start")}`);
+  /* ==== FINE CAPITOLO 10 ==== */
+  /* ==== CAPITOLO 11 ==== */
+  /* i simboli di Harriot */
+  I.harriot = s(`<rect width="160" height="120" fill="${C}"/><path d="M24 14 h96 l12 10 v86 h-108 z" fill="#f1e2bf" stroke="#a88b4f" stroke-width="1.5"/>
+    ${T8(78,30,"ARTIS ANALYTICAE",8,K,"middle","700")}${T8(78,40,"PRAXIS",8,K,"middle","700")}
+    ${T8(58,80,"&gt;",40,B,"middle","700")}${T8(98,80,"&lt;",40,A,"middle","700")}
+    ${T8(78,102,"1631",10,K)}<path d="M128 18 q14 30 4 64" stroke="${K}" stroke-width="1.6" fill="none"/><path d="M128 18 q-6 14 0 26" stroke="${K}" stroke-width="1" fill="none"/>`);
+  /* lo specchio sulla retta */
+  I.riflesso = s(`<rect width="160" height="120" fill="${C}"/><line x1="8" y1="70" x2="152" y2="70" stroke="${K}" stroke-width="1.5"/><path d="M156 70 l-7 -3.5 v7 z" fill="${K}"/>
+    <rect x="77" y="24" width="6" height="66" fill="#cfe3f5" stroke="${B}"/>${T8(80,104,"0",10,K)}
+    ${[[100,"2",B],[130,"5",A]].map(([x,t,c])=>`<circle cx="${x}" cy="70" r="4" fill="${c}"/>${T8(x,86,t,10,c,"middle","700")}<circle cx="${160-x}" cy="70" r="4" fill="${c}"/>${T8(160-x,86,"−"+t,10,c,"middle","700")}<path d="M${x} 62 Q80 ${x===100?36:22} ${160-x} 62" stroke="${c}" stroke-dasharray="3 2" fill="none"/>`).join("")}
+    ${T8(118,16,"2 &lt; 5",11,K)}${T8(42,16,"−2 &gt; −5",11,R,"middle","700")}`);
+  /* Celsius e Fahrenheit */
+  I.fahrenheit = s(`<rect width="160" height="120" fill="${C}"/><rect x="72" y="8" width="16" height="92" rx="8" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <circle cx="80" cy="104" r="11" fill="${R}" stroke="${K}" stroke-width="1.5"/><rect x="76" y="58" width="8" height="46" fill="${R}"/>
+    ${[[20,"100","212"],[44,"50","122"],[69,"0","32"],[88,"−40","−40"]].map(([y,c,f])=>`<line x1="66" y1="${y}" x2="72" y2="${y}" stroke="${K}"/><line x1="88" y1="${y}" x2="94" y2="${y}" stroke="${K}"/>${T8(62,y+4,c,10,B,"end")}${T8(98,y+4,f,10,A,"start")}`).join("")}
+    ${T8(40,14,"°C",11,B,"middle","700")}${T8(122,14,"°F",11,A,"middle","700")}<rect x="22" y="81" width="116" height="14" fill="none" stroke="${V}" stroke-width="1.4" stroke-dasharray="3 2"/>`);
+  /* la dieta più economica */
+  I.dieta = s(`<rect width="160" height="120" fill="${C}"/><ellipse cx="62" cy="70" rx="40" ry="30" fill="#fff" stroke="${K}" stroke-width="1.5"/><ellipse cx="62" cy="70" rx="28" ry="20" fill="none" stroke="${L}" stroke-width="2"/>
+    <circle cx="52" cy="66" r="8" fill="${V}"/><rect x="62" y="62" width="16" height="10" rx="3" fill="${G}"/><circle cx="64" cy="80" r="5" fill="${A}"/>
+    <path d="M14 46 v40 M10 46 v12 q4 6 8 0 v-12" stroke="${K}" stroke-width="1.6" fill="none"/><path d="M110 46 q8 10 0 22 v18" stroke="${K}" stroke-width="1.6" fill="none"/>
+    ${T8(140,30,"calorie ≥",9,B,"end")}${T8(140,46,"proteine ≥",9,B,"end")}${T8(140,62,"vitamine ≥",9,B,"end")}${T8(122,104,"costo minimo?",10,R,"middle","700")}`);
+  /* il segno cambia solo passando per lo zero */
+  I.bolzano = s(`<rect width="160" height="120" fill="${C}"/><line x1="10" y1="62" x2="150" y2="62" stroke="${K}" stroke-width="1.4"/><path d="M154 62 l-7 -3.5 v7 z" fill="${K}"/>
+    <path d="M18 100 C50 98 62 80 78 62 S110 22 146 18" fill="none" stroke="${B}" stroke-width="2.4"/>
+    <circle cx="34" cy="98" r="4" fill="${R}"/>${T8(34,88,"−",14,R,"middle","700")}<circle cx="128" cy="22" r="4" fill="${V}"/>${T8(128,38,"+",14,V,"middle","700")}
+    <circle cx="78" cy="62" r="5" fill="#fff" stroke="${A}" stroke-width="2"/>${T8(78,80,"0",11,A,"middle","700")}${T8(56,14,"1817",11,K,"middle","700")}`);
+  /* la regola di Young */
+  I.young = s(`<rect width="160" height="120" fill="${C}"/><rect x="22" y="40" width="40" height="62" rx="5" fill="#d9eaf7" stroke="${B}" stroke-width="1.5"/><rect x="30" y="26" width="24" height="14" fill="${B}"/>
+    <rect x="28" y="58" width="28" height="22" fill="#fff"/>${T8(42,73,"mL",9,K)}<path d="M74 90 q30 -4 40 -18 q4 -6 10 -4 q4 4 -2 10 q-14 14 -46 16 z" fill="#fff" stroke="${K}" stroke-width="1.3"/>
+    ${T8(110,30,"A · e",12,K)}<line x1="92" y1="35" x2="128" y2="35" stroke="${K}"/>${T8(110,48,"e + 12",11,K)}${T8(110,110,"dose del bambino",9,A)}`);
+  /* la distanza del taxi */
+  I.taxi = s(`<rect width="160" height="120" fill="${C}"/>${[0,1,2,3,4,5].map(k=>`<line x1="${20+k*24}" y1="10" x2="${20+k*24}" y2="106" stroke="${L}" stroke-width="5"/>`).join("")}${[0,1,2,3,4].map(k=>`<line x1="14" y1="${12+k*23}" x2="146" y2="${12+k*23}" stroke="${L}" stroke-width="5"/>`).join("")}
+    <path d="M20 104 H68 V58 H116 V12" fill="none" stroke="${G}" stroke-width="3.5"/><line x1="20" y1="104" x2="116" y2="12" stroke="${R}" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="20" cy="104" r="5" fill="${B}"/><circle cx="116" cy="12" r="5" fill="${A}"/>${T8(132,72,"4 + 4",10,K,"middle","700")}${T8(132,84,"isolati",9,K)}`);
+  /* lo sa anche un asino */
+  I.asino = s(`<rect width="160" height="120" fill="${C}"/><path d="M22 98 L80 22 L140 98 Z" fill="none" stroke="${L}" stroke-width="2" stroke-dasharray="5 3"/><line x1="30" y1="98" x2="132" y2="98" stroke="${V}" stroke-width="2.5"/>
+    <ellipse cx="26" cy="84" rx="14" ry="8" fill="#9c8e7a"/><rect x="16" y="88" width="3" height="10" fill="#6e6252"/><rect x="32" y="88" width="3" height="10" fill="#6e6252"/>
+    <path d="M38 80 l10 -8 l3 6 z" fill="#9c8e7a"/><path d="M44 72 l-2 -8 M48 72 l2 -8" stroke="#6e6252" stroke-width="2"/>
+    <path d="M134 98 q6 -18 12 0 z" fill="${G}"/><path d="M138 98 l4 -14 M142 98 l2 -12" stroke="#b08a10"/>
+    ${T8(80,16,"a + b &gt; c",11,B,"middle","700")}${T8(46,58,"a",11,K)}${T8(116,58,"b",11,K)}${T8(84,112,"c",11,V,"middle","700")}`);
+  /* ==== FINE CAPITOLO 11 ==== */
+  /* ==== CAPITOLO S1 ==== */
+  const sS1 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TS1 = (x, y, t, sz, col, an, w) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}>${t}</text>`;
+  /* il censimento: un modulo e una casa con la famiglia */
+  I.censimento = sS1("censimento", `<rect width="160" height="120" fill="${C}"/>
+    <rect x="14" y="12" width="64" height="90" fill="#fff" stroke="${K}" stroke-width="1.2"/>${TS1(46,26,"CENSIMENTO",7.5,B,"middle","700")}
+    ${[0,1,2,3,4].map(k=>`<line x1="20" y1="${38+k*12}" x2="58" y2="${38+k*12}" stroke="${L}" stroke-width="2"/><rect x="62" y="${33+k*12}" width="8" height="8" fill="none" stroke="${K}"/>`).join("")}
+    <path d="M64 46 l2 3 l5 -6" stroke="${V}" stroke-width="1.6" fill="none"/><path d="M64 70 l2 3 l5 -6" stroke="${V}" stroke-width="1.6" fill="none"/>
+    <path d="M92 60 L122 36 L152 60 Z" fill="${R}"/><rect x="98" y="60" width="48" height="40" fill="${G}"/><rect x="116" y="78" width="12" height="22" fill="${K}"/>
+    ${TS1(122,114,"1861 → oggi",10,K,"middle","700")}`);
+  /* al-Kindi: un messaggio cifrato e le frequenze dei simboli */
+  I.alkindi = sS1("alkindi", `<rect width="160" height="120" fill="#f1e3bf"/><rect x="10" y="10" width="140" height="44" fill="#ead7a6" stroke="#b9975b"/>
+    ${TS1(80,30,"✦ ◆ ▲ ✦ ● ◆ ✦",13,K)}${TS1(80,46,"▲ ✦ ■ ◆ ✦ ●",13,K)}
+    ${[["✦",34],["◆",20],["▲",14],["●",10],["■",6]].map(([c,h],k)=>`<rect x="${26+k*24}" y="${104-h*1.3}" width="16" height="${h*1.3}" fill="${k?B:A}"/>${TS1(34+k*24,116,c,9,K)}`).join("")}
+    ${TS1(46,70,"= E ?",9,A,"start","700")}`);
+  /* Playfair: il primo diagramma a barre e una serie storica */
+  I.playfairgrafici = sS1("playfairgrafici", `<rect width="160" height="120" fill="#f4ecd8"/><rect x="8" y="8" width="144" height="104" fill="none" stroke="#b9975b"/>
+    <line x1="20" y1="96" x2="80" y2="96" stroke="${K}"/><line x1="20" y1="96" x2="20" y2="30" stroke="${K}"/>
+    ${[40,58,30,48].map((h,k)=>`<rect x="${25+k*13}" y="${96-h}" width="9" height="${h}" fill="${k%2?A:B}"/>`).join("")}
+    <line x1="92" y1="96" x2="146" y2="96" stroke="${K}"/><line x1="92" y1="96" x2="92" y2="30" stroke="${K}"/>
+    <polyline points="94,84 104,76 114,80 124,60 134,52 144,40" fill="none" stroke="${R}" stroke-width="2"/>
+    ${TS1(80,22,"1786",11,K,"middle","700")}`);
+  /* Nightingale: il diagramma polare dei mesi */
+  I.nightingale = sS1("nightingale", `<rect width="160" height="120" fill="${C}"/>
+    ${[30,44,52,40,26,20,34,48,38,24,18,14].map((r,k)=>{const a1=k*30*Math.PI/180,a2=(k+1)*30*Math.PI/180,cx=80,cy=58,p=(a,q)=>`${(cx+q*Math.sin(a)).toFixed(1)} ${(cy-q*Math.cos(a)).toFixed(1)}`;
+      const r2=r*0.45;return `<path d="M${cx} ${cy} L${p(a1,r)} A${r} ${r} 0 0 1 ${p(a2,r)} Z" fill="#9db8e6" stroke="#fff" stroke-width=".8"/><path d="M${cx} ${cy} L${p(a1,r2)} A${r2} ${r2} 0 0 1 ${p(a2,r2)} Z" fill="#ec9f9c" stroke="#fff" stroke-width=".6"/>`;}).join("")}
+    ${TS1(80,114,"Crimea, 1854 – 1856",10,K,"middle","700")}`);
+  /* Galton: il bue e i biglietti con le stime */
+  I.galton = sS1("galton", `<rect width="160" height="120" fill="${C}"/><rect y="96" width="160" height="24" fill="#cfe0b8"/>
+    <ellipse cx="62" cy="70" rx="38" ry="20" fill="#8a5a2b"/><rect x="34" y="80" width="7" height="20" fill="#8a5a2b"/><rect x="50" y="82" width="7" height="18" fill="#8a5a2b"/>
+    <rect x="72" y="82" width="7" height="18" fill="#8a5a2b"/><rect x="88" y="80" width="7" height="20" fill="#8a5a2b"/>
+    <ellipse cx="104" cy="58" rx="13" ry="10" fill="#8a5a2b"/><path d="M98 50 q-4 -8 -10 -8 M110 50 q4 -8 10 -8" stroke="${L}" stroke-width="2.5" fill="none"/>
+    ${[[118,16,"1190"],[134,30,"1250"],[120,44,"1207"]].map(([x,y,t],k)=>`<rect x="${x-14}" y="${y-9}" width="28" height="13" fill="#fff" stroke="${k===2?V:K}"/>${TS1(x,y+1,t,8,k===2?V:K,"middle",k===2?"700":"")}`).join("")}
+    ${TS1(40,22,"Me = 1207",10,V,"middle","700")}`);
+  /* il pilota medio: un sedile e sagome di altezze diverse */
+  I.pilota = sS1("pilota", `<rect width="160" height="120" fill="#e7eef6"/>
+    <path d="M30 96 L44 40 L54 40 L48 84 L92 84 L92 96 Z" fill="#5d6673"/><rect x="86" y="96" width="8" height="14" fill="#5d6673"/>
+    ${[[112,0.8,B],[128,1,A],[146,1.2,V]].map(([x,sc,c])=>`<circle cx="${x}" cy="${100-36*sc}" r="${5*sc}" fill="${c}"/><rect x="${x-5*sc}" y="${100-30*sc}" width="${10*sc}" height="${30*sc}" fill="${c}"/>`).join("")}
+    ${TS1(80,18,"10 misure, nessuno nella media",10,R,"middle","700")}`);
+  /* il sondaggio sbagliato: una montagna di schede e un piccolo campione */
+  I.sondaggio = sS1("sondaggio", `<rect width="160" height="120" fill="${C}"/>
+    ${[...Array(18)].map((_,k)=>{const x=14+(k%6)*12+(Math.floor(k/6)%2)*6,y=92-Math.floor(k/6)*12;return `<rect x="${x}" y="${y}" width="14" height="10" fill="#fff" stroke="${K}" stroke-width=".8"/>`;}).join("")}
+    ${TS1(52,62,"2,4 milioni",10,R,"middle","700")}<path d="M28 104 h48" stroke="${R}" stroke-width="2"/>
+    ${[0,1,2].map(k=>`<rect x="${112+k*10}" y="92" width="9" height="8" fill="#fff" stroke="${V}"/>`).join("")}
+    ${TS1(126,72,"campione",9,V,"middle","700")}${TS1(126,84,"scelto bene",9,V,"middle","700")}${TS1(80,20,"1936",12,K,"middle","700")}`);
+  /* ==== FINE CAPITOLO S1 ==== */
+  /* ==== NUOVE ILLUSTRAZIONI: un blocco per capitolo, sopra questa riga ==== */
   Object.entries(FOTO).forEach(([k, f]) => { I[k] = `<img class="foto" src="img/${k}.jpg" alt="${f[0]}" title="Foto: ${f[1]}, ${f[2]}, Wikimedia Commons">`; });
   window.CREDITI_FOTO = FOTO;
 

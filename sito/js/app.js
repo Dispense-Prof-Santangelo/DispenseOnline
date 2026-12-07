@@ -759,7 +759,7 @@
       const d = disciplina(r[3]);
       return d ? studentiIndice(pc, anno, d) : studentiAnno(pc, anno);
     }
-    const m = h.match(/^(cap\d+)(-esercizi)?$/);
+    const m = h.match(/^(cap\d+|s\d+)(-esercizi)?$/);
     if (m && L.capitoli[m[1]]) return m[2] ? esercizi(L.capitoli[m[1]]) : teoria(L.capitoli[m[1]]);
     copertina();
   }
