@@ -977,7 +977,7 @@ html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sf
 
 /* ===== VOCI DEGLI ESERCIZI E CONSEGNE (decisioni del docente, 04/12/2026) ===== */
 /* 4 voci: tutte in fila se brevi (colonne4), altrimenti a coppie (colonne2); 6 voci: a terne se brevi (colonne3), altrimenti a coppie */
-.esercizio ol.voci.col{display:grid;gap:6px 26px}
+.esercizio ol.voci.col{display:grid;gap:6px 26px;align-items:start}
 .esercizio ol.voci.col li{display:block;min-width:0}
 .esercizio ol.voci.colonne2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .esercizio ol.voci.colonne3{grid-template-columns:repeat(3,minmax(0,1fr))}
