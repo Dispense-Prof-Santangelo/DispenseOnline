@@ -6,7 +6,7 @@
 window.LIBRO = {
   anni: [
     { n: 1, nome: "Primo anno",   colore: "#1f4fa3", simbolo: "ℕ", pronto: true },
-    { n: 2, nome: "Secondo anno", colore: "#1f8a5b", simbolo: "√", pronto: false },
+    { n: 2, nome: "Secondo anno", colore: "#1f8a5b", simbolo: "√", pronto: true },
     { n: 3, nome: "Terzo anno",   colore: "#e8752a", simbolo: "π", pronto: false },
     { n: 4, nome: "Quarto anno",  colore: "#6b47b8", simbolo: "sin", pronto: false },
     { n: 5, nome: "Quinto anno",  colore: "#c8373b", simbolo: "∫", pronto: false }

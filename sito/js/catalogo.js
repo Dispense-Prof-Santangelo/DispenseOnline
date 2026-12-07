@@ -70,7 +70,11 @@ window.SCUOLA = {
     g1: "in revisione",
     g2: "in revisione",
     g3: "in revisione",
-    g4: "in revisione"
+    g4: "in revisione",
+    cap12: "in revisione",
+    cap13: "in revisione",
+    cap14: "in revisione",
+    cap15: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -88,6 +92,14 @@ window.SCUOLA = {
           { titolo: "Geometria", capitoli: ["g1", "g2", "g3", "g4"] }
         ] },
       "scienze-applicate-1": { usa: "scientifico-1" },
+      /* 2° anno: la numerazione continua dal 1° anno (algebra da 12, statistica da S2, geometria da G5) */
+      "scientifico-2": {   /* pdf del libro dell'anno da aggiungere quando tutti i capitoli del 2° anno saranno scritti */
+        parti: [
+          { titolo: "Aritmetica e algebra", capitoli: [
+            "cap12", "cap13",
+            "cap14", "cap15"] }
+        ] },
+      "scienze-applicate-2": { usa: "scientifico-2" },
       "tred-1": { usa: "scientifico-1" }   // da verificare con la scansione del TRED
     }
   }

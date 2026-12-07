@@ -1396,3 +1396,83 @@ table.g4-tab td,table.g4-tab th{text-align:center}
   .g4-riga figure{flex-basis:140px}
 }
 /* ==== FINE CAPITOLO G4 ==== */
+/* ==== CAPITOLO 12 ==== */
+/* matrici e determinanti: griglia di numeri fra barre (o parentesi) alte, come le parentesi grandi .gp */
+.c12-mat{display:inline-grid;column-gap:.85em;row-gap:.05em;align-items:center;justify-items:center;vertical-align:middle;padding:.05em .2em;line-height:1.55;font-family:var(--serif)}
+.c12-mat.c12-n2{grid-template-columns:repeat(2,auto)}
+.c12-mat.c12-n3{grid-template-columns:repeat(3,auto)}
+.c12-mat.c12-n5{grid-template-columns:repeat(3,auto) repeat(2,auto)}
+.c12-mat>span{white-space:nowrap}
+.c12-mat>.c12-rip{color:#8a8172}
+.gp.c12-det{vertical-align:middle;margin:.15em .12em}
+.gp.c12-det>.gpC{padding:.1em .1em}
+.gp.c12-sarrus .c12-mat>span:nth-child(5n+3){padding-right:.35em;border-right:1px dashed #b9ae99}
+li:has(.c12-det),p:has(.c12-det){line-height:2.4}
+/* equazioni incolonnate nel metodo di riduzione, con la riga della somma */
+table.c12-col{border-collapse:collapse;margin:.3em 0 .2em;font-family:var(--serif);display:inline-table;vertical-align:middle}
+table.c12-col td{padding:.05em .14em;text-align:right;white-space:nowrap;line-height:1.5}
+table.c12-col td.sg,table.c12-col td.ug{text-align:center;padding:0 .2em}
+table.c12-col td.op{color:var(--blu-scuro,#185a8a);font-weight:700;padding-right:.4em}
+table.c12-col tr.tot td{border-top:1.4px solid var(--testo,#2a2620)}
+table.c12-col tr.tot td.op{border-top:0}
+/* svolgimenti della teoria: la formula va a capo tutta intera */
+.passaggi .f12{display:inline-block;max-width:100%;vertical-align:middle}
+.svolgimento .n12{color:var(--testo-2);font-size:.88em;font-style:italic}
+.esempio.e12{display:flow-root}
+.c12-fig{display:block;max-width:330px;margin:8px auto}
+.c12-fig svg{display:block;width:100%;height:auto}
+.c12-due{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:flex-start;margin:8px 0}
+.c12-due>figure{flex:1 1 220px;max-width:300px;margin:0;text-align:center}
+.c12-due>figure svg{width:100%;height:auto;display:block}
+.c12-due figcaption{font-family:var(--sans);font-size:.82rem;color:var(--testo-2);font-style:italic;margin-top:3px}
+table.c12-tab td,table.c12-tab th{text-align:center;vertical-align:middle}
+.anim .c12-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.anim .c12-scelte{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.anim .c12-formula{text-align:center;font-family:var(--serif);font-size:1.12rem;margin:6px 0;line-height:2.2}
+.anim .c12-tavola{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0}
+@media print{
+  .passaggi.p12 li{padding:.1em 0;line-height:1.6}
+  table.c12-col{break-inside:avoid}
+  .c12-fig{max-width:70mm}
+  .c12-due>figure{max-width:62mm}
+}
+@media screen and (max-width:600px){
+  .c12-mat{column-gap:.55em}
+  .passaggi.p12 li{overflow-x:auto}
+}
+/* ==== FINE CAPITOLO 12 ==== */
+/* ==== CAPITOLO 13 ==== */
+/* radicali: segno disegnato (maschera, colore del testo), indice piccolo in alto a sinistra, trattino sopra il radicando */
+.c13-rq{display:inline-flex;align-items:stretch;vertical-align:baseline;white-space:nowrap;margin:0 .06em 0 .04em}
+.c13-rs{flex:none;width:.62em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2062%2062%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M3%2037%20L13%2031.5%20L32%2061%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.4%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M13.6%2032.5%20L32%2061%22%20stroke=%22%23000%22%20stroke-width=%225.2%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E") left bottom/.62em .62em no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2030%20100%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0.6%20100%20L29.6%200.6%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.3%22%20vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E") right top/.32em 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2062%2062%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M3%2037%20L13%2031.5%20L32%2061%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.4%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M13.6%2032.5%20L32%2061%22%20stroke=%22%23000%22%20stroke-width=%225.2%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E") left bottom/.62em .62em no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2030%20100%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0.6%20100%20L29.6%200.6%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.3%22%20vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E") right top/.32em 100% no-repeat}
+.c13-ri{align-self:flex-end;font-size:.6em;line-height:1;margin:0 -.6em .78em 0;min-width:.9em;text-align:right;position:relative;z-index:1;font-style:normal}
+.c13-ri i{font-style:italic}
+.c13-rq.c13-n>.c13-rs{margin-left:.06em}
+.c13-rv{align-self:baseline;display:block;border-top:1.3px solid currentColor;padding:.12em .1em 0 .04em;line-height:1.15}
+.c13-rv .fr{margin:.1em .08em .06em}
+.c13-rv:has(>sup),.c13-rv:has(>.pot sup),.c13-rv:has(>i+sup){padding-top:.32em}
+sup.c13-ef{font-size:.8em;vertical-align:.55em;line-height:1}
+sup.c13-ef .fr{font-size:.82em;margin:0 .04em;line-height:1.05}
+sup.c13-ef .fr>span{padding:0 .1em}
+.fr>span:last-child:has(.c13-rq){padding-top:.14em}
+.fr>span:first-child:has(.c13-rq){padding-top:.08em}
+.c13-rv:has(.canc),.c13-ri:has(.canc){padding-top:.5em}
+.c13-ri .canc::before{font-size:.9em;top:-.95em}
+p:has(.c13-rq .fr),li:has(.c13-rq .fr),div:has(>.c13-rq .fr){line-height:2.1}
+/* ==== FINE CAPITOLO 13 ==== */
+/* ==== CAPITOLO 14 ==== */
+/* figure del piano cartesiano (retta.py): centrate, più piccole nei PDF */
+.c14-fig svg{max-width:380px}
+.c14-fig.piccola svg{max-width:240px}
+.fr.c14-rd>span:last-child{padding-top:.28em}
+table.c14-tab td{font-family:var(--serif)}
+.c14-riga figure.larga svg{max-width:300px;margin:0 auto}
+@media print{.c14-fig{break-inside:avoid}.c14-fig svg{max-width:62mm}.c14-fig.piccola svg{max-width:42mm}.c14-riga figure{flex-basis:46mm}.c14-riga figure.larga{flex-basis:58mm}
+  .esercizio .svolgimento svg{max-width:55mm}}
+/* ==== FINE CAPITOLO 14 ==== */
+/* ==== CAPITOLO 15 ==== */
+/* equazioni scritte nel testo della teoria: vanno a capo tutte intere */
+.c15-eq{display:inline-block;max-width:100%}
+/* radice con il radicando che contiene un esponente: un po' di spazio sopra, così la linea non tocca l'esponente */
+.rad .radv sup{line-height:1}
+/* ==== FINE CAPITOLO 15 ==== */

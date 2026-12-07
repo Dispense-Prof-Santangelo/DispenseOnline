@@ -251,10 +251,10 @@
         ${!studenti && p.pdf ? `<button class="bottone b-pdf" data-pdf="${p.pdf}" data-nome="${p.pdfNome || "Libro dell'anno.pdf"}">${ICONA_PDF} Scarica il libro dell'anno (PDF)</button>` : ""}</div>
       ${parti.map(pt => `<h2 class="parte">${pt.titolo}</h2><div class="lista-capitoli">${pt.capitoli.map(({ c, g: pos }) => {
         const st = `animation-delay:${(k++) * 0.05}s`, cap = pronto(c);
-        const n = cap ? cap.numero : pos; /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
+        const n = cap ? cap.numero : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
         if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${c.titolo}</h3></div><span class="etichetta-presto">in preparazione</span></div>`;
         const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
-        const par = (L.anno1.parti.flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
+        const par = ([L.anno1, L.anno2].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
         return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p></div>
           <div class="azioni"><a class="bottone b-teoria" href="#${c}">Teoria</a><a class="bottone b-esercizi" href="#${c}-esercizi">Esercizi</a></div></div>`;
       }).join("")}</div>`).join("")}
@@ -263,7 +263,8 @@
   /* briciole sopra teoria ed esercizi: dal percorso da cui si è arrivati, altrimenti area docenti */
   function briciolePrima(cap) {
     if (contesto) return contesto;
-    return [["Docenti", "#docenti"], ["Matematica", "#docenti/matematica"], ["Scientifico · 1° anno", "#docenti/matematica/scientifico-1"]];
+    const an = cap.anno || 1;
+    return [["Docenti", "#docenti"], ["Matematica", "#docenti/matematica"], [`Scientifico · ${an}° anno`, `#docenti/matematica/scientifico-${an}`]];
   }
   /* ---------- PAGINA 4: teoria del capitolo ---------- */
   function teoria(cap) {
@@ -443,10 +444,11 @@
   window.preparaStampa = function (tipo) {
     barra.classList.add("nascosta");
     document.body.classList.add("pagina-stampa");
-    const capitoli = tipo === "anno1" ? Object.values(L.capitoli).filter(c => c.anno === 1) : [L.capitoli[tipo]];
+    const ma = /^anno(\d)$/.exec(tipo), annoPdf = ma ? +ma[1] : 0;
+    const capitoli = annoPdf ? Object.values(L.capitoli).filter(c => c.anno === annoPdf) : [L.capitoli[tipo]];
     let h = "";
-    if (tipo === "anno1") {
-      h += `<section class="copertina-pdf"><div style="font-size:60pt;font-family:var(--titoli)">∑</div><h1>Matematica</h1><p>Primo anno · Teoria ed esercizi</p></section>`;
+    if (annoPdf) {
+      h += `<section class="copertina-pdf"><div style="font-size:60pt;font-family:var(--titoli)">∑</div><h1>Matematica</h1><p>${nomeAnno(annoPdf)} · Teoria ed esercizi</p></section>`;
       h += `<section class="indice-pdf contenitore"><h1>Indice</h1><ol>${capitoli.map(c => `<li><b>${c.titolo}</b><ol>${c.storia ? "<li class=\"extra\">Prima del come… perché?</li>" : ""}${c.paragrafi.map(p => `<li>${p.titolo}</li>`).join("")}${c.sintesi ? "<li class=\"extra\">Teoria in sintesi</li>" : ""}</ol></li>`).join("")}</ol></section>`;
     }
     h += capitoli.map((c, i) => `<div class="capitolo">${testata(c, false)}${corpoTeoria(c)}</div>`
