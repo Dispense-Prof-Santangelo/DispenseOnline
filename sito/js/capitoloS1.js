@@ -36,7 +36,7 @@ LIBRO.capitoli.s1 = {
 </div>
 <div class="sint-blocco"><h3><span>5</span>Indici di variabilità</h3>
 <ul class="sint-lista"><li><span class="mat">campo = max − min</span><span class="nota">campo di variazione</span></li>
-<li><span class="mat">σ<sup>2</sup> = <span class="fr"><span><span class="pot">(<i>x</i><sub>1</sub> − M)<sup>2</sup></span> + … + <span class="pot">(<i>x</i><sub><i>n</i></sub> − M)<sup>2</sup></span></span><span><i>n</i></span></span></span><span class="nota">varianza; σ = √σ<sup>2</sup></span></li>
+<li><span class="mat">σ<sup>2</sup> = <span class="fr"><span><span class="pot">(<i>x</i><sub>1</sub> − M)<sup>2</sup></span> + … + <span class="pot">(<i>x</i><sub><i>n</i></sub> − M)<sup>2</sup></span></span><span><i>n</i></span></span></span><span class="nota">varianza; σ = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">σ<sup>2</sup></span></span></span></li>
 <li><span class="mat">CV = <span class="fr"><span>σ</span><span>M</span></span></span><span class="nota">coefficiente di variazione</span></li></ul>
 <p>Quartili Q<sub>1</sub>, Me, Q<sub>3</sub> con il metodo delle due metà; diagramma a scatola da minimo a massimo.</p>
 </div>
@@ -329,7 +329,7 @@ S = <span class="fr"><span>12</span><span>6</span></span> = 2. In media i voti d
 <div class="definizione"><b>Definizione</b>
 La <b>varianza</b> σ<sup>2</sup> è la media dei quadrati degli scarti dalla media.
 <p class="formula">σ<sup>2</sup> = <span class="fr"><span><span class="pot">(<i>x</i><sub>1</sub> − M)<sup>2</sup></span> + <span class="pot">(<i>x</i><sub>2</sub> − M)<sup>2</sup></span> + … + <span class="pot">(<i>x</i><sub><i>n</i></sub> − M)<sup>2</sup></span></span><span><i>n</i></span></span></p>
-Lo <b>scarto quadratico medio</b> σ (detto anche deviazione standard) è il numero positivo che, elevato al quadrato, dà la varianza. Si calcola con il tasto della radice quadrata della calcolatrice. &emsp; σ = √σ<sup>2</sup></div>
+Lo <b>scarto quadratico medio</b> σ (detto anche deviazione standard) è il numero positivo che, elevato al quadrato, dà la varianza. Si calcola con il tasto della radice quadrata della calcolatrice. &emsp; σ = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">σ<sup>2</sup></span></span></div>
 <p>La lettera σ si legge «sigma». La varianza si misura nel quadrato dell'unità di misura dei dati (se i dati sono in metri, in metri quadrati), mentre σ si misura nella stessa unità dei dati. Per questo σ è più facile da interpretare.</p>
 <div class="esempio"><b>Esempio</b>Calcoliamo varianza e scarto quadratico medio dei dati 4, 7, 8, 9, 12.
 <ol class="passaggi">

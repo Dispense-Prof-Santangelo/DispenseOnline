@@ -560,6 +560,7 @@
   let nFig = 0;
   /* chiave stabile di una figura: FNV-1a del suo contenuto (le descrizioni scritte a mano sono in js/descrizioni-figure.js) */
   function chiaveFig(s) {
+    if (s.dataset && s.dataset.chiave) return s.dataset.chiave; // calcolata prima di disegnare le radici
     const x = s.innerHTML.replace(/\s+/g, " ").replace(/ id="[^"]*"/g, "").replace(/url\(#[^)]*\)/g, "");
     let h = 0x811c9dc5;
     for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -605,9 +606,87 @@
     });
     radice.querySelectorAll("img:not([alt])").forEach(i => i.setAttribute("alt", i.title || ""));
   }
+  /* ---------- radici nelle figure SVG ----------
+     Dentro un <text> di SVG non si può usare la radice classica in HTML: chi scrive la figura mette √ seguito dal
+     radicando (un numero, una lettera, una parentesi o un <tspan text-decoration="overline">…</tspan>) e qui il
+     <text> diventa un riquadro HTML con la radice classica (c13-rq), uguale a quella del testo, prima che la pagina
+     venga disegnata. La chiave della figura per le descrizioni si calcola prima della modifica. */
+  const XHTML = "http://www.w3.org/1999/xhtml", SVGNS = "http://www.w3.org/2000/svg";
+  const escH = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const RADQ = r => `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${r}</span></span>`;
+  function radiciTesto(el) {
+    /* HTML del <text>: i tspan con la sopralineatura diventano il radicando marcato \u0001…\u0002 */
+    let h = "";
+    el.childNodes.forEach(n => {
+      if (n.nodeType === 3) h += escH(n.nodeValue);
+      else if (n.nodeType === 1) {
+        const dec = (n.getAttribute("text-decoration") || n.style.textDecoration || "").includes("overline");
+        const st = [];
+        if (n.getAttribute("fill")) st.push("color:" + n.getAttribute("fill"));
+        if (n.getAttribute("font-weight")) st.push("font-weight:" + n.getAttribute("font-weight"));
+        if (n.getAttribute("font-style")) st.push("font-style:" + n.getAttribute("font-style"));
+        if (n.getAttribute("font-size")) st.push("font-size:" + n.getAttribute("font-size") + "px");
+        const dentro = radiciTesto(n);
+        if (dec) h += "\u0001" + dentro + "\u0002";
+        else if (n.getAttribute("baseline-shift") === "super" || n.getAttribute("dy") && +n.getAttribute("dy") < 0) h += "<sup>" + dentro + "</sup>";
+        else if (n.getAttribute("baseline-shift") === "sub") h += "<sub>" + dentro + "</sub>";
+        else h += st.length ? `<span style="${st.join(";")}">${dentro}</span>` : dentro;
+      }
+    });
+    return h;
+  }
+  function radicaliHtml(h) {
+    h = h.replace(/√\u0001([^\u0001\u0002]*)\u0002/g, (m, r) => RADQ(r)).replace(/[\u0001\u0002]/g, "");
+    /* √ seguito da una parentesi: il radicando è il contenuto della parentesi, anche con altre radici dentro */
+    let i;
+    while ((i = h.lastIndexOf("√(")) >= 0) {
+      let liv = 0, j = i + 1;
+      for (; j < h.length; j++) { if (h[j] === "(") liv++; else if (h[j] === ")" && --liv === 0) break; }
+      if (j >= h.length) break;
+      h = h.slice(0, i) + RADQ(h.slice(i + 2, j)) + h.slice(j + 1);
+    }
+    /* √ seguito da un numero, da lettere o da una lettera greca, con eventuale esponente */
+    h = h.replace(/√((?:−|-)?[0-9]+(?:,[0-9]+)?(?:[a-zA-Zα-ωΔ]+)?|[a-zA-Zα-ωΔ]+)(<sup>[^<]*<\/sup>)?/g, (m, r, e) => RADQ(r + (e || "")));
+    return h;
+  }
+  function radiciSvg(radice) {
+    (radice.querySelectorAll ? radice : document).querySelectorAll("svg text").forEach(t => {
+      if (!t.textContent.includes("√") || t.closest("foreignObject")) return;
+      const svg = t.ownerSVGElement;
+      if (!svg) return;
+      let alto = svg; while (alto.ownerSVGElement) alto = alto.ownerSVGElement;
+      if (alto.dataset && !alto.dataset.chiave && !alto.dataset.acc) alto.dataset.chiave = chiaveFig(alto);
+      const cs = getComputedStyle(t);
+      const fs = parseFloat(t.getAttribute("font-size")) || parseFloat(cs.fontSize) || 12;
+      const x = parseFloat((t.getAttribute("x") || "0").split(/[ ,]+/)[0]) || 0;
+      const y = parseFloat((t.getAttribute("y") || "0").split(/[ ,]+/)[0]) || 0;
+      const anc = t.getAttribute("text-anchor") || cs.textAnchor || "start";
+      const W = 1000, H = fs * 3;
+      const fo = document.createElementNS(SVGNS, "foreignObject");
+      fo.setAttribute("x", anc === "middle" ? x - W / 2 : anc === "end" ? x - W : x);
+      fo.setAttribute("y", y - fs * 1.95);
+      fo.setAttribute("width", W); fo.setAttribute("height", H);
+      fo.setAttribute("overflow", "visible"); fo.setAttribute("pointer-events", "none");
+      ["transform", "class", "opacity"].forEach(a => { if (t.getAttribute(a)) fo.setAttribute(a, t.getAttribute(a)); });
+      const d = document.createElementNS(XHTML, "div");
+      const col = t.getAttribute("fill") || cs.fill;
+      d.setAttribute("style", `height:${H}px;display:flex;align-items:flex-end;justify-content:${anc === "middle" ? "center" : anc === "end" ? "flex-end" : "flex-start"};` +
+        `font-size:${fs}px;line-height:1.15;white-space:nowrap;color:${col && col !== "none" ? col : "currentColor"};` +
+        `font-family:${t.getAttribute("font-family") || cs.fontFamily};font-weight:${t.getAttribute("font-weight") || cs.fontWeight};` +
+        `font-style:${t.getAttribute("font-style") || "normal"};padding-bottom:${(fs * 0.98).toFixed(2)}px;box-sizing:border-box`);
+      d.innerHTML = `<span class="rad-svg" style="display:inline-block;line-height:1.15">${radicaliHtml(radiciTesto(t))}</span>`;
+      fo.appendChild(d);
+      t.replaceWith(fo);
+    });
+  }
+  window.radiciSvg = radiciSvg;
   (function () {
     let attesa = null;
-    new MutationObserver(() => { clearTimeout(attesa); attesa = setTimeout(() => rendiAccessibile(document.body), 150); })
+    new MutationObserver(lista => {
+      /* le radici si disegnano subito, prima che la pagina venga mostrata */
+      for (const m of lista) { if (m.addedNodes.length && (m.target.closest ? m.target.closest("svg") || m.target : m.target)) { radiciSvg(document.body); break; } }
+      clearTimeout(attesa); attesa = setTimeout(() => rendiAccessibile(document.body), 150);
+    })
       .observe(document.body, { childList: true, subtree: true });
     /* link per saltare al contenuto */
     const salta = document.createElement("a");

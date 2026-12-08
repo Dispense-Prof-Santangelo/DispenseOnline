@@ -1265,9 +1265,8 @@
     ${T8(80,110,"d ≈ 3,57 √h",11,K,"middle","700")}`);
   /* radici una dentro l'altra e il numero aureo */
   I.annidate18 = s(`<rect width="160" height="120" fill="${C}"/>
-    ${[0,1,2,3].map(k=>`<path d="M${14+k*12} ${40+k*10} l4 6 l5 -${14-k} h${120-k*24}" fill="none" stroke="${B}" stroke-width="1.6"/>${T8(30+k*12,52+k*10,"1 +",10,K,"start")}`).join("")}
-    ${T8(96,86,"…",12,K)}${T8(80,22,"= 1,618…",13,R,"middle","700")}
-    <rect x="44" y="92" width="44" height="22" fill="none" stroke="${A}" stroke-width="1.4"/><rect x="88" y="92" width="27" height="22" fill="none" stroke="${A}" stroke-width="1.4"/>`);
+    ${T8(80,40,"√(1 + √(1 + √(1 + √(1 + …))))",11,B,"middle","700")}${T8(80,64,"= 1,618…",13,R,"middle","700")}
+    <rect x="44" y="82" width="44" height="27" fill="#dbe6f7" stroke="${A}" stroke-width="1.4"/><rect x="88" y="82" width="27" height="27" fill="none" stroke="${A}" stroke-width="1.4"/>`);
   /* media aritmetica e media geometrica: rettangolo e quadrati */
   I.media18 = s(`<rect width="160" height="120" fill="${C}"/><rect x="10" y="40" width="54" height="24" fill="#dbe6f7" stroke="${B}" stroke-width="1.6"/>
     ${T8(37,36,"a = 9",9,B)}${T8(70,56,"b = 4",9,B,"start")}

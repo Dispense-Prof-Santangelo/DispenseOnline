@@ -1453,6 +1453,7 @@ table.c12-tab td,table.c12-tab th{text-align:center;vertical-align:middle}
 .c13-rv{align-self:baseline;display:block;border-top:0;background:linear-gradient(currentColor,currentColor) left top/100% .075em no-repeat;padding:.15em .1em 0 .04em;line-height:1.15;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .c13-rv .fr{margin:.1em .08em .06em}
 .c13-rv:has(>sup),.c13-rv:has(>.pot sup),.c13-rv:has(>i+sup){padding-top:.32em}
+.c13-rv:has(.c13-rq){padding-top:.45em} /* radice dentro una radice: le due sbarrette non si toccano */
 sup.c13-ef{font-size:.8em;vertical-align:.55em;line-height:1}
 sup.c13-ef .fr{font-size:.82em;margin:0 .04em;line-height:1.05}
 sup.c13-ef .fr>span{padding:0 .1em}
@@ -1507,6 +1508,8 @@ svg.c17-schizzo.c17-mini{max-width:170px}
 .esercizio svg.c18-schema{max-width:380px}
 /* catene di passaggi negli svolgimenti: ogni pezzo fra le frecce va a capo intero */
 .c18-eq{display:inline-block;max-width:100%}
+.c18-val{display:inline-block;min-width:1.9em} /* definizione del valore assoluto: colonna dei valori */
+.c18-via{display:inline-block;color:#8a8580;background:linear-gradient(currentColor,currentColor) 0 55%/100% .07em no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact} /* condizione che si toglie: riga sopra */
 /* ==== FINE CAPITOLO 18 ==== */
 /* ==== CAPITOLO S2 ==== */
 /* tabella a doppia entrata degli esiti (caselle favorevoli colorate) */

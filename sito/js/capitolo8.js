@@ -165,7 +165,7 @@ Un polinomio di grado maggiore di 0 è <b>riducibile</b> se si può scrivere com
 <div class="esempio"><b>Esempio</b><span class="pot"><i>x</i><sup>2</sup></span> − 1 è riducibile, perché <span class="pot"><i>x</i><sup>2</sup></span> − 1 = (<i>x</i> − 1)(<i>x</i> + 1).<br>
 Tutti i polinomi di primo grado, come <i>x</i> − 1 o 2<i>a</i> + 3<i>b</i>, sono irriducibili, perché il loro grado non si può dividere fra due fattori di grado almeno 1.<br>
 <span class="pot"><i>x</i><sup>2</sup></span> + 1 è irriducibile. Lo capiremo meglio studiando il teorema di Ruffini.</div>
-<p>In questo capitolo i coefficienti dei fattori sono sempre numeri razionali. Per esempio <span class="pot"><i>x</i><sup>2</sup></span> − 2 lo consideriamo irriducibile, anche se con i numeri irrazionali si potrebbe scrivere (<i>x</i> − √2)(<i>x</i> + √2).</p>
+<p>In questo capitolo i coefficienti dei fattori sono sempre numeri razionali. Per esempio <span class="pot"><i>x</i><sup>2</sup></span> − 2 lo consideriamo irriducibile, anche se con i numeri irrazionali si potrebbe scrivere (<i>x</i> − <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">2</span></span>)(<i>x</i> + <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">2</span></span>).</p>
 <h3>Il raccoglimento a fattore comune</h3>
 <p>La proprietà distributiva dice che <i>a</i>(<i>b</i> + <i>c</i>) = <i>ab</i> + <i>ac</i>. Letta da destra a sinistra, dice che se tutti i termini di un polinomio hanno un fattore in comune lo si può «mettere in evidenza», cioè <b>raccogliere</b>, scrivendolo fuori da una parentesi.</p>
 <div class="regola"><b>Regola · Raccoglimento a fattore comune</b>
