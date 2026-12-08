@@ -3274,9 +3274,11 @@
   /* 14a ─ distanza fra due punti e punto medio: si spostano A e B, si vedono i cateti e il punto medio */
   ANIM.distanza14 = function (el, stampa) {
     let xa = -3, ya = -1, xb = 3, yb = 3;
-    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    cursore(com, "<i>x</i><sub>A</sub>", -5, 5, xa, v => { xa = v; disegna(); }); cursore(com, "<i>y</i><sub>A</sub>", -4, 4, ya, v => { ya = v; disegna(); });
-    cursore(com, "<i>x</i><sub>B</sub>", -5, 5, xb, v => { xb = v; disegna(); }); cursore(com, "<i>y</i><sub>B</sub>", -4, 4, yb, v => { yb = v; disegna(); });
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    /* (correzione del docente, 08/12/2026) x e y di A su una riga, x e y di B sulla riga sotto, su computer e su cellulare */
+    const comA = H("div", { class: "comandi c14-coord" }, el), comB = H("div", { class: "comandi c14-coord" }, el);
+    cursore(comA, "<span class=\"c14-et\"><i>x</i><sub>A</sub></span>", -5, 5, xa, v => { xa = v; disegna(); }); cursore(comA, "<span class=\"c14-et\"><i>y</i><sub>A</sub></span>", -4, 4, ya, v => { ya = v; disegna(); });
+    cursore(comB, "<span class=\"c14-et\"><i>x</i><sub>B</sub></span>", -5, 5, xb, v => { xb = v; disegna(); }); cursore(comB, "<span class=\"c14-et\"><i>y</i><sub>B</sub></span>", -4, 4, yb, v => { yb = v; disegna(); });
     function disegna() {
       box.innerHTML = ""; const P = piano14(box, -6, 6, -5, 5, 26);
       const dx = xb - xa, dy = yb - ya, d2 = dx * dx + dy * dy;
@@ -3291,7 +3293,7 @@
       const pq = v => (v < 0 ? "(" + N14(v) + ")" : String(v));
       t += `AB = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${pq(dx)}<sup>2</sup> + ${pq(dy)}<sup>2</sup></span></span> = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${d2}</span></span>`;
       const sem = RAD14(d2); if (sem !== `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${d2}</span></span>`) t += " = " + sem;
-      t += ` &emsp; M(${FR14(xa + xb, 2)}; ${FR14(ya + yb, 2)})`;
+      t += ` &emsp; <span class="nw">M(${FR14(xa + xb, 2)}; ${FR14(ya + yb, 2)})</span>`;
       if (!dx || !dy) t += "<br>I punti sono su una stessa " + (!dy ? "orizzontale" : "verticale") + ", quindi la distanza è il valore assoluto della differenza.";
       lett.innerHTML = t;
     }
@@ -3302,8 +3304,9 @@
   ANIM.pendenza14 = function (el, stampa) {
     let dy = 2, dx = 3, q = -1;
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    cursore(com, "Δ<i>y</i>", -6, 6, dy, v => { dy = v; disegna(); }); cursore(com, "Δ<i>x</i>", 1, 6, dx, v => { dx = v; disegna(); });
-    cursore(com, "<i>q</i>", -4, 4, q, v => { q = v; disegna(); });
+    /* (correzione del docente, 08/12/2026) prima Δx, poi Δy: nei comandi, nella figura e nei testi */
+    cursore(com, "<span class=\"c14-et\">Δ<i>x</i></span>", 1, 6, dx, v => { dx = v; disegna(); }); cursore(com, "<span class=\"c14-et\">Δ<i>y</i></span>", -6, 6, dy, v => { dy = v; disegna(); });
+    cursore(com, "<span class=\"c14-et\"><i>q</i></span>", -4, 4, q, v => { q = v; disegna(); });
     function disegna() {
       box.innerHTML = ""; const P = piano14(box, -6, 6, -6, 6, 24);
       const g = MCD14(dy, dx), a = dy / g, b = dx / g; /* m = a/b */
@@ -3312,8 +3315,15 @@
       P.seg(0, q, dx, q, C.arancio, 3); P.seg(dx, q, dx, q + dy, C.verde, 3);
       P.punto(0, q, C.rosso, "(0; " + N14(q) + ")", -8, q >= 0 ? -8 : 18);
       if (Math.abs(q + dy) <= 6) P.punto(dx, q + dy, C.blu);
+      /* etichette dei due passi nella figura: prima Δx (orizzontale), poi Δy (verticale) */
+      const lab = (x, y, nome, val, col, anc) => { const t = S("text", { x, y, "font-size": 12, "font-family": "serif", "font-weight": 700, fill: col, "text-anchor": anc,
+          stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, P.s); S("tspan", {}, t, "Δ"); S("tspan", { "font-style": "italic" }, t, nome); S("tspan", {}, t, " = " + val); };
+      lab(P.X(dx / 2), P.Y(q) + (dy > 0 ? 16 : -8), "x", N14(dx), C.arancio, "middle");
+      /* (revisione 8/12) l'etichetta di Δy non si appoggia sull'asse x: se cadrebbe lì, si sposta lungo il segmento */
+      let yl = q + dy / 2; if (Math.abs(yl) < 0.5 && Math.abs(dy) > 1) yl = Math.abs(q + dy * 0.75) >= 0.5 ? q + dy * 0.75 : q + dy * 0.25;
+      if (dy) lab(P.X(dx) + 7, P.Y(yl) + 4, "y", N14(dy), C.verde, "start");
       const m = FR14(dy, dx);
-      let t = `<i>m</i> = <span class="fr"><span>Δ<i>y</i></span><span>Δ<i>x</i></span></span> = ${dx !== 1 ? FR14(dy, 1) + " : " + dx + " = " : ""}${m} &emsp; <b><i>y</i> = ${dy ? (dy === dx ? "" : dy === -dx ? "−" : m) + "<i>x</i>" : ""}${q ? (dy ? (q < 0 ? " − " : " + ") + Math.abs(q) : N14(q)) : (dy ? "" : "0")}</b><br>`;
+      let t = `Δ<i>x</i> = ${N14(dx)}, &ensp; Δ<i>y</i> = ${N14(dy)} &emsp; <i>m</i> = <span class="fr"><span>Δ<i>y</i></span><span>Δ<i>x</i></span></span> = ${dx !== 1 ? FR14(dy, 1) + " : " + dx + " = " : ""}${m} &emsp; <b><i>y</i> = ${dy ? (dy === dx ? "" : dy === -dx ? "−" : m) + "<i>x</i>" : ""}${q ? (dy ? (q < 0 ? " − " : " + ") + Math.abs(q) : N14(q)) : (dy ? "" : "0")}</b><br>`;
       t += dy > 0 ? "La retta <b>sale</b>. Andando a destra di " + dx + " si sale di " + dy + "." : dy < 0 ? "La retta <b>scende</b>. Andando a destra di " + dx + " si scende di " + (-dy) + "." : "Con <i>m</i> = 0 la retta è <b>orizzontale</b>.";
       if (q) t += " La retta tratteggiata grigia è <i>y</i> = " + (dy ? (dy === dx ? "" : dy === -dx ? "−" : m) + "<i>x</i>" : "0") + ", parallela. Il numero <i>q</i> sposta la retta in alto o in basso.";
       lett.innerHTML = t;
@@ -3325,7 +3335,7 @@
   ANIM.perpendicolare14 = function (el, stampa) {
     let a = 3, b = 1;
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    cursore(com, "<i>a</i>", -4, 4, a, v => { a = v; disegna(); }); cursore(com, "<i>b</i>", -4, 4, b, v => { b = v; disegna(); });
+    cursore(com, "<span class=\"c14-et\"><i>a</i></span>", -4, 4, a, v => { a = v; disegna(); }); cursore(com, "<span class=\"c14-et\"><i>b</i></span>", -4, 4, b, v => { b = v; disegna(); });
     function disegna() {
       box.innerHTML = ""; const P = piano14(box, -5, 5, -5, 5, 28);
       if (!a && !b) { P.punto(0, 0, C.testo, "O"); lett.innerHTML = "Scegli un punto A diverso dall'origine."; return; }
@@ -3352,11 +3362,11 @@
     const PEND = [[-4, 1], [-3, 1], [-2, 1], [-1, 1], [-1, 2], [-1, 3], [0, 1], [1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [4, 1], [1, 0]];
     let modo = "proprio", cx = 1, cy = 2, im = 9, k = 1;
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    const rm = cursore(com, "<i>m</i>", 0, PEND.length - 1, im, v => { im = v; disegna(); });
+    const rm = cursore(com, "<span class=\"c14-et\"><i>m</i></span>", 0, PEND.length - 1, im, v => { im = v; disegna(); });
     const om = rm.parentNode.querySelector("output");
     const lx = H("span", {}, com), lk = H("span", {}, com);
-    cursore(lx, "<i>x</i><sub>C</sub>", -3, 3, cx, v => { cx = v; disegna(); }); cursore(lx, "<i>y</i><sub>C</sub>", -3, 3, cy, v => { cy = v; disegna(); });
-    cursore(lk, "<i>k</i>", -5, 5, k, v => { k = v; disegna(); });
+    cursore(lx, "<span class=\"c14-et\"><i>x</i><sub>C</sub></span>", -3, 3, cx, v => { cx = v; disegna(); }); cursore(lx, "<span class=\"c14-et\"><i>y</i><sub>C</sub></span>", -3, 3, cy, v => { cy = v; disegna(); });
+    cursore(lk, "<span class=\"c14-et\"><i>k</i></span>", -5, 5, k, v => { k = v; disegna(); });
     const bt = bottone(com, "passa al fascio improprio", () => { modo = modo === "proprio" ? "improprio" : "proprio"; bt.textContent = modo === "proprio" ? "passa al fascio improprio" : "passa al fascio proprio"; disegna(); }, true);
     function disegna() {
       om.innerHTML = PEND[im][1] === 0 ? "∄" : FR14(PEND[im][0], PEND[im][1]);
@@ -3370,7 +3380,8 @@
         P.punto(cx, cy, C.rosso, "C(" + N14(cx) + "; " + N14(cy) + ")", 8, -10);
         let t = `Fascio proprio di centro C(${N14(cx)}; ${N14(cy)}), e tutte le rette passano per C.<br>`;
         const sy = cy ? `<i>y</i> ${cy < 0 ? "+" : "−"} ${Math.abs(cy)}` : "<i>y</i>", sx = cx ? `(<i>x</i> ${cx < 0 ? "+" : "−"} ${Math.abs(cx)})` : "<i>x</i>";
-        t += q === 0 ? `Retta evidenziata, la verticale <b><i>x</i> = ${N14(cx)}</b>, che non si scrive con <i>m</i>.` : `Retta evidenziata &ensp; <b>${sy} = ${p === 0 ? "0" : (p === q ? "" : p === -q ? "−" : FR14(p, q))}${p === 0 ? "" : sx}</b>, con <i>m</i> = ${FR14(p, q)}.`;
+        const sx1 = p === q && cx ? sx.slice(1, -1) : sx;
+        t += q === 0 ? `Retta evidenziata, la verticale <b><i>x</i> = ${N14(cx)}</b>, che non si scrive con <i>m</i>.` : `Retta evidenziata &ensp; <b>${sy} = ${p === 0 ? "0" : (p === q ? "" : p === -q ? "−" : FR14(p, q))}${p === 0 ? "" : sx1}</b>, con <i>m</i> = ${FR14(p, q)}.`;
         lett.innerHTML = t;
       } else {
         for (let j = -6; j <= 6; j++) if (j !== k) P.retta(p, -q, j * q, C.grigio, 1, false);
@@ -3387,11 +3398,11 @@
   ANIM.semipiano14 = function (el, stampa) {
     let a = 2, b = 3, c = -6, rel = "≤", px = 0, py = 0;
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    cursore(com, "<i>a</i>", -4, 4, a, v => { a = v; disegna(); }); cursore(com, "<i>b</i>", -4, 4, b, v => { b = v; disegna(); }); cursore(com, "<i>c</i>", -8, 8, c, v => { c = v; disegna(); });
+    cursore(com, "<span class=\"c14-et\"><i>a</i></span>", -4, 4, a, v => { a = v; disegna(); }); cursore(com, "<span class=\"c14-et\"><i>b</i></span>", -4, 4, b, v => { b = v; disegna(); }); cursore(com, "<span class=\"c14-et\"><i>c</i></span>", -8, 8, c, v => { c = v; disegna(); });
     const sc = H("div", { class: "dis-scelta" }, el);
     ["&lt;", "≤", "&gt;", "≥"].forEach(r => bottone(sc, r.replace("&lt;", "<").replace("&gt;", ">"), () => { rel = r.replace("&lt;", "<").replace("&gt;", ">"); disegna(); }, true));
     const c2 = H("div", { class: "comandi" }, el);
-    cursore(c2, "punto di prova <i>x</i>", -5, 5, px, v => { px = v; disegna(); }); cursore(c2, "<i>y</i>", -5, 5, py, v => { py = v; disegna(); });
+    cursore(c2, "<span class=\"c14-et\">punto di prova <i>x</i></span>", -5, 5, px, v => { px = v; disegna(); }); cursore(c2, "<span class=\"c14-et\"><i>y</i></span>", -5, 5, py, v => { py = v; disegna(); });
     const vero = v => rel === "<" ? v < 0 : rel === "≤" ? v <= 0 : rel === ">" ? v > 0 : v >= 0;
     function disegna() {
       box.innerHTML = ""; const P = piano14(box, -6, 6, -6, 6, 24);
@@ -3411,7 +3422,57 @@
     }
     disegna();
   };
-  /* ==== FINE CAPITOLO 14 ==== */
+  
+  /* 14f ─ dalla tabella alla retta: si scelgono a, b, c; per ogni x si calcola y, il punto va nella tabella e nella figura */
+  ANIM.tabella14 = function (el, stampa) {
+    let a = 2, b = -1, c = -1, x = 2, punti = [], retta = false;
+    const box = H("div", {}, el), tab = H("div", { class: "c14-tabanim" }, el), lett = H("div", { class: "lettura" }, el);
+    const com = H("div", { class: "comandi" }, el), com2 = H("div", { class: "comandi" }, el);
+    const azzera = () => { punti = []; retta = false; };
+    cursore(com, "<span class=\"c14-et\"><i>a</i></span>", -4, 4, a, v => { a = v; azzera(); disegna(); }); cursore(com, "<span class=\"c14-et\"><i>b</i></span>", -4, 4, b, v => { b = v; azzera(); disegna(); });
+    cursore(com, "<span class=\"c14-et\"><i>c</i></span>", -8, 8, c, v => { c = v; azzera(); disegna(); });
+    const cx = cursore(com2, "<span class=\"c14-et\"><i>x</i></span>", -5, 5, x, v => { x = v; disegna(); });
+    const lx = cx.parentNode.querySelector("i");
+    bottone(com2, "aggiungi il punto", () => { const p = calcola(); if (p && !punti.some(q => q[0] === p[0] && q[1] === p[1])) { punti.push(p); if (punti.length > 8) punti.shift(); } disegna(); });
+    const bt = bottone(com2, "traccia la retta", () => { retta = !retta; disegna(); }, true);
+    bottone(com2, "ricomincia", () => { azzera(); disegna(); }, true);
+    /* il punto con il valore scelto: con b ≠ 0 il cursore dà x, con b = 0 dà y (la retta è verticale) */
+    function calcola() {
+      if (!a && !b) return null;
+      if (b) return [x, -(a * x + c) / b, x, b];
+      return [-c / a, x, x, 0];
+    }
+    const par = v => (v < 0 ? "(" + N14(v) + ")" : String(v));
+    const pref = k => (k === 1 ? "" : k === -1 ? "−" : N14(k) + " · ");
+    function frase() {
+      if (!b) return `Manca <i>y</i>, quindi l'equazione dice <i>x</i> = ${FR14(-c, a)} qualunque sia <i>y</i>. Il cursore sceglie <i>y</i> = ${N14(x)} e il punto è (${FR14(-c, a)}; ${N14(x)}).`;
+      let s = (a ? pref(a) + par(x) : "");
+      s += (s ? (b < 0 ? " − " : " + ") : (b < 0 ? "−" : "")) + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "<i>y</i>";
+      if (c) s += (c < 0 ? " − " : " + ") + Math.abs(c);
+      const k = a * x + c;
+      return `Con <i>x</i> = ${N14(x)} &ensp; <span class="nw">${s} = 0</span> &ensp; → &ensp; <span class="nw">${LIN14(0, b, k)} = 0</span> &ensp; → &ensp; <span class="nw"><i>y</i> = ${FR14(-k, b)}</span>. Il punto è <span class="nw">(${N14(x)}; ${FR14(-k, b)})</span>.`;
+    }
+    function disegna() {
+      lx.textContent = b ? "x" : "y";
+      bt.textContent = retta ? "nascondi la retta" : "traccia la retta";
+      box.innerHTML = ""; const P = piano14(box, -6, 6, -6, 6, 24);
+      if (!a && !b) { tab.innerHTML = ""; lett.innerHTML = "Con <i>a</i> = <i>b</i> = 0 l'equazione non contiene incognite. Scegli <i>a</i> o <i>b</i> diverso da 0."; return; }
+      if (retta) P.retta(a, b, c, C.blu, 2.6);
+      const p = calcola(), dentro = q => Math.abs(q[0]) <= 6 && Math.abs(q[1]) <= 6;
+      punti.forEach(q => { if (dentro(q)) P.punto(q[0], q[1], C.rosso); });
+      if (dentro(p)) S("circle", { cx: P.X(p[0]), cy: P.Y(p[1]), r: 7, fill: "none", stroke: C.arancio, "stroke-width": 2.2, "stroke-dasharray": "3 2" }, P.s);
+      const v = q => (b ? [N14(q[2]), FR14(-(a * q[2] + c), b)] : [FR14(-c, a), N14(q[2])]);
+      tab.innerHTML = punti.length ? `<table class="tab c14-tab"><tr><th><i>x</i></th>${punti.map(q => `<td>${v(q)[0]}</td>`).join("")}</tr><tr><th><i>y</i></th>${punti.map(q => `<td>${v(q)[1]}</td>`).join("")}</tr></table>` : "";
+      let t = `Equazione <b>${LIN14(a, b, c)} = 0</b>.<br>` + frase();
+      if (!dentro(p)) t += " Il punto è fuori dalla figura.";
+      if (punti.length >= 3 && !retta) t += "<br>I punti trovati sono allineati: prova a tracciare la retta.";
+      if (retta) t += "<br>Tutte le soluzioni stanno sulla retta blu, e ogni punto della retta è una soluzione.";
+      lett.innerHTML = t;
+    }
+    if (stampa) { punti = [-2, -1, 0, 1, 2, 3].map(k => [k, 2 * k - 1, k, -1]); retta = true; }
+    disegna();
+  };
+/* ==== FINE CAPITOLO 14 ==== */
   /* ==== CAPITOLO 15 ==== */
   /* strumenti comuni delle animazioni del cap. 15 */
   const C15n = (v, d) => { const r = Math.round(v * Math.pow(10, d === undefined ? 2 : d)) / Math.pow(10, d === undefined ? 2 : d); return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };

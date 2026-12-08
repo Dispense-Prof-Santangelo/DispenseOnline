@@ -1471,6 +1471,16 @@ table.c14-tab td{font-family:var(--serif)}
 .c14-riga figure.larga svg{max-width:300px;margin:0 auto}
 @media print{.c14-fig{break-inside:avoid}.c14-fig svg{max-width:62mm}.c14-fig.piccola svg{max-width:42mm}.c14-riga figure{flex-basis:46mm}.c14-riga figure.larga{flex-basis:58mm}
   .esercizio .svolgimento svg{max-width:55mm}}
+/* animazioni: coordinate dei punti in righe di due cursori (x e y di A, poi x e y di B), uguali su computer e cellulare */
+.comandi.c14-coord{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 22px;margin-top:8px}
+.comandi.c14-coord+.comandi.c14-coord{margin-top:6px}
+@media (max-width:600px){.comandi.c14-coord{gap:8px 12px}.comandi.c14-coord input[type=range]{width:88px}}
+.c14-tabanim table{margin:10px auto 0;width:auto!important;min-width:0!important}.c14-tabanim td,.c14-tabanim th{min-width:2.2em;text-align:center}
+table.c14-sol{margin-left:auto;margin-right:auto}table.c14-sol td{text-align:center}
+.comandi label .c14-et{white-space:nowrap}
+.c14-nw,.anim .lettura .nw{white-space:nowrap}
+/* nei PDF la figura di un esercizio lungo resta sulla pagina del numero e della consegna */
+@media print{.esercizio.spezzabile .fig:has(>svg.c14-es){break-before:avoid}}
 /* ==== FINE CAPITOLO 14 ==== */
 /* ==== CAPITOLO 15 ==== */
 /* equazioni scritte nel testo della teoria: vanno a capo tutte intere */

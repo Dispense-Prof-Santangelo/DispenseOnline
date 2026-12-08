@@ -1110,6 +1110,14 @@
     ${[[44, 52], [50, 76], [64, 58], [40, 70], [62, 80], [70, 70], [48, 60], [58, 50]].map(([x, y]) => `<rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="${K}"/>`).join("")}
     ${[[124, 54], [112, 28]].map(([x, y]) => `<rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="${K}"/>`).join("")}
     ${T14(40, 100, "Broad Street", 9, B, "middle", "700")}${T14(130, 112, "1854", 10, K, "middle", "700")}`);
+  /* due picchetti e uno spago teso: il filo dei muratori segna la retta per due punti */
+  I.lenza14 = s14("lenza14", `<rect width="160" height="120" fill="${C}"/><rect y="92" width="160" height="28" fill="${L}"/>
+    <rect x="16" y="34" width="6" height="66" fill="#9a7445"/><polygon points="16,100 22,100 19,108" fill="#9a7445"/>
+    <rect x="138" y="22" width="6" height="78" fill="#9a7445"/><polygon points="138,100 144,100 141,108" fill="#9a7445"/>
+    ${[0, 1, 2, 3, 4].map(k => `<rect x="${30 + k * 19}" y="${(76.5 - (30 + k * 19) * 0.1 + 0.1 * 0).toFixed(1)}" width="18" height="10" fill="#c8623c" stroke="#8c3d22" stroke-width=".8" transform="rotate(-5.7 ${30 + k * 19} ${(76.5 - (30 + k * 19) * 0.1).toFixed(1)})"/>`).join("")}
+    <line x1="19" y1="44" x2="141" y2="32" stroke="${R}" stroke-width="1.4"/>
+    <circle cx="19" cy="44" r="2.8" fill="${K}"/><circle cx="141" cy="32" r="2.8" fill="${K}"/>
+    ${T14(19, 28, "A", 11, K, "middle", "700")}${T14(141, 16, "B", 11, K, "middle", "700")}${T14(80, 112, "il filo teso", 9, K, "middle", "700")}`);
   /* ==== FINE CAPITOLO 14 ==== */
   /* ==== CAPITOLO 15 ==== */
   const XI = '<tspan font-style="italic">x</tspan>', UI = '<tspan font-style="italic">u</tspan>', NI = '<tspan font-style="italic">n</tspan>';
