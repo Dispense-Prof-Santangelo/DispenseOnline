@@ -728,6 +728,20 @@
     document.body.append(b, p);
   })();
 
+  /* ---------- tasto Esc: chiude il pannello aperto, altrimenti sale di un livello nel percorso in alto ---------- */
+  window.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    if (document.body.classList.contains("pagina-stampa")) return;
+    const t = e.target;
+    if (t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return; // mentre si scrive o si usa un cursore
+    const pannello = document.getElementById("legg-pannello");
+    if (pannello && !pannello.hidden) return; // lo chiude il pannello Aa
+    const ind = document.querySelector(".indice-laterale.aperto");
+    if (ind) { const b = document.querySelector(".nb-indice"); if (b) b.click(); else ind.classList.remove("aperto"); return; }
+    const su = [...briciole.querySelectorAll("a")].pop();
+    if (su) { e.preventDefault(); location.hash = su.getAttribute("href"); }
+  }, true);
+
   /* ---------- router ---------- */
   function vai() {
     if (document.body.classList.contains("pagina-stampa")) return;
