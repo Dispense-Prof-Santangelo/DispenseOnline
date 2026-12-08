@@ -582,7 +582,7 @@ p:has(.gp),li:has(.gp),.box-corpo:has(.gp) p,.sol-finale:has(.gp){line-height:2.
 .esempio br+*{margin-top:0}
 .gp{max-width:100%;white-space:normal}.gp>.gpC{min-width:0;flex:0 1 auto}
 .nw{display:inline-block;vertical-align:middle}
-.rad{white-space:nowrap}.radv{border-top:1.3px solid currentColor;padding:0 .1em 0 .06em;margin-left:-.04em;line-height:1.05}
+.rad{white-space:nowrap}.radv{border-top:0;background:linear-gradient(currentColor,currentColor) left top/100% .075em no-repeat;padding:.06em .1em 0 .06em;margin-left:-.04em;line-height:1.05;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 /* ====== DUE INGRESSI (docenti/studenti) E SFONDI A TEMA — temi in js/temi.js ====== */
 .sfondo-tema{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;color:var(--tc,#1f4fa3)}
@@ -1412,7 +1412,7 @@ li:has(.c12-det),p:has(.c12-det){line-height:2.4}
 table.c12-col{border-collapse:collapse;margin:.3em 0 .2em;font-family:var(--serif);display:inline-table;vertical-align:middle}
 table.c12-col td{padding:.05em .14em;text-align:right;white-space:nowrap;line-height:1.5}
 table.c12-col td.sg,table.c12-col td.ug{text-align:center;padding:0 .2em}
-table.c12-col td.op{color:var(--blu-scuro,#185a8a);font-weight:700;padding-right:.4em}
+table.c12-col td.op{color:var(--blu-scuro,#185a8a);font-weight:700;padding-left:.6em;text-align:left}
 table.c12-col tr.tot td{border-top:1.4px solid var(--testo,#2a2620)}
 table.c12-col tr.tot td.op{border-top:0}
 /* svolgimenti della teoria: la formula va a capo tutta intera */
@@ -1440,15 +1440,17 @@ table.c12-tab td,table.c12-tab th{text-align:center;vertical-align:middle}
   .c12-mat{column-gap:.55em}
   .passaggi.p12 li{overflow-x:auto}
 }
+.c12-foto3{display:flex;gap:6px;justify-content:center;align-items:flex-end;flex-wrap:nowrap}
+.c12-foto3 img.foto{height:120px;width:auto;max-width:33%;object-fit:cover;margin:0}
 /* ==== FINE CAPITOLO 12 ==== */
 /* ==== CAPITOLO 13 ==== */
 /* radicali: segno disegnato (maschera, colore del testo), indice piccolo in alto a sinistra, trattino sopra il radicando */
 .c13-rq{display:inline-flex;align-items:stretch;vertical-align:baseline;white-space:nowrap;margin:0 .06em 0 .04em}
-.c13-rs{flex:none;width:.62em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2062%2062%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M3%2037%20L13%2031.5%20L32%2061%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.4%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M13.6%2032.5%20L32%2061%22%20stroke=%22%23000%22%20stroke-width=%225.2%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E") left bottom/.62em .62em no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2030%20100%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0.6%20100%20L29.6%200.6%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.3%22%20vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E") right top/.32em 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2062%2062%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M3%2037%20L13%2031.5%20L32%2061%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.4%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M13.6%2032.5%20L32%2061%22%20stroke=%22%23000%22%20stroke-width=%225.2%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E") left bottom/.62em .62em no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2030%20100%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0.6%20100%20L29.6%200.6%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.3%22%20vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E") right top/.32em 100% no-repeat}
+.c13-rs{flex:none;width:.62em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2062%2062%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M3%2037%20L13%2031.5%20L32%2061%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.4%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M13.6%2032.5%20L32%2061%22%20stroke=%22%23000%22%20stroke-width=%225.2%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E") left bottom/.62em .62em no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2030%20100%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0.6%20100%20L29.6%200.6%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.6%22%20vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E") right top/.32em 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2062%2062%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M3%2037%20L13%2031.5%20L32%2061%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222.4%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M13.6%2032.5%20L32%2061%22%20stroke=%22%23000%22%20stroke-width=%225.2%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E") left bottom/.62em .62em no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2030%20100%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0.6%20100%20L29.6%200.6%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.6%22%20vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E") right top/.32em 100% no-repeat}
 .c13-ri{align-self:flex-end;font-size:.6em;line-height:1;margin:0 -.6em .78em 0;min-width:.9em;text-align:right;position:relative;z-index:1;font-style:normal}
 .c13-ri i{font-style:italic}
 .c13-rq.c13-n>.c13-rs{margin-left:.06em}
-.c13-rv{align-self:baseline;display:block;border-top:1.3px solid currentColor;padding:.12em .1em 0 .04em;line-height:1.15}
+.c13-rv{align-self:baseline;display:block;border-top:0;background:linear-gradient(currentColor,currentColor) left top/100% .075em no-repeat;padding:.15em .1em 0 .04em;line-height:1.15;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .c13-rv .fr{margin:.1em .08em .06em}
 .c13-rv:has(>sup),.c13-rv:has(>.pot sup),.c13-rv:has(>i+sup){padding-top:.32em}
 sup.c13-ef{font-size:.8em;vertical-align:.55em;line-height:1}

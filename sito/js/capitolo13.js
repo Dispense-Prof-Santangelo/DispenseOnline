@@ -65,8 +65,8 @@ LIBRO.capitoli.cap13 = {
 <h3>La radice quadrata</h3>
 <div class="definizione"><b>Definizione</b>
 Dato un numero reale <i>a</i> ≥ 0, la <b>radice quadrata</b> di <i>a</i> è il numero reale <b>non negativo</b> <i>b</i> il cui quadrato è <i>a</i>.
-<p class="formula"><span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> = <i>b</i> &emsp; se &emsp; <i>b</i> ≥ 0 &ensp; e &ensp; <span class="pot"><i>b</i><sup>2</sup></span> = <i>a</i></p>
-Il simbolo √ si chiama <b>segno di radice</b>, il numero <i>a</i> sotto il segno si chiama <b>radicando</b>.</div>
+<p class="formula"><span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> = <i>b</i> &emsp; ⟺ &emsp; <i>b</i> ≥ 0 &ensp; ∧ &ensp; <span class="pot"><i>b</i><sup>2</sup></span> = <i>a</i></p>
+Il simbolo <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">&ensp;&ensp;</span></span> si chiama <b>segno di radice</b>, il numero <i>a</i> sotto il segno si chiama <b>radicando</b>.</div>
 <div class="esempio"><b>Esempio</b>
 <ol class="passaggi">
 <li><span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">49</span></span> = 7 <span class="perche">7 ≥ 0 e <span class="pot">7<sup>2</sup></span> = 49.</span></li>
@@ -95,7 +95,7 @@ Con una calcolatrice si trova <span class="c13-rq"><span class="c13-rs"></span><
 <h3>La radice cubica</h3>
 <div class="definizione"><b>Definizione</b>
 Dato un numero reale <i>a</i> qualsiasi, la <b>radice cubica</b> di <i>a</i> è il numero reale <i>b</i> il cui cubo è <i>a</i>.
-<p class="formula"><span class="c13-rq c13-n"><span class="c13-ri">3</span><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> = <i>b</i> &emsp; se &emsp; <span class="pot"><i>b</i><sup>3</sup></span> = <i>a</i></p>
+<p class="formula"><span class="c13-rq c13-n"><span class="c13-ri">3</span><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> = <i>b</i> &emsp; ⟺ &emsp; <span class="pot"><i>b</i><sup>3</sup></span> = <i>a</i></p>
 Il numero 3 scritto in piccolo sul segno di radice si chiama <b>indice</b>.</div>
 <div class="esempio"><b>Esempio</b>
 <ol class="passaggi">
@@ -108,7 +108,7 @@ Il numero 3 scritto in piccolo sul segno di radice si chiama <b>indice</b>.</div
 <tr><th><span class="pot"><i>n</i><sup>3</sup></span></th><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td><td>1000</td></tr></table>
 <div class="anim" style="clear:both" data-anim="radice13" data-titolo="Il lato del quadrato e lo spigolo del cubo"></div>
 <div class="curiosita" data-img="radice13" data-titolo="Da dove viene il segno √">
-<p>Il segno di radice ha una storia lunga. Nel Medioevo i matematici scrivevano la parola latina <i>radix</i>, «radice», o la sua iniziale R con un trattino. Nel 1525 il tedesco Christoff Rudolff, in un libro di algebra scritto in tedesco e non in latino, usò un segno simile al nostro √; secondo molti storici è una <i>r</i> minuscola allungata, ma l'origine non è del tutto sicura.</p>
+<p>Il segno di radice ha una storia lunga. Nel Medioevo i matematici scrivevano la parola latina <i>radix</i>, «radice», o la sua iniziale R con un trattino. Nel 1525 il tedesco Christoff Rudolff, in un libro di algebra scritto in tedesco e non in latino, usò un segno simile al nostro <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">&ensp;&ensp;</span></span>; secondo molti storici è una <i>r</i> minuscola allungata, ma l'origine non è del tutto sicura.</p>
 <p>Il trattino orizzontale sopra il radicando arrivò più di un secolo dopo. Nella <i>Géométrie</i> del 1637 René Descartes, che i libri italiani chiamano Cartesio, unì il segno di radice a una linea che copre tutto il radicando, come una parentesi. Così <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv"><i>a</i> + <i>b</i></span></span> e <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> + <i>b</i> non si confondono più. L'abitudine di scrivere l'indice piccolo nell'apertura del segno, per distinguere la radice cubica dalla quadrata, si affermò solo a poco a poco, fra il Seicento e il Settecento.</p>
 </div>
 `},
@@ -118,7 +118,7 @@ Il numero 3 scritto in piccolo sul segno di radice si chiama <b>indice</b>.</div
 Sia <i>n</i> un numero naturale, <i>n</i> ≥ 2.
 <ul><li>Se <i>n</i> è <b>pari</b> e <i>a</i> ≥ 0, la <b>radice <i>n</i>-esima</b> di <i>a</i> è il numero reale non negativo <i>b</i> tale che <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <i>a</i>. Se <i>a</i> &lt; 0 la radice non esiste in ℝ.</li>
 <li>Se <i>n</i> è <b>dispari</b> e <i>a</i> è un numero reale qualsiasi, la radice <i>n</i>-esima di <i>a</i> è il numero reale <i>b</i> tale che <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <i>a</i>.</li></ul>
-<p class="formula"><span class="c13-rq c13-n"><span class="c13-ri"><i>n</i></span><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> = <i>b</i> &emsp; se &emsp; <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <i>a</i> &emsp; (con <i>a</i> ≥ 0 e <i>b</i> ≥ 0 se <i>n</i> è pari)</p>
+<p class="formula"><span class="c13-rq c13-n"><span class="c13-ri"><i>n</i></span><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> = <i>b</i> &emsp; ⟺ &emsp; <span class="pot"><i>b</i><sup><i>n</i></sup></span> = <i>a</i> &emsp; (con <i>a</i> ≥ 0 e <i>b</i> ≥ 0 se <i>n</i> è pari)</p>
 L'espressione <span class="c13-rq c13-n"><span class="c13-ri"><i>n</i></span><span class="c13-rs"></span><span class="c13-rv"><i>a</i></span></span> si chiama <b>radicale</b>, <i>n</i> è l'<b>indice</b> e <i>a</i> il <b>radicando</b>. Se l'indice è 2 non si scrive.</div>
 <div class="esempio"><b>Esempio</b>
 <ol class="passaggi">
@@ -501,7 +501,7 @@ Lo stesso risultato si trova più in fretta con la differenza di due quadrati, <
 <li>Si trasporta e si raccoglie. &emsp; (<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">2</span></span> − 1)<i>x</i> ≤ 1</li>
 <li><span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">2</span></span> &gt; 1, quindi il coefficiente è positivo e il verso resta. &emsp; <i>x</i> ≤ <span class="fr"><span>1</span><span><span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">2</span></span> − 1</span></span> = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">2</span></span> + 1</li></ol></div>
 <h3>Sistemi</h3>
-<p>I sistemi lineari con coefficienti irrazionali si risolvono con i metodi del capitolo 12, cioè sostituzione, confronto, riduzione o regola di Cramer.</p>
+<p>I sistemi lineari con coefficienti irrazionali si risolvono con i metodi del capitolo 12, cioè sostituzione, confronto, riduzione o il metodo di Cramer.</p>
 <div class="esempio"><b>Esempio</b>Risolviamo con la riduzione il sistema <span class="sistema"><span class="graffa"></span><span class="righe"><span><i>x</i> + <i>y</i> = 2<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">3</span></span></span><span><i>x</i> − <i>y</i> = 2</span></span></span>
 <ol class="passaggi">
 <li>Si sommano membro a membro le due equazioni. &emsp; 2<i>x</i> = 2<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">3</span></span> + 2, &ensp; <i>x</i> = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">3</span></span> + 1</li>

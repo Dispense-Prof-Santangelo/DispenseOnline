@@ -3140,7 +3140,7 @@
       S("line", { x1: a1, y1: b1, x2: a2, y2: b2, stroke: C.grigio, "stroke-width": 2, "stroke-dasharray": "6 5" }, s);
       const [c1, d1] = P(-5, 5), [c2, d2] = P(0, 0);
       S("path", { d: `M${c1} ${d1} L${c2} ${d2} L${a2} ${b2}`, fill: "none", stroke: C.blu, "stroke-width": 3 }, s);
-      S("text", { x: 30, y: 60, "font-size": 13, fill: C.blu, "font-weight": 700 }, s, "y = √(x²)");
+      S("text", { x: 30, y: 60, "font-size": 13, fill: C.blu, "font-weight": 700 }, s).innerHTML = 'y = √<tspan text-decoration="overline">x²</tspan>';
       S("text", { x: 330, y: 92, "font-size": 13, fill: C.grigio }, s, "y = x");
       const [px, py] = P(x, Math.abs(x)), [qx, qy] = P(x, 0);
       S("line", { x1: qx, y1: qy, x2: px, y2: py, stroke: C.arancio, "stroke-width": 2, "stroke-dasharray": "4 3" }, s);
@@ -3174,7 +3174,7 @@
       S("text", { x: 74, y: 220 - h / 2, "text-anchor": "end", "font-size": 17, fill: C.blu }, s, num13(y, 4));
       S("text", { x: 420, y: 30, "font-size": 18, "font-weight": 700, fill: C.testo, "text-anchor": "end" }, s, "passo"); S("text", { x: 450, y: 30, "font-size": 18, "font-weight": 700, fill: C.testo }, s, "lato");
       passi.forEach((v, i) => { const at = { y: 58 + i * 25, "font-size": 18, fill: i === passi.length - 1 ? C.arancio : C.testo, "font-weight": i === passi.length - 1 ? 700 : 400 }; S("text", { ...at, x: 420, "text-anchor": "end" }, s, i); S("text", { ...at, x: 450 }, s, num13(v, 8)); });
-      S("text", { x: 420, y: 226, "font-size": 17, fill: C.verde }, s, "√N = " + num13(Math.sqrt(N), 8));
+      S("text", { x: 420, y: 226, "font-size": 17, fill: C.verde }, s).innerHTML = '√<tspan text-decoration="overline">N</tspan> = ' + num13(Math.sqrt(N), 8);
       const err = Math.abs(x - Math.sqrt(N));
       lett.innerHTML = `Rettangolo di lati ${num13(x, 4)} e ${num13(y, 4)}, area ${N}. Il nuovo lato è la media dei due lati; il quadrato tratteggiato ha lato ${rq13(2, N)}. ` +
         (err < 5e-9 ? "<b>Ora il rettangolo è un quadrato, a meno di un errore minore di un miliardesimo.</b>" : `L'errore è circa ${err < 1e-4 ? err.toExponential(1).replace(".", ",").replace("e-", " · 10<sup>−") + "</sup>" : num13(err, 4)}.`);
@@ -3233,7 +3233,7 @@
   const MCD14 = (p, q) => { p = Math.abs(p); q = Math.abs(q); while (q) [p, q] = [q, p % q]; return p || 1; };
   const FR14 = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = MCD14(p, q); p /= g; q /= g; return q === 1 ? N14(p) : (p < 0 ? "−" : "") + `<span class="fr"><span>${Math.abs(p)}</span><span>${q}</span></span>`; };
   const RAD14 = n => { if (n === 0) return "0"; let k = 1, r = n; for (let d = 2; d * d <= r; d++) while (r % (d * d) === 0) { r /= d * d; k *= d; }
-    return r === 1 ? String(k) : (k === 1 ? "" : k) + `<span class="rad">√<span class="radv">${r}</span></span>`; };
+    return r === 1 ? String(k) : (k === 1 ? "" : k) + `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${r}</span></span>`; };
   const LIN14 = (a, b, c) => { /* ax + by + c in html */
     const t = []; const term = (k, v) => { if (!k) return; const s = Math.abs(k) === 1 && v ? "" : Math.abs(k);
       t.push((t.length ? (k < 0 ? " − " : " + ") : (k < 0 ? "−" : "")) + s + (v ? `<i>${v}</i>` : "")); };
@@ -3289,8 +3289,8 @@
       if (!d2) { lett.innerHTML = "I due punti coincidono, quindi la distanza è 0."; return; }
       let t = `Δ<i>x</i> = ${N14(xb)} − ${xa < 0 ? "(" + N14(xa) + ")" : xa} = <b style="color:${C.blu}">${N14(dx)}</b>, &ensp; Δ<i>y</i> = ${N14(yb)} − ${ya < 0 ? "(" + N14(ya) + ")" : ya} = <b style="color:${C.arancio}">${N14(dy)}</b><br>`;
       const pq = v => (v < 0 ? "(" + N14(v) + ")" : String(v));
-      t += `AB = <span class="rad">√<span class="radv">${pq(dx)}<sup>2</sup> + ${pq(dy)}<sup>2</sup></span></span> = <span class="rad">√<span class="radv">${d2}</span></span>`;
-      const sem = RAD14(d2); if (sem !== `<span class="rad">√<span class="radv">${d2}</span></span>`) t += " = " + sem;
+      t += `AB = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${pq(dx)}<sup>2</sup> + ${pq(dy)}<sup>2</sup></span></span> = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${d2}</span></span>`;
+      const sem = RAD14(d2); if (sem !== `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${d2}</span></span>`) t += " = " + sem;
       t += ` &emsp; M(${FR14(xa + xb, 2)}; ${FR14(ya + yb, 2)})`;
       if (!dx || !dy) t += "<br>I punti sono su una stessa " + (!dy ? "orizzontale" : "verticale") + ", quindi la distanza è il valore assoluto della differenza.";
       lett.innerHTML = t;
@@ -3417,7 +3417,7 @@
   const C15n = (v, d) => { const r = Math.round(v * Math.pow(10, d === undefined ? 2 : d)) / Math.pow(10, d === undefined ? 2 : d); return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
   const C15mcd = (p, q) => { p = Math.abs(p); q = Math.abs(q); while (q) [p, q] = [q, p % q]; return p || 1; };
   const C15fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = C15mcd(p, q); p /= g; q /= g; return q === 1 ? C15n(p) : (p < 0 ? "−" : "") + `<span class="fr"><span>${Math.abs(p)}</span><span>${q}</span></span>`; };
-  const C15rad = t => `<span class="rad">√<span class="radv">${t}</span></span>`;
+  const C15rad = t => `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${t}</span></span>`;
   const C15quad = n => Number.isInteger(Math.sqrt(n));
   /* termine con il segno: (coefficiente, lettera) → « + 3x», « − x²» */
   const C15t = (c, l, primo) => {

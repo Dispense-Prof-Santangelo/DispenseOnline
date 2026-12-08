@@ -574,6 +574,9 @@
     lucchetto:    ["Lucchetto con chiavi", "Trougnouf", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Solex_99_30_padlock_with_keys_(DSCF2659).jpg"],
     monete:       ["Monete in euro (ritaglio)", "Kritzolina", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Paid_bill_for_coffee.jpg"],
     libri:        ["Pila di libri antichi", "Ch. Maderthoner", "CC0", "https://commons.wikimedia.org/wiki/File:Old_Books_01.JPG"],
+    gallo12:      ["Un gallo", "Tomwsulcer", "CC0", "https://commons.wikimedia.org/wiki/File:Bermuda_photos_number_13_wild_rooster.jpg"],
+    gallina12:    ["Una gallina", "3268zauber", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Dorking_Henne.JPG"],
+    pulcino12:    ["Un pulcino", "Petr Kratochvil", "CC0", "https://commons.wikimedia.org/wiki/File:Yellow_Chick.jpg"],
     termometro:   ["Termometro da esterno ghiacciato", "August Geyler", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Eingefrorenes_Au%C3%9Fenthermometer.jpg"],
     marmorto:     ["Riva del Mar Morto (Giordania)", "Bernard Gagnon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Dead_Sea,_Jordan_02.jpg"],
     registro:     ["Pagina di un registro contabile di un mercante (1832)", "Autore non indicato", "Pubblico dominio", "https://commons.wikimedia.org/wiki/File:Pittsboro_Merchant_Business_Ledger_-_DPLA_-_4cbfce8f8f08c14f851ab74af046c082_(page_42).jpg"],
@@ -947,12 +950,7 @@
   /* ==== CAPITOLO 12 ==== */
   const T12 = (x, y, t, sz, col, an, w) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}>${t}</text>`;
   /* cento monete per cento polli */
-  I.polli12 = s(`<rect width="160" height="120" fill="${C}"/>
-    <g><ellipse cx="34" cy="62" rx="16" ry="12" fill="${A}" stroke="${K}"/><circle cx="48" cy="46" r="7" fill="${A}" stroke="${K}"/><path d="M46 38 l3 -7 l3 7" fill="${R}"/><path d="M54 46 l6 2 l-6 2" fill="${G}"/><path d="M18 56 q-8 -14 4 -18" stroke="${V}" stroke-width="3" fill="none"/><line x1="30" y1="74" x2="30" y2="84" stroke="${K}"/><line x1="38" y1="74" x2="38" y2="84" stroke="${K}"/></g>
-    <g><ellipse cx="82" cy="66" rx="14" ry="10" fill="#e8d3a8" stroke="${K}"/><circle cx="94" cy="54" r="6" fill="#e8d3a8" stroke="${K}"/><path d="M100 54 l5 2 l-5 2" fill="${G}"/><line x1="80" y1="76" x2="80" y2="84" stroke="${K}"/><line x1="86" y1="76" x2="86" y2="84" stroke="${K}"/></g>
-    ${[0,1,2].map(i=>`<circle cx="${118+i*13}" cy="76" r="5" fill="${G}" stroke="${K}" stroke-width=".8"/><circle cx="${121+i*13}" cy="70" r="3" fill="${G}" stroke="${K}" stroke-width=".8"/>`).join("")}
-    ${T12(36,102,"5",11,K,"middle","700")}${T12(84,102,"3",11,K,"middle","700")}${T12(131,102,"1",11,K,"middle","700")}
-    ${[0,1,2,3,4].map(i=>`<circle cx="${50+i*14}" cy="16" r="6" fill="${G}" stroke="#9c7a12"/><rect x="${48+i*14}" y="14" width="4" height="4" fill="${C}"/>`).join("")}${T12(80,114,"100 monete · 100 animali",9,R)}`);
+  /* galli, galline e pulcini: tre foto affiancate (definite dopo FOTO, in fondo al file) */
   /* il GPS: la posizione dalle distanze dai satelliti */
   I.gps12 = s(`<rect width="160" height="120" fill="#eef3fa"/><path d="M0 104 q80 -18 160 0 v16 h-160 z" fill="#cfe3c8"/>
     ${[[24,20],[80,10],[136,22],[112,46]].map(([x,y])=>`<g><rect x="${x-5}" y="${y-4}" width="10" height="8" fill="${B}"/><rect x="${x-15}" y="${y-2}" width="9" height="4" fill="${G}"/><rect x="${x+6}" y="${y-2}" width="9" height="4" fill="${G}"/><line x1="${x}" y1="${y+4}" x2="78" y2="90" stroke="${B}" stroke-dasharray="3 3" stroke-width="1"/></g>`).join("")}
@@ -1162,6 +1160,8 @@
   /* ==== FINE CAPITOLO 15 ==== */
   /* ==== NUOVE ILLUSTRAZIONI: un blocco per capitolo, sopra questa riga ==== */
   Object.entries(FOTO).forEach(([k, f]) => { I[k] = `<img class="foto" src="img/${k}.jpg" alt="${f[0]}" title="Foto: ${f[1]}, ${f[2]}, Wikimedia Commons">`; });
+  /* cap. 12: gallo, gallina e pulcino affiancati */
+  I.polli12 = `<div class="c12-foto3">${I.gallo12}${I.gallina12}${I.pulcino12}</div>`;
   window.CREDITI_FOTO = FOTO;
 
   window.ILLUSTRAZIONI = I;
