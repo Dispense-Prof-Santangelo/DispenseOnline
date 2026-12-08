@@ -74,7 +74,11 @@ window.SCUOLA = {
     cap12: "in revisione",
     cap13: "in revisione",
     cap14: "in revisione",
-    cap15: "in revisione"
+    cap15: "in revisione",
+    cap16: "in revisione",
+    cap17: "in revisione",
+    cap18: "in revisione",
+    s2: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -100,11 +104,11 @@ window.SCUOLA = {
             "cap13",
             "cap14",
             "cap15",
-            { n: 16, titolo: "Le equazioni di grado superiore e i sistemi non lineari" },
-            { n: 17, titolo: "Le disequazioni di secondo grado e di grado superiore" },
-            { n: 18, titolo: "Equazioni e disequazioni irrazionali e con valori assoluti" }] },
+            "cap16",
+            "cap17",
+            "cap18"] },
           { titolo: "Dati e previsioni", capitoli: [
-            { n: "S2", titolo: "Introduzione alla probabilità" }] },
+            "s2"] },
           { titolo: "Geometria", capitoli: [
             { n: "G5", titolo: "La circonferenza e i poligoni inscritti e circoscritti" },
             { n: "G6", titolo: "L'equivalenza, i teoremi di Euclide e di Pitagora" },
@@ -194,7 +198,7 @@ window.SCUOLA = {
             { n: 13, titolo: "Il piano cartesiano e la retta" },
             { n: 14, titolo: "I radicali" }] },
           { titolo: "Dati e previsioni", capitoli: [
-            { n: "S2", titolo: "Introduzione alla probabilità" }] },
+            "s2"] },
           { titolo: "Geometria", capitoli: [
             { n: "G3", titolo: "Perpendicolari e parallele" },
             { n: "G4", titolo: "I parallelogrammi e i trapezi" },
@@ -270,7 +274,7 @@ window.SCUOLA = {
             { n: 10, titolo: "Il piano cartesiano e la retta" },
             { n: 11, titolo: "Le equazioni di secondo grado" }] },
           { titolo: "Dati e previsioni", capitoli: [
-            { n: "S2", titolo: "Introduzione alla probabilità" }] },
+            "s2"] },
           { titolo: "Geometria", capitoli: [
             { n: "G3", titolo: "La circonferenza, Euclide e Pitagora" },
             { n: "G4", titolo: "Similitudine e trasformazioni" }] }

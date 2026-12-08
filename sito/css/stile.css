@@ -1488,3 +1488,38 @@ table.c14-sol{margin-left:auto;margin-right:auto}table.c14-sol td{text-align:cen
 /* radice con il radicando che contiene un esponente: un po' di spazio sopra, così la linea non tocca l'esponente */
 .rad .radv sup{line-height:1}
 /* ==== FINE CAPITOLO 15 ==== */
+/* ==== CAPITOLO 16 ==== */
+.c16-nw{white-space:nowrap}
+.p10 li .f10:has(> table.ruffini), .esercizio .f10:has(> table.ruffini){display:block;margin:4px 0 2px 18px}
+/* ==== FINE CAPITOLO 16 ==== */
+/* ==== CAPITOLO 17 ==== */
+/* i tre schizzi delle parabole (Δ > 0, Δ = 0, Δ < 0) uno accanto all'altro */
+.c17-casi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:.6em 0}
+.c17-casi figure{margin:0;flex:1 1 170px;max-width:220px;text-align:center}
+.c17-casi figcaption{font-size:.9em}
+svg.c17-schizzo{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+.c17-casi svg.c17-schizzo{max-width:220px}
+svg.c17-schizzo.c17-mini{max-width:170px}
+@media print{.c17-casi{break-inside:avoid}}
+/* ==== FINE CAPITOLO 17 ==== */
+/* ==== CAPITOLO 18 ==== */
+/* schemi dei sistemi e delle unioni negli svolgimenti degli esercizi: un po' più piccoli */
+.esercizio svg.c18-schema{max-width:380px}
+/* catene di passaggi negli svolgimenti: ogni pezzo fra le frecce va a capo intero */
+.c18-eq{display:inline-block;max-width:100%}
+/* ==== FINE CAPITOLO 18 ==== */
+/* ==== CAPITOLO S2 ==== */
+/* tabella a doppia entrata degli esiti (caselle favorevoli colorate) */
+table.tab-prob th.ang{background:#f3efe4;color:var(--testo-2)}
+table.tab-prob td{min-width:2.2em}
+table.tab-prob td.si{background:#fbe3cf;color:#8a3b10;font-weight:700}
+table.tab-es.tab-prob{margin:8px auto}
+/* l'urna disegnata accanto al testo resta piccola */
+figure.fig-stat.urna{max-width:220px}
+/* esiti e spazi campionari negli esercizi: non vanno a capo a metà */
+.esito{white-space:nowrap}
+@media print{
+  figure.fig-stat.urna{max-width:50mm}
+  table.tab-prob{break-inside:avoid}
+}
+/* ==== FINE CAPITOLO S2 ==== */

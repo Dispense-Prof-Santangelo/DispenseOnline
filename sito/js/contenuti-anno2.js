@@ -12,7 +12,17 @@ LIBRO.anno2 = {
       { n: 14, id: "cap14", titolo: "Il piano cartesiano e la retta",
         paragrafi: "Il piano cartesiano · La forma implicita · La forma esplicita · Casi particolari · Retta per due punti e per un punto · Parallele e perpendicolari · Asse, distanze, bisettrici, aree · Fasci di rette · Sistemi e disequazioni" },
       { n: 15, id: "cap15", titolo: "Le equazioni di secondo grado e la parabola",
-        paragrafi: "Equazioni incomplete · Formula risolutiva · Intere, fratte e letterali · Somma e prodotto delle soluzioni · Scomposizione del trinomio · Equazioni parametriche · La parabola · Le equazioni di secondo grado al lavoro" }
+        paragrafi: "Equazioni incomplete · Formula risolutiva · Intere, fratte e letterali · Somma e prodotto delle soluzioni · Scomposizione del trinomio · Equazioni parametriche · La parabola · Le equazioni di secondo grado al lavoro" },
+      { n: 16, id: "cap16", titolo: "Le equazioni di grado superiore e i sistemi non lineari",
+        paragrafi: "Equazioni scomponibili e regola di Ruffini · Equazioni binomie · Trinomie e biquadratiche · Incognita ausiliaria e fratte · Sistemi di secondo grado · Simmetrici e riducibili · Problemi" },
+      { n: 17, id: "cap17", titolo: "Le disequazioni di secondo grado e di grado superiore",
+        paragrafi: "Il segno del trinomio · Disequazioni di secondo grado intere · Grado superiore · Fratte · Sistemi · Le disequazioni come strumento · Le disequazioni al lavoro" },
+      { n: 18, id: "cap18", titolo: "Equazioni e disequazioni irrazionali e con valori assoluti",
+        paragrafi: "Equazioni con valori assoluti · Disequazioni con valori assoluti · Equazioni irrazionali con la radice quadrata · Radici cubiche e più radicali · Disequazioni irrazionali · Leggere i grafici e risolvere problemi" }
+    ]},
+    { titolo: "Dati e previsioni", capitoli: [
+      { n: "S2", id: "s2", titolo: "Introduzione alla probabilità",
+        paragrafi: "Esperimenti aleatori ed eventi · Probabilità classica · Probabilità frequentista · Probabilità soggettiva e assiomi · Evento contrario e somma logica · Prodotto logico · La probabilità al lavoro" }
     ]}
   ]
 };
