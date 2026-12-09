@@ -276,6 +276,35 @@
       <article>${testata(cap, false)}${corpoTeoria(cap)}</article></div>`;
     attivaRiquadri(app); attivaAnimazioni(app); collegaIndice(app);
     schede(cap, false); navBasso(false);
+    figureSchermo();
+  }
+  /* ---------- FIGURE A FIANCO DEL TESTO (sito, 10/12/2026) ----------
+     Sullo schermo i riquadri non scivolano più sotto le figure (clear in stile.css).
+     Una figura resta a destra solo se il testo che la segue la "riempie"; altrimenti
+     viene centrata (.centra-sch), così non restano buchi accanto. Si ricalcola quando
+     si caricano le foto, si aprono le curiosità o cambia la larghezza della finestra. */
+  function figureSchermo() {
+    if (document.body.classList.contains("pagina-stampa")) return;
+    const ferma = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, h2, h3, .formula, .anim, figure, .fig-testo, .fig-riga, .sint-blocco");
+    const calcola = () => {
+      const figs = [...app.querySelectorAll(".fig-testo")];
+      figs.forEach(f => f.classList.remove("centra-sch"));
+      if (getComputedStyle(figs[0] || document.body).float !== "right") return;
+      figs.forEach(f => {
+        const rf = f.getBoundingClientRect(); if (!rf.height) return;
+        let fondo = rf.top, x = f.nextElementSibling;
+        while (x && !ferma(x)) { const r = x.getBoundingClientRect(); fondo = Math.max(fondo, r.bottom); if (r.top > rf.bottom) break; x = x.nextElementSibling; }
+        if (rf.bottom - fondo > 40) f.classList.add("centra-sch");
+      });
+    };
+    requestAnimationFrame(() => requestAnimationFrame(calcola));
+    app.querySelectorAll(".fig-testo img").forEach(i => { if (!i.complete) i.addEventListener("load", calcola, { once: true }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(calcola);
+    clearTimeout(figureSchermo.t); figureSchermo.t = setTimeout(calcola, 600);
+    if (!figureSchermo.ascolta) {
+      figureSchermo.ascolta = true;
+      let tt; window.addEventListener("resize", () => { clearTimeout(tt); tt = setTimeout(() => app.querySelector(".fig-testo") && figureSchermo(), 200); });
+    }
   }
   /* teoria: storia (apertura) + paragrafi + teoria in sintesi (chiusura) */
   function corpoTeoria(cap) {

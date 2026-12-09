@@ -521,7 +521,7 @@ img.foto{display:block;width:100%;height:auto;border:1px solid var(--bordo)}
   .sint-blocco{break-inside:avoid;margin:0 0 4mm;font-size:9pt}
   .sint-blocco table.tab{font-size:7.6pt}
 }
-.sint-blocco td:last-child{white-space:nowrap}
+.sint-blocco td:last-child:not(:nth-child(2)){white-space:nowrap}
 @media screen and (max-width:600px){.sint-blocco td:last-child{white-space:normal}}
 .sint-lista{list-style:none;margin:6px 0 8px;padding:0}
 .sint-lista li{display:grid;grid-template-columns:minmax(9em,auto) 1fr;gap:4px 18px;padding:3px 0;border-bottom:1px dotted var(--filetto);align-items:baseline}
@@ -1539,4 +1539,16 @@ figure.fig-stat.urna{max-width:220px}
   .formula, p.formula, .passaggi, .passaggi li, .voci, .voci li, td, th, .sistema, figure, .fig,
   [style*="center"] { text-align: revert; hyphens: manual; -webkit-hyphens: manual; }
   .op-j { display: inline-block; white-space: pre; }
+}
+
+/* ==== FIGURE E RIQUADRI SUL SITO (10/12/2026) ====
+   I riquadri (con la linguetta sono position:relative) si disegnavano SOPRA le figure a destra
+   e le coprivano. Sullo schermo ora partono sotto la figura, come già nei PDF; una figura che
+   resterebbe sola accanto a un buco viene centrata da app.js (figureSchermo, classe .centra-sch). */
+@media screen {
+  .paragrafo .riquadro, .paragrafo .definizione, .paragrafo .regola, .paragrafo .attenzione,
+  .paragrafo .esempio, .paragrafo .approfondimento, .paragrafo table.tab, .paragrafo .formula,
+  .paragrafo .anim, .paragrafo .curiosita, .paragrafo figure:not(.fig-testo), .paragrafo .fig-riga { clear: both; }
+  .fig-testo { position: relative; z-index: 1; }
+  .fig-testo.centra-sch { float: none; display: block; margin: 10px auto 16px; clear: both; }
 }
