@@ -680,11 +680,39 @@
     });
   }
   window.radiciSvg = radiciSvg;
+
+  /* ---------- testo giustificato: gli spazi intorno agli operatori non si allargano ----------
+     « = », « < », « + », « − », « · », « : »… nei blocchi giustificati diventano un piccolo blocco
+     unico (.op-j), che la giustificazione non stira. */
+  const GIUST = ".paragrafo > p:not(.formula), .paragrafo li, .definizione, .regola, .attenzione, .esempio > p, .curiosita, .riquadro, .esercizio .testo, .istruzione";
+  const OPJ = /( (?:=|<|>|≤|≥|≠|≈|\+|−|·|:|±|⟺|⇔|→|∧|∨|∪|∩|∈|∉|⊂|⊆) )/;
+  function operatoriFissi(radice) {
+    const base = radice && radice.querySelectorAll ? radice : document;
+    base.querySelectorAll(GIUST).forEach(bl => {
+      if (bl.dataset.opj) return;
+      bl.dataset.opj = "1";
+      const w = document.createTreeWalker(bl, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => OPJ.test(n.nodeValue) && !n.parentElement.closest("svg, .op-j, .formula, .passaggi, .voci, td, th, script, style")
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+      const nodi = []; let n; while ((n = w.nextNode())) nodi.push(n);
+      nodi.forEach(t => {
+        const parti = t.nodeValue.split(OPJ);
+        if (parti.length < 2) return;
+        const fr = document.createDocumentFragment();
+        parti.forEach((x, i) => {
+          if (!x) return;
+          if (i % 2) { const sp = document.createElement("span"); sp.className = "op-j"; sp.textContent = x; fr.appendChild(sp); }
+          else fr.appendChild(document.createTextNode(x));
+        });
+        t.replaceWith(fr);
+      });
+    });
+  }
   (function () {
     let attesa = null;
     new MutationObserver(lista => {
       /* le radici si disegnano subito, prima che la pagina venga mostrata */
-      for (const m of lista) { if (m.addedNodes.length && (m.target.closest ? m.target.closest("svg") || m.target : m.target)) { radiciSvg(document.body); break; } }
+      for (const m of lista) { if (m.addedNodes.length && (m.target.closest ? m.target.closest("svg") || m.target : m.target)) { radiciSvg(document.body); if (!document.body.classList.contains("pagina-stampa")) operatoriFissi(document.body); break; } }
       clearTimeout(attesa); attesa = setTimeout(() => rendiAccessibile(document.body), 150);
     })
       .observe(document.body, { childList: true, subtree: true });

@@ -1526,3 +1526,17 @@ figure.fig-stat.urna{max-width:220px}
   table.tab-prob{break-inside:avoid}
 }
 /* ==== FINE CAPITOLO S2 ==== */
+
+/* ==== TESTO GIUSTIFICATO (sito; 09/12/2026, decisione del docente) ====
+   Solo sullo schermo: i PDF si rifaranno alla fine (allora basta togliere «@media screen»).
+   Sillabazione italiana automatica (lang="it" in index.html). Le formule centrate, i passaggi,
+   le voci e le tabelle restano come prima; gli operatori fra spazi stanno in .op-j (app.js), così
+   gli spazi dentro le formule non si allargano. */
+@media screen {
+  .paragrafo > p:not(.formula), .paragrafo li, .definizione, .regola, .attenzione, .esempio > p,
+  .curiosita, .riquadro, .esercizio .testo, .istruzione {
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .formula, p.formula, .passaggi, .passaggi li, .voci, .voci li, td, th, .sistema, figure, .fig,
+  [style*="center"] { text-align: revert; hyphens: manual; -webkit-hyphens: manual; }
+  .op-j { display: inline-block; white-space: pre; }
+}
