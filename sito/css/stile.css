@@ -1543,12 +1543,50 @@ figure.fig-stat.urna{max-width:220px}
 
 /* ==== FIGURE E RIQUADRI SUL SITO (10/12/2026) ====
    I riquadri (con la linguetta sono position:relative) si disegnavano SOPRA le figure a destra
-   e le coprivano. Sullo schermo ora partono sotto la figura, come già nei PDF; una figura che
-   resterebbe sola accanto a un buco viene centrata da app.js (figureSchermo, classe .centra-sch). */
+   e le coprivano. Sullo schermo ora partono sotto la figura, come già nei PDF; una figura piccola
+   resta sempre a fianco del testo: app.js (figureSchermo) la adatta all'altezza del testo o
+   mette accanto anche i riquadri che seguono (classe .accanto-fig). */
 @media screen {
   .paragrafo .riquadro, .paragrafo .definizione, .paragrafo .regola, .paragrafo .attenzione,
   .paragrafo .esempio, .paragrafo .approfondimento, .paragrafo table.tab, .paragrafo .formula,
   .paragrafo .anim, .paragrafo .curiosita, .paragrafo figure:not(.fig-testo), .paragrafo .fig-riga { clear: both; }
-  .fig-testo { position: relative; z-index: 1; }
-  .fig-testo.centra-sch { float: none; display: block; margin: 10px auto 16px; clear: both; }
+  .fig-testo { position: relative; z-index: 1; box-sizing: border-box; }
+  .fig-testo img, .fig-testo svg { max-width: 100%; height: auto; }
+  /* riquadro messo accanto a una figura da app.js: si stringe, non le scivola sotto */
+  .paragrafo .accanto-fig { clear: none; display: flow-root; }
+  .paragrafo h3.accanto-fig, .paragrafo h4.accanto-fig { display: flex; clear: none; }
+  .paragrafo table.accanto-fig { display: table; }
+}
+/* Figure sullo schermo stretto (10/12/2026): una figura non resta mai piccola e sola.
+   Tablet in verticale: a fianco del testo, un po' più stretta. Cellulare: larga quanto il testo. */
+@media screen and (min-width:601px) and (max-width:860px) {
+  .paragrafo .fig-testo { float: right; width: 190px; margin: 4px 0 12px 18px; }
+  .paragrafo .fig-testo.larga, .paragrafo .fig-testo.g4-figr { width: 240px; }
+}
+@media screen and (max-width:600px) {
+  .paragrafo .fig-testo, .paragrafo .fig-testo.larga, .paragrafo .fig-testo.g4-figr {
+    float: none; width: 100%; max-width: 420px; margin: 12px auto 16px; }
+}
+
+/* ==== COLONNA LATERALE DELLA TEORIA (sito, schermi larghi; 10/12/2026, scelta del docente) ====
+   Come nei manuali scolastici: colonna principale per testo e riquadri (sempre larga uguale),
+   colonna stretta a destra per figure e didascalie. Le figure .fig-testo escono a destra con un
+   margine negativo, quindi non stringono mai testo e riquadri. Sotto i 1180 px vale
+   l'impaginazione con le figure a fianco del testo (figureSchermo in app.js). */
+@media screen and (min-width: 1180px) {
+  .capitolo.teoria-pagina { --margine: 236px; max-width: 1420px; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
+  .teoria-pagina .paragrafo:not(.sintesi) { padding-right: var(--margine); position: relative; }
+  .teoria-pagina .paragrafo:not(.sintesi)::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: calc(var(--margine) - 22px);
+    border-right: 1px solid #e3ddd0; }
+  .teoria-pagina .paragrafo::after { clear: none; }
+  .teoria-pagina .paragrafo .fig-testo, .teoria-pagina .paragrafo .fig-testo.larga, .teoria-pagina .paragrafo .fig-testo.g4-figr {
+    float: right; clear: right; width: 200px !important; box-sizing: border-box;
+    margin: 4px calc(-1 * var(--margine)) 18px 0; }
+  .teoria-pagina .paragrafo > :not(.fig-testo), .teoria-pagina .paragrafo h3 { clear: none; }
+  .teoria-pagina .paragrafo .accanto-fig { display: revert; }
+  /* i riquadri sono un contesto a sé: ciò che c'è dentro non "vede" le figure della colonna */
+  .teoria-pagina .paragrafo > :is(.definizione, .regola, .attenzione, .esempio, .riquadro, .curiosita,
+    .approfondimento, .anim, .fig-riga, figure:not(.fig-testo), div:not(.fig-testo)) { display: flow-root; }
+  .teoria-pagina .paragrafo.storia { padding-right: var(--margine); }
 }

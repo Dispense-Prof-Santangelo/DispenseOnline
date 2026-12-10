@@ -269,7 +269,7 @@
   /* ---------- PAGINA 4: teoria del capitolo ---------- */
   function teoria(cap) {
     imposta(briciolePrima(cap).concat([[`Cap. ${cap.numero} · Teoria`, "#" + cap.id]]));
-    app.innerHTML = `<div class="capitolo">
+    app.innerHTML = `<div class="capitolo teoria-pagina">
       <aside class="indice-laterale"><h4>Capitolo ${cap.numero}</h4><ol>${cap.storia ? `<li class="extra"><a href="#${cap.id}" data-vai="storia"><b>✦</b>Prima del come… perché?</a></li>` : ""}${cap.paragrafi.map(p => `<li><a href="#${cap.id}" data-vai="${p.id}"><b>${p.n}</b>${p.titolo}</a></li>`).join("")}${cap.sintesi ? `<li class="extra"><a href="#${cap.id}" data-vai="sintesi"><b>✦</b>Teoria in sintesi</a></li>` : ""}</ol>
         <div class="azioni"><a class="bottone b-esercizi" href="#${cap.id}-esercizi">Vai agli esercizi ›</a>
         <button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="Capitolo ${cap.numero} - ${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button></div></aside>
@@ -279,22 +279,135 @@
     figureSchermo();
   }
   /* ---------- FIGURE A FIANCO DEL TESTO (sito, 10/12/2026) ----------
-     Sullo schermo i riquadri non scivolano più sotto le figure (clear in stile.css).
-     Una figura resta a destra solo se il testo che la segue la "riempie"; altrimenti
-     viene centrata (.centra-sch), così non restano buchi accanto. Si ricalcola quando
-     si caricano le foto, si aprono le curiosità o cambia la larghezza della finestra. */
+     Una figura piccola non resta mai da sola: sta sempre a fianco del testo.
+     1) Se il testo che la segue (fino al primo riquadro o titolo) è più basso della figura,
+        la figura si rimpicciolisce per stare alla sua altezza (non sotto LARG_MIN px).
+     2) Se nemmeno così basta, anche i riquadri che seguono si mettono accanto alla figura
+        (classe .accanto-fig: si stringono invece di scivolarle sotto) finché la figura è affiancata;
+        se poi avanza ancora spazio, la figura si adatta all'altezza totale.
+     I riquadri non coprono mai le figure (clear in stile.css). Si ricalcola quando si caricano
+     le foto, si aprono le curiosità o cambia la larghezza della finestra. */
   function figureSchermo() {
     if (document.body.classList.contains("pagina-stampa")) return;
-    const ferma = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, h2, h3, .formula, .anim, figure, .fig-testo, .fig-riga, .sint-blocco");
+    const LARG_MIN = 150;
+    const inColonna = () => !!app.querySelector(".teoria-pagina") && matchMedia("(min-width: 1180px)").matches;
+    const titolo = x => x.matches("h2, h3, h4, .sint-blocco, .fig-riga, .fig-testo");
+    const riquadro = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, .formula, .anim, .curiosita, figure");
+    const altezza = f => f.getBoundingClientRect().height;
+    const adatta = (f, h) => {           // larghezza per cui l'altezza della figura è circa h
+      const w0 = f.getBoundingClientRect().width;
+      let w = w0;
+      for (let k = 0; k < 4; k++) {
+        const hf = altezza(f); if (hf <= h + 4) break;
+        w = Math.max(LARG_MIN, Math.floor(w * (h / hf))); f.style.width = w + "px";
+        if (w === LARG_MIN) break;
+      }
+    };
+    const testo = x => x.matches("p, ul, ol, dl") && !x.matches(".formula");
+    // altezza del contenuto che sta davvero a fianco della figura (fino al primo titolo);
+    // con conRiquadri anche i riquadri si affiancano (.accanto-fig) invece di scenderle sotto
+    const accanto = (f, conRiquadri, passaTitoli) => {
+      const top = f.getBoundingClientRect().top; let x = f.nextElementSibling, fondo = top;
+      while (x && (!titolo(x) || (passaTitoli && x.matches("h3, h4")))) {
+        if (titolo(x)) x.classList.add("accanto-fig");
+        if (riquadro(x)) {
+          if (!conRiquadri) break;
+          // un riquadro si affianca solo se finisce prima del fondo della figura:
+          // così non resta stretto con uno spazio vuoto a destra sotto la figura
+          x.classList.add("accanto-fig");
+          if (x.getBoundingClientRect().bottom > f.getBoundingClientRect().bottom + 16) { x.classList.remove("accanto-fig"); break; }
+        }
+        const r = x.getBoundingClientRect();
+        if (r.height && r.top >= f.getBoundingClientRect().bottom - 2) { x.classList.remove("accanto-fig"); break; }
+        fondo = Math.max(fondo, r.bottom);
+        x = x.nextElementSibling;
+      }
+      return fondo - top;
+    };
+    // figura dentro un riquadro (esempio, curiosità…): conta il testo del riquadro stesso
+    const accantoDentro = f => {
+      const top = f.getBoundingClientRect().top; let fondo = top;
+      f.parentNode.childNodes.forEach(n => {
+        if (n === f) return;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        [...rg.getClientRects()].forEach(r => { if (r.height && r.top < f.getBoundingClientRect().bottom - 2) fondo = Math.max(fondo, r.bottom); });
+      });
+      return fondo - top;
+    };
+    const basta = (f, h) => altezza(f) <= h + 10;
+    // come accanto(f, true), ma prima toglie i riquadri affiancati nelle prove precedenti
+    const conRiq = (f, passaTitoli) => {
+      for (let x = f.nextElementSibling; x && !x.matches("h2"); x = x.nextElementSibling) x.classList.remove("accanto-fig");
+      return accanto(f, true, passaTitoli);
+    };
+    // prova larghezze diverse (più piccola o più grande) e tiene quella che lascia il buco minore
+    // accanto alla figura: allargarla stringe il testo a fianco, che così si allunga
+    const ottimizza = (f, misura) => {
+      const larg0 = f.getBoundingClientRect().width;
+      const contenitore = f.parentNode.getBoundingClientRect().width;
+      const larg1 = Math.min(Math.round(contenitore * 0.48), 400);
+      let meglio = null;
+      for (let w = LARG_MIN; w <= larg1; w += 10) {
+        f.style.width = w + "px";
+        const buco = Math.max(0, altezza(f) - misura());
+        const punti = buco + Math.abs(w - larg0) * 0.05;   // a parità di buco, la larghezza più vicina a quella prevista
+        if (!meglio || punti < meglio.punti) meglio = { w, punti, buco };
+        if (buco === 0 && w >= larg0) break;
+      }
+      f.style.width = meglio.w + "px";
+      return meglio.buco;
+    };
     const calcola = () => {
       const figs = [...app.querySelectorAll(".fig-testo")];
-      figs.forEach(f => f.classList.remove("centra-sch"));
-      if (getComputedStyle(figs[0] || document.body).float !== "right") return;
+      app.querySelectorAll(".accanto-fig").forEach(x => x.classList.remove("accanto-fig"));
+      figs.forEach(f => {                       // torna al posto e alla larghezza originali
+        f.style.width = ""; f.classList.remove("centra-sch");
+        if (f._posto && f._posto.parentNode) f._posto.parentNode.insertBefore(f, f._posto);
+      });
+      if (!figs.length || getComputedStyle(figs[0]).float !== "right") return;
+      // COLONNA LATERALE (schermi larghi): le figure stanno tutte nella colonna a destra,
+      // accanto al punto del testo in cui compaiono; quelle dentro un riquadro escono e
+      // si mettono accanto al riquadro. Nessun altro adattamento.
+      if (inColonna()) {
+        figs.forEach(f => {
+          if (f.parentNode.matches(".paragrafo")) return;
+          const box = f.parentNode.closest(".paragrafo > *"); if (!box) return;
+          if (!f._posto) { f._posto = document.createComment("posto figura"); f.parentNode.insertBefore(f._posto, f); }
+          box.parentNode.insertBefore(f, box);
+        });
+        return;
+      }
+      const OK = 12;
       figs.forEach(f => {
-        const rf = f.getBoundingClientRect(); if (!rf.height) return;
-        let fondo = rf.top, x = f.nextElementSibling;
-        while (x && !ferma(x)) { const r = x.getBoundingClientRect(); fondo = Math.max(fondo, r.bottom); if (r.top > rf.bottom) break; x = x.nextElementSibling; }
-        if (rf.bottom - fondo > 40) f.classList.add("centra-sch");
+        if (!f.parentNode.matches(".paragrafo")) {            // dentro un riquadro
+          if (basta(f, accantoDentro(f))) return;
+          if (ottimizza(f, () => accantoDentro(f)) <= OK) return;
+          // il testo del riquadro è troppo corto: la figura esce e si mette a fianco del riquadro
+          const box = f.parentNode.closest(".paragrafo > *");
+          if (!box) return;
+          f.style.width = "";
+          if (!f._posto) { f._posto = document.createComment("posto figura"); f.parentNode.insertBefore(f._posto, f); }
+          box.parentNode.insertBefore(f, box);
+        }
+        // A) solo il testo che segue, con la larghezza migliore
+        if (basta(f, accanto(f, false))) return;
+        if (ottimizza(f, () => accanto(f, false)) <= OK) return;
+        // B) anche i riquadri che seguono si mettono a fianco
+        f.style.width = "";
+        if (basta(f, accanto(f, true))) return;
+        if (ottimizza(f, () => conRiq(f)) <= OK) return;
+        // C) la figura sale accanto a ciò che la precede (testo o riquadri dello stesso argomento)
+        f.style.width = "";
+        let su = f.previousElementSibling, h = accanto(f, true);
+        while (su && (testo(su) || riquadro(su)) && !titolo(su) && !basta(f, h)) {
+          if (!f._posto) { f._posto = document.createComment("posto figura"); f.parentNode.insertBefore(f._posto, f); }
+          f.parentNode.insertBefore(f, su); h = accanto(f, true); su = f.previousElementSibling;
+        }
+        // D) larghezza migliore nella posizione finale
+        if (!basta(f, h) && ottimizza(f, () => conRiq(f)) > OK) {
+          // E) ultima possibilità: anche il sottotitolo che segue (e ciò che introduce) va a fianco
+          if (ottimizza(f, () => conRiq(f, true)) > OK) { f.style.width = ""; conRiq(f); ottimizza(f, () => conRiq(f)); }
+        }
       });
     };
     requestAnimationFrame(() => requestAnimationFrame(calcola));
