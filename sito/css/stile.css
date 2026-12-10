@@ -1648,6 +1648,11 @@ figure.fig-stat.urna{max-width:220px}
   /* se nella colonna non c'è posto: in fondo al paragrafo, nel testo, una accanto all'altra */
   .teoria-pagina .paragrafo > .nm-fine.nm-fine-flusso { position: static; width: auto; display: flex; flex-wrap: wrap; gap: 0 16px; margin: 10px 0 0; }
   .teoria-pagina .paragrafo > .nm-fine.nm-fine-flusso > .nota-margine { flex: 1 1 220px; margin: 6px 0 0; }
+  /* se tutte insieme non entrano, le schede si separano e ognuna sta in uno spazio libero della colonna */
+  .teoria-pagina .paragrafo > .nm-fine.nm-fine-diviso { pointer-events: none; }
+  .teoria-pagina .paragrafo > .nota-margine.nm-alzata { position: absolute; right: 0; width: 200px; margin: 0; float: none; }
+  .teoria-pagina .paragrafo > .nota-margine.nm-tolta { display: none; }
+  .teoria-pagina .paragrafo > .nm-fine.nm-fine-diviso > .nota-margine { left: 0; right: 0; pointer-events: auto; }
 }
 /* ==== NOTE A MARGINE SUL CELLULARE (11/12/2026, scelta del docente: «C + D») ==== */
 .nm-chip-riga, .nm-ripasso { display: none; }

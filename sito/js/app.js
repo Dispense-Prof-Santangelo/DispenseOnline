@@ -291,13 +291,72 @@
   function figureSchermo() {
     if (document.body.classList.contains("pagina-stampa")) return;
     const LARG_MIN = 150;
-    // note di fine paragrafo: allineate alla fine del paragrafo, salvo che urtino figure o note sopra
-    const fineParagrafi = () => app.querySelectorAll(".teoria-pagina section.paragrafo > .nm-fine").forEach(nf => {
-      nf.classList.remove("nm-fine-flusso");
+    // note di fine paragrafo: allineate alla fine del paragrafo; se lì urtano figure o note,
+    // salgono nel più basso spazio libero della colonna laterale (sempre a lato, mai nel testo);
+    // solo se nella colonna non c'è posto da nessuna parte vanno in fondo al paragrafo, nel testo
+    const togliAlzate = () => app.querySelectorAll(".nm-alzata").forEach(x => { x.classList.remove("nm-alzata", "nm-tolta"); x.style.top = ""; });
+    const fineParagrafi = () => { togliAlzate();
+      app.querySelectorAll(".teoria-pagina section.paragrafo > .nm-fine").forEach(fineUno); alzaNote(); };
+    const fineUno = nf => {
+      const figli = [...nf.children];
+      nf.classList.remove("nm-fine-flusso", "nm-fine-diviso"); nf.style.top = ""; nf.style.bottom = "";
+      figli.forEach(x => { x.style.position = ""; x.style.top = ""; });
       const sez = nf.parentNode, r = nf.getBoundingClientRect(), rs = sez.getBoundingClientRect();
-      const sopra = [...sez.querySelectorAll(":scope > .fig-testo, :scope > .nota-margine")];
-      const urta = r.top < rs.top + 40 || sopra.some(x => { const q = x.getBoundingClientRect(); return q.bottom + 12 > r.top && q.top < r.bottom; });
-      if (urta) nf.classList.add("nm-fine-flusso");   // nel testo, in fondo al paragrafo, senza lasciare buchi
+      const occ = [...sez.querySelectorAll(":scope > .fig-testo, :scope > .nota-margine")]
+        .map(x => { const q = x.getBoundingClientRect(); return [q.top - rs.top, q.bottom - rs.top]; })
+        .filter(o => o[1] > o[0]);
+      const MIN = 8, SPAZIO = 14;
+      const libero = (t, H, occ) => occ.every(o => o[1] + SPAZIO <= t || o[0] >= t + H + SPAZIO);
+      // il punto più basso (sotto il limite) in cui un blocco alto H sta nella colonna senza urtare nulla
+      const piuBasso = (H, limite, occ) => {
+        let meglio = null;
+        for (const fine of [...occ.map(o => o[0] - SPAZIO), limite]) {
+          const t = Math.min(fine, limite) - H;
+          if (t >= MIN && libero(t, H, occ) && (meglio === null || t > meglio)) meglio = t;
+        }
+        return meglio;
+      };
+      if (r.top - rs.top >= MIN && libero(r.top - rs.top, r.height, occ)) return;   // in fondo c'è posto
+      const t = piuBasso(r.height, rs.height, occ);
+      if (t !== null) { nf.style.top = Math.round(t) + "px"; nf.style.bottom = "auto"; return; }
+      // tutta insieme non entra: le schede si separano (Al volo sopra, Esercizi sotto) e ognuna
+      // prende il suo spazio libero nella colonna
+      const alt = figli.map(x => x.getBoundingClientRect().height + 12);
+      const posti = []; const occ2 = occ.slice(); let limite = rs.height;
+      for (let i = figli.length - 1; i >= 0; i--) {
+        const ti = piuBasso(alt[i], limite, occ2);
+        if (ti === null) { nf.classList.add("nm-fine-flusso"); return; }
+        posti[i] = ti; occ2.push([ti, ti + alt[i]]); limite = ti;
+      }
+      nf.classList.add("nm-fine-diviso"); nf.style.top = "0"; nf.style.bottom = "0";
+      figli.forEach((x, i) => { x.style.position = "absolute"; x.style.top = Math.round(posti[i]) + "px"; });
+    };
+    // una nota della colonna (non una figura) che finisce sotto la fine del testo allungherebbe il
+    // paragrafo lasciando un buco: sale nello spazio libero più basso della colonna, sopra la fine del testo
+    const alzaNote = () => app.querySelectorAll(".teoria-pagina section.paragrafo").forEach(sez => {
+      const MIN = 8, SPAZIO = 14, rs = sez.getBoundingClientRect();
+      const testo = [...sez.children].filter(x => !x.matches(".fig-testo, .nota-margine, .nm-fine, .nm-chip-riga, .nm-ripasso"));
+      if (!testo.length) return;
+      const fondoT = Math.max(...testo.map(x => x.getBoundingClientRect().bottom)) - rs.top;
+      const note = [...sez.querySelectorAll(":scope > .nota-margine")].filter(x => x.getBoundingClientRect().bottom - rs.top > fondoT + 4);
+      note.reverse().forEach(n => {
+        const H = n.getBoundingClientRect().height;
+        const occ = [...sez.querySelectorAll(":scope > .fig-testo, :scope > .nota-margine, :scope > .nm-fine:not(.nm-fine-flusso) > .nota-margine")]
+          .filter(x => x !== n).map(x => { const q = x.getBoundingClientRect(); return [q.top - rs.top, q.bottom - rs.top]; })
+          .filter(o => o[1] > o[0]);
+        const libero = t => occ.every(o => o[1] + SPAZIO <= t || o[0] >= t + H + SPAZIO);
+        let meglio = null;
+        for (const fine of [...occ.map(o => o[0] - SPAZIO), fondoT]) {
+          const t = Math.min(fine, fondoT) - H;
+          if (t >= MIN && libero(t) && (meglio === null || t > meglio)) meglio = t;
+        }
+        const qui = n.getBoundingClientRect().top - rs.top;
+        // il rimando breve agli esercizi di un sottoparagrafo, se dovesse finire lontano dal suo titolo,
+        // si toglie: gli stessi esercizi sono già nella scheda «Esercizi» del paragrafo
+        if (n.matches(".nm-breve") && (meglio === null || qui - meglio > 120)) { n.classList.add("nm-alzata", "nm-tolta"); return; }
+        if (meglio === null) return;
+        n.classList.add("nm-alzata"); n.style.top = Math.round(meglio) + "px";
+      });
     });
     // se le note della colonna laterale vanno oltre la fine del paragrafo, il paragrafo si allunga
     // quanto basta (così non spingono giù le figure del paragrafo dopo)
@@ -380,6 +439,9 @@
     const calcola = () => {
       const figs = [...app.querySelectorAll(".fig-testo")];
       app.querySelectorAll(".accanto-fig").forEach(x => x.classList.remove("accanto-fig"));
+      togliAlzate();
+      app.querySelectorAll(".nm-fine").forEach(nf => { nf.classList.remove("nm-fine-diviso"); nf.style.top = ""; nf.style.bottom = "";
+        [...nf.children].forEach(x => { x.style.position = ""; x.style.top = ""; }); });
       figs.forEach(f => {                       // torna al posto e alla larghezza originali
         f.style.width = ""; f.classList.remove("centra-sch");
         if (f._posto && f._posto.parentNode) f._posto.parentNode.insertBefore(f, f._posto);
@@ -405,6 +467,26 @@
           for (let x = f.previousElementSibling; x && !x.matches("h2"); x = x.previousElementSibling)
             if (x.matches(".nota-margine") && x.getBoundingClientRect().bottom > ancora - 10) note.unshift(x);
           let dopo = f; note.forEach(n => { dopo.after(n); dopo = n; });
+        });
+        // una figura in fondo al paragrafo che scende sotto la fine del testo lascerebbe un buco:
+        // sale accanto al testo che la precede (al massimo fino al titolo del suo sottoparagrafo)
+        app.querySelectorAll(".teoria-pagina section.paragrafo").forEach(sez => {
+          const fl = [...sez.querySelectorAll(":scope > .fig-testo")]; if (!fl.length) return;
+          const f = fl[fl.length - 1];
+          const fondoT = () => Math.max(...[...sez.children].filter(x => !x.matches(".fig-testo, .nota-margine, .nm-fine, .nm-chip-riga, .nm-ripasso"))
+            .map(x => x.getBoundingClientRect().bottom));
+          for (let k = 0; k < 4; k++) {
+            const sopra = f.getBoundingClientRect().bottom - fondoT(); if (sopra <= 4) break;
+            let prima = f.previousElementSibling;
+            while (prima && prima.matches(".nota-margine, .nm-fine")) prima = prima.previousElementSibling;
+            if (!prima || !prima.matches("p, ul, ol, dl, h3, h4") || prima.matches(".formula")) break;
+            if (!f._posto) { f._posto = document.createComment("posto figura"); f.parentNode.insertBefore(f._posto, f); }
+            const segna = document.createComment(""); f.before(segna);
+            prima.before(f);
+            if (f.getBoundingClientRect().bottom - fondoT() >= sopra - 4) { segna.replaceWith(f); break; }
+            segna.remove();
+            if (prima.matches("h3, h4")) break;
+          }
         });
         fineParagrafi();
         chiudiMargine();
