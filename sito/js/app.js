@@ -274,6 +274,7 @@
         <div class="azioni"><a class="bottone b-esercizi" href="#${cap.id}-esercizi">Vai agli esercizi ›</a>
         <button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="Capitolo ${cap.numero} - ${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button></div></aside>
       <article>${testata(cap, false)}${corpoTeoria(cap)}</article></div>`;
+    noteMargine(cap);
     attivaRiquadri(app); attivaAnimazioni(app); collegaIndice(app);
     schede(cap, false); navBasso(false);
     figureSchermo();
@@ -290,6 +291,25 @@
   function figureSchermo() {
     if (document.body.classList.contains("pagina-stampa")) return;
     const LARG_MIN = 150;
+    // note di fine paragrafo: allineate alla fine del paragrafo, salvo che urtino figure o note sopra
+    const fineParagrafi = () => app.querySelectorAll(".teoria-pagina section.paragrafo > .nm-fine").forEach(nf => {
+      nf.classList.remove("nm-fine-flusso");
+      const sez = nf.parentNode, r = nf.getBoundingClientRect(), rs = sez.getBoundingClientRect();
+      const sopra = [...sez.querySelectorAll(":scope > .fig-testo, :scope > .nota-margine")];
+      const urta = r.top < rs.top + 40 || sopra.some(x => { const q = x.getBoundingClientRect(); return q.bottom + 12 > r.top && q.top < r.bottom; });
+      if (urta) nf.classList.add("nm-fine-flusso");   // nel testo, in fondo al paragrafo, senza lasciare buchi
+    });
+    // se le note della colonna laterale vanno oltre la fine del paragrafo, il paragrafo si allunga
+    // quanto basta (così non spingono giù le figure del paragrafo dopo)
+    const chiudiMargine = () => app.querySelectorAll(".teoria-pagina section.paragrafo").forEach(sez => {
+      sez.classList.remove("chiudi-margine");
+      const fl = [...sez.querySelectorAll(":scope > .fig-testo, :scope > .nota-margine")];
+      if (!fl.length) return;
+      const fondoFl = Math.max(...fl.map(x => x.getBoundingClientRect().bottom));
+      const testo = [...sez.children].filter(x => !fl.includes(x) && !x.matches(".nm-fine:not(.nm-fine-flusso)"));
+      const fondoT = Math.max(...testo.map(x => x.getBoundingClientRect().bottom));
+      if (fondoFl > fondoT + 4) sez.classList.add("chiudi-margine");
+    });
     const inColonna = () => !!app.querySelector(".teoria-pagina") && matchMedia("(min-width: 1180px)").matches;
     const titolo = x => x.matches("h2, h3, h4, .sint-blocco, .fig-riga, .fig-testo");
     const riquadro = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, .formula, .anim, .curiosita, figure");
@@ -364,6 +384,7 @@
         f.style.width = ""; f.classList.remove("centra-sch");
         if (f._posto && f._posto.parentNode) f._posto.parentNode.insertBefore(f, f._posto);
       });
+      if (inColonna() && !figs.length) { fineParagrafi(); chiudiMargine(); return; }
       if (!figs.length || getComputedStyle(figs[0]).float !== "right") return;
       // COLONNA LATERALE (schermi larghi): le figure stanno tutte nella colonna a destra,
       // accanto al punto del testo in cui compaiono; quelle dentro un riquadro escono e
@@ -375,6 +396,18 @@
           if (!f._posto) { f._posto = document.createComment("posto figura"); f.parentNode.insertBefore(f._posto, f); }
           box.parentNode.insertBefore(f, box);
         });
+        // le figure hanno la precedenza: se una nota a margine spinge giù una figura,
+        // la nota passa dopo la figura
+        figs.forEach(f => {
+          const ancora = (f.nextElementSibling || f).getBoundingClientRect().top;
+          if (f.getBoundingClientRect().top - ancora < 60) return;
+          const note = [];
+          for (let x = f.previousElementSibling; x && !x.matches("h2"); x = x.previousElementSibling)
+            if (x.matches(".nota-margine") && x.getBoundingClientRect().bottom > ancora - 10) note.unshift(x);
+          let dopo = f; note.forEach(n => { dopo.after(n); dopo = n; });
+        });
+        fineParagrafi();
+        chiudiMargine();
         return;
       }
       const OK = 12;
@@ -419,6 +452,161 @@
       let tt; window.addEventListener("resize", () => { clearTimeout(tt); tt = setTimeout(() => app.querySelector(".fig-testo") && figureSchermo(), 200); });
     }
   }
+  /* ---------- NOTE A MARGINE DELLA TEORIA (sito; 11/12/2026, decisione del docente) ----------
+     Rimandi agli esercizi, generati dai dati degli esercizi: per ogni paragrafo l'intervallo
+     dei numeri, i gruppi con un titolo proprio e «Controlla cosa sai»; accanto a un sottotitolo
+     il gruppo di esercizi con lo stesso argomento. Sugli schermi larghi stanno nella colonna
+     laterale, altrimenti sono un riquadro piccolo nel testo. Non vanno nei PDF. */
+  const GENERICI = /^(capire|calcolare|usare|altri esercizi|-)?$/i;
+  function mappaEsercizi(cap) {
+    const E = cap.esercizi || {}, out = {}; let n = 0;
+    cap.paragrafi.forEach(p => {
+      const m = out[p.id] = { da: 0, a: 0, gruppi: [], punti: [] };
+      segmenti(E[p.id]).forEach(sg => {
+        if (sg.punto) { m.punti.push({ id: "punto-" + p.id + (sg.n ? "-" + sg.n : ""), tit: sg.punto, quanti: sg.gruppi.reduce((t, g) => t + g.es.length, 0) }); return; }
+        const base = sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id;
+        sg.gruppi.forEach((g, j) => {
+          if (!g.es.length) return;
+          const da = n + 1; n += g.es.length;
+          if (!m.da) m.da = da; m.a = n;
+          const tit = (g.tit || "").replace(/<[^>]+>/g, "").trim();
+          m.gruppi.push({ id: `${base}-${j}`, tit, da, a: n, generico: GENERICI.test(tit) });
+        });
+      });
+    });
+    return out;
+  }
+  const parole = t => t.toLowerCase().replace(/<[^>]+>/g, " ").replace(/[^a-zà-ù0-9ℕℤℚℝ ]/g, " ")
+    .split(/\s+/).filter(w => w.length > 2 && !/^(con|del|della|delle|dei|degli|nel|nella|nelle|per|fra|tra|una|uno|gli|le|che|più|alle|alla|agli|sui|sul|dal|dalla|dalle)$/.test(w));
+  function simili(a, b) {
+    const A = parole(a), B = parole(b); if (!A.length || !B.length) return false;
+    const comuni = A.filter(w => B.includes(w)).length;
+    return comuni >= Math.min(2, A.length, B.length) && comuni >= Math.ceil(Math.min(A.length, B.length) * 0.6);
+  }
+  const intervallo = (da, a) => da === a ? `esercizio ${da}` : `esercizi da ${da} a ${a}`;
+  const TIPI_NOTA = { ricorda: "Ricorda", parole: "Parole chiave · In English", volo: "Al volo" };
+  const normTit = t => t.toLowerCase().replace(/[“”"'’«»]/g, "").replace(/\s+/g, " ").trim();
+  function noteScritte(cap) {          // Ricorda, Parole chiave, Al volo (campo margine del capitolo)
+    const MG = cap.margine || {}, ORD = { ricorda: 0, parole: 1, volo: 2 };
+    cap.paragrafi.forEach(p => (MG[p.id] || []).slice().sort((x, y) => (ORD[x.tipo] ?? 9) - (ORD[y.tipo] ?? 9)).forEach(n => {
+      const sez = app.querySelector(`section.paragrafo#${CSS.escape(p.id)}`); if (!sez) return;
+      const vai = n.vai ? (() => {          // "p3" nello stesso capitolo, "cap1:p8" in un altro
+        const [cid, pid] = n.vai.includes(":") ? n.vai.split(":") : [cap.id, n.vai];
+        const c = L.capitoli[cid], q = c && c.paragrafi.find(x => x.id === pid);
+        if (!q) return "";
+        const dove = cid === cap.id ? "paragrafo " + q.n : `cap. ${c.numero}, paragrafo ${q.n}`;
+        return `<p class="nm-vai"><a href="#${cid}" data-salta="${pid}">→ ${dove}, ${q.titolo.replace(/<[^>]+>/g, "")}</a></p>`; })() : "";
+      const html = `<aside class="nota-margine nm-${n.tipo}"><span class="nm-tipo">${TIPI_NOTA[n.tipo] || n.tipo}</span>${n.html}${vai}</aside>`;
+      if (n.dove === "inizio") return dopoNote(sez.querySelector("h2"), html);
+      if (n.dove === "fine") return finale(sez).insertAdjacentHTML("beforeend", html);
+      const h = [...sez.querySelectorAll(":scope > h3")].find(x => normTit(x.textContent).includes(normTit(n.dove)));
+      dopoNote(h || sez.querySelector("h2"), html);
+    }));
+  }
+  // contenitore delle note di fine paragrafo: nella colonna laterale finisce esattamente
+  // con la fine del paragrafo (position absolute, bottom 0); se urterebbe una figura torna nel flusso
+  function finale(sez) {
+    let f = sez.querySelector(":scope > .nm-fine");
+    if (!f) {
+      const ultimo = [...sez.children].reverse().find(x => !x.matches(".fig-testo, .nota-margine")) || sez.lastElementChild;
+      ultimo.insertAdjacentHTML("beforebegin", '<div class="nm-fine"></div>');
+      f = sez.querySelector(":scope > .nm-fine");
+    }
+    return f;
+  }
+  // inserisce dopo un titolo, in coda alle note già messe lì (così l'ordine resta quello voluto)
+  function dopoNote(el, html) {
+    let x = el; while (x.nextElementSibling && x.nextElementSibling.matches(".nota-margine")) x = x.nextElementSibling;
+    x.insertAdjacentHTML("afterend", html);
+  }
+  function noteMargine(cap) {
+    noteScritte(cap);
+    if (cap.esercizi) noteEsercizi(cap);
+    noteCellulare();
+  }
+  function noteEsercizi(cap) {
+    const M = mappaEsercizi(cap), hashEs = "#" + cap.id + "-esercizi";
+    const link = (id, testo) => `<a href="${hashEs}" data-salta="${id}">${testo}</a>`;
+    cap.paragrafi.forEach(p => {
+      const sez = app.querySelector(`section.paragrafo#${CSS.escape(p.id)}`), m = M[p.id];
+      if (!sez || !m || !m.da) return;
+      const propri = m.gruppi.filter(g => !g.generico);
+      const nota = `<aside class="nota-margine nm-esercizi" aria-label="Esercizi del paragrafo ${p.n}">
+        <span class="nm-tipo">Esercizi</span>
+        <p>${link("e-" + p.id, `<b>Paragrafo ${p.n}</b> · ${intervallo(m.da, m.a)}`)}</p>
+        ${propri.length ? `<ul>${propri.map(g => `<li>${link(g.id, `${g.tit} <span class="nm-num">${g.da === g.a ? g.da : g.da + "–" + g.a}</span>`)}</li>`).join("")}</ul>` : ""}
+        ${m.punti.map(pt => `<p class="nm-punto">${link(pt.id, `Controlla cosa sai${m.punti.length > 1 ? " · " + pt.tit : ""}`)}</p>`).join("")}
+      </aside>`;
+      // in fondo al paragrafo: si studia la teoria, poi ci si allena
+      finale(sez).insertAdjacentHTML("beforeend", nota);
+      // accanto ai sottotitoli: il gruppo di esercizi sullo stesso argomento
+      sez.querySelectorAll(":scope > h3").forEach(h => {
+        const g = propri.filter(g => simili(h.textContent, g.tit));
+        if (!g.length) return;
+        dopoNote(h, `<aside class="nota-margine nm-esercizi nm-breve"><span class="nm-tipo">Esercizi</span>${g.map(x => `<p>${link(x.id, `${x.tit} · ${x.da === x.a ? "esercizio " + x.da : "da " + x.da + " a " + x.a}`)}</p>`).join("")}</aside>`);
+      });
+    });
+  }
+  document.addEventListener("toggle", e => { if (e.target.closest && e.target.closest(".nota-margine")) figureSchermo(); }, true);
+  document.addEventListener("click", e => { if (e.target.closest(".riquadro-testa, .curiosita") && app.querySelector(".teoria-pagina")) setTimeout(figureSchermo, 450); });
+  /* ---------- NOTE A MARGINE SUL CELLULARE (11/12/2026, scelta del docente: «C + D») ----------
+     Sotto il titolo del paragrafo le etichette Ricorda e Parole chiave (si aprono in un foglio dal
+     basso); in fondo al paragrafo una striscia a schede con Al volo ed Esercizi. Le note originali
+     restano per computer e tablet; il CSS mostra l'una o l'altra versione secondo la larghezza. */
+  function noteCellulare() {
+    app.querySelectorAll("section.paragrafo").forEach(sez => {
+      const note = [...sez.querySelectorAll(".nota-margine")];
+      if (!note.length) return;
+      const di = k => note.filter(n => n.classList.contains("nm-" + k));
+      const chip = [["ricorda", "Ricorda"], ["parole", "Parole chiave"]].filter(([k]) => di(k).length);
+      if (chip.length) {
+        const riga = document.createElement("div"); riga.className = "nm-chip-riga";
+        chip.forEach(([k, t]) => {
+          const q = di(k), b = document.createElement("button");
+          b.type = "button"; b.className = "nm-chip nm-chip-" + k;
+          b.textContent = t + (k === "parole" ? " · " + q.reduce((a, x) => a + x.querySelectorAll("dt").length, 0) : "");
+          b.setAttribute("aria-haspopup", "dialog");
+          b.addEventListener("click", () => apriFoglio(t, q));
+          riga.appendChild(b);
+        });
+        sez.querySelector("h2").after(riga);
+      }
+      const schede = [["volo", "Al volo", di("volo")], ["esercizi", "Esercizi", di("esercizi").filter(n => !n.classList.contains("nm-breve"))]].filter(x => x[2].length);
+      if (schede.length) {
+        const r = document.createElement("div"); r.className = "nm-ripasso";
+        r.innerHTML = `<div class="nm-tab-riga" role="tablist">${schede.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? "" : "on"}">${x[1]}</button>`).join("")}</div>`
+          + schede.map((x, i) => `<div class="nm-pannello" role="tabpanel" ${i ? "hidden" : ""}>${x[2].map(n => n.innerHTML).join("")}</div>`).join("");
+        r.querySelectorAll(".nm-pannello .nm-tipo").forEach(t => t.remove());
+        r.querySelectorAll("[role=tab]").forEach((b, i) => b.addEventListener("click", () => {
+          r.querySelectorAll("[role=tab]").forEach((x, j) => { x.classList.toggle("on", i === j); x.setAttribute("aria-selected", i === j); });
+          r.querySelectorAll(".nm-pannello").forEach((x, j) => x.hidden = i !== j);
+        }));
+        const ultimo = [...sez.children].reverse().find(x => !x.matches(".fig-testo, .nota-margine, .nm-fine")) || sez.lastElementChild;
+        ultimo.after(r);
+      }
+    });
+  }
+  function apriFoglio(titolo, note) {
+    chiudiFoglio();
+    const f = document.createElement("div");
+    f.className = "nm-foglio"; f.setAttribute("role", "dialog"); f.setAttribute("aria-label", titolo); f.tabIndex = -1;
+    f.innerHTML = `<button type="button" class="nm-chiudi">Chiudi ✕</button>` + note.map(n => n.outerHTML).join("");
+    f.querySelectorAll(".nota-margine + .nota-margine .nm-tipo").forEach(t => t.remove());   // il titolo una volta sola
+    f.querySelector(".nm-chiudi").addEventListener("click", chiudiFoglio);
+    f.addEventListener("click", e => { if (e.target.closest("a[data-salta]")) setTimeout(chiudiFoglio, 0); });
+    document.body.appendChild(f); f.focus();
+  }
+  function chiudiFoglio() { document.querySelectorAll(".nm-foglio").forEach(x => x.remove()); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiFoglio(); });
+  window.addEventListener("hashchange", chiudiFoglio);
+  /* collegamenti fra teoria ed esercizi: cambia pagina e scorre fino al punto giusto */
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-salta]"); if (!a) return;
+    e.preventDefault();
+    const h = a.getAttribute("href"), id = a.dataset.salta;
+    const scorri = () => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: "instant", block: "start" }); };
+    if (location.hash === h) scorri(); else { window.__vaiDopo = id; location.hash = h; }
+  });
   /* teoria: storia (apertura) + paragrafi + teoria in sintesi (chiusura) */
   function corpoTeoria(cap) {
     return (cap.storia ? `<section class="paragrafo storia" id="storia"><h2><span class="num">✦</span>Prima del come… perché?</h2>${cap.storia}</section>` : "")
@@ -503,7 +691,7 @@
     const E = cap.esercizi, FIN = cap.finali || [];
     const sezPar = p => segmenti(E[p.id]).map(sg => (sg.id = "punto-" + p.id + (sg.n ? "-" + sg.n : ""), sg)).map(sg => sg.punto
       ? (() => { let k = 0; return `<section class="paragrafo ex punto" id="${sg.id}"><div class="punto-testa"><span>CONTROLLA COSA SAI</span><h2>${sg.punto}</h2></div>${htmlGruppi(sg.gruppi, () => ++k, sg.id, stampa)}</section>`; })()
-      : `<section class="paragrafo ex${sg.k ? " seguito" : ""}" id="${sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id}">${sg.k ? "" : `<h2><span class="num">${p.n}</span>${p.titolo}</h2>`}${htmlGruppi(sg.gruppi, cont, (sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id), stampa)}</section>`).join("");
+      : `<section class="paragrafo ex${sg.k ? " seguito" : ""}" id="${sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id}">${sg.k ? "" : `<h2><span class="num">${p.n}</span>${p.titolo}</h2>${stampa ? "" : `<a class="torna-teoria" href="#${cap.id}" data-salta="${p.id}">← Teoria del paragrafo ${p.n}</a>`}`}${htmlGruppi(sg.gruppi, cont, (sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id), stampa)}</section>`).join("");
     const sezFin = f => { let k = 0; return `<section class="paragrafo ex finale ${f.id}" id="fin-${f.id}"><div class="finale-testa"><h2>${f.titolo}</h2>${f.durata ? `<span class="durata">⏱ ${f.durata}</span>` : ""}</div>${htmlGruppi(f.gruppi, () => ++k, "fin-" + f.id, stampa)}${f.id === "verifica" ? '<p class="totale">Il tuo punteggio …… / 100</p>' : ""}</section>`; };
     return cap.paragrafi.map(sezPar).join("") + FIN.map(sezFin).join("");
   }
@@ -1026,7 +1214,12 @@
       return d ? studentiIndice(pc, anno, d) : studentiAnno(pc, anno);
     }
     const m = h.match(/^(cap\d+|s\d+|g\d+)(-esercizi)?$/);
-    if (m && L.capitoli[m[1]]) return m[2] ? esercizi(L.capitoli[m[1]]) : teoria(L.capitoli[m[1]]);
+    if (m && L.capitoli[m[1]]) {
+      m[2] ? esercizi(L.capitoli[m[1]]) : teoria(L.capitoli[m[1]]);
+      if (window.__vaiDopo) { const id = window.__vaiDopo; window.__vaiDopo = null;
+        setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: "instant", block: "start" }); }, 250); }
+      return;
+    }
     copertina();
   }
   window.addEventListener("hashchange", vai);

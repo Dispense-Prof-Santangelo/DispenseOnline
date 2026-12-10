@@ -1,0 +1,2521 @@
+/* NOTE A MARGINE DELLA TEORIA — file generato da MATEMATICA/generatori/genera_margine.py
+   (dati in margine_dati_*.py): non modificare a mano. */
+(function () {
+  const M = {
+ "cap1": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "Successivo e precedente",
+    "html": "<dl><dt>numero naturale</dt><dd>natural number</dd><dt>successivo</dt><dd>successor</dd><dt>precedente</dt><dd>predecessor</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Numeri pari e dispari",
+    "html": "<dl><dt>pari</dt><dd>even</dd><dt>dispari</dt><dd>odd</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanti numeri naturali ci sono fra 4 e 9, senza contare né 4 né 9?</p><details><summary>Risposta</summary><p>Sono 4, cioè 5, 6, 7 e 8.</p></details><p>Qual è il precedente di 0?</p><details><summary>Risposta</summary><p>Non esiste, perché 0 è il più piccolo numero naturale.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "funziona sempre",
+    "html": "<dl><dt>addendo, somma</dt><dd>addend, sum</dd><dt>minuendo, sottraendo</dt><dd>minuend, subtrahend</dd><dt>differenza</dt><dd>difference</dd><dt>fattore, prodotto</dt><dd>factor, product</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La divisione con resto",
+    "html": "<dl><dt>dividendo</dt><dd>dividend</dd><dt>divisore</dt><dd>divisor</dd><dt>quoziente</dt><dd>quotient</dd><dt>resto</dt><dd>remainder</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono il quoziente e il resto della divisione di 47 per 6?</p><details><summary>Risposta</summary><p>Il quoziente è 7 e il resto è 5, perché 47 = 6 · 7 + 5 e 5 &lt; 6.</p></details><p>Quanto fa 0 : 5? E 5 : 0?</p><details><summary>Risposta</summary><p>0 : 5 = 0, mentre 5 : 0 è impossibile.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "Proprietà commutativa",
+    "html": "<dl><dt>proprietà commutativa</dt><dd>commutative property</dd><dt>associativa</dt><dd>associative</dd><dt>distributiva</dt><dd>distributive</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si calcola a mente 25 · 7 · 4?</p><details><summary>Risposta</summary><p>Si scambiano 7 e 4 (commutativa) e si moltiplica prima 25 · 4 = 100 (associativa). Quindi 100 · 7 = 700.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Nella moltiplicazione i numeri che si moltiplicano si chiamano <b>fattori</b>.</p>",
+    "vai": "p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Esponente 1 ed esponente 0",
+    "html": "<dl><dt>potenza</dt><dd>power</dd><dt>base</dt><dd>base</dd><dt>esponente</dt><dd>exponent</dd><dt>al quadrato</dt><dd>squared</dd><dt>al cubo</dt><dd>cubed</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><span class=\"pot\">2<sup>5</sup></span> e <span class=\"pot\">5<sup>2</sup></span> sono uguali?</p><details><summary>Risposta</summary><p>No. <span class=\"pot\">2<sup>5</sup></span> = 32, mentre <span class=\"pot\">5<sup>2</sup></span> = 25.</p></details><p>Quanto vale <span class=\"pot\">7<sup>0</sup></span>?</p><details><summary>Risposta</summary><p>Vale 1, come ogni potenza con esponente 0 e base diversa da 0.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "Il sistema decimale",
+    "html": "<p><span class=\"pot\">10<sup>0</sup></span> = 1, &ensp;<span class=\"pot\">10<sup>1</sup></span> = 10, &ensp;<span class=\"pot\">10<sup>2</sup></span> = 100, &ensp;<span class=\"pot\">10<sup>3</sup></span> = 1000.</p>",
+    "vai": "p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il sistema decimale",
+    "html": "<dl><dt>cifra</dt><dd>digit</dd><dt>sistema posizionale</dt><dd>place-value system</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il sistema binario",
+    "html": "<dl><dt>sistema binario</dt><dd>binary system</dd><dt>base 2</dt><dd>base two</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quale numero si scrive 1011 in base 2?</p><details><summary>Risposta</summary><p>Il numero 11, perché 1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le cinque proprietà delle potenze, per esempio <span class=\"pot\">2<sup>3</sup></span> · <span class=\"pot\">2<sup>2</sup></span> = <span class=\"pot\">2<sup>5</sup></span>.</p>",
+    "vai": "p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le parentesi",
+    "html": "<dl><dt>espressione</dt><dd>expression</dd><dt>parentesi tonde</dt><dd>round brackets</dd><dt>parentesi quadre</dt><dd>square brackets</dd><dt>parentesi graffe</dt><dd>curly brackets</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le espressioni con le lettere",
+    "html": "<dl><dt>variabile</dt><dd>variable</dd><dt>valore</dt><dd>value</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale 3 + 4 · <span class=\"pot\">2<sup>2</sup></span>?</p><details><summary>Risposta</summary><p>Vale 19. Prima la potenza, <span class=\"pot\">2<sup>2</sup></span> = 4, poi la moltiplicazione, 4 · 4 = 16, infine 3 + 16 = 19.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Una divisione è <b>esatta</b> quando il resto è 0.</p>",
+    "vai": "p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I criteri di divisibilità",
+    "html": "<dl><dt>multiplo</dt><dd>multiple</dd><dt>divisore</dt><dd>divisor</dd><dt>divisibile</dt><dd>divisible</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Numeri primi e numeri composti",
+    "html": "<dl><dt>numero primo</dt><dd>prime number</dd><dt>numero composto</dt><dd>composite number</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>51 è un numero primo?</p><details><summary>Risposta</summary><p>No. La somma delle cifre è 5 + 1 = 6, che è divisibile per 3, e infatti 51 = 3 · 17.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "La scomposizione in fattori primi",
+    "html": "<p>I criteri di divisibilità aiutano a trovare i fattori primi.</p>",
+    "vai": "p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La scomposizione in fattori primi",
+    "html": "<dl><dt>scomposizione in fattori primi</dt><dd>prime factorization</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il massimo comune divisore",
+    "html": "<dl><dt>massimo comune divisore</dt><dd>greatest common divisor (GCD)</dd><dt>primi tra loro</dt><dd>coprime</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il minimo comune multiplo",
+    "html": "<dl><dt>minimo comune multiplo</dt><dd>least common multiple (LCM)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto valgono MCD(12; 18) e mcm(12; 18)?</p><details><summary>Risposta</summary><p>MCD = 6 e mcm = 36, perché 12 = <span class=\"pot\">2<sup>2</sup></span> · 3 e 18 = 2 · <span class=\"pot\">3<sup>2</sup></span>.</p></details>"
+   }
+  ]
+ },
+ "cap2": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "L'insieme",
+    "html": "<dl><dt>numero intero</dt><dd>integer</dd><dt>positivo, negativo</dt><dd>positive, negative</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Opposti, concordi, discordi",
+    "html": "<dl><dt>opposti</dt><dd>opposites</dd><dt>concordi, discordi</dt><dd>with the same sign, with opposite signs</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il valore assoluto",
+    "html": "<dl><dt>valore assoluto</dt><dd>absolute value</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il maggiore fra −7 e −3?</p><details><summary>Risposta</summary><p>−3, perché sulla retta sta più a destra.</p></details><p>Quanto vale |−12|?</p><details><summary>Risposta</summary><p>Vale 12.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Proprietà commutativa e associativa dell'addizione.</p>",
+    "vai": "cap1:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'addizione",
+    "html": "<dl><dt>somma algebrica</dt><dd>algebraic sum</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa (−8) + (+5)?</p><details><summary>Risposta</summary><p>−3. I numeri sono discordi, quindi si sottraggono i valori assoluti, 8 − 5 = 3, e si prende il segno di −8.</p></details><p>Quanto fa (+4) − (−6)?</p><details><summary>Risposta</summary><p>+10, perché sottrarre −6 equivale a sommare +6.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "La moltiplicazione",
+    "html": "<dl><dt>regola del prodotto dei segni</dt><dd>rule of signs</dd><dt>quoziente</dt><dd>quotient</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che segno ha il prodotto (−2) · (−3) · (−1) · (+5)?</p><details><summary>Risposta</summary><p>Negativo, perché i fattori negativi sono 3, un numero dispari. Il prodotto è −30.</p></details><p>Quanto fa (−36) : (+4)?</p><details><summary>Risposta</summary><p>−9, perché i due numeri sono discordi.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le proprietà delle potenze, per esempio <span class=\"pot\"><i>a</i><sup><i>m</i></sup></span> · <span class=\"pot\"><i>a</i><sup><i>n</i></sup></span> = <span class=\"pot\"><i>a</i><sup><i>m</i> + <i>n</i></sup></span>.</p>",
+    "vai": "cap1:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>potenza</dt><dd>power</dd><dt>esponente pari, dispari</dt><dd>even, odd exponent</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><span class=\"pot\">(−2)<sup>4</sup></span> e −<span class=\"pot\">2<sup>4</sup></span> sono uguali?</p><details><summary>Risposta</summary><p>No. <span class=\"pot\">(−2)<sup>4</sup></span> = +16, mentre −<span class=\"pot\">2<sup>4</sup></span> = −16, perché l'esponente riguarda solo il 2.</p></details><p>Quanto vale <span class=\"pot\">(−1)<sup>7</sup></span>?</p><details><summary>Risposta</summary><p>−1, perché l'esponente è dispari.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'ordine delle operazioni e il ruolo delle parentesi.</p>",
+    "vai": "cap1:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le espressioni letterali",
+    "html": "<dl><dt>espressione letterale</dt><dd>algebraic expression</dd><dt>sostituire</dt><dd>to substitute</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale −3 + 2 · (−4)?</p><details><summary>Risposta</summary><p>−11. Prima la moltiplicazione, 2 · (−4) = −8, poi −3 − 8 = −11.</p></details><p>Quanto vale <span class=\"pot\"><i>a</i><sup>2</sup></span> − <i>b</i> per <i>a</i> = −3 e <i>b</i> = −2?</p><details><summary>Risposta</summary><p>11, perché <span class=\"pot\">(−3)<sup>2</sup></span> − (−2) = 9 + 2 = 11.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "Prima legge di monotonia",
+    "html": "<dl><dt>uguaglianza</dt><dd>equality</dd><dt>disuguaglianza</dt><dd>inequality</dd><dt>verso</dt><dd>direction (of an inequality)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Da −2 &lt; 5, moltiplicando i due membri per −3, che cosa si ottiene?</p><details><summary>Risposta</summary><p>6 &gt; −15. Moltiplicando per un numero negativo il verso cambia.</p></details>"
+   }
+  ]
+ },
+ "cap3": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Massimo comune divisore e minimo comune multiplo.</p>",
+    "vai": "cap1:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le frazioni",
+    "html": "<dl><dt>frazione</dt><dd>fraction</dd><dt>numeratore, denominatore</dt><dd>numerator, denominator</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le frazioni equivalenti",
+    "html": "<dl><dt>frazioni equivalenti</dt><dd>equivalent fractions</dd><dt>ridurre ai minimi termini</dt><dd>to reduce to lowest terms</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I numeri razionali",
+    "html": "<dl><dt>numero razionale</dt><dd>rational number</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><span class=\"fr\"><span>12</span><span>18</span></span> ridotta ai minimi termini è…?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>2</span><span>3</span></span>, dividendo numeratore e denominatore per 6, il loro MCD.</p></details><p>È maggiore <span class=\"fr\"><span>3</span><span>4</span></span> o <span class=\"fr\"><span>5</span><span>7</span></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>3</span><span>4</span></span>. Con i prodotti in croce si ha 3 · 7 = 21 e 4 · 5 = 20, e 21 &gt; 20.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il minimo comune multiplo dei denominatori.</p>",
+    "vai": "cap1:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>minimo comune denominatore</dt><dd>least common denominator</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"fr\"><span>1</span><span>4</span></span> + <span class=\"fr\"><span>1</span><span>6</span></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>5</span><span>12</span></span>. Il mcm è 12, quindi <span class=\"fr\"><span>3</span><span>12</span></span> + <span class=\"fr\"><span>2</span><span>12</span></span> = <span class=\"fr\"><span>5</span><span>12</span></span>.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "La divisione",
+    "html": "<dl><dt>reciproco</dt><dd>reciprocal</dd><dt>inverso</dt><dd>multiplicative inverse</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"fr\"><span>2</span><span>3</span></span> : <span class=\"fr\"><span>4</span><span>9</span></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>3</span><span>2</span></span>, perché <span class=\"fr\"><span>2</span><span>3</span></span> · <span class=\"fr\"><span>9</span><span>4</span></span> = <span class=\"fr\"><span>18</span><span>12</span></span> = <span class=\"fr\"><span>3</span><span>2</span></span>.</p></details><p>Qual è il reciproco di −<span class=\"fr\"><span>5</span><span>2</span></span>?</p><details><summary>Risposta</summary><p>−<span class=\"fr\"><span>2</span><span>5</span></span>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le proprietà delle potenze in ℤ.</p>",
+    "vai": "cap2:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le potenze con esponente intero negativo",
+    "html": "<dl><dt>esponente negativo</dt><dd>negative exponent</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"pot\">2<sup>−3</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>8</span></span>, cioè il reciproco di <span class=\"pot\">2<sup>3</sup></span>.</p></details><p>Quanto vale <span class=\"pot\">(<span class=\"fr\"><span>2</span><span>3</span></span>)<sup>−2</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>9</span><span>4</span></span>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "Le espressioni letterali e le formule",
+    "html": "<dl><dt>formula</dt><dd>formula</dd><dt>formula inversa</dt><dd>rearranged formula</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dalla formula A = <i>b</i> · <i>h</i>, come si ricava <i>h</i>?</p><details><summary>Risposta</summary><p><i>h</i> = A : <i>b</i>, cioè si dividono i due membri per <i>b</i>, con <i>b</i> ≠ 0.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "Frazioni decimali e numeri decimali",
+    "html": "<dl><dt>numero decimale</dt><dd>decimal number</dd><dt>cifre decimali</dt><dd>decimal places</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Dalle frazioni ai numeri decimali",
+    "html": "<dl><dt>decimale periodico</dt><dd>repeating decimal</dd><dt>periodo</dt><dd>repetend</dd><dt>frazione generatrice</dt><dd>generating fraction</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><span class=\"fr\"><span>7</span><span>20</span></span> dà un decimale finito o periodico?</p><details><summary>Risposta</summary><p>Finito. Il denominatore 20 = <span class=\"pot\">2<sup>2</sup></span> · 5 ha solo i fattori 2 e 5, e infatti 7 : 20 = 0,35.</p></details><p>Qual è la frazione generatrice di 0,<span class=\"per\">3</span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>3</span></span>.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "Le proporzioni",
+    "html": "<dl><dt>proporzione</dt><dd>proportion</dd><dt>estremi, medi</dt><dd>extremes, means</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le percentuali",
+    "html": "<dl><dt>percentuale</dt><dd>percentage</dd><dt>sconto, aumento</dt><dd>discount, increase</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nella proporzione 3 : 4 = <i>x</i> : 20 quanto vale <i>x</i>?</p><details><summary>Risposta</summary><p><i>x</i> = 15, perché il prodotto dei medi è uguale al prodotto degli estremi, 4<i>x</i> = 60.</p></details><p>Quanto costa una maglia da 40 € scontata del 25%?</p><details><summary>Risposta</summary><p>30 €, perché lo sconto è 40 · 0,25 = 10 €.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "parole",
+    "dove": "I numeri irrazionali",
+    "html": "<dl><dt>numero irrazionale</dt><dd>irrational number</dd><dt>numero reale</dt><dd>real number</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'approssimazione",
+    "html": "<dl><dt>arrotondamento</dt><dd>rounding</dd><dt>per eccesso, per difetto</dt><dd>rounded up, rounded down</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'errore assoluto",
+    "html": "<dl><dt>errore assoluto</dt><dd>absolute error</dd><dt>errore relativo</dt><dd>relative error</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si arrotonda 3,1462 a due cifre decimali?</p><details><summary>Risposta</summary><p>3,15, perché la terza cifra decimale è 6, cioè 5 o maggiore.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le potenze con esponente intero negativo, per esempio <span class=\"pot\">10<sup>−3</sup></span> = 0,001.</p>",
+    "vai": "p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La notazione scientifica",
+    "html": "<dl><dt>notazione scientifica</dt><dd>scientific notation</dd><dt>ordine di grandezza</dt><dd>order of magnitude</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scrive 0,00045 in notazione scientifica?</p><details><summary>Risposta</summary><p>4,5 · <span class=\"pot\">10<sup>−4</sup></span>.</p></details><p>Qual è l'ordine di grandezza di 3,2 · <span class=\"pot\">10<sup>5</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">10<sup>5</sup></span>, perché 3,2 &lt; 5,5.</p></details>"
+   }
+  ]
+ },
+ "cap4": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "Appartenenza",
+    "html": "<dl><dt>insieme</dt><dd>set</dd><dt>elemento</dt><dd>element</dd><dt>appartiene a</dt><dd>belongs to</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Insieme vuoto",
+    "html": "<dl><dt>insieme vuoto</dt><dd>empty set</dd><dt>finito, infinito</dt><dd>finite, infinite</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>L'insieme dei numeri naturali pari minori di 1 è vuoto?</p><details><summary>Risposta</summary><p>No, contiene lo 0, che è pari. È l'insieme {0}.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sottoinsieme</dt><dd>subset</dd><dt>insieme delle parti</dt><dd>power set</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanti sottoinsiemi ha l'insieme {<i>a</i>, <i>b</i>, <i>c</i>}?</p><details><summary>Risposta</summary><p>8, cioè <span class=\"pot\">2<sup>3</sup></span>, compresi l'insieme vuoto e l'insieme stesso.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "L'intersezione",
+    "html": "<dl><dt>intersezione</dt><dd>intersection</dd><dt>unione</dt><dd>union</dd><dt>differenza</dt><dd>difference</dd><dt>complementare</dt><dd>complement</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se A = {1, 2, 3, 4} e B = {3, 4, 5}, quali sono A ∩ B e A ∪ B?</p><details><summary>Risposta</summary><p>A ∩ B = {3, 4} e A ∪ B = {1, 2, 3, 4, 5}.</p></details><p>E A − B?</p><details><summary>Risposta</summary><p>A − B = {1, 2}.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "Coppie ordinate",
+    "html": "<dl><dt>coppia ordinata</dt><dd>ordered pair</dd><dt>prodotto cartesiano</dt><dd>Cartesian product</dd><dt>partizione</dt><dd>partition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se A ha 3 elementi e B ne ha 4, quanti elementi ha A × B?</p><details><summary>Risposta</summary><p>12, cioè 3 · 4 coppie ordinate.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Unione e intersezione di insiemi.</p>",
+    "vai": "p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In una classe 15 studenti giocano a calcio, 10 a pallavolo e 4 a entrambi. Quanti praticano almeno uno dei due sport?</p><details><summary>Risposta</summary><p>21, perché 15 + 10 − 4 = 21.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>proposizione</dt><dd>statement</dd><dt>valore di verità</dt><dd>truth value</dd><dt>connettivo</dt><dd>connective</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La negazione",
+    "html": "<dl><dt>negazione</dt><dd>negation</dd><dt>congiunzione</dt><dd>conjunction (and)</dd><dt>disgiunzione</dt><dd>disjunction (or)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>«5 è pari ∨ 5 è primo» è vera o falsa?</p><details><summary>Risposta</summary><p>Vera, perché basta che una delle due proposizioni sia vera, e 5 è primo.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "L'implicazione",
+    "html": "<dl><dt>implicazione</dt><dd>implication (if… then)</dd><dt>condizione necessaria, sufficiente</dt><dd>necessary, sufficient condition</dd><dt>doppia implicazione</dt><dd>biconditional (if and only if)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quando l'implicazione <i>p</i> → q è falsa?</p><details><summary>Risposta</summary><p>Solo quando <i>p</i> è vera e <i>q</i> è falsa.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La tavola di verità dell'implicazione.</p>",
+    "vai": "p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Quattro schemi validi",
+    "html": "<dl><dt>premessa</dt><dd>premise</dd><dt>conclusione</dt><dd>conclusion</dd><dt>controesempio</dt><dd>counterexample</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>«Se piove, la strada è bagnata. La strada è bagnata. Quindi piove.» È un ragionamento valido?</p><details><summary>Risposta</summary><p>No, è l'errore di affermare il conseguente. La strada può essere bagnata per altri motivi.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Unione, intersezione e complementare.</p>",
+    "vai": "p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I quantificatori",
+    "html": "<dl><dt>per ogni</dt><dd>for all</dd><dt>esiste</dt><dd>there exists</dd><dt>enunciato aperto</dt><dd>open sentence</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la negazione di «tutti i numeri primi sono dispari»?</p><details><summary>Risposta</summary><p>«Esiste almeno un numero primo che non è dispari». È vera, perché 2 è primo e pari.</p></details>"
+   }
+  ]
+ },
+ "cap5": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il prodotto cartesiano A × B e le coppie ordinate.</p>",
+    "vai": "cap4:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>relazione</dt><dd>relation</dd><dt>immagine</dt><dd>image</dd><dt>dominio, codominio</dt><dd>domain, range</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nella relazione «<i>x</i> è divisore di <i>y</i>» da A = {2, 3} a B = {4, 6, 9}, quali sono le coppie?</p><details><summary>Risposta</summary><p>(2; 4), (2; 6), (3; 6) e (3; 9).</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "Proprietà riflessiva",
+    "html": "<dl><dt>riflessiva</dt><dd>reflexive</dd><dt>simmetrica</dt><dd>symmetric</dd><dt>antisimmetrica</dt><dd>antisymmetric</dd><dt>transitiva</dt><dd>transitive</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La relazione «è fratello di» è transitiva?</p><details><summary>Risposta</summary><p>Sì. Se Marco è fratello di Luca e Luca è fratello di Paolo, Marco è fratello di Paolo (purché Marco e Paolo siano persone diverse). Non è riflessiva, perché nessuno è fratello di sé stesso.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le partizioni di un insieme.</p>",
+    "vai": "cap4:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>relazione di equivalenza</dt><dd>equivalence relation</dd><dt>classe di equivalenza</dt><dd>equivalence class</dd><dt>insieme quoziente</dt><dd>quotient set</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nella relazione «ha lo stesso resto nella divisione per 3» in ℕ, quante sono le classi di equivalenza?</p><details><summary>Risposta</summary><p>3, quelle dei numeri con resto 0, 1 e 2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>relazione d'ordine</dt><dd>order relation</dd><dt>ordine totale, parziale</dt><dd>total, partial order</dd><dt>minimo, massimo</dt><dd>least, greatest element</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La relazione «è divisore di» in {1, 2, 3, 6} è un ordine totale?</p><details><summary>Risposta</summary><p>No, è parziale. I numeri 2 e 3 non sono confrontabili, perché nessuno dei due divide l'altro.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione</dt><dd>function</dd><dt>variabile indipendente, dipendente</dt><dd>independent, dependent variable</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Funzioni iniettive",
+    "html": "<dl><dt>iniettiva</dt><dd>injective (one-to-one)</dd><dt>suriettiva</dt><dd>surjective (onto)</dd><dt>biiettiva</dt><dd>bijective</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span> da ℤ a ℤ è iniettiva?</p><details><summary>Risposta</summary><p>No, perché <i>f</i>(2) = <i>f</i>(−2) = 4. Due elementi diversi hanno la stessa immagine.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione composta</dt><dd>composite function</dd><dt>funzione inversa</dt><dd>inverse function</dd><dt>funzione identità</dt><dd>identity function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <i>f</i>(<i>x</i>) = <i>x</i> + 3 e <i>g</i>(<i>x</i>) = 2<i>x</i>, quanto vale <i>g</i>(<i>f</i>(1))?</p><details><summary>Risposta</summary><p>8, perché <i>f</i>(1) = 4 e <i>g</i>(4) = 8.</p></details><p>Qual è l'inversa di <i>f</i>(<i>x</i>) = <i>x</i> + 3?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>f</i><sup>−1</sup></span>(<i>x</i>) = <i>x</i> − 3.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "Il piano cartesiano",
+    "html": "<dl><dt>piano cartesiano</dt><dd>Cartesian plane</dd><dt>ascissa, ordinata</dt><dd><i>x</i>-coordinate, <i>y</i>-coordinate</dd><dt>grafico</dt><dd>graph</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il punto (−2; 5) in quale quadrante si trova?</p><details><summary>Risposta</summary><p>Nel secondo, perché ha l'ascissa negativa e l'ordinata positiva.</p></details><p>Qual è il dominio naturale di <i>f</i>(<i>x</i>) = <span class=\"fr\"><span>1</span><span><i>x</i> − 4</span></span>?</p><details><summary>Risposta</summary><p>Tutti i numeri reali tranne 4, perché il denominatore non può essere 0.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "parole",
+    "dove": "La proporzionalità diretta",
+    "html": "<dl><dt>proporzionalità diretta, inversa</dt><dd>direct, inverse proportion</dd><dt>retta</dt><dd>straight line</dd><dt>pendenza</dt><dd>slope</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La proporzionalità quadratica",
+    "html": "<dl><dt>parabola</dt><dd>parabola</dd><dt>iperbole</dt><dd>hyperbola</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La funzione <i>y</i> = 3<i>x</i> − 2 ha il grafico che passa per l'origine?</p><details><summary>Risposta</summary><p>No, perché per <i>x</i> = 0 si ha <i>y</i> = −2. Il grafico taglia l'asse <i>y</i> nel punto (0; −2).</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>modello matematico</dt><dd>mathematical model</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In una tabella, se raddoppiando <i>x</i> anche <i>y</i> raddoppia, che modello conviene provare?</p><details><summary>Risposta</summary><p>La proporzionalità diretta, <i>y</i> = kx.</p></details>"
+   }
+  ]
+ },
+ "cap6": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "Perché si usano le lettere",
+    "html": "<dl><dt>espressione letterale</dt><dd>algebraic expression</dd><dt>valore numerico</dt><dd>value (of an expression)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scrive con le lettere «il doppio di un numero diminuito di 3»?</p><details><summary>Risposta</summary><p>2<i>n</i> − 3.</p></details><p>Quanto vale <span class=\"pot\">3<i>a</i><sup>2</sup></span> per <i>a</i> = −2?</p><details><summary>Risposta</summary><p>12, perché <span class=\"pot\">(−2)<sup>2</sup></span> = 4 e 3 · 4 = 12.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>monomio</dt><dd>monomial</dd><dt>coefficiente</dt><dd>coefficient</dd><dt>parte letterale</dt><dd>literal part</dd><dt>grado</dt><dd>degree</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Monomi simili",
+    "html": "<dl><dt>monomi simili</dt><dd>like terms</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il grado di −<span class=\"pot\">4<i>a</i><sup>2</sup></span><span class=\"pot\"><i>b</i><sup>3</sup></span>?</p><details><summary>Risposta</summary><p>5, la somma degli esponenti 2 + 3.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa 5<i>xy</i> − 2<i>xy</i> + <i>xy</i>?</p><details><summary>Risposta</summary><p>4<i>xy</i>, perché i monomi sono simili e 5 − 2 + 1 = 4.</p></details><p>Si possono sommare 3<i>a</i> e <span class=\"pot\">3<i>a</i><sup>2</sup></span> in un solo monomio?</p><details><summary>Risposta</summary><p>No, non sono simili. La somma resta 3<i>a</i> + <span class=\"pot\">3<i>a</i><sup>2</sup></span>, che è un polinomio.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le proprietà delle potenze, per esempio <span class=\"pot\">(<i>a</i><sup><i>m</i></sup>)<sup><i>n</i></sup></span> = <span class=\"pot\"><i>a</i><sup><i>m</i> · <i>n</i></sup></span>.</p>",
+    "vai": "cap1:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"pot\">(−2<i>a</i><sup>2</sup><i>b</i>)<sup>3</sup></span>?</p><details><summary>Risposta</summary><p>−<span class=\"pot\">8<i>a</i><sup>6</sup></span><span class=\"pot\"><i>b</i><sup>3</sup></span>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"pot\">12<i>x</i><sup>5</sup></span><span class=\"pot\"><i>y</i><sup>2</sup></span> : (<span class=\"pot\">4<i>x</i><sup>2</sup></span><i>y</i>)?</p><details><summary>Risposta</summary><p><span class=\"pot\">3<i>x</i><sup>3</sup></span><i>y</i>.</p></details><p><span class=\"pot\">6<i>a</i><sup>2</sup></span> : (<span class=\"pot\">2<i>a</i><sup>3</sup></span>) è un monomio?</p><details><summary>Risposta</summary><p>No, è la frazione <span class=\"fr\"><span>3</span><span><i>a</i></span></span>, perché l'esponente di a nel divisore è maggiore.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'ordine delle operazioni nelle espressioni.</p>",
+    "vai": "cap2:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa 2<i>a</i> · 3<i>a</i> − <span class=\"pot\">(2<i>a</i>)<sup>2</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">2<i>a</i><sup>2</sup></span>, perché <span class=\"pot\">6<i>a</i><sup>2</sup></span> − <span class=\"pot\">4<i>a</i><sup>2</sup></span> = <span class=\"pot\">2<i>a</i><sup>2</sup></span>.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>MCD e mcm di numeri con la scomposizione in fattori primi.</p>",
+    "vai": "cap1:p8"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono MCD e mcm di <span class=\"pot\">6<i>a</i><sup>2</sup></span><i>b</i> e <span class=\"pot\">4<i>ab</i><sup>3</sup></span>?</p><details><summary>Risposta</summary><p>MCD = 2<i>ab</i> e mcm = <span class=\"pot\">12<i>a</i><sup>2</sup></span><span class=\"pot\"><i>b</i><sup>3</sup></span>.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se il lato di un cubo raddoppia, quante volte diventa più grande il volume?</p><details><summary>Risposta</summary><p>8 volte, perché <span class=\"pot\">(2<i>l</i>)<sup>3</sup></span> = <span class=\"pot\">8<i>l</i><sup>3</sup></span>.</p></details>"
+   }
+  ]
+ },
+ "cap7": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>polinomio</dt><dd>polynomial</dd><dt>binomio, trinomio</dt><dd>binomial, trinomial</dd><dt>termine noto</dt><dd>constant term</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Polinomi omogenei",
+    "html": "<dl><dt>omogeneo</dt><dd>homogeneous</dd><dt>ordinato</dt><dd>ordered (in powers of a variable)</dd><dt>completo</dt><dd>complete</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il grado di <span class=\"pot\"><i>x</i><sup>3</sup></span><i>y</i> − 2<i>xy</i> + 5?</p><details><summary>Risposta</summary><p>4, cioè il grado del termine <span class=\"pot\"><i>x</i><sup>3</sup></span><i>y</i>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa (<span class=\"pot\">3<i>x</i><sup>2</sup></span> − <i>x</i> + 1) − (<span class=\"pot\"><i>x</i><sup>2</sup></span> + 2<i>x</i> − 4)?</p><details><summary>Risposta</summary><p><span class=\"pot\">2<i>x</i><sup>2</sup></span> − 3<i>x</i> + 5. Togliendo la parentesi preceduta dal meno si cambiano tutti i segni.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La proprietà distributiva della moltiplicazione.</p>",
+    "vai": "cap1:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa (<i>x</i> + 2)(<i>x</i> − 5)?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>x</i><sup>2</sup></span> − 3<i>x</i> − 10.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>prodotti notevoli</dt><dd>special products</dd><dt>quadrato di un binomio</dt><dd>square of a binomial</dd><dt>doppio prodotto</dt><dd>twice the product</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"pot\">(<i>a</i> + 3)<sup>2</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>a</i><sup>2</sup></span> + 6<i>a</i> + 9. Attenzione al doppio prodotto 6<i>a</i>.</p></details><p>Quanto fa (2<i>x</i> − 1)(2<i>x</i> + 1)?</p><details><summary>Risposta</summary><p><span class=\"pot\">4<i>x</i><sup>2</sup></span> − 1.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"pot\">(<i>x</i> + 1)<sup>3</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>x</i><sup>3</sup></span> + <span class=\"pot\">3<i>x</i><sup>2</sup></span> + 3<i>x</i> + 1.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>triangolo di Tartaglia</dt><dd>Pascal's triangle</dd><dt>coefficienti binomiali</dt><dd>binomial coefficients</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanti termini ha lo sviluppo di <span class=\"pot\">(<i>a</i> + <i>b</i>)<sup>6</sup></span>?</p><details><summary>Risposta</summary><p>7, cioè uno in più dell'esponente.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si calcola a mente 31 · 29?</p><details><summary>Risposta</summary><p>899, perché (30 + 1)(30 − 1) = 900 − 1.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un rettangolo ha lati <i>x</i> + 2 e <i>x</i>. Qual è la sua area?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>x</i><sup>2</sup></span> + 2<i>x</i>.</p></details>"
+   }
+  ]
+ },
+ "cap8": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Dividendo, divisore, quoziente e resto nei numeri naturali.</p>",
+    "vai": "cap1:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nella divisione di un polinomio di grado 5 per uno di grado 2, che grado ha il quoziente?</p><details><summary>Risposta</summary><p>3, cioè 5 − 2.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "Il teorema del resto",
+    "html": "<dl><dt>regola di Ruffini</dt><dd>Ruffini's rule (synthetic division)</dd><dt>teorema del resto</dt><dd>remainder theorem</dd><dt>zero di un polinomio</dt><dd>root (zero) of a polynomial</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il resto della divisione di <span class=\"pot\"><i>x</i><sup>3</sup></span> − 2<i>x</i> + 1 per <i>x</i> − 2?</p><details><summary>Risposta</summary><p>5, perché per il teorema del resto basta calcolare P(2) = 8 − 4 + 1 = 5.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>MCD e mcm di monomi.</p>",
+    "vai": "cap6:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>scomporre in fattori</dt><dd>to factorize</dd><dt>raccoglimento</dt><dd>factoring out</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scompone <span class=\"pot\">6<i>x</i><sup>3</sup></span> − <span class=\"pot\">9<i>x</i><sup>2</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">3<i>x</i><sup>2</sup></span>(2<i>x</i> − 3).</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il prodotto notevole (<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>) = <span class=\"pot\"><i>a</i><sup>2</sup></span> − <span class=\"pot\"><i>b</i><sup>2</sup></span>.</p>",
+    "vai": "cap7:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>differenza di due quadrati</dt><dd>difference of two squares</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scompone <span class=\"pot\">25<i>x</i><sup>2</sup></span> − 4?</p><details><summary>Risposta</summary><p>(5<i>x</i> − 2)(5<i>x</i> + 2).</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><span class=\"pot\"><i>x</i><sup>2</sup></span> − 10<i>x</i> + 25 è il quadrato di un binomio?</p><details><summary>Risposta</summary><p>Sì, è <span class=\"pot\">(<i>x</i> − 5)<sup>2</sup></span>, perché il doppio prodotto di <i>x</i> e 5 è 10<i>x</i>.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "Somma e differenza di due cubi",
+    "html": "<dl><dt>somma di due cubi</dt><dd>sum of two cubes</dd><dt>falso quadrato</dt><dd>incomplete square</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scompone <span class=\"pot\"><i>x</i><sup>3</sup></span> − 8?</p><details><summary>Risposta</summary><p>(<i>x</i> − 2)(<span class=\"pot\"><i>x</i><sup>2</sup></span> + 2<i>x</i> + 4).</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scompone <span class=\"pot\"><i>x</i><sup>2</sup></span> + 7<i>x</i> + 12?</p><details><summary>Risposta</summary><p>(<i>x</i> + 3)(<i>x</i> + 4), perché 3 + 4 = 7 e 3 · 4 = 12.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di Ruffini e gli zeri di un polinomio.</p>",
+    "vai": "p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Fra quali numeri interi si cercano gli zeri di <span class=\"pot\"><i>x</i><sup>3</sup></span> − <span class=\"pot\"><i>x</i><sup>2</sup></span> − 4<i>x</i> + 4?</p><details><summary>Risposta</summary><p>Fra i divisori del termine noto 4, cioè ±1, ±2, ±4. Per esempio <i>x</i> = 1 è uno zero.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la prima cosa da provare per scomporre un polinomio?</p><details><summary>Risposta</summary><p>Il raccoglimento a fattore comune. Poi si contano i termini e si cercano i prodotti notevoli.</p></details>"
+   }
+  ],
+  "p10": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>MCD e mcm di monomi.</p>",
+    "vai": "cap6:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il mcm di <span class=\"pot\"><i>x</i><sup>2</sup></span> − 1 e <i>x</i> + 1?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>x</i><sup>2</sup></span> − 1, perché <span class=\"pot\"><i>x</i><sup>2</sup></span> − 1 = (<i>x</i> − 1)(<i>x</i> + 1) contiene già <i>x</i> + 1.</p></details>"
+   }
+  ],
+  "p11": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si calcola a mente <span class=\"pot\">47<sup>2</sup></span> − <span class=\"pot\">43<sup>2</sup></span>?</p><details><summary>Risposta</summary><p>360, perché (47 − 43)(47 + 43) = 4 · 90.</p></details>"
+   }
+  ]
+ },
+ "cap9": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le frazioni numeriche e la proprietà invariantiva.</p>",
+    "vai": "cap3:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>frazione algebrica</dt><dd>algebraic fraction (rational expression)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quale valore di <i>x</i> la frazione <span class=\"fr\"><span><i>x</i> − 2</span><span><i>x</i> + 1</span></span> vale 0?</p><details><summary>Risposta</summary><p>Per <i>x</i> = 2, quando il numeratore è 0 e il denominatore non lo è.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La legge di annullamento del prodotto.</p>",
+    "vai": "cap2:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>condizioni di esistenza</dt><dd>domain restrictions</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le condizioni di esistenza di <span class=\"fr\"><span>3</span><span><span class=\"pot\"><i>x</i><sup>2</sup></span> − 9</span></span>?</p><details><summary>Risposta</summary><p><i>x</i> ≠ 3 e <i>x</i> ≠ −3, perché <span class=\"pot\"><i>x</i><sup>2</sup></span> − 9 = (<i>x</i> − 3)(<i>x</i> + 3).</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La scomposizione in fattori.</p>",
+    "vai": "cap8:p9"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si semplifica <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span> − 4</span><span><i>x</i> − 2</span></span>?</p><details><summary>Risposta</summary><p><i>x</i> + 2, con la condizione <i>x</i> ≠ 2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>MCD e mcm di polinomi.</p>",
+    "vai": "cap8:p10"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il denominatore comune di <span class=\"fr\"><span>1</span><span><i>x</i></span></span> + <span class=\"fr\"><span>1</span><span><i>x</i> + 1</span></span>?</p><details><summary>Risposta</summary><p><i>x</i>(<i>x</i> + 1). La somma è <span class=\"fr\"><span>2<i>x</i> + 1</span><span><i>x</i>(<i>x</i> + 1)</span></span>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"fr\"><span><i>a</i></span><span><i>b</i></span></span> : <span class=\"fr\"><span><span class=\"pot\"><i>a</i><sup>2</sup></span></span><span><i>b</i></span></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span><i>a</i></span></span>, perché si moltiplica per il reciproco, <span class=\"fr\"><span><i>a</i></span><span><i>b</i></span></span> · <span class=\"fr\"><span><i>b</i></span><span><span class=\"pot\"><i>a</i><sup>2</sup></span></span></span>.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le potenze con esponente negativo.</p>",
+    "vai": "cap3:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"pot\">(<span class=\"fr\"><span><i>x</i></span><span>2</span></span>)<sup>−2</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>4</span><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span></span>, con <i>x</i> ≠ 0.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con che cosa conviene cominciare in un'espressione con le frazioni algebriche?</p><details><summary>Risposta</summary><p>Con la scomposizione di tutti i numeratori e i denominatori, e con le condizioni di esistenza.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se all'andata si va a 60 km/h e al ritorno a 40 km/h, la velocità media è 50 km/h?</p><details><summary>Risposta</summary><p>No, è 48 km/h, perché il ritorno dura di più. La media giusta è 2 · 60 · 40 : (60 + 40).</p></details>"
+   }
+  ]
+ },
+ "cap10": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "Le equazioni",
+    "html": "<dl><dt>equazione</dt><dd>equation</dd><dt>incognita</dt><dd>unknown</dd><dt>soluzione</dt><dd>solution</dd><dt>membro</dt><dd>side (of an equation)</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Equazioni determinate",
+    "html": "<dl><dt>determinata, impossibile, indeterminata</dt><dd>with one solution, with no solution, with infinitely many solutions</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>x</i> = 3 è soluzione di 2<i>x</i> − 1 = 5?</p><details><summary>Risposta</summary><p>Sì, perché 2 · 3 − 1 = 5.</p></details><p>2(<i>x</i> + 1) = 2<i>x</i> + 2 è un'equazione o un'identità?</p><details><summary>Risposta</summary><p>Un'identità, perché è vera per ogni valore di <i>x</i>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le leggi di monotonia delle uguaglianze.</p>",
+    "vai": "cap2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>principi di equivalenza</dt><dd>equivalence principles</dd><dt>equazioni equivalenti</dt><dd>equivalent equations</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In 5<i>x</i> + 3 = 2<i>x</i> − 6, che cosa diventa il termine +3 portato al secondo membro?</p><details><summary>Risposta</summary><p>−3. Per il primo principio un termine passa dall'altra parte cambiando segno.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi 3(<i>x</i> − 2) = <i>x</i> + 4.</p><details><summary>Risposta</summary><p><i>x</i> = 5, perché 3<i>x</i> − 6 = <i>x</i> + 4, cioè 2<i>x</i> = 10.</p></details><p>Che cosa vuol dire se si arriva a 0<i>x</i> = 7?</p><details><summary>Risposta</summary><p>Che l'equazione è impossibile, non ha soluzioni.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La scomposizione in fattori e la legge di annullamento del prodotto.</p>",
+    "vai": "cap8:p9"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le soluzioni di <i>x</i>(<i>x</i> − 4) = 0?</p><details><summary>Risposta</summary><p><i>x</i> = 0 e <i>x</i> = 4.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La somma di due numeri consecutivi è 31. Quali sono?</p><details><summary>Risposta</summary><p>15 e 16, perché <i>n</i> + (<i>n</i> + 1) = 31 dà 2<i>n</i> = 30.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le condizioni di esistenza delle frazioni algebriche.</p>",
+    "vai": "cap9:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione fratta</dt><dd>rational equation</dd><dt>soluzione accettabile</dt><dd>admissible solution</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>L'equazione <span class=\"fr\"><span><i>x</i></span><span><i>x</i> − 1</span></span> = <span class=\"fr\"><span>1</span><span><i>x</i> − 1</span></span> ha soluzione <i>x</i> = 1?</p><details><summary>Risposta</summary><p>No. <i>x</i> = 1 annulla il denominatore, quindi non è accettabile, e l'equazione è impossibile.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione letterale</dt><dd>literal equation</dd><dt>parametro</dt><dd>parameter</dd><dt>discutere</dt><dd>to discuss (the cases)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi <i>ax</i> = 3 al variare di a.</p><details><summary>Risposta</summary><p>Se <i>a</i> ≠ 0 la soluzione è <i>x</i> = <span class=\"fr\"><span>3</span><span><i>a</i></span></span>; se <i>a</i> = 0 l'equazione è impossibile.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due tariffe costano 10 + 2<i>x</i> e 4 + 3<i>x</i> euro. Quando costano uguale?</p><details><summary>Risposta</summary><p>Per <i>x</i> = 6, perché 10 + 2<i>x</i> = 4 + 3<i>x</i> dà <i>x</i> = 6. È il punto di pareggio.</p></details>"
+   }
+  ]
+ },
+ "cap11": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le leggi di monotonia delle disuguaglianze.</p>",
+    "vai": "cap2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Gli intervalli",
+    "html": "<dl><dt>disuguaglianza</dt><dd>inequality</dd><dt>intervallo</dt><dd>interval</dd><dt>estremi</dt><dd>endpoints</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scrive con le parentesi l'insieme dei numeri <i>x</i> con −2 ≤ <i>x</i> &lt; 5?</p><details><summary>Risposta</summary><p>[−2; 5[, chiuso a sinistra e aperto a destra.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disequazione</dt><dd>inequality (with an unknown)</dd><dt>verso</dt><dd>direction</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dividendo i due membri di −3<i>x</i> &lt; 6 per −3, che cosa si ottiene?</p><details><summary>Risposta</summary><p><i>x</i> &gt; −2. Il verso cambia perché −3 è negativo.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi 2<i>x</i> − 5 ≥ <i>x</i> + 1.</p><details><summary>Risposta</summary><p><i>x</i> ≥ 6.</p></details><p>0<i>x</i> &gt; −4 è impossibile?</p><details><summary>Risposta</summary><p>No, è sempre verificata, perché 0 &gt; −4 è vera per ogni <i>x</i>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'intersezione di insiemi.</p>",
+    "vai": "cap4:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sistema di disequazioni</dt><dd>system of inequalities</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la soluzione del sistema <i>x</i> &gt; 1 e <i>x</i> ≤ 4?</p><details><summary>Risposta</summary><p>1 &lt; <i>x</i> ≤ 4, cioè la parte comune.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La regola del prodotto dei segni.</p>",
+    "vai": "cap2:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quando (<i>x</i> − 2)(<i>x</i> + 3) &gt; 0?</p><details><summary>Risposta</summary><p>Per <i>x</i> &lt; −3 oppure <i>x</i> &gt; 2, quando i due fattori hanno lo stesso segno.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Perché in <span class=\"fr\"><span><i>x</i> + 1</span><span><i>x</i> − 3</span></span> &gt; 0 non si possono moltiplicare i due membri per <i>x</i> − 3?</p><details><summary>Risposta</summary><p>Perché non se ne conosce il segno, quindi non si sa se il verso cambia. Si studia invece il segno di numeratore e denominatore.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il valore assoluto.</p>",
+    "vai": "cap2:p1"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le soluzioni di |<i>x</i>| = 4?</p><details><summary>Risposta</summary><p><i>x</i> = 4 e <i>x</i> = −4.</p></details><p>E di |<i>x</i>| &lt; 4?</p><details><summary>Risposta</summary><p>−4 &lt; <i>x</i> &lt; 4.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un abbonamento costa 20 € più 1 € a ingresso, il biglietto singolo 3 €. Da quanti ingressi conviene l'abbonamento?</p><details><summary>Risposta</summary><p>Da 11 ingressi in su, perché 20 + <i>x</i> &lt; 3<i>x</i> dà <i>x</i> &gt; 10.</p></details>"
+   }
+  ]
+ },
+ "cap12": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni lineari in una incognita.</p>",
+    "vai": "cap10:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sistema lineare</dt><dd>system of linear equations</dd><dt>coppia ordinata</dt><dd>ordered pair</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La coppia (2; 1) è soluzione del sistema <i>x</i> + <i>y</i> = 3 e <i>x</i> − <i>y</i> = 1?</p><details><summary>Risposta</summary><p>Sì, perché 2 + 1 = 3 e 2 − 1 = 1.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>metodo di sostituzione</dt><dd>substitution method</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nel sistema <i>y</i> = 2<i>x</i> e <i>x</i> + <i>y</i> = 9, quanto vale <i>x</i>?</p><details><summary>Risposta</summary><p><i>x</i> = 3, perché <i>x</i> + 2<i>x</i> = 9. Poi <i>y</i> = 6.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "Il metodo del confronto",
+    "html": "<dl><dt>metodo del confronto</dt><dd>comparison method</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il metodo di riduzione",
+    "html": "<dl><dt>metodo di riduzione</dt><dd>elimination method</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Sommando membro a membro <i>x</i> + <i>y</i> = 10 e <i>x</i> − <i>y</i> = 4, che cosa si ottiene?</p><details><summary>Risposta</summary><p>2<i>x</i> = 14, quindi <i>x</i> = 7 e <i>y</i> = 3.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>determinato, impossibile, indeterminato</dt><dd>with one solution, inconsistent, dependent</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il sistema <i>x</i> + 2<i>y</i> = 3 e 2<i>x</i> + 4<i>y</i> = 5 che tipo di sistema è?</p><details><summary>Risposta</summary><p>Impossibile, perché i coefficienti delle incognite sono proporzionali (1 : 2 = 2 : 4) ma i termini noti no.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "Le matrici",
+    "html": "<dl><dt>matrice</dt><dd>matrix</dd><dt>determinante</dt><dd>determinant</dd><dt>metodo di Cramer</dt><dd>Cramer's rule</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale il determinante della matrice con righe (2, 3) e (1, 4)?</p><details><summary>Risposta</summary><p>5, perché 2 · 4 − 3 · 1 = 5.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "I sistemi fratti",
+    "html": "<p>Le condizioni di esistenza delle frazioni algebriche.</p>",
+    "vai": "cap9:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un sistema fratto, quando una soluzione si scarta?</p><details><summary>Risposta</summary><p>Quando non rispetta le condizioni di esistenza, cioè annulla un denominatore.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>terna ordinata</dt><dd>ordered triple</dd><dt>regola di Sarrus</dt><dd>rule of Sarrus</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante incognite servono per descrivere un problema con tre quantità sconosciute legate da tre condizioni?</p><details><summary>Risposta</summary><p>Tre, con un sistema di tre equazioni in tre incognite.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un cortile ci sono galline e conigli, 10 teste e 28 zampe. Quanti conigli?</p><details><summary>Risposta</summary><p>4 conigli e 6 galline, perché <i>g</i> + <i>c</i> = 10 e 2<i>g</i> + 4<i>c</i> = 28.</p></details>"
+   }
+  ]
+ },
+ "cap13": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I numeri irrazionali e i numeri reali.</p>",
+    "vai": "cap3:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La radice quadrata",
+    "html": "<dl><dt>radice quadrata</dt><dd>square root</dd><dt>radicando</dt><dd>radicand</dd><dt>quadrato perfetto</dt><dd>perfect square</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La radice cubica",
+    "html": "<dl><dt>radice cubica</dt><dd>cube root</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Fra quali interi consecutivi sta <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">50</span></span>?</p><details><summary>Risposta</summary><p>Fra 7 e 8, perché 49 &lt; 50 &lt; 64.</p></details><p>Quanto vale la radice cubica di −27?</p><details><summary>Risposta</summary><p>−3, perché <span class=\"pot\">(−3)<sup>3</sup></span> = −27.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>radicale</dt><dd>radical</dd><dt>indice</dt><dd>index</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Ha significato la radice quarta di −16 nei numeri reali?</p><details><summary>Risposta</summary><p>No, perché l'indice è pari e il radicando è negativo.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "Semplificare un radicale",
+    "html": "<dl><dt>proprietà invariantiva</dt><dd>invariance property</dd><dt>minimo comune indice</dt><dd>least common index</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si semplifica la radice sesta di 8?</p><details><summary>Risposta</summary><p>Diventa <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span>, perché 8 = <span class=\"pot\">2<sup>3</sup></span> e si dividono indice ed esponente per 3.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span> · <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">12</span></span>?</p><details><summary>Risposta</summary><p>6, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">36</span></span> = 6.</p></details><p><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9</span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">16</span></span> è uguale a <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25</span></span>?</p><details><summary>Risposta</summary><p>No. <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9</span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">16</span></span> = 3 + 4 = 7, mentre <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25</span></span> = 5. Non c'è una regola per la somma.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si porta fuori dalla radice un fattore di <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">72</span></span>?</p><details><summary>Risposta</summary><p>6<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span>, perché 72 = 36 · 2.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"pot\">(<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">5</span></span>)<sup>2</sup></span>?</p><details><summary>Risposta</summary><p>5.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I prodotti notevoli.</p>",
+    "vai": "cap7:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa 3<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span> + 5<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span>?</p><details><summary>Risposta</summary><p>8<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span>, perché i radicali sono simili.</p></details><p>Quanto fa (<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">5</span></span> + 1)(<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">5</span></span> − 1)?</p><details><summary>Risposta</summary><p>4, cioè 5 − 1.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>razionalizzare</dt><dd>to rationalize</dd><dt>fattore razionalizzante</dt><dd>rationalizing factor</dd><dt>coniugato</dt><dd>conjugate</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si razionalizza <span class=\"fr\"><span>6</span><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span></span>?</p><details><summary>Risposta</summary><p>Si moltiplica sopra e sotto per <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>, e si ottiene <span class=\"fr\"><span>6<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span><span>3</span></span> = 2<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Da che cosa conviene cominciare in un'espressione con i radicali?</p><details><summary>Risposta</summary><p>Dal portare fuori i fattori e semplificare i radicali, così si vedono quelli simili.</p></details>"
+   }
+  ],
+  "p10": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span> · <i>x</i> = 4.</p><details><summary>Risposta</summary><p><i>x</i> = <span class=\"fr\"><span>4</span><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span></span></span> = 2<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span>.</p></details>"
+   }
+  ],
+  "p11": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le proprietà delle potenze con esponente intero.</p>",
+    "vai": "cap3:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scrive <span class=\"pot\">8<sup>2/3</sup></span> come radice? Quanto vale?</p><details><summary>Risposta</summary><p>È la radice cubica di <span class=\"pot\">8<sup>2</sup></span>, cioè di 64, e vale 4.</p></details>"
+   }
+  ]
+ },
+ "cap14": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il piano cartesiano e le coordinate.</p>",
+    "vai": "cap5:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema di Pitagora",
+    "html": "<dl><dt>distanza</dt><dd>distance</dd><dt>punto medio</dt><dd>midpoint</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la distanza fra A(1; 2) e B(4; 6)?</p><details><summary>Risposta</summary><p>5, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\">3<sup>2</sup></span> + <span class=\"pot\">4<sup>2</sup></span></span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25</span></span>.</p></details><p>E il punto medio di AB?</p><details><summary>Risposta</summary><p>M(2,5; 4).</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni lineari in due incognite.</p>",
+    "vai": "cap12:p1"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il punto (2; −1) appartiene alla retta 3<i>x</i> + 2<i>y</i> − 4 = 0?</p><details><summary>Risposta</summary><p>Sì, perché 6 − 2 − 4 = 0.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>coefficiente angolare</dt><dd>slope</dd><dt>intercetta</dt><dd><i>y</i>-intercept</dd><dt>forma esplicita, implicita</dt><dd>slope-intercept, general form</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il coefficiente angolare di 2<i>x</i> − <i>y</i> + 3 = 0?</p><details><summary>Risposta</summary><p>2, perché la forma esplicita è <i>y</i> = 2<i>x</i> + 3.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "Le rette parallele agli assi",
+    "html": "<dl><dt>parallela all'asse <i>x</i></dt><dd>horizontal line</dd><dt>bisettrice</dt><dd>bisector</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che retta è <i>x</i> = −3?</p><details><summary>Risposta</summary><p>Una retta parallela all'asse <i>y</i>, formata dai punti di ascissa −3.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il coefficiente angolare della retta per A(1; 2) e B(3; 8)?</p><details><summary>Risposta</summary><p>3, perché (8 − 2) : (3 − 1) = 3.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>rette parallele</dt><dd>parallel lines</dd><dt>rette perpendicolari</dt><dd>perpendicular lines</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il coefficiente angolare di una retta perpendicolare a <i>y</i> = 2<i>x</i> + 1?</p><details><summary>Risposta</summary><p>−<span class=\"fr\"><span>1</span><span>2</span></span>, perché il prodotto dei coefficienti angolari deve essere −1.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>asse di un segmento</dt><dd>perpendicular bisector</dd><dt>luogo geometrico</dt><dd>locus</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la distanza del punto (0; 0) dalla retta 3<i>x</i> + 4<i>y</i> − 10 = 0?</p><details><summary>Risposta</summary><p>2, perché |−10| : <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9 + 16</span></span> = 10 : 5.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>fascio di rette</dt><dd>pencil of lines</dd><dt>centro del fascio</dt><dd>centre of the pencil</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che cosa hanno in comune tutte le rette <i>y</i> − 1 = <i>m</i>(<i>x</i> − 2)?</p><details><summary>Risposta</summary><p>Passano tutte per il punto (2; 1), il centro del fascio.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi lineari.</p>",
+    "vai": "cap12:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove si incontrano <i>y</i> = <i>x</i> + 1 e <i>y</i> = −<i>x</i> + 5?</p><details><summary>Risposta</summary><p>Nel punto (2; 3), perché <i>x</i> + 1 = −<i>x</i> + 5 dà <i>x</i> = 2.</p></details>"
+   }
+  ]
+ },
+ "cap15": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni scomponibili e la legge di annullamento del prodotto.</p>",
+    "vai": "cap10:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Equazioni complete e incomplete",
+    "html": "<dl><dt>equazione di secondo grado</dt><dd>quadratic equation</dd><dt>pura, spuria</dt><dd>pure, without constant term</dd><dt>soluzioni coincidenti</dt><dd>repeated (double) root</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le soluzioni di <span class=\"pot\"><i>x</i><sup>2</sup></span> − 9 = 0?</p><details><summary>Risposta</summary><p><i>x</i> = 3 e <i>x</i> = −3.</p></details><p>E di <span class=\"pot\"><i>x</i><sup>2</sup></span> − 5<i>x</i> = 0?</p><details><summary>Risposta</summary><p><i>x</i> = 0 e <i>x</i> = 5, raccogliendo <i>x</i>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il quadrato di un binomio.</p>",
+    "vai": "cap7:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La formula risolutiva",
+    "html": "<dl><dt>formula risolutiva</dt><dd>quadratic formula</dd><dt>discriminante</dt><dd>discriminant</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante soluzioni reali ha <span class=\"pot\"><i>x</i><sup>2</sup></span> + 2<i>x</i> + 5 = 0?</p><details><summary>Risposta</summary><p>Nessuna, perché Δ = 4 − 20 = −16 &lt; 0.</p></details><p>Risolvi <span class=\"pot\"><i>x</i><sup>2</sup></span> − 5<i>x</i> + 6 = 0.</p><details><summary>Risposta</summary><p><i>x</i> = 2 e <i>x</i> = 3, perché Δ = 25 − 24 = 1.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni fratte",
+    "html": "<p>Le equazioni fratte e le condizioni di esistenza.</p>",
+    "vai": "cap10:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un'equazione fratta, che cosa si fa delle soluzioni che annullano un denominatore?</p><details><summary>Risposta</summary><p>Si scartano, perché non sono accettabili.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "Calcolare senza risolvere",
+    "html": "<dl><dt>somma e prodotto delle soluzioni</dt><dd>sum and product of the roots</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto valgono somma e prodotto delle soluzioni di <span class=\"pot\"><i>x</i><sup>2</sup></span> − 7<i>x</i> + 10 = 0?</p><details><summary>Risposta</summary><p>Somma 7 e prodotto 10, perché <i>s</i> = −<span class=\"fr\"><span><i>b</i></span><span><i>a</i></span></span> e <i>p</i> = <span class=\"fr\"><span><i>c</i></span><span><i>a</i></span></span>. Le soluzioni sono 2 e 5.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I trinomi «somma e prodotto».</p>",
+    "vai": "cap8:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scompone <span class=\"pot\">2<i>x</i><sup>2</sup></span> − 3<i>x</i> + 1?</p><details><summary>Risposta</summary><p>2(<i>x</i> − 1)(<i>x</i> − <span class=\"fr\"><span>1</span><span>2</span></span>), cioè (<i>x</i> − 1)(2<i>x</i> − 1), perché le soluzioni sono 1 e <span class=\"fr\"><span>1</span><span>2</span></span>.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione parametrica</dt><dd>equation with a parameter</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quali <i>k</i> l'equazione <span class=\"pot\"><i>x</i><sup>2</sup></span> + 4<i>x</i> + <i>k</i> = 0 ha due soluzioni reali distinte?</p><details><summary>Risposta</summary><p>Per <i>k</i> &lt; 4, perché Δ = 16 − 4<i>k</i> &gt; 0.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La proporzionalità quadratica e la parabola.</p>",
+    "vai": "cap5:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La funzione quadratica",
+    "html": "<dl><dt>vertice</dt><dd>vertex</dd><dt>asse di simmetria</dt><dd>axis of symmetry</dd><dt>concavità</dt><dd>concavity (opening)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove ha il vertice la parabola <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> − 4<i>x</i> + 3?</p><details><summary>Risposta</summary><p>In V(2; −1), perché <i>x</i> = −<span class=\"fr\"><span><i>b</i></span><span>2<i>a</i></span></span> = 2 e <i>y</i>(2) = 4 − 8 + 3 = −1.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il prodotto di due numeri consecutivi positivi è 56. Quali sono?</p><details><summary>Risposta</summary><p>7 e 8, perché <i>n</i>(<i>n</i> + 1) = 56 dà <i>n</i> = 7 (la soluzione −8 non è accettabile).</p></details>"
+   }
+  ]
+ },
+ "cap16": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La regola di Ruffini e il teorema di Ruffini.</p>",
+    "vai": "cap8:p8"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante soluzioni reali può avere al massimo un'equazione di terzo grado?</p><details><summary>Risposta</summary><p>Al massimo 3.</p></details><p>Quali sono le soluzioni di <span class=\"pot\"><i>x</i><sup>3</sup></span> − 4<i>x</i> = 0?</p><details><summary>Risposta</summary><p><i>x</i> = 0, <i>x</i> = 2 e <i>x</i> = −2.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione binomia</dt><dd>binomial equation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali soluzioni reali ha <span class=\"pot\"><i>x</i><sup>4</sup></span> = 16?</p><details><summary>Risposta</summary><p><i>x</i> = 2 e <i>x</i> = −2.</p></details><p>E <span class=\"pot\"><i>x</i><sup>3</sup></span> = −8?</p><details><summary>Risposta</summary><p>Solo <i>x</i> = −2.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione biquadratica</dt><dd>biquadratic equation</dd><dt>incognita ausiliaria</dt><dd>auxiliary unknown (substitution)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si risolve <span class=\"pot\"><i>x</i><sup>4</sup></span> − <span class=\"pot\">5<i>x</i><sup>2</sup></span> + 4 = 0?</p><details><summary>Risposta</summary><p>Con <i>t</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> si ha <span class=\"pot\"><i>t</i><sup>2</sup></span> − 5<i>t</i> + 4 = 0, quindi <i>t</i> = 1 o <i>t</i> = 4, e <i>x</i> = ±1, <i>x</i> = ±2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che sostituzione conviene in <span class=\"pot\">(<i>x</i> + 1)<sup>4</sup></span> − 3<span class=\"pot\">(<i>x</i> + 1)<sup>2</sup></span> + 2 = 0?</p><details><summary>Risposta</summary><p><i>t</i> = <span class=\"pot\">(<i>x</i> + 1)<sup>2</sup></span>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il metodo di sostituzione nei sistemi lineari.</p>",
+    "vai": "cap12:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sistema non lineare</dt><dd>non-linear system</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un sistema formato da un'equazione di primo grado e una di secondo grado, di che grado è?</p><details><summary>Risposta</summary><p>Di secondo grado, il prodotto dei gradi 1 · 2.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sistema simmetrico</dt><dd>symmetric system</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali numeri hanno somma 9 e prodotto 20?</p><details><summary>Risposta</summary><p>4 e 5, soluzioni di <span class=\"pot\"><i>t</i><sup>2</sup></span> − 9<i>t</i> + 20 = 0.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un rettangolo ha perimetro 14 e area 12. Quali sono i lati?</p><details><summary>Risposta</summary><p>3 e 4, perché la somma dei lati è 7 e il prodotto 12.</p></details>"
+   }
+  ]
+ },
+ "cap17": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La parabola e il suo vertice.</p>",
+    "vai": "cap15:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che segno ha <span class=\"pot\"><i>x</i><sup>2</sup></span> − 4 per <i>x</i> = 0?</p><details><summary>Risposta</summary><p>Negativo, perché vale −4. È negativo fra le soluzioni −2 e 2.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disequazione di secondo grado</dt><dd>quadratic inequality</dd><dt>valori esterni, interni</dt><dd>outside, between the roots</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi <span class=\"pot\"><i>x</i><sup>2</sup></span> − 5<i>x</i> + 6 &lt; 0.</p><details><summary>Risposta</summary><p>2 &lt; <i>x</i> &lt; 3, valori interni, perché il trinomio è negativo fra le soluzioni.</p></details><p><span class=\"pot\"><i>x</i><sup>2</sup></span> + 1 &gt; 0 quando è vera?</p><details><summary>Risposta</summary><p>Sempre, per ogni <i>x</i> reale.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Lo studio del segno di un prodotto.</p>",
+    "vai": "cap11:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quando <i>x</i>(<i>x</i> − 1)(<i>x</i> + 2) &gt; 0?</p><details><summary>Risposta</summary><p>Per −2 &lt; <i>x</i> &lt; 0 oppure <i>x</i> &gt; 1.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le disequazioni fratte di primo grado.</p>",
+    "vai": "cap11:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Perché in <span class=\"fr\"><span><i>x</i> − 1</span><span><i>x</i> + 2</span></span> ≥ 0 il valore <i>x</i> = −2 si esclude?</p><details><summary>Risposta</summary><p>Perché annulla il denominatore, quindi la frazione non ha significato.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi di disequazioni di primo grado.</p>",
+    "vai": "cap11:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la soluzione del sistema <span class=\"pot\"><i>x</i><sup>2</sup></span> − 9 &lt; 0 e <i>x</i> &gt; 0?</p><details><summary>Risposta</summary><p>0 &lt; <i>x</i> &lt; 3.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quali <i>x</i> esiste <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">4 − <span class=\"pot\"><i>x</i><sup>2</sup></span></span></span>?</p><details><summary>Risposta</summary><p>Per −2 ≤ <i>x</i> ≤ 2, quando il radicando non è negativo.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un oggetto lanciato in alto è a quota <i>h</i> = 20<i>t</i> − <span class=\"pot\">5<i>t</i><sup>2</sup></span> metri. Per quanto tempo sta sopra i 15 m?</p><details><summary>Risposta</summary><p>Per 2 secondi, da <i>t</i> = 1 s a <i>t</i> = 3 s, perché 20<i>t</i> − <span class=\"pot\">5<i>t</i><sup>2</sup></span> &gt; 15 dà 1 &lt; <i>t</i> &lt; 3.</p></details>"
+   }
+  ]
+ },
+ "cap18": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni con un valore assoluto.</p>",
+    "vai": "cap11:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le soluzioni di |<i>x</i> − 3| = 5?</p><details><summary>Risposta</summary><p><i>x</i> = 8 e <i>x</i> = −2.</p></details><p>|2<i>x</i> + 1| = −4 ha soluzioni?</p><details><summary>Risposta</summary><p>No, perché un valore assoluto non è mai negativo.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi |<i>x</i> − 1| &lt; 3.</p><details><summary>Risposta</summary><p>−2 &lt; <i>x</i> &lt; 4.</p></details><p>E |<i>x</i> − 1| &gt; 3?</p><details><summary>Risposta</summary><p><i>x</i> &lt; −2 oppure <i>x</i> &gt; 4.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il radicale con indice pari ha senso solo se il radicando non è negativo.</p>",
+    "vai": "cap13:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione irrazionale</dt><dd>radical equation</dd><dt>soluzione estranea</dt><dd>extraneous solution</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i> + 3</span></span> = <i>x</i> − 3.</p><details><summary>Risposta</summary><p><i>x</i> = 6. Elevando al quadrato si trova anche <i>x</i> = 1, che però non va bene, perché il secondo membro sarebbe negativo.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con la radice cubica servono condizioni prima di elevare al cubo?</p><details><summary>Risposta</summary><p>No, elevare al cubo dà sempre un'equazione equivalente.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disequazione irrazionale</dt><dd>radical inequality</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span> &lt; 3.</p><details><summary>Risposta</summary><p>0 ≤ <i>x</i> &lt; 9.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si leggono su un grafico le soluzioni di |<i>x</i>| = 2?</p><details><summary>Risposta</summary><p>Sono le ascisse dei punti in cui il grafico di <i>y</i> = |<i>x</i>| incontra la retta <i>y</i> = 2, cioè <i>x</i> = −2 e <i>x</i> = 2.</p></details>"
+   }
+  ]
+ },
+ "s1": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>popolazione</dt><dd>population</dd><dt>campione</dt><dd>sample</dd><dt>carattere</dt><dd>variable</dd><dt>modalità</dt><dd>category (value)</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Censimento e campione",
+    "html": "<dl><dt>censimento</dt><dd>census</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il colore preferito è un carattere qualitativo o quantitativo?</p><details><summary>Risposta</summary><p>Qualitativo, perché le modalità sono parole e non numeri.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Frazioni e percentuali.</p>",
+    "vai": "cap3:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>frequenza assoluta</dt><dd>absolute frequency</dd><dt>frequenza relativa</dt><dd>relative frequency</dd><dt>frequenza cumulata</dt><dd>cumulative frequency</dd><dt>classe</dt><dd>class (interval)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Su 25 studenti, 10 vanno a scuola in bicicletta. Qual è la frequenza percentuale?</p><details><summary>Risposta</summary><p>40%, perché 10 : 25 = 0,4.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "Il diagramma a barre",
+    "html": "<dl><dt>diagramma a barre</dt><dd>bar chart</dd><dt>istogramma</dt><dd>histogram</dd><dt>aerogramma</dt><dd>pie chart</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un aerogramma, quanti gradi spettano a una frequenza del 25%?</p><details><summary>Risposta</summary><p>90°, perché il 25% di 360° è 90°.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "La media aritmetica",
+    "html": "<dl><dt>media</dt><dd>mean</dd><dt>mediana</dt><dd>median</dd><dt>moda</dt><dd>mode</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la mediana di 3, 8, 5, 10, 2?</p><details><summary>Risposta</summary><p>5. Ordinando i dati, 2, 3, 5, 8, 10, il valore centrale è 5.</p></details><p>E la media?</p><details><summary>Risposta</summary><p>5,6, perché 28 : 5 = 5,6.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "Il campo di variazione",
+    "html": "<dl><dt>campo di variazione</dt><dd>range</dd><dt>varianza</dt><dd>variance</dd><dt>scarto quadratico medio</dt><dd>standard deviation</dd><dt>quartile</dt><dd>quartile</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il campo di variazione di 4, 9, 7, 12, 5?</p><details><summary>Risposta</summary><p>8, cioè 12 − 4.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un titolo dice «i casi sono passati dal 2% al 3%, +1%». Che cosa c'è di impreciso?</p><details><summary>Risposta</summary><p>L'aumento è di 1 punto percentuale, ma in proporzione è del 50%.</p></details>"
+   }
+  ]
+ },
+ "s2": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "Le operazioni con gli eventi",
+    "html": "<p>Unione, intersezione e complementare di insiemi.</p>",
+    "vai": "cap4:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>esperimento aleatorio</dt><dd>random experiment</dd><dt>spazio campionario</dt><dd>sample space</dd><dt>evento</dt><dd>event</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Gli eventi",
+    "html": "<dl><dt>evento certo, impossibile</dt><dd>certain, impossible event</dd><dt>evento contrario</dt><dd>complementary event</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è lo spazio campionario del lancio di una moneta due volte?</p><details><summary>Risposta</summary><p>{TT, TC, CT, CC}, con T testa e C croce.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>probabilità</dt><dd>probability</dd><dt>casi favorevoli, possibili</dt><dd>favourable, possible outcomes</dd><dt>equiprobabili</dt><dd>equally likely</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la probabilità di ottenere un numero pari lanciando un dado?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>2</span></span>, perché i casi favorevoli sono 3 (2, 4, 6) su 6.</p></details><p>E la probabilità di ottenere somma 7 con due dadi?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>6</span><span>36</span></span> = <span class=\"fr\"><span>1</span><span>6</span></span>.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La frequenza relativa.</p>",
+    "vai": "s1:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>probabilità frequentista</dt><dd>experimental probability</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Una moneta lanciata 1000 volte dà 512 teste. Che stima si ha della probabilità di testa?</p><details><summary>Risposta</summary><p>0,512.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>probabilità soggettiva</dt><dd>subjective probability</dd><dt>assiomi</dt><dd>axioms</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Una probabilità può valere 1,2?</p><details><summary>Risposta</summary><p>No, una probabilità è sempre compresa fra 0 e 1.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "L'evento contrario",
+    "html": "<dl><dt>incompatibili, compatibili</dt><dd>mutually exclusive, not mutually exclusive</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se P(E) = 0,3, quanto vale la probabilità dell'evento contrario?</p><details><summary>Risposta</summary><p>0,7, perché 1 − 0,3 = 0,7.</p></details><p>Pescando una carta da un mazzo da 40, probabilità di un asso o di una figura?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>16</span><span>40</span></span> = <span class=\"fr\"><span>2</span><span>5</span></span>, perché gli assi sono 4, le figure 12 e non ci sono carte in comune.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "Eventi indipendenti",
+    "html": "<dl><dt>eventi indipendenti</dt><dd>independent events</dd><dt>con reimmissione</dt><dd>with replacement</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Probabilità di due teste lanciando due volte una moneta?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>4</span></span>, perché i lanci sono indipendenti e <span class=\"fr\"><span>1</span><span>2</span></span> · <span class=\"fr\"><span>1</span><span>2</span></span> = <span class=\"fr\"><span>1</span><span>4</span></span>.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "Il gioco equo",
+    "html": "<dl><dt>gioco equo</dt><dd>fair game</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dopo cinque teste di fila, la sesta ha più probabilità di essere croce?</p><details><summary>Risposta</summary><p>No, è sempre <span class=\"fr\"><span>1</span><span>2</span></span>. Pensare il contrario è la fallacia di Monte Carlo.</p></details>"
+   }
+  ]
+ },
+ "g1": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "Gli enti primitivi",
+    "html": "<dl><dt>punto, retta, piano</dt><dd>point, line, plane</dd><dt>ente primitivo</dt><dd>undefined term</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Definizioni, postulati e teoremi",
+    "html": "<dl><dt>postulato</dt><dd>postulate (axiom)</dd><dt>teorema</dt><dd>theorem</dd><dt>ipotesi, tesi</dt><dd>hypothesis, conclusion</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che differenza c'è fra un postulato e un teorema?</p><details><summary>Risposta</summary><p>Un postulato si accetta senza dimostrazione, un teorema si dimostra a partire dai postulati e dai teoremi già dimostrati.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per due punti distinti quante rette passano?</p><details><summary>Risposta</summary><p>Una e una sola.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "Le semirette",
+    "html": "<dl><dt>semiretta</dt><dd>ray</dd><dt>segmento</dt><dd>segment</dd><dt>estremi</dt><dd>endpoints</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Figure convesse",
+    "html": "<dl><dt>figura convessa, concava</dt><dd>convex, concave figure</dd><dt>semipiano</dt><dd>half-plane</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due segmenti consecutivi sono sempre adiacenti?</p><details><summary>Risposta</summary><p>No. Sono adiacenti solo se stanno anche sulla stessa retta.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>angolo</dt><dd>angle</dd><dt>vertice</dt><dd>vertex</dd><dt>lati</dt><dd>sides (arms)</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Angoli consecutivi",
+    "html": "<dl><dt>angoli adiacenti</dt><dd>adjacent angles (a linear pair)</dd><dt>angoli opposti al vertice</dt><dd>vertical angles</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due angoli adiacenti formano sempre un angolo piatto?</p><details><summary>Risposta</summary><p>Sì, perché i lati non comuni sono semirette opposte.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>congruente</dt><dd>congruent</dd><dt>punto medio</dt><dd>midpoint</dd><dt>bisettrice</dt><dd>angle bisector</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se AM ≅ MB e M sta sul segmento AB, che cos'è M?</p><details><summary>Risposta</summary><p>Il punto medio di AB.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "Angoli complementari",
+    "html": "<dl><dt>complementari</dt><dd>complementary</dd><dt>supplementari</dt><dd>supplementary</dd><dt>esplementari</dt><dd>explementary</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>acuto, retto, ottuso</dt><dd>acute, right, obtuse</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il supplementare di un angolo di 65°?</p><details><summary>Risposta</summary><p>115°, perché 180° − 65° = 115°.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "Lunghezza e ampiezza",
+    "html": "<dl><dt>lunghezza</dt><dd>length</dd><dt>ampiezza</dt><dd>size (of an angle)</dd><dt>goniometro</dt><dd>protractor</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto fa 35°40′ + 24°30′?</p><details><summary>Risposta</summary><p>60°10′, perché 70′ = 1°10′.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>poligono</dt><dd>polygon</dd><dt>diagonale</dt><dd>diagonal</dd><dt>perimetro</dt><dd>perimeter</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante diagonali ha un esagono?</p><details><summary>Risposta</summary><p>9, perché da ogni vertice ne partono 3 e 6 · 3 : 2 = 9.</p></details>"
+   }
+  ]
+ },
+ "g2": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "La classificazione",
+    "html": "<dl><dt>triangolo scaleno, isoscele, equilatero</dt><dd>scalene, isosceles, equilateral triangle</dd><dt>acutangolo, rettangolo, ottusangolo</dt><dd>acute, right, obtuse triangle</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Mediane e bisettrici",
+    "html": "<dl><dt>mediana</dt><dd>median</dd><dt>bisettrice</dt><dd>angle bisector</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un triangolo può essere rettangolo e isoscele insieme?</p><details><summary>Risposta</summary><p>Sì, quando i due cateti sono congruenti.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il concetto di congruenza e i postulati della congruenza.</p>",
+    "vai": "g1:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>criterio di congruenza</dt><dd>congruence criterion</dd><dt>lati omologhi</dt><dd>corresponding sides</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che cosa chiede il primo criterio di congruenza?</p><details><summary>Risposta</summary><p>Due lati e l'angolo compreso fra essi ordinatamente congruenti.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>dimostrazione per assurdo</dt><dd>proof by contradiction</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due triangoli con un lato e i due angoli adiacenti a esso congruenti sono congruenti?</p><details><summary>Risposta</summary><p>Sì, per il secondo criterio di congruenza.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un triangolo isoscele ABC con base BC, se ∠B = 50°, quanto vale ∠C?</p><details><summary>Risposta</summary><p>50°, perché gli angoli alla base sono congruenti.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due triangoli con i tre angoli congruenti sono sempre congruenti?</p><details><summary>Risposta</summary><p>No. Per esempio un triangolo equilatero piccolo e uno grande hanno gli stessi angoli ma lati diversi. Il terzo criterio riguarda i lati.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "Le altezze di un triangolo",
+    "html": "<dl><dt>altezza</dt><dd>altitude</dd><dt>disuguaglianza triangolare</dt><dd>triangle inequality</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Esiste un triangolo con lati 3 cm, 4 cm e 8 cm?</p><details><summary>Risposta</summary><p>No, perché 3 + 4 = 7 è minore di 8. Ogni lato deve essere minore della somma degli altri due.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Ipotesi e tesi di un teorema.</p>",
+    "vai": "g1:p1"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Si può usare la tesi durante la dimostrazione?</p><details><summary>Risposta</summary><p>No. La tesi è ciò che si vuole dimostrare, quindi non si può usare come se fosse già vera.</p></details>"
+   }
+  ]
+ },
+ "g3": {
+  "p1": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>rette perpendicolari</dt><dd>perpendicular lines</dd><dt>proiezione ortogonale</dt><dd>orthogonal projection</dd><dt>asse di un segmento</dt><dd>perpendicular bisector</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la distanza di un punto da una retta?</p><details><summary>Risposta</summary><p>La lunghezza del segmento di perpendicolare condotto dal punto alla retta.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'angolo esterno di un triangolo è maggiore di ciascun angolo interno non adiacente.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Due rette tagliate da una trasversale",
+    "html": "<dl><dt>rette parallele</dt><dd>parallel lines</dd><dt>trasversale</dt><dd>transversal</dd><dt>angoli alterni interni</dt><dd>alternate interior angles</dd><dt>angoli corrispondenti</dt><dd>corresponding angles</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due rette tagliate da una trasversale formano angoli corrispondenti di 70° e 70°. Che cosa si può dire?</p><details><summary>Risposta</summary><p>Che sono parallele, per il criterio di parallelismo.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "I poligoni regolari",
+    "html": "<dl><dt>poligono regolare</dt><dd>regular polygon</dd><dt>angolo interno, esterno</dt><dd>interior, exterior angle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto misura ciascun angolo interno di un esagono regolare?</p><details><summary>Risposta</summary><p>120°, perché la somma è (6 − 2) · 180° = 720° e 720° : 6 = 120°.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I tre criteri di congruenza dei triangoli.</p>",
+    "vai": "g2:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>cateti, ipotenusa</dt><dd>legs, hypotenuse</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due triangoli rettangoli con l'ipotenusa e un cateto congruenti sono congruenti?</p><details><summary>Risposta</summary><p>Sì, è uno dei criteri dei triangoli rettangoli.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>luogo geometrico</dt><dd>locus</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che cos'è il luogo dei punti equidistanti dai lati di un angolo?</p><details><summary>Risposta</summary><p>La bisettrice dell'angolo.</p></details>"
+   }
+  ]
+ },
+ "g4": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Rette parallele e angoli formati da una trasversale.</p>",
+    "vai": "g3:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Che cos'è un parallelogramma",
+    "html": "<dl><dt>parallelogramma</dt><dd>parallelogram</dd><dt>lati opposti</dt><dd>opposite sides</dd><dt>diagonali</dt><dd>diagonals</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un parallelogramma un angolo misura 70°. Quanto misurano gli altri?</p><details><summary>Risposta</summary><p>110°, 70° e 110°. Gli angoli opposti sono congruenti e quelli consecutivi supplementari.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>rettangolo</dt><dd>rectangle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quale proprietà delle diagonali ha il rettangolo in più rispetto a un parallelogramma qualsiasi?</p><details><summary>Risposta</summary><p>Le diagonali sono congruenti.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>rombo</dt><dd>rhombus</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come sono le diagonali di un rombo?</p><details><summary>Risposta</summary><p>Perpendicolari, e sono anche bisettrici degli angoli.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>quadrato</dt><dd>square</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un quadrato è un rombo?</p><details><summary>Risposta</summary><p>Sì, perché ha i quattro lati congruenti. È anche un rettangolo.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>trapezio</dt><dd>trapezium (UK), trapezoid (US)</dd><dt>basi, lati obliqui</dt><dd>bases, legs</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un trapezio, quanto fanno insieme due angoli adiacenti a un lato obliquo?</p><details><summary>Risposta</summary><p>180°, perché sono coniugati interni rispetto alle basi parallele.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>fascio di rette parallele</dt><dd>family of parallel lines</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un triangolo, il segmento che unisce i punti medi di due lati come è rispetto al terzo lato?</p><details><summary>Risposta</summary><p>Parallelo al terzo lato e congruente alla sua metà.</p></details>"
+   }
+  ]
+ }
+};
+  for (const k in M) if (window.LIBRO && LIBRO.capitoli[k]) LIBRO.capitoli[k].margine = M[k];
+})();

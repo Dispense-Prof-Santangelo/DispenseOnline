@@ -1590,3 +1590,90 @@ figure.fig-stat.urna{max-width:220px}
     .approfondimento, .anim, .fig-riga, figure:not(.fig-testo), div:not(.fig-testo)) { display: flow-root; }
   .teoria-pagina .paragrafo.storia { padding-right: var(--margine); }
 }
+
+/* ==== NOTE A MARGINE DELLA TEORIA (sito; 11/12/2026) ====
+   Rimandi agli esercizi (e in futuro Ricorda, Parole chiave, Al volo): nella colonna laterale
+   sugli schermi larghi, come riquadro piccolo nel testo sugli altri. Mai nei PDF (non sono in corpoTeoria). */
+@media screen {
+  .nota-margine { font-family: var(--sans); font-size: .82rem; line-height: 1.45; color: var(--testo-2);
+    border-top: 2px solid #1f6fa8; background: #f4f7fa; padding: 8px 12px 6px; margin: 6px 0 16px; }
+  .nota-margine .nm-tipo { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: #1f6fa8; margin-bottom: 4px; }
+  .nota-margine p { margin: 0 0 4px; text-align: left; hyphens: manual; }
+  .nota-margine ul { margin: 2px 0 4px; padding: 0; list-style: none; }
+  .nota-margine li { margin: 0 0 3px; text-align: left; hyphens: manual; }
+  .nota-margine a { color: #185a8a; text-decoration: none; border-bottom: 1px solid #c5d9ea; }
+  .nota-margine a:hover { border-bottom-color: #185a8a; }
+  .nota-margine .nm-num { white-space: nowrap; color: var(--testo-2); }
+  .nota-margine .nm-punto a { font-weight: 600; }
+  .nota-margine.nm-breve { padding: 6px 12px 4px; }
+  .torna-teoria { display: inline-block; font-family: var(--sans); font-size: .85rem; color: #185a8a;
+    text-decoration: none; border-bottom: 1px solid #c5d9ea; margin: -6px 0 14px; }
+  .torna-teoria:hover { border-bottom-color: #185a8a; }
+}
+@media screen and (max-width: 1179px) {
+  .nota-margine { max-width: 520px; }
+  .nota-margine.nm-breve { display: inline-block; }
+}
+@media screen and (min-width: 1180px) {
+  .teoria-pagina .paragrafo .nota-margine { float: right; clear: right; width: 200px; box-sizing: border-box;
+    margin: 4px calc(-1 * var(--margine)) 18px 0; }
+}
+@media print { .nota-margine, .torna-teoria { display: none !important; } }
+@media screen { .gruppo, .paragrafo.ex { scroll-margin-top: 96px; } }
+@media screen and (min-width: 1180px) { .teoria-pagina .paragrafo.chiudi-margine::after { clear: right; } }
+/* Ricorda, Parole chiave · In English, Al volo (11/12/2026) */
+@media screen {
+  .nota-margine.nm-ricorda { border-top-color: #8a5a00; background: #fbf6ea; }
+  .nota-margine.nm-ricorda .nm-tipo { color: #7a5000; }
+  .nota-margine.nm-parole { border-top-color: #1f4fa3; background: #f3f5fa; }
+  .nota-margine.nm-parole .nm-tipo { color: #1f4fa3; }
+  .nota-margine.nm-volo { border-top-color: #2a7a52; background: #eef6f1; }
+  .nota-margine.nm-volo .nm-tipo { color: #1f6b46; }
+  .nota-margine dl { margin: 2px 0 4px; display: grid; grid-template-columns: 1fr; gap: 0; }
+  .nota-margine dt { color: var(--testo); font-weight: 600; margin-top: 3px; }
+  .nota-margine dd { margin: 0 0 2px 10px; font-style: italic; }
+  .nota-margine dd::before { content: "→ "; font-style: normal; color: var(--testo-2); }
+  .nota-margine.nm-volo > p { color: var(--testo); }
+  .nota-margine details { margin: 0 0 8px; }
+  .nota-margine summary { cursor: pointer; color: #1f6b46; font-weight: 600; font-size: .78rem; }
+  .nota-margine details[open] summary { margin-bottom: 2px; }
+  .nota-margine details p { color: var(--testo); }
+  .nota-margine .nm-vai { margin-top: 4px; }
+}
+/* note di fine paragrafo: finiscono con il paragrafo (11/12/2026) */
+@media screen and (min-width: 1180px) {
+  .teoria-pagina .paragrafo > .nm-fine { position: absolute; right: 0; bottom: 0; width: 200px; }
+  .teoria-pagina .paragrafo > .nm-fine > .nota-margine { float: none; width: auto; margin: 12px 0 0; }
+  /* se nella colonna non c'è posto: in fondo al paragrafo, nel testo, una accanto all'altra */
+  .teoria-pagina .paragrafo > .nm-fine.nm-fine-flusso { position: static; width: auto; display: flex; flex-wrap: wrap; gap: 0 16px; margin: 10px 0 0; }
+  .teoria-pagina .paragrafo > .nm-fine.nm-fine-flusso > .nota-margine { flex: 1 1 220px; margin: 6px 0 0; }
+}
+/* ==== NOTE A MARGINE SUL CELLULARE (11/12/2026, scelta del docente: «C + D») ==== */
+.nm-chip-riga, .nm-ripasso { display: none; }
+@media screen and (max-width: 860px) {
+  .paragrafo > .nota-margine, .paragrafo > .nm-fine { display: none !important; }
+  .nm-chip-riga { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 16px; }
+  .nm-chip { font: 600 .8rem/1 var(--sans); padding: 8px 12px; border: 1px solid; background: #fff; cursor: pointer; }
+  .nm-chip::before { content: "▸ "; }
+  .nm-chip-ricorda { color: #7a5000; border-color: #e2c98f; background: #fbf6ea; }
+  .nm-chip-parole { color: #1f4fa3; border-color: #c3cfe6; background: #f3f5fa; }
+  .nm-ripasso { display: block; margin: 18px 0 6px; border-top: 2px solid #1f6fa8; background: #f4f7fa; font-family: var(--sans); font-size: .9rem; }
+  .nm-tab-riga { display: flex; border-bottom: 1px solid #dde3ee; }
+  .nm-tab-riga button { flex: 1; font: 600 .76rem var(--sans); padding: 10px 4px; border: 0; background: none; color: #555;
+    text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
+  .nm-tab-riga button.on { color: #185a8a; background: #fff; box-shadow: inset 0 -2px #185a8a; }
+  .nm-pannello { padding: 10px 14px 8px; color: var(--testo-2); line-height: 1.5; }
+  .nm-pannello p, .nm-pannello li { margin: 0 0 6px; text-align: left; hyphens: manual; }
+  .nm-pannello ul { list-style: none; padding: 0; margin: 2px 0 6px; }
+  .nm-pannello a { color: #185a8a; text-decoration: none; border-bottom: 1px solid #c5d9ea; }
+  .nm-pannello summary { cursor: pointer; color: #1f6b46; font-weight: 600; }
+  .nm-pannello details { margin: 0 0 10px; }
+  .nm-foglio { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; max-height: 62vh; overflow: auto;
+    background: #fff; box-shadow: 0 -10px 30px rgba(0,0,0,.2); padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .nm-foglio .nota-margine { display: block; max-width: none; margin: 0 0 12px; font-size: .9rem; }
+  .nm-chiudi { float: right; font: 600 .8rem var(--sans); padding: 6px 10px; border: 1px solid #ccc; background: #fff; cursor: pointer; margin: 0 0 8px 8px; }
+}
+@media print { .nm-chip-riga, .nm-ripasso, .nm-foglio { display: none !important; } }
+@media screen and (max-width: 860px) { .nm-foglio .nota-margine + .nota-margine { border-top: 0; margin-top: -12px; padding-top: 0; } }
+@media screen and (min-width: 861px) { .paragrafo > .nm-chip-riga, .paragrafo > .nm-ripasso, .teoria-pagina .paragrafo > .nm-chip-riga, .teoria-pagina .paragrafo > .nm-ripasso { display: none !important; } }
