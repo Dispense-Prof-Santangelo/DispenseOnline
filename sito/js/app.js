@@ -853,7 +853,7 @@
   })();
 
   /* ---------- versione per la stampa (usata per creare i PDF) ---------- */
-  window.preparaStampa = function (tipo) {
+  window.preparaStampa = function (tipo, opz) {
     barra.classList.add("nascosta");
     document.body.classList.add("pagina-stampa");
     const ma = /^anno(\d)$/.exec(tipo), annoPdf = ma ? +ma[1] : 0;
@@ -863,8 +863,8 @@
       h += `<section class="copertina-pdf"><div style="font-size:60pt;font-family:var(--titoli)">∑</div><h1>Matematica</h1><p>${nomeAnno(annoPdf)} · Teoria ed esercizi</p></section>`;
       h += `<section class="indice-pdf contenitore"><h1>Indice</h1><ol>${capitoli.map(c => `<li><b>${c.titolo}</b><ol>${c.storia ? "<li class=\"extra\">Prima del come… perché?</li>" : ""}${c.paragrafi.map(p => `<li>${p.titolo}</li>`).join("")}${c.sintesi ? "<li class=\"extra\">Teoria in sintesi</li>" : ""}</ol></li>`).join("")}</ol></section>`;
     }
-    h += capitoli.map((c, i) => `<div class="capitolo">${testata(c, false)}${corpoTeoria(c)}</div>`
-      + (c.esercizi ? `<div class="capitolo esercizi-stampa">${testata(c, true, true)}${corpoEsercizi(c, true)}</div>` : "")
+    h += capitoli.map((c, i) => `<div class="capitolo" data-cap="${c.id}">${testata(c, false)}${corpoTeoria(c)}</div>`
+      + (c.esercizi ? `<div class="capitolo esercizi-stampa" data-cap="${c.id}">${testata(c, true, true)}${corpoEsercizi(c, true)}</div>` : "")
       /* righe per gli appunti in fondo al capitolo, se ne segue un altro (crea_pdf.js le allunga fino a fine pagina) */
       + (i < capitoli.length - 1 ? '<div class="appunti fine-capitolo"><span>Appunti</span></div>' : "")).join("");
     app.innerHTML = h;
@@ -873,6 +873,16 @@
     const fotoUsate = [...new Set([...app.querySelectorAll("img.foto")].map(i => (i.getAttribute("src") || "").replace(/^.*\/|\.jpg$/g, "")))];
     app.insertAdjacentHTML("beforeend", htmlNote(true, fotoUsate));
     app.querySelectorAll(".anim").forEach(a => a.classList.add("affianca"));
+    /* PDF con la colonna laterale della teoria (decisione del docente, 12/12/2026; vedi colonnaStampa) */
+    if (opz && opz.colonna) {
+      document.body.classList.add("pdf-colonna");
+      app.querySelectorAll(".capitolo:not(.esercizi-stampa) > section.paragrafo:not(.storia):not(.sintesi)").forEach(s => s.classList.add("con-colonna"));
+      /* esercizi: «← Teoria a pag. N» nel titolo del paragrafo (larghezza fissa: il numero vero, scritto alla fine, non sposta nulla) */
+      app.querySelectorAll(".esercizi-stampa section.paragrafo.ex:not(.punto):not(.finale):not(.seguito) > h2").forEach(h => {
+        h.insertAdjacentHTML("beforeend", `<span class="pdf-teoria" data-par="${h.parentNode.id.replace(/^e-/, "")}">← Teoria a pag. <span class="pdf-num">000</span></span>`); });
+    }
+    /* testo giustificato anche nei PDF (12/12/2026): gli operatori fra spazi non si allargano */
+    operatoriFissi(app);
     /* titoli e istruzioni dei gruppi non restano soli in fondo alla pagina: li teniamo insieme al primo esercizio */
     /* il titolo di una sezione (Controlla cosa sai, Ripasso delle basi, Teoria in sintesi…) va insieme a ciò che segue */
     app.querySelectorAll("section.paragrafo").forEach(sez => {
@@ -961,6 +971,183 @@
     return cambiati;
   };
 
+  /* ---------- COLONNA LATERALE DEI PDF (decisione del docente, 12/12/2026) ----------
+     Nei PDF generati da ora la teoria ha il testo un po' più stretto e, a destra, una colonna con note
+     piccole all'altezza del punto a cui si riferiscono: Esercizi (con il numero di pagina del PDF),
+     Parole chiave · In English, Ricorda (senza link, con il riferimento scritto). Niente «Al volo».
+     Le note sono position:absolute: non spostano mai il testo, quindi l'impaginazione resta quella
+     calcolata da crea_pdf.js. Tre fasi, chiamate da crea_pdf.js dopo applicaZoom:
+       "base"   punti d'aggancio vuoti (.pdf-slot) prima di ogni blocco dei paragrafi della teoria e
+                in fondo, solo dove non cambiano l'impaginazione; segni (.pdf-segno) negli esercizi;
+       "misura" come "base", ma punti e segni scrivono un codice zqNzq: crea_pdf.js lo cerca nel PDF
+                e ricava pagina e altezza di ognuno (posizioni_pdf.py);
+       "finale" con le posizioni misurate scrive i numeri di pagina, calcola dove va ogni nota
+                (all'altezza del suo punto; se urta la nota di sopra scende; se in fondo alla pagina
+                non c'è posto sale un poco, altrimenti passa in cima alla colonna della pagina dopo)
+                e la aggancia al punto della stessa pagina più vicino, con un margine. */
+  const PDFCOL = { H: 1009, SPAZIO: 9, SALITA: 120 };
+  let pdfPunti = [];
+  const rettangolo = x => { const r = x.getBoundingClientRect(); return [r.top, r.left, r.width, r.height].map(v => Math.round(v * 2) / 2).join(","); };
+  window.colonnaStampa = function (fase, pos) {
+    if (!document.body.classList.contains("pdf-colonna")) return null;
+    pdfPunti = [];
+    const segna = (el, chiave, dentro) => {
+      const i = document.createElement("i"); i.className = dentro ? "pdf-segno" : "pdf-slot";
+      if (dentro) el.appendChild(i); else el.before(i);
+      i.dataset.n = pdfPunti.length; pdfPunti.push({ el: i, chiave });
+      return i;
+    };
+    /* 1) punti d'aggancio nei paragrafi della teoria */
+    app.querySelectorAll("section.paragrafo.con-colonna").forEach(sez => {
+      const figli = [...sez.children].filter(x => !x.matches(".pdf-slot, .pdf-nota"));
+      const prima = figli.map(rettangolo);
+      figli.forEach(x => { const s = document.createElement("i"); s.className = "pdf-slot"; x.before(s); });
+      const fine = document.createElement("i"); fine.className = "pdf-slot pdf-fine"; sez.appendChild(fine);
+      /* un punto che cambia l'impaginazione (selettori come «.a + .b») si toglie */
+      for (let giro = 0; giro < 3; giro++) {
+        let tolti = 0;
+        figli.forEach((x, i) => { if (rettangolo(x) !== prima[i] && x.previousElementSibling && x.previousElementSibling.matches(".pdf-slot")) { x.previousElementSibling.remove(); tolti++; } });
+        if (!tolti) break;
+      }
+      const cap = sez.closest(".capitolo").dataset.cap;
+      sez.querySelectorAll(":scope > .pdf-slot").forEach((s, k) => { s.dataset.n = pdfPunti.length; pdfPunti.push({ el: s, chiave: k ? "" : cap + "|t-" + sez.id, sez }); });
+    });
+    /* 2) segni negli esercizi: inizio di ogni paragrafo, di ogni gruppo e di ogni «Controlla cosa sai» */
+    app.querySelectorAll(".capitolo.esercizi-stampa").forEach(c => {
+      const cap = c.dataset.cap;
+      c.querySelectorAll("section.paragrafo.ex[id]").forEach(s => { const h = s.querySelector("h2") || s.querySelector(".esercizio > .nr"); if (h) segna(h, cap + "|" + s.id, true); });
+      c.querySelectorAll(".gruppo[id]").forEach(g => { const nr = g.querySelector(".esercizio > .nr"); if (nr) segna(nr, cap + "|" + g.id, true); });
+    });
+    if (fase === "misura") { pdfPunti.forEach((x, n) => { x.el.textContent = "zq" + n + "zq"; }); return pdfPunti.length; }
+    if (fase !== "finale" || !pos) return pdfPunti.length;
+    /* ---- fase finale ---- */
+    const dove = {};                       // chiave → [pagina, y]
+    pdfPunti.forEach((x, n) => { if (x.chiave && pos[n]) dove[x.chiave] = pos[n]; });
+    const pag = chiave => (dove[chiave] || [0])[0] || "?";
+    app.querySelectorAll(".pdf-teoria").forEach(t => {
+      const cap = t.closest(".capitolo").dataset.cap; t.querySelector(".pdf-num").textContent = pag(cap + "|t-" + t.dataset.par); });
+    const pulisci = h => h.replace(/<a\b[^>]*>|<\/a>/g, "");
+    const note = [];                       // { html, slot, fine, ordine }
+    const slotDopo = el => { let x = el.nextElementSibling; while (x && !x.matches(".pdf-slot")) x = x.nextElementSibling; return x; };
+    app.querySelectorAll(".capitolo[data-cap]:not(.esercizi-stampa)").forEach(capEl => {
+      const cap = L.capitoli[capEl.dataset.cap]; if (!cap) return;
+      const MG = cap.margine || {}, ORD = { ricorda: 0, parole: 1 };
+      const M = cap.esercizi ? mappaEsercizi(cap) : {};
+      cap.paragrafi.forEach(p => {
+        const sez = capEl.querySelector(`section.paragrafo.con-colonna#${CSS.escape(p.id)}`); if (!sez) return;
+        const h2 = sez.querySelector(":scope > h2"), fineSlot = sez.querySelector(":scope > .pdf-slot.pdf-fine");
+        const punto = d => {                // punto d'aggancio di una nota scritta nei dati
+          if (d === "fine") return [fineSlot, true];
+          if (d === "inizio") return [slotDopo(h2) || fineSlot, false];
+          const h = [...sez.querySelectorAll(":scope > h3")].find(x => normTit(x.textContent).includes(normTit(d)));
+          return [slotDopo(h || h2) || fineSlot, false];
+        };
+        (MG[p.id] || []).filter(n => n.tipo in ORD).slice().sort((x, y) => ORD[x.tipo] - ORD[y.tipo]).forEach(n => {
+          let vai = "";
+          if (n.vai) {
+            const [cid, pid] = n.vai.includes(":") ? n.vai.split(":") : [cap.id, n.vai];
+            const c = L.capitoli[cid], q = c && c.paragrafi.find(x => x.id === pid);
+            if (q) {
+              const tit = q.titolo.replace(/<[^>]+>/g, "");
+              const pq = dove[cid + "|t-" + pid];
+              vai = cid === cap.id ? `→ paragrafo ${q.n}, ${tit}${pq ? `, pag. ${pq[0]}` : ""}`
+                : `→ capitolo ${c.numero}, paragrafo ${q.n}, ${tit}${pq ? `, pag. ${pq[0]}` : ""}`;
+            }
+          }
+          const [slot, fine] = punto(n.dove), corpo = `<div class="pdf-voce">${pulisci(n.html)}${vai ? `<p class="pdf-vai">${vai}</p>` : ""}</div>`;
+          /* due note dello stesso tipo nello stesso punto: un solo titolo */
+          const ult = note[note.length - 1];
+          if (ult && ult.slot === slot && ult.tipo === n.tipo) { ult.html = ult.html.replace(/<\/aside>$/, corpo + "</aside>"); return; }
+          note.push({ slot, fine, tipo: n.tipo, html: `<aside class="pdf-nota pdf-${n.tipo}"><span class="pdf-tipo">${TIPI_NOTA[n.tipo]}</span>${corpo}</aside>` });
+        });
+        const m = M[p.id];
+        if (m && m.da) {
+          const propri = m.gruppi.filter(g => !g.generico), giaDetti = new Set();
+          sez.querySelectorAll(":scope > h3").forEach(h => {
+            /* nel PDF ogni gruppo una volta sola, accanto al primo sottotitolo simile */
+            const g = propri.filter(g => !giaDetti.has(g.id) && simili(h.textContent, g.tit)); if (!g.length) return;
+            g.forEach(x => giaDetti.add(x.id));
+            note.push({ slot: slotDopo(h) || fineSlot, fine: false, html: `<aside class="pdf-nota pdf-esercizi">${g.map(x =>
+              `<p><b>${x.da === x.a ? "Esercizio " + x.da : `Esercizi da ${x.da} a ${x.a}`}</b> → pag. ${pag(cap.id + "|" + x.id)}</p>`).join("")}</aside>` });
+          });
+          note.push({ slot: fineSlot, fine: true, html: `<aside class="pdf-nota pdf-esercizi"><p><b>${m.da === m.a ? "Esercizio " + m.da : `Esercizi da ${m.da} a ${m.a}`}</b> → pag. ${pag(cap.id + "|e-" + p.id)}</p>${m.punti.map(pt =>
+            `<p>Controlla cosa sai${m.punti.length > 1 ? " · " + pt.tit : ""} → pag. ${pag(cap.id + "|" + pt.id)}</p>`).join("")}</aside>` });
+        }
+      });
+    });
+    /* altezze vere delle note (stessa larghezza della colonna) */
+    const prova = document.createElement("div"); prova.className = "pdf-prova";
+    app.querySelector("section.paragrafo.con-colonna").appendChild(prova);
+    note.forEach((n, i) => { prova.insertAdjacentHTML("beforeend", n.html); n.el = prova.lastElementChild; n.h = Math.ceil(n.el.getBoundingClientRect().height); n.i = i; });
+    /* zone della colonna, pagina per pagina: dall'inizio al fondo dei paragrafi con la colonna */
+    const zona = {};
+    app.querySelectorAll("section.paragrafo.con-colonna").forEach(sez => {
+      const sl = [...sez.querySelectorAll(":scope > .pdf-slot")].map(s => pos[s.dataset.n]).filter(Boolean);
+      if (!sl.length) return;
+      const a = sl[0], b = sl[sl.length - 1];
+      for (let pg = a[0]; pg <= b[0]; pg++) {
+        const y0 = pg === a[0] ? a[1] : 0, y1 = pg === b[0] ? b[1] : PDFCOL.H;
+        const z = zona[pg]; zona[pg] = z ? [Math.min(z[0], y0), Math.max(z[1], y1)] : [y0, y1];
+      }
+    });
+    /* posizione voluta: in alto all'altezza del punto; le note di fine paragrafo finiscono con il paragrafo */
+    const problemi = [];
+    note.forEach(n => {
+      const q = n.slot && pos[n.slot.dataset.n];
+      if (!q) { problemi.push("nota senza punto d'aggancio: " + n.el.textContent.slice(0, 40)); n.salta = true; return; }
+      n.p = q[0]; n.y = n.fine ? q[1] - n.h : q[1];
+      if (n.fine && zona[n.p] && n.y < zona[n.p][0]) {
+        /* il paragrafo finisce poche righe in cima alla pagina: la nota resta in fondo alla pagina prima, accanto al paragrafo */
+        const zp = zona[n.p - 1], s0 = pos[n.slot.parentNode.querySelector(":scope > .pdf-slot").dataset.n];
+        if (zp && zp[1] >= PDFCOL.H - 2 && s0 && s0[0] < n.p && q[1] < n.h) { n.p--; n.y = zp[1] - n.h; }
+        else n.y = zona[n.p][0];
+      }
+    });
+    const daMettere = note.filter(n => !n.salta).sort((a, b) => a.p - b.p || a.y - b.y || a.i - b.i);
+    const pagine = [...new Set(daMettere.map(n => n.p))];
+    const ultima = Math.max(0, ...Object.keys(zona).map(Number));
+    let riporto = [];
+    for (let pg = Math.min(...pagine, ultima + 1); pg <= ultima + 1 && (riporto.length || pagine.some(x => x >= pg)); pg++) {
+      let lista = riporto.concat(daMettere.filter(n => n.p === pg)); riporto = [];
+      const z = zona[pg];
+      if (!z) { if (pg > ultima) { lista.forEach(n => problemi.push("nota senza posto: " + n.el.textContent.slice(0, 40))); break; } riporto = lista; continue; }
+      for (;;) {
+        let fondo = -Infinity;
+        lista.forEach(n => { n.top = Math.max(n.riportata ? z[0] : n.y, z[0], fondo + PDFCOL.SPAZIO); fondo = n.top + n.h; });
+        let limite = z[1];
+        for (let k = lista.length - 1; k >= 0; k--) { const n = lista[k]; n.top = Math.min(n.top, limite - n.h); limite = n.top - PDFCOL.SPAZIO; }
+        const male = lista.findIndex(n => n.top < z[0] - 0.5 || (!n.fine && !n.riportata && n.top < n.y - PDFCOL.SALITA));
+        if (male < 0) break;
+        /* non c'è posto: l'ultima nota passa in cima alla colonna della pagina dopo */
+        const via = lista.pop(); via.riportata = true; riporto.unshift(via);
+        if (!lista.length) break;
+      }
+      lista.forEach(n => { n.pg = pg; });
+    }
+    /* aggancio: il punto della stessa pagina più vicino (sopra, se c'è) e un margine */
+    const slots = pdfPunti.filter(x => x.el.matches(".pdf-slot") && pos[x.el.dataset.n]).map(x => ({ el: x.el, p: pos[x.el.dataset.n][0], y: pos[x.el.dataset.n][1] }));
+    const posti = [];
+    prova.remove();
+    daMettere.forEach(n => {
+      if (!n.pg) { problemi.push("nota non sistemata: " + n.el.textContent.slice(0, 40)); return; }
+      const qui = slots.filter(s => s.p === n.pg);
+      const sopra = qui.filter(s => s.y <= n.top + 0.5).sort((a, b) => b.y - a.y)[0];
+      const s = sopra || qui.sort((a, b) => a.y - b.y)[0];
+      if (!s) { problemi.push("nessun punto a pag. " + n.pg); return; }
+      let ultimo = s.el; while (ultimo.nextElementSibling && ultimo.nextElementSibling.matches(".pdf-nota")) ultimo = ultimo.nextElementSibling;
+      ultimo.insertAdjacentHTML("afterend", n.html);
+      const el = ultimo.nextElementSibling; el.style.marginTop = Math.round((n.top - s.y) * 10) / 10 + "px";
+      posti.push({ p: n.pg, top: Math.round(n.top), h: n.h, voluto: [n.p, Math.round(n.y)], testo: el.textContent.replace(/\s+/g, " ").trim().slice(0, 60) });
+    });
+    /* controllo: nessun blocco della teoria entra nella colonna */
+    const larghi = [];
+    app.querySelectorAll("section.paragrafo.con-colonna").forEach(sez => {
+      const r = sez.getBoundingClientRect(), destra = r.right - parseFloat(getComputedStyle(sez).paddingRight) + 1;
+      sez.querySelectorAll("*").forEach(x => { if (x.closest(".pdf-nota, .pdf-slot") || (x.ownerSVGElement) || (x.parentElement && x.parentElement.closest("svg"))) return;   // dentro un svg conta solo l'svg
+        const q = x.getBoundingClientRect(); if (q.width && q.height && q.right > destra) larghi.push(sez.id + " " + x.tagName + "." + [...x.classList].join(".") + " +" + Math.round(q.right - destra)); });
+    });
+    return { posti, problemi, larghi: larghi.slice(0, 30), zona };
+  };
 
   /* ---------- ACCESSIBILITÀ (L. 4/2004, WCAG 2.1 AA) ----------
      Dà un nome alle figure SVG, nasconde le icone decorative ai lettori di schermo,

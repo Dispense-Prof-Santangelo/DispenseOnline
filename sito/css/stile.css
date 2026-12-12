@@ -510,7 +510,7 @@ img.foto{display:block;width:100%;height:auto;border:1px solid var(--bordo)}
 @media screen and (max-width:860px){.sint-griglia{grid-template-columns:minmax(0,1fr)}}
 @media screen and (max-width:600px){.sint-blocco table.tab{display:block;overflow-x:auto}.linea-tempo{padding-left:12px}}
 @media print{
-  .paragrafo.storia{break-inside:avoid;font-size:9.5pt;line-height:1.38;padding-top:4mm;padding-bottom:3mm}
+  .paragrafo.storia{break-inside:avoid;font-size:9.5pt;line-height:1.38;padding-top:4mm;padding-bottom:3mm;padding-left:7mm;padding-right:7mm} /* margine interno a destra e a sinistra (docente, 12/12/2026) */
   .paragrafo.storia>h2{margin-bottom:6px}
   .storia-domanda{font-size:11pt}
   .linea-tempo{margin:8px 0}
@@ -1542,11 +1542,19 @@ figure.g5-figc figcaption,.g5-riga figcaption{font-family:var(--sans);font-size:
 .g5-teo>p{margin:4px 0 10px}
 .g5-ht{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:12px 18px;align-items:center}
 .g5-ht.sola{grid-template-columns:minmax(0,1fr)}
+/* i tre casi del teorema dell'angolo alla circonferenza: titolo, ipotesi e tesi, dimostrazione passo passo (docente, 12/12/2026) */
+.g5-casob{clear:both}
+.teoria-pagina p.g5-caso{clear:both;margin:20px 0 6px}
+.g5-caso+.g5-ht.sola{margin:0 0 10px;max-width:620px}
 .g5-ht figure.g5-fig{margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
 .g5-ht figure.g5-fig svg{display:block;width:100%;height:auto}
 table.g5-it{border-collapse:collapse;width:100%;font-family:var(--serif);font-size:1rem;background:#fff}
 table.g5-it th{width:5.2em;text-align:left;vertical-align:top;padding:6px 10px;background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--bordo)}
 table.g5-it td{padding:6px 10px;border:1px solid var(--bordo);line-height:1.55}
+/* più ipotesi: elenco numerato 1., 2., 3. (docente, 12/12/2026) */
+table.g5-it ol.g5-ip{margin:0;padding:0 0 0 1.7em;list-style:decimal}
+table.g5-it ol.g5-ip>li{margin:0;padding:0 0 1px;line-height:1.55}
+table.g5-it ol.g5-ip>li::marker{font-family:var(--serif);color:var(--testo)}
 /* dimostrazione */
 .g5-dim{margin:10px 0 18px;padding:12px 18px 10px;background:#fff;border:1px solid var(--bordo);font-family:var(--serif);clear:both}
 .g5-dim>b:first-child{display:block;font-family:var(--sans);font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--blu-scuro);margin-bottom:4px}
@@ -1588,6 +1596,17 @@ table.g5-tab td:first-child{text-align:left}
   .g5-riga{break-inside:avoid}.g5-riga figure{flex-basis:40mm}
   .g5-ht{grid-template-columns:64mm 1fr}
   .g5-dim{break-inside:avoid;padding:6px 10px}
+  .g5-casob{break-inside:avoid}
+  /* i tre casi dell'angolo alla circonferenza: figura a sinistra e passaggi a destra, così due casi stanno in una pagina */
+  .anim[data-chiave^="caso"],.anim.affianca[data-chiave^="caso"],.anim.centra[data-chiave^="caso"]{float:none!important;width:auto!important;margin:6px 0!important;clear:both;display:grid;grid-template-columns:50mm minmax(0,1fr);column-gap:6mm;align-items:start}
+  .g5-caso+.g5-ht.sola table.g5-it td,.g5-caso+.g5-ht.sola table.g5-it th{padding:2px 8px}
+  p.g5-caso{margin:8px 0 3px}
+  .anim[data-chiave^="caso"]>.anim-titolo{grid-column:1/-1}
+  .anim[data-chiave^="caso"] .g5-elenco{font-size:9pt;margin-top:2px}.anim[data-chiave^="caso"] .g5-elenco li{margin:1px 0;padding:1px 4px}
+  .g5-caso+.g5-ht.sola{margin:0 0 4px}
+  .anim[data-chiave^="caso"]>.g5-pbox{grid-column:1;grid-row:2/span 2}
+  .anim[data-chiave^="caso"]>.g5-pbox .g5-svg{max-width:50mm;max-height:50mm}
+  .anim[data-chiave^="caso"]>ol.g5-elenco,.anim[data-chiave^="caso"]>div:not(.anim-titolo):not(.g5-pbox){grid-column:2}
   .anim .g5-svg{max-width:85mm;max-height:62mm}   /* revisione: la regola generale (40 mm) rendeva illeggibili lettere e tacche */
   .g5-elenco{font-size:9.5pt}
   table.g5-tab{break-inside:avoid;font-size:9.5pt}
@@ -1710,18 +1729,36 @@ table.g6-tab{margin:10px auto}
 @media print{ .g6-dimcorpo{grid-template-columns:55mm 1fr;break-inside:avoid} table.g6-tab{break-inside:avoid} .anim .g6-due svg{max-width:60mm} }
 /* ==== FINE CAPITOLO G6 ==== */
 
-/* ==== TESTO GIUSTIFICATO (sito; 09/12/2026, decisione del docente) ====
-   Solo sullo schermo: i PDF si rifaranno alla fine (allora basta togliere «@media screen»).
+/* ==== TESTO GIUSTIFICATO (sito 09/12/2026; PDF dal 12/12/2026, decisioni del docente) ====
+   Sullo schermo e nella stampa: vale per ogni PDF generato da ora (quelli già fatti non si rifanno).
    Sillabazione italiana automatica (lang="it" in index.html). Le formule centrate, i passaggi,
-   le voci e le tabelle restano come prima; gli operatori fra spazi stanno in .op-j (app.js), così
-   gli spazi dentro le formule non si allargano. */
-@media screen {
+   le voci e le tabelle restano come prima; gli operatori fra spazi stanno in .op-j (app.js, anche
+   in preparaStampa), così gli spazi dentro le formule non si allargano. */
+@media all {
   .paragrafo > p:not(.formula), .paragrafo li, .definizione, .regola, .attenzione, .esempio > p,
   .curiosita, .riquadro, .esercizio .testo, .istruzione {
     text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   .formula, p.formula, .passaggi, .passaggi li, .voci, .voci li, td, th, .sistema, figure, .fig,
-  [style*="center"] { text-align: revert; hyphens: manual; -webkit-hyphens: manual; }
+  [style*="center"] { hyphens: manual; -webkit-hyphens: manual; }
   .op-j { display: inline-block; white-space: pre; }
+}
+@media screen {
+  .formula, p.formula, .passaggi, .passaggi li, .voci, .voci li, td, th, .sistema, figure, .fig,
+  [style*="center"] { text-align: revert; }
+}
+/* Nei PDF (12/12/2026) «revert» non basta: annulla anche le regole del sito (le formule tornavano a
+   sinistra, le celle delle tabelle si giustificavano). Le parti escluse riprendono l'allineamento
+   «start» in un livello (@layer) più debole di ogni altra regola: vince ogni allineamento scritto
+   altrove (formule centrate, celle centrate), come nei PDF di prima. */
+@media print {
+  /* dentro le parti escluse (passaggi, voci, tabelle, figure) i blocchi prendono l'allineamento della parte */
+  .pagina-stampa :is(.passaggi, .voci, .sistema, figure, .fig, td, th) :is(li, p, div) { text-align: inherit; }
+  .pagina-stampa .esempio > p.formula { text-align: center; }
+}
+@layer giustificato-stampa {
+  @media print {
+    .formula, p.formula, .passaggi, .passaggi li, .voci, .voci li, td, .sistema, figure, .fig { text-align: start; }   /* th: resta centrato dal browser */
+  }
 }
 
 /* ==== FIGURE E RIQUADRI SUL SITO (10/12/2026) ====
@@ -1865,3 +1902,43 @@ table.g6-tab{margin:10px auto}
 @media print { .nm-chip-riga, .nm-ripasso, .nm-foglio { display: none !important; } }
 @media screen and (max-width: 860px) { .nm-foglio .nota-margine + .nota-margine { border-top: 0; margin-top: -12px; padding-top: 0; } }
 @media screen and (min-width: 861px) { .paragrafo > .nm-chip-riga, .paragrafo > .nm-ripasso, .teoria-pagina .paragrafo > .nm-chip-riga, .teoria-pagina .paragrafo > .nm-ripasso { display: none !important; } }
+
+/* ==== COLONNA LATERALE DEI PDF (12/12/2026, decisione del docente: «colonna stretta a lato») ====
+   Solo stampa, solo con body.pdf-colonna (preparaStampa(tipo, {colonna: true}), usato da crea_pdf.js).
+   Paragrafi della teoria (non «Prima del come… perché?» e non la sintesi): testo largo 137 mm,
+   filetto sottile, colonna esterna di 38 mm con le note (Esercizi, Parole chiave · In English,
+   Ricorda). Le note sono position:absolute e non spostano il testo: dove vanno lo calcola
+   colonnaStampa in app.js con le posizioni misurate nel PDF. Esercizi a piena pagina. */
+@media print {
+  .pdf-colonna section.paragrafo.con-colonna { position: relative; padding-right: 43mm;
+    background-image: linear-gradient(#d3c8b2, #d3c8b2); background-repeat: no-repeat;
+    background-size: .6pt 100%; background-position: right 40.5mm top 0; }
+  .pdf-slot, .pdf-segno { position: absolute; display: block; width: 0; height: 0; margin: 0; padding: 0;
+    overflow: visible; font: normal 4px/4px monospace; color: #000; white-space: nowrap; }
+  .pdf-colonna section.con-colonna > .pdf-slot { right: 0; width: 38mm; }
+  /* le animazioni centrate prendono tutta la larghezza del testo (137 mm, circa come prima: 74% di 180 mm) */
+  .pdf-colonna section.con-colonna .anim:not(.affianca) { width: auto; }
+  .pdf-nota { position: absolute; right: 0; width: 38mm; box-sizing: border-box; margin: 0; padding: 1.1mm 0 0;
+    border-top: .6pt solid #b9ad94; font-family: var(--serif); font-size: 7.6pt; line-height: 1.3;
+    color: var(--testo); text-align: left; hyphens: auto; -webkit-hyphens: auto; break-inside: avoid; }
+  .pdf-prova { position: absolute; right: 0; top: 0; width: 38mm; visibility: hidden; }
+  .pdf-prova .pdf-nota { position: static; }
+  .pdf-nota .pdf-tipo { display: block; font-size: 6.3pt; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; margin: 0 0 .5mm; }
+  .pdf-nota p { margin: 0 0 .7mm; text-align: left; }
+  .pdf-nota dl { margin: 0 0 .5mm; }
+  .pdf-nota dt { font-weight: 600; margin: 0; }
+  .pdf-nota dd { margin: 0 0 .5mm 2.2mm; font-style: italic; }
+  .pdf-nota dd::before { content: "→ "; font-style: normal; color: var(--testo-2); }
+  .pdf-nota .pdf-vai { color: var(--testo-2); font-style: italic; margin-top: .6mm; }
+  .pdf-nota .pdf-voce + .pdf-voce { margin-top: 1.2mm; }
+  .pdf-ricorda .pdf-tipo { color: #7a5000; }
+  .pdf-parole .pdf-tipo { color: #1f4fa3; }
+  .pdf-esercizi p b { color: #185a8a; }
+  .pdf-esercizi { color: var(--testo-2); }
+  /* esercizi: «← Teoria a pag. N» a destra nel titolo del paragrafo, larghezza fissa */
+  .pdf-teoria { flex: none; margin-left: auto; width: 30mm; text-align: right; white-space: nowrap;
+    font-size: 8pt; font-weight: 400; color: var(--testo-2); font-style: italic; letter-spacing: 0; }
+  .pdf-teoria .pdf-num { display: inline-block; width: 4.6mm; text-align: left; }
+}
+@media screen { .pdf-slot, .pdf-segno, .pdf-nota, .pdf-teoria, .pdf-prova { display: none; } }

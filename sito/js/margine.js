@@ -2538,13 +2538,13 @@
    },
    {
     "tipo": "ricorda",
-    "dove": "L'asse di un segmento come luogo",
+    "dove": "L'asse di un segmento come luogo geometrico",
     "html": "<p>Nel triangolo isoscele la mediana relativa alla base è anche altezza.</p>",
     "vai": "g2:p4"
    },
    {
     "tipo": "ricorda",
-    "dove": "La bisettrice di un angolo come luogo",
+    "dove": "La bisettrice di un angolo come luogo geometrico",
     "html": "<p>I criteri di congruenza dei triangoli rettangoli.</p>",
     "vai": "g3:p4"
    },
@@ -2555,7 +2555,7 @@
    },
    {
     "tipo": "parole",
-    "dove": "L'asse di un segmento come luogo",
+    "dove": "L'asse di un segmento come luogo geometrico",
     "html": "<dl><dt>asse di un segmento</dt><dd>perpendicular bisector</dd><dt>equidistante</dt><dd>equidistant</dd></dl>"
    },
    {
@@ -2571,7 +2571,7 @@
    {
     "tipo": "volo",
     "dove": "Che cos'è un luogo geometrico",
-    "html": "<p>Per dimostrare che F è il luogo dei punti che soddisfano una proprietà, che cosa si dimostra con la freccia ⟸?</p><details><summary>Risposta</summary><p>Che tutti i punti di F soddisfano la proprietà, cioè P ∈ F ⟹ P soddisfa la proprietà.</p></details><p>E con la freccia ⟹?</p><details><summary>Risposta</summary><p>Che solo i punti di F la soddisfano, cioè ogni punto che soddisfa la proprietà appartiene a F.</p></details>"
+    "html": "<p>Per dimostrare che F è il luogo geometrico dei punti che soddisfano una proprietà, che cosa si dimostra con la freccia ⟸?</p><details><summary>Risposta</summary><p>Che tutti i punti di F soddisfano la proprietà, cioè P ∈ F ⟹ P soddisfa la proprietà.</p></details><p>E con la freccia ⟹?</p><details><summary>Risposta</summary><p>Che solo i punti di F la soddisfano, cioè ogni punto che soddisfa la proprietà appartiene a F.</p></details>"
    },
    {
     "tipo": "volo",
