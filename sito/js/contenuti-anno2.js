@@ -23,6 +23,12 @@ LIBRO.anno2 = {
     { titolo: "Dati e previsioni", capitoli: [
       { n: "S2", id: "s2", titolo: "Introduzione alla probabilità",
         paragrafi: "Esperimenti aleatori ed eventi · Probabilità classica · Probabilità frequentista · Probabilità soggettiva e assiomi · Evento contrario e somma logica · Prodotto logico · La probabilità al lavoro" }
+    ]},
+    { titolo: "Geometria", capitoli: [
+      { n: "G5", id: "g5", titolo: "La circonferenza e i poligoni inscritti e circoscritti",
+        paragrafi: "Luoghi geometrici, circonferenza e cerchio · Le corde · Circonferenza e retta · Due circonferenze · Angoli al centro e alla circonferenza · Poligoni inscritti e circoscritti, punti notevoli · Quadrilateri inscritti e circoscritti · Poligoni regolari" },
+      { n: "G6", id: "g6", titolo: "L'equivalenza, i teoremi di Euclide e di Pitagora",
+        paragrafi: "L'equivalenza delle superfici · Parallelogrammi e triangoli equivalenti · Costruire poligoni equivalenti · Le aree dei poligoni · Il primo teorema di Euclide · Il teorema di Pitagora · Il secondo teorema di Euclide · Pitagora ed Euclide al lavoro" }
     ]}
   ]
 };

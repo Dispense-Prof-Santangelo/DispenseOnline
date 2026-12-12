@@ -2425,14 +2425,20 @@
   ],
   "p5": [
    {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I tre criteri di congruenza dei triangoli.</p>",
+    "vai": "g2:p5"
+   },
+   {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>luogo geometrico</dt><dd>locus</dd></dl>"
+    "html": "<dl><dt>costruzione con riga e compasso</dt><dd>straightedge and compass construction</dd><dt>bisettrice</dt><dd>angle bisector</dd><dt>punto medio</dt><dd>midpoint</dd></dl>"
    },
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Che cos'è il luogo dei punti equidistanti dai lati di un angolo?</p><details><summary>Risposta</summary><p>La bisettrice dell'angolo.</p></details>"
+    "html": "<p>Con quale criterio si giustifica la costruzione della bisettrice?</p><details><summary>Risposta</summary><p>Con il terzo criterio (LLL), perché i triangoli OAC e OBC hanno i tre lati congruenti.</p></details><p>Come si costruisce un angolo di 30° con riga e compasso?</p><details><summary>Risposta</summary><p>Si costruisce un triangolo equilatero e si traccia la bisettrice di uno dei suoi angoli di 60°.</p></details>"
    }
   ]
  },
@@ -2513,6 +2519,404 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>In un triangolo, il segmento che unisce i punti medi di due lati come è rispetto al terzo lato?</p><details><summary>Risposta</summary><p>Parallelo al terzo lato e congruente alla sua metà.</p></details>"
+   }
+  ]
+ },
+ "g5": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'asse di un segmento è la retta perpendicolare al segmento nel suo punto medio.</p>",
+    "vai": "g3:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La bisettrice di un angolo è la semiretta interna che lo divide in due angoli congruenti.</p>",
+    "vai": "g1:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'asse di un segmento come luogo",
+    "html": "<p>Nel triangolo isoscele la mediana relativa alla base è anche altezza.</p>",
+    "vai": "g2:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La bisettrice di un angolo come luogo",
+    "html": "<p>I criteri di congruenza dei triangoli rettangoli.</p>",
+    "vai": "g3:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Che cos'è un luogo geometrico",
+    "html": "<dl><dt>luogo geometrico</dt><dd>locus</dd><dt>proprietà caratteristica</dt><dd>defining property</dd><dt>condizione necessaria e sufficiente</dt><dd>necessary and sufficient condition</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'asse di un segmento come luogo",
+    "html": "<dl><dt>asse di un segmento</dt><dd>perpendicular bisector</dd><dt>equidistante</dt><dd>equidistant</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La circonferenza e il cerchio",
+    "html": "<dl><dt>circonferenza</dt><dd>circle</dd><dt>cerchio</dt><dd>disc (disk)</dd><dt>centro, raggio</dt><dd>centre, radius</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le parti della circonferenza",
+    "html": "<dl><dt>arco, corda</dt><dd>arc, chord</dd><dt>diametro</dt><dd>diameter</dd><dt>settore circolare</dt><dd>sector</dd><dt>corona circolare</dt><dd>annulus</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "Che cos'è un luogo geometrico",
+    "html": "<p>Per dimostrare che F è il luogo dei punti che soddisfano una proprietà, che cosa si dimostra con la freccia ⟸?</p><details><summary>Risposta</summary><p>Che tutti i punti di F soddisfano la proprietà, cioè P ∈ F ⟹ P soddisfa la proprietà.</p></details><p>E con la freccia ⟹?</p><details><summary>Risposta</summary><p>Che solo i punti di F la soddisfano, cioè ogni punto che soddisfa la proprietà appartiene a F.</p></details>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che frazione della circonferenza è un arco di 120°?</p><details><summary>Risposta</summary><p>Un terzo, perché 120 : 360 è uguale a 1 : 3.</p></details><p>Quante circonferenze passano per tre punti allineati?</p><details><summary>Risposta</summary><p>Nessuna, perché gli assi di due dei tre segmenti sono paralleli e nessun punto è equidistante dai tre punti.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il triangolo isoscele: l'altezza relativa alla base è anche mediana e bisettrice.</p>",
+    "vai": "g2:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Corde e distanza dal centro",
+    "html": "<p>Criterio dell'ipotenusa e di un cateto per i triangoli rettangoli.</p>",
+    "vai": "g3:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Corde e distanza dal centro",
+    "html": "<p>A lato maggiore si oppone angolo maggiore; il lato opposto all'angolo ottuso è il maggiore; angolo esterno.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Corde e distanza dal centro",
+    "html": "<p>Il teorema di Pitagora, per gli esempi con le misure.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>corda</dt><dd>chord</dd><dt>distanza dal centro</dt><dd>distance from the centre</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In una circonferenza di raggio 5 cm una corda dista 3 cm dal centro. Quanto è lunga?</p><details><summary>Risposta</summary><p>8 cm, perché metà corda è <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25 − 9</span></span> = 4 cm.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il segmento di perpendicolare è il più corto; distanza di un punto da una retta.</p>",
+    "vai": "g3:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>retta esterna, tangente, secante</dt><dd>external line, tangent, secant</dd><dt>punto di contatto</dt><dd>point of tangency</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le tangenti da un punto esterno",
+    "html": "<dl><dt>segmento di tangente</dt><dd>tangent segment</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come sono i due segmenti di tangente condotti da un punto esterno?</p><details><summary>Risposta</summary><p>Congruenti.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La disuguaglianza triangolare.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>circonferenze tangenti</dt><dd>tangent circles</dd><dt>circonferenze secanti</dt><dd>intersecting circles</dd><dt>concentriche</dt><dd>concentric</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Raggi 6 cm e 2 cm, centri a 8 cm. Come sono le circonferenze?</p><details><summary>Risposta</summary><p>Tangenti esternamente, perché 6 + 2 = 8.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'angolo esterno di un triangolo è la somma dei due interni non adiacenti.</p>",
+    "vai": "g3:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'angolo alla circonferenza",
+    "html": "<dl><dt>angolo al centro</dt><dd>central angle</dd><dt>angolo alla circonferenza</dt><dd>inscribed angle</dd><dt>insistere su un arco</dt><dd>to subtend an arc</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un angolo al centro misura 150°. Quanto misura un angolo alla circonferenza sullo stesso arco?</p><details><summary>Risposta</summary><p>75°.</p></details><p>Quanto misura un angolo inscritto in una semicirconferenza?</p><details><summary>Risposta</summary><p>90°.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Mediane e bisettrici di un triangolo.</p>",
+    "vai": "g2:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'ortocentro",
+    "html": "<p>Le altezze di un triangolo e dove cadono.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il baricentro",
+    "html": "<p>Il teorema del punto medio nel triangolo.</p>",
+    "vai": "g4:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il baricentro",
+    "html": "<p>Le condizioni per riconoscere un parallelogramma.</p>",
+    "vai": "g4:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>poligono inscritto, circoscritto</dt><dd>inscribed, circumscribed polygon</dd><dt>circocentro, incentro</dt><dd>circumcentre, incentre</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'ortocentro",
+    "html": "<dl><dt>ortocentro</dt><dd>orthocentre</dd><dt>baricentro</dt><dd>centroid</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove sta il circocentro di un triangolo rettangolo?</p><details><summary>Risposta</summary><p>Nel punto medio dell'ipotenusa.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il trapezio isoscele.</p>",
+    "vai": "g4:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il rombo e le sue diagonali.</p>",
+    "vai": "g4:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>quadrilatero inscrivibile</dt><dd>cyclic quadrilateral</dd><dt>quadrilatero circoscrivibile</dt><dd>tangential quadrilateral</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un quadrilatero ha ∠A = 70° e ∠C = 110°. È inscrivibile?</p><details><summary>Risposta</summary><p>Sì, perché 70° + 110° = 180°.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Angoli interni di un poligono regolare.</p>",
+    "vai": "g3:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Lati e apotemi",
+    "html": "<p>Il teorema di Pitagora.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Lati e apotemi",
+    "html": "<p>Portare un fattore fuori dal segno di radice.</p>",
+    "vai": "cap13:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>poligono regolare</dt><dd>regular polygon</dd><dt>apotema</dt><dd>apothem</dd><dt>esagono, ottagono</dt><dd>hexagon, octagon</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto misura il lato dell'esagono regolare inscritto in una circonferenza di raggio 7 cm?</p><details><summary>Risposta</summary><p>7 cm, come il raggio.</p></details>"
+   }
+  ]
+ },
+ "g6": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le relazioni di equivalenza (riflessiva, simmetrica, transitiva).</p>",
+    "vai": "cap5:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Superficie ed estensione",
+    "html": "<dl><dt>superficie, estensione</dt><dd>surface, extent</dd><dt>figure equivalenti</dt><dd>figures with equal area</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Figure equiscomponibili",
+    "html": "<dl><dt>equiscomponibile</dt><dd>equidecomposable</dd><dt>scomporre e ricomporre</dt><dd>dissect and rearrange</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un rettangolo di 9 per 4 quadretti e un quadrato di 6 per 6 sono equivalenti? Sono congruenti?</p><details><summary>Risposta</summary><p>Equivalenti sì (36 quadretti ciascuno), congruenti no.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le proprietà dei parallelogrammi, lati opposti congruenti e diagonale che li divide in due triangoli congruenti.</p>",
+    "vai": "g4:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Parallelogrammi equivalenti",
+    "html": "<dl><dt>base, altezza</dt><dd>base, height</dd><dt>mediana</dt><dd>median</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un triangolo ha la base di 10 cm e l'altezza di 6 cm. Quale rettangolo con la base di 10 cm gli è equivalente?</p><details><summary>Risposta</summary><p>Quello con l'altezza di 3 cm.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Costruzione della parallela e della perpendicolare per un punto.</p>",
+    "vai": "g3:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>costruzione con riga e compasso</dt><dd>straightedge and compass construction</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante volte si usa la costruzione della parallela per trasformare un pentagono convesso in un triangolo?</p><details><summary>Risposta</summary><p>Due volte, perché ogni volta il poligono perde un lato.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>area</dt><dd>area</dd><dt>unità di superficie</dt><dd>unit of area</dd><dt>ettaro</dt><dd>hectare</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le formule delle aree",
+    "html": "<dl><dt>semiperimetro</dt><dd>semiperimeter</dd><dt>apotema</dt><dd>apothem</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale l'area di un rombo con le diagonali di 10 cm e 7 cm?</p><details><summary>Risposta</summary><p>35 <span class=\"pot\">cm<sup>2</sup></span>, perché 10 · 7 : 2 = 35.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I triangoli rettangoli e i loro criteri di congruenza.</p>",
+    "vai": "g3:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>cateto, ipotenusa</dt><dd>leg, hypotenuse</dd><dt>proiezione</dt><dd>projection</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>L'ipotenusa misura 20 cm e la proiezione di un cateto 5 cm. Quanto misura quel cateto?</p><details><summary>Risposta</summary><p>10 cm, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">20 · 5</span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">100</span></span> = 10.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I radicali quadratici e come si semplificano.</p>",
+    "vai": "cap13:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema di Pitagora</dt><dd>Pythagorean theorem</dd><dt>terna pitagorica</dt><dd>Pythagorean triple</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>I cateti misurano 20 cm e 21 cm. Quanto misura l'ipotenusa?</p><details><summary>Risposta</summary><p>29 cm, perché 400 + 441 = 841 = <span class=\"pot\">29<sup>2</sup></span>.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di Pitagora e il primo teorema di Euclide.</p>",
+    "vai": "p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>altezza relativa all'ipotenusa</dt><dd>altitude to the hypotenuse</dd><dt>quadratura</dt><dd>squaring (quadrature)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Le proiezioni dei cateti misurano 2 cm e 18 cm. Quanto misura l'altezza relativa all'ipotenusa?</p><details><summary>Risposta</summary><p>6 cm, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2 · 18</span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">36</span></span> = 6.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni di secondo grado e la formula risolutiva.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>diagonale</dt><dd>diagonal</dd><dt>triangolo equilatero</dt><dd>equilateral triangle</dd><dt>formula di Erone</dt><dd>Heron's formula</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto misura l'altezza di un triangolo equilatero di lato 6 cm?</p><details><summary>Risposta</summary><p>3<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span> cm, cioè circa 5,2 cm.</p></details>"
    }
   ]
  }

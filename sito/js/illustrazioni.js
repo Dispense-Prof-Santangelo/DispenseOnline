@@ -1329,6 +1329,185 @@
     ${TS2(128,90,"3",11,K)}<path d="M32 96 l0 -12 M27 89 l5 -6 l5 6" stroke="${B}" stroke-width="2" fill="none"/>${TS2(32,106,"tua scelta",9,B,"middle","700")}
     ${TS2(80,104,"resti 1/3",10,K,"start")}${TS2(80,116,"cambi 2/3",10,V,"start","700")}`);
   /* ==== FINE CAPITOLO S2 ==== */
+  /* ==== CAPITOLO G5 ==== */
+  const B_ = B;   /* blu (B è usato come nome di punto dentro le figure) */
+  const sG5 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG5 = (x, y, t, sz, col, an, w, it) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}${it?` font-style="italic"`:""}>${t}</text>`;
+  const PG5 = pts => pts.map(p => p.map(v => +v.toFixed(1)).join(",")).join(" ");
+  const cG5 = (cx, cy, r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+  /* tombino rotondo e coperchio quadrato che cade di taglio */
+  I.g5_tombino = sG5("g5_tombino", `<rect width="160" height="120" fill="#cfcac0"/>
+    <circle cx="48" cy="60" r="34" fill="#5d6673"/><circle cx="48" cy="60" r="30" fill="#7c8592" stroke="#4a525d" stroke-width="1.2"/>
+    ${[-18,-9,0,9,18].map(d=>`<line x1="${48+d}" y1="${60-Math.sqrt(30*30-d*d)+3}" x2="${48+d}" y2="${60+Math.sqrt(30*30-d*d)-3}" stroke="#4a525d" stroke-width="1.4"/>`).join("")}
+    <rect x="98" y="38" width="44" height="44" fill="#3a3f47"/>
+    <polygon points="${PG5([[120,22],[124,26],[100,92],[96,88]])}" fill="#7c8592" stroke="#4a525d"/>
+    <line x1="98" y1="82" x2="142" y2="38" stroke="${R}" stroke-width="1.4" stroke-dasharray="3 2"/>
+    ${TG5(48,112,"non cade mai",9,K)}${TG5(120,112,"cade di taglio",9,R)}`);
+  /* il piatto rotto: centro trovato con gli assi di due corde */
+  I.g5_piatto = sG5("g5_piatto", (() => {
+    const cx = 92, cy = 64, r = 46, Q1 = cG5(cx, cy, r, 150), Q2 = cG5(cx, cy, r, 195), Q3 = cG5(cx, cy, r, 235);
+    const fr = [140, 150, 165, 180, 195, 210, 225, 235, 245].map(a => cG5(cx, cy, r, a));
+    const asse = (P, Q, l) => { const M = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], u = [cx - M[0], cy - M[1]], n = Math.hypot(u[0], u[1]);
+      return `<line x1="${(M[0] - u[0] / n * 6).toFixed(1)}" y1="${(M[1] - u[1] / n * 6).toFixed(1)}" x2="${(M[0] + u[0] / n * l).toFixed(1)}" y2="${(M[1] + u[1] / n * l).toFixed(1)}" stroke="${R}" stroke-width="1.4"/>`; };
+    return `<rect width="160" height="120" fill="${C}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${G}" stroke-width="1" stroke-dasharray="3 3"/>
+      <polygon points="${PG5([...fr, [fr[8][0] + 14, fr[8][1] - 6], [fr[4][0] + 18, fr[4][1] + 2], [fr[0][0] + 12, fr[0][1] + 8]])}" fill="#e9d9b8" stroke="#8a5a2b" stroke-width="1.6"/>
+      <line x1="${Q1[0]}" y1="${Q1[1]}" x2="${Q2[0]}" y2="${Q2[1]}" stroke="${B_}" stroke-width="1.5"/><line x1="${Q2[0]}" y1="${Q2[1]}" x2="${Q3[0]}" y2="${Q3[1]}" stroke="${B_}" stroke-width="1.5"/>
+      ${asse(Q1, Q2, 66)}${asse(Q2, Q3, 62)}<circle cx="${cx}" cy="${cy}" r="3" fill="${R}"/>${TG5(cx + 6, cy - 6, "centro", 9, R, "start")}`;
+  })());
+  /* lo sguardo fino all'orizzonte è tangente alla Terra */
+  I.g5_orizzonte = sG5("g5_orizzonte", (() => {
+    const cx = 80, cy = 330, r = 260, aT = 78, T = cG5(cx, cy, r, aT);
+    const u = [-Math.sin(aT * Math.PI / 180), -Math.cos(aT * Math.PI / 180)];      /* direzione della tangente verso sinistra (schermo) */
+    const P = [T[0] + 90 * u[0], T[1] + 90 * u[1]], suolo = cy - Math.sqrt(r * r - (P[0] - cx) * (P[0] - cx));
+    const Rr = cG5(cx, cy, r - 55, aT);
+    const q = 7, v = [(cx - T[0]) / r * q, (cy - T[1]) / r * q], w = [-u[0] * q, -u[1] * q];
+    return `<rect width="160" height="120" fill="#cfe3f3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#3d7fb8"/>
+      <line x1="${P[0].toFixed(1)}" y1="${(P[1] + 3).toFixed(1)}" x2="${P[0].toFixed(1)}" y2="${suolo.toFixed(1)}" stroke="${K}" stroke-width="2.2"/><circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="3.2" fill="${K}"/>
+      <line x1="${P[0].toFixed(1)}" y1="${P[1].toFixed(1)}" x2="${(T[0] + 18 * u[0] * -1).toFixed(1)}" y2="${(T[1] - 18 * u[1]).toFixed(1)}" stroke="${R}" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <line x1="${T[0].toFixed(1)}" y1="${T[1].toFixed(1)}" x2="${Rr[0].toFixed(1)}" y2="${Rr[1].toFixed(1)}" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <path d="M${(T[0] + v[0]).toFixed(1)} ${(T[1] + v[1]).toFixed(1)} l${w[0].toFixed(1)} ${w[1].toFixed(1)} l${(-v[0]).toFixed(1)} ${(-v[1]).toFixed(1)}" fill="none" stroke="#fff" stroke-width="1"/>
+      <circle cx="${T[0].toFixed(1)}" cy="${T[1].toFixed(1)}" r="2.4" fill="${R}"/>${TG5(T[0] - 2, T[1] - 8, "orizzonte", 9, K, "middle")}${TG5(100, 112, "verso il centro della Terra", 8, "#fff")}`;
+  })());
+  /* due ingranaggi con le circonferenze primitive tangenti */
+  I.g5_ingranaggi = sG5("g5_ingranaggi", (() => {
+    const ruota = (cx, cy, r, n, rot, col) => { let d = ""; for (let k = 0; k < 2 * n; k++) { const a = rot + k * 180 / n, rr = k % 2 ? r - 4 : r + 4;
+      const p1 = cG5(cx, cy, rr, a - 45 / n), p2 = cG5(cx, cy, rr, a + 45 / n); d += (k ? " L" : "M") + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " L" + p2[0].toFixed(1) + " " + p2[1].toFixed(1); }
+      return `<path d="${d} Z" fill="${col}" stroke="${K}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/><circle cx="${cx}" cy="${cy}" r="3" fill="${K}"/>`; };
+    return `<rect width="160" height="120" fill="${C}"/>${ruota(56, 62, 36, 14, 0, "#b9c6dc")}${ruota(56 + 36 + 20, 62, 20, 8, 22.5, "#e7b9a0")}
+      <line x1="56" y1="62" x2="112" y2="62" stroke="${R}" stroke-width="1.3"/>${TG5(84, 112, "distanza = R + r", 10, R)}`;
+  })());
+  /* il triangolo di Talete e il bue */
+  I.g5_talete = sG5("g5_talete", (() => {
+    const cx = 60, cy = 82, r = 44, P = cG5(cx, cy, r, 62), A = [cx - r, cy], B = [cx + r, cy];
+    return `<rect width="160" height="120" fill="${C}"/><path d="M${A[0]} ${cy} A ${r} ${r} 0 0 1 ${B[0]} ${cy} Z" fill="${L}" stroke="${K}" stroke-width="1.4"/>
+      <polygon points="${PG5([A, P, B])}" fill="none" stroke="${B_}" stroke-width="1.8"/>
+      <path d="M${(P[0] + (A[0] - P[0]) * 0.12).toFixed(1)} ${(P[1] + (A[1] - P[1]) * 0.12).toFixed(1)} l${((B[0] - P[0]) * 0.12).toFixed(1)} ${((B[1] - P[1]) * 0.12).toFixed(1)} l${(-(A[0] - P[0]) * 0.12).toFixed(1)} ${(-(A[1] - P[1]) * 0.12).toFixed(1)}" fill="none" stroke="${R}" stroke-width="1.3"/>
+      <g transform="translate(112 66)" fill="#8a5a2b"><ellipse cx="18" cy="14" rx="20" ry="11"/><rect x="2" y="20" width="4" height="16"/><rect x="30" y="20" width="4" height="16"/><rect x="10" y="22" width="4" height="14"/><rect x="24" y="22" width="4" height="14"/>
+      <ellipse cx="-2" cy="6" rx="8" ry="6"/><path d="M-6 1 l-4 -6 M2 1 l3 -6" stroke="#5b3a1c" stroke-width="1.6"/></g>
+      ${TG5(80, 16, "Talete di Mileto", 11, K, "middle", "700")}`;
+  })());
+  /* la retta di Eulero: circocentro, baricentro e ortocentro calcolati */
+  I.g5_eulero = sG5("g5_eulero", (() => {
+    const A = [20, 100], B = [140, 100], Cc = [55, 22];
+    const d = 2 * (A[0] * (B[1] - Cc[1]) + B[0] * (Cc[1] - A[1]) + Cc[0] * (A[1] - B[1]));
+    const sq = P => P[0] * P[0] + P[1] * P[1];
+    const O = [(sq(A) * (B[1] - Cc[1]) + sq(B) * (Cc[1] - A[1]) + sq(Cc) * (A[1] - B[1])) / d, (sq(A) * (Cc[0] - B[0]) + sq(B) * (A[0] - Cc[0]) + sq(Cc) * (B[0] - A[0])) / d];
+    const Gb = [(A[0] + B[0] + Cc[0]) / 3, (A[1] + B[1] + Cc[1]) / 3];
+    const Hh = [A[0] + B[0] + Cc[0] - 2 * O[0], A[1] + B[1] + Cc[1] - 2 * O[1]];   /* H = A + B + C − 2O */
+    const u = [Hh[0] - O[0], Hh[1] - O[1]];
+    const P1 = [O[0] - u[0] * 0.6, O[1] - u[1] * 0.6], P2 = [Hh[0] + u[0] * 0.5, Hh[1] + u[1] * 0.5];
+    const pt = (P, col, t, dx, dy) => `<circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="3.2" fill="${col}"/>${TG5((P[0] + dx).toFixed(1), (P[1] + dy).toFixed(1), t, 10, col, "middle", "700")}`;
+    return `<rect width="160" height="120" fill="${C}"/><polygon points="${PG5([A, B, Cc])}" fill="${L}" stroke="${K}" stroke-width="1.5"/>
+      <line x1="${P1[0].toFixed(1)}" y1="${P1[1].toFixed(1)}" x2="${P2[0].toFixed(1)}" y2="${P2[1].toFixed(1)}" stroke="${R}" stroke-width="1.4" stroke-dasharray="4 3"/>
+      ${pt(O, B_, "O", 7, -5)}${pt(Gb, V, "G", 0, -7)}${pt(Hh, P, "H", -8, 13)}`;
+  })());
+  /* il tubo di Pitot sul muso di un aereo */
+  I.g5_pitot = sG5("g5_pitot", (() => {
+    const cx = 128, cy = 34, r = 14;
+    return `<rect width="160" height="120" fill="#dcebf7"/>
+      <path d="M14 78 Q20 64 44 62 L118 62 Q140 64 146 74 Q140 84 118 86 L44 86 Q20 86 14 78 Z" fill="#e8ecf1" stroke="${K}" stroke-width="1.3"/>
+      <path d="M60 86 L84 108 L96 108 L82 86 Z M30 64 L22 44 L32 44 L46 62 Z" fill="#c4ccd8" stroke="${K}" stroke-width="1"/>
+      <rect x="124" y="66" width="7" height="4" fill="#d9a514"/><line x1="131" y1="68" x2="150" y2="68" stroke="${K}" stroke-width="2"/>
+      <path d="M142 72 L142 92 M142 72 L138 79 M142 72 L146 79" stroke="${R}" stroke-width="1.4" fill="none"/>${TG5(128, 104, "tubo di Pitot", 9, R)}
+      <polygon points="${PG5([[30, 6], [52, 26], [30, 46], [8, 26]])}" fill="#fff" stroke="${B_}" stroke-width="1.2"/><circle cx="30" cy="26" r="${(440 / Math.hypot(22, 20)).toFixed(2)}" fill="none" stroke="${V}" stroke-width="1"/>`;
+  })());
+  /* Archimede: esagono inscritto e circoscritto */
+  I.g5_archimede = sG5("g5_archimede", (() => {
+    const cx = 80, cy = 52, r = 38, Rc = r / Math.cos(Math.PI / 6);
+    const ins = [0, 1, 2, 3, 4, 5].map(k => cG5(cx, cy, r, 90 + 60 * k)), cir = [0, 1, 2, 3, 4, 5].map(k => cG5(cx, cy, Rc, 90 + 60 * k));
+    return `<rect width="160" height="120" fill="${C}"/><polygon points="${PG5(cir)}" fill="#f6d5d5" stroke="${R}" stroke-width="1.6"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${K}" stroke-width="1.6"/><polygon points="${PG5(ins)}" fill="#dbe6f7" stroke="${B_}" stroke-width="1.6"/>
+      ${TG5(80, 112, "3 + 10/71 &lt; π &lt; 3 + 1/7", 11, K, "middle", "700")}`;
+  })());
+  /* ==== FINE CAPITOLO G5 ==== */
+  /* ==== CAPITOLO G6 ==== */
+  const sG6 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG6 = (x, y, t, sz, col, an, w, st) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}${st?` font-style="${st}"`:""}>${t}</text>`;
+  const PG6 = pts => pts.map(p => p.map(v => +v.toFixed(1)).join(",")).join(" ");
+  const polyG6 = (pts, f, st, w) => `<polygon points="${PG6(pts)}" fill="${f}" stroke="${st||K}" stroke-width="${w||1.2}" stroke-linejoin="round"/>`;
+  /* il tangram: il quadrato nei sette pezzi e gli stessi pezzi separati */
+  I.g6_tangram = sG6("g6_tangram", (() => {
+    const pezzi = [[[[0,0],[4,0],[2,2]], "#e8a0a0"], [[[0,0],[2,2],[0,4]], "#9db8e6"], [[[4,4],[2,4],[4,2]], "#f2c86b"], [[[4,0],[4,2],[3,1]], "#9fd3b5"],
+      [[[2,2],[3,1],[4,2],[3,3]], "#c7b2ea"], [[[2,2],[3,3],[1,3]], "#f0b27a"], [[[1,3],[3,3],[2,4],[0,4]], "#8fcfd0"]];
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    const k = 15, sq = (p, dx, dy) => p.map(([x, y]) => [dx + x * k, dy + (4 - y) * k]);
+    pezzi.forEach(([p, f]) => { t += polyG6(sq(p, 8, 22), f); });
+    const sposta = [[0, -0.5], [-0.5, 0], [0.5, 0.5], [0.7, -0.3], [0.5, 0], [0, 0.4], [-0.3, 0.6]];
+    pezzi.forEach(([p, f], i) => { t += polyG6(sq(p.map(([x, y]) => [x + sposta[i][0], y + sposta[i][1]]), 92, 22), f); });
+    return t + TG6(38, 104, "7 pezzi", 10, K) + TG6(124, 104, "stessi pezzi", 10, K) + TG6(80, 116, "figure equivalenti", 10, R, "middle", "700");
+  })());
+  /* il campo diviso dalla mediana */
+  I.g6_campo = sG6("g6_campo", `<rect width="160" height="120" fill="#e9f1dc"/>
+    ${polyG6([[30,98],[80,98],[52,18]], "#b9dc8f", "#5b7a2e", 1.5)}${polyG6([[80,98],[136,98],[52,18]], "#8cc46a", "#5b7a2e", 1.5)}
+    <line x1="52" y1="18" x2="80" y2="98" stroke="#8a5a2b" stroke-width="2.4" stroke-dasharray="4 2"/>
+    <circle cx="52" cy="16" r="6" fill="#9db8e6" stroke="${K}" stroke-width="1.2"/>${TG6(66, 14, "pozzo", 9, K, "start")}
+    <line x1="52" y1="104" x2="58" y2="104" stroke="${R}" stroke-width="1.6"/><line x1="105" y1="104" x2="111" y2="104" stroke="${R}" stroke-width="1.6"/>
+    ${TG6(80, 116, "mediana → due parti equivalenti", 9.5, R, "middle", "700")}`);
+  /* dal triangolo al rettangolo con tre pezzi */
+  I.g6_ritaglio = sG6("g6_ritaglio", (() => {
+    const tr = (p, dx) => p.map(([x, y]) => [dx + x * 0.55, 20 + y * 0.7]);
+    const A = [20,100], B = [140,100], Cc = [60,20], M = [40,60], N = [100,60], Kp = [60,60];
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += polyG6(tr([A, B, N, M], -6), "#9db8e6") + polyG6(tr([Cc, M, Kp], -6), "#e8a0a0") + polyG6(tr([Cc, Kp, N], -6), "#f2c86b");
+    t += polyG6(tr([A, B, N, M], 76), "#9db8e6") + polyG6(tr([A, M, [20,60]], 76), "#e8a0a0") + polyG6(tr([B, [140,60], N], 76), "#f2c86b");
+    return t + `<path d="M72 60 l12 0 m-4 -4 l4 4 l-4 4" stroke="${R}" stroke-width="1.8" fill="none"/>` + TG6(80, 112, "stessi tre pezzi", 10, K);
+  })());
+  /* Archimede: il cerchio srotolato */
+  I.g6_archimede = sG6("g6_archimede", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/>`; const n = 12, r = 22, cx = 30, cy = 40, cols = ["#9db8e6", "#f2c86b"];
+    for (let i = 0; i < n; i++) { const a1 = 2 * Math.PI * i / n, a2 = 2 * Math.PI * (i + 1) / n;
+      t += polyG6([[cx, cy], [cx + r * Math.cos(a1), cy + r * Math.sin(a1)], [cx + r * Math.cos(a2), cy + r * Math.sin(a2)]], cols[i % 2], K, 0.8); }
+    const w = 2 * Math.PI * r / n, x0 = 64, y0 = 52;
+    for (let i = 0; i < n; i++) { const x = x0 + i * w / 2;
+      t += i % 2 ? polyG6([[x, y0 - r], [x + w / 2, y0], [x - w / 2, y0]].map(([a, b]) => [a, b]), cols[1], K, 0.8) : polyG6([[x - w / 2, y0 - r], [x + w / 2, y0 - r], [x, y0]], cols[0], K, 0.8); }
+    t += polyG6([[24, 106], [24 + Math.PI * r * 2 * 0.6, 106], [24, 106 - r]], "#c7b2ea", K, 1.2);
+    return t + TG6(14, 98, "r", 10, K, "middle", "", "italic") + TG6(90, 116, "lunghezza della circonferenza", 8.5, K);
+  })());
+  /* il «mulino a vento» di Euclide */
+  I.g6_mulino = sG6("g6_mulino", (() => {
+    const B = [58, 56], Cc = [102, 56], H = [69, 56], A = [69, 56 - Math.sqrt(11 * 33)];
+    const qs = (P, Q, s) => { const d = [Q[0] - P[0], Q[1] - P[1]], n = [s * d[1], -s * d[0]]; return [P, Q, [Q[0] + n[0], Q[1] + n[1]], [P[0] + n[0], P[1] + n[1]]]; };
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += polyG6(qs(B, A, 1), "#9db8e6") + polyG6(qs(A, Cc, 1), "#9fd3b5");
+    t += polyG6([B, H, [H[0], 100], [B[0], 100]], "#9db8e6") + polyG6([H, Cc, [Cc[0], 100], [H[0], 100]], "#9fd3b5");
+    t += polyG6([A, B, Cc], "#f6e7a8", K, 1.4) + `<line x1="${A[0]}" y1="${A[1].toFixed(1)}" x2="${H[0]}" y2="100" stroke="${R}" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+    return t;
+  })());
+  /* la figura dell'ipotenusa */
+  I.g6_xiantu = sG6("g6_xiantu", (() => {
+    const k = 14, x0 = 31, y0 = 8, P = ([x, y]) => [x0 + x * k, y0 + (7 - y) * k];
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    for (let i = 0; i <= 7; i++) t += `<line x1="${x0 + i * k}" y1="${y0}" x2="${x0 + i * k}" y2="${y0 + 7 * k}" stroke="#d8cfba" stroke-width="0.8"/><line x1="${x0}" y1="${y0 + i * k}" x2="${x0 + 7 * k}" y2="${y0 + i * k}" stroke="#d8cfba" stroke-width="0.8"/>`;
+    t += polyG6([[0,0],[7,0],[7,7],[0,7]].map(P), "none", K, 1.4);
+    [[[3,0],[7,3],[3,3]], [[7,3],[4,7],[4,3]], [[4,7],[0,4],[4,4]], [[0,4],[3,0],[3,4]]].forEach(p => { t += polyG6(p.map(P), "#e07a6a", K, 1); });
+    t += polyG6([[3,3],[4,3],[4,4],[3,4]].map(P), "#f2c84b", K, 1);
+    return t + polyG6([[3,0],[7,3],[4,7],[0,4]].map(P), "none", K, 1.8);
+  })());
+  /* il trapezio di Garfield */
+  I.g6_garfield = sG6("g6_garfield", (() => {
+    const a = 3, b = 4, k = 15, P = ([x, y]) => [24 + x * k, 100 - y * k];
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += polyG6([[0,0],[b,0],[0,a]].map(P), "#9db8e6") + polyG6([[b,0],[a+b,0],[a+b,b]].map(P), "#9db8e6") + polyG6([[0,a],[b,0],[a+b,b]].map(P), "#e8a0a0");
+    t += TG6(P([0,a/2])[0] - 6, P([0,a/2])[1] + 3, "a", 11, K, "end", "", "italic") + TG6(P([b/2,0])[0], 112, "b", 11, K, "middle", "", "italic");
+    t += TG6(P([b + a/2,0])[0], 112, "a", 11, K, "middle", "", "italic") + TG6(P([a+b,b/2])[0] + 6, P([a+b,b/2])[1] + 3, "b", 11, K, "start", "", "italic");
+    t += TG6(P([b/2 - 0.3, a/2 + 0.6])[0], P([b/2,a/2 + 0.6])[1], "c", 11, R, "middle", "700", "italic") + TG6(P([b + a/2 - 0.6, b/2 + 0.9])[0], P([0, b/2 + 0.9])[1], "c", 11, R, "middle", "700", "italic");
+    return t;
+  })());
+  /* quadrare un campo */
+  I.g6_quadratura = sG6("g6_quadratura", `<rect width="160" height="120" fill="#e9f1dc"/>
+    ${polyG6([[12,86],[52,96],[70,60],[46,26],[16,40]], "#b9dc8f", "#5b7a2e", 1.5)}
+    <path d="M78 62 h16 m-5 -5 l5 5 l-5 5" stroke="${R}" stroke-width="2" fill="none"/>
+    ${polyG6([[102,38],[146,38],[146,82],[102,82]], "#9fd3b5", "#1a7a50", 1.6)}
+    <line x1="112" y1="96" x2="124" y2="112" stroke="${K}" stroke-width="1.6"/><line x1="136" y1="96" x2="124" y2="112" stroke="${K}" stroke-width="1.6"/><circle cx="124" cy="94" r="3" fill="${K}"/>
+    ${TG6(124, 30, "stessa estensione", 9, K)}`);
+  /* il televisore da 55 pollici */
+  I.g6_tv = sG6("g6_tv", `<rect width="160" height="120" fill="${C}"/>
+    <rect x="12" y="10" width="136" height="80" rx="3" fill="${K}"/><rect x="16" y="14" width="128" height="72" fill="#3d5a80"/>
+    <line x1="16" y1="86" x2="144" y2="14" stroke="${R}" stroke-width="2.2"/>${TG6(88, 46, "55″", 13, "#fff", "middle", "700")}
+    <rect x="70" y="90" width="20" height="10" fill="#6b6457"/><rect x="52" y="100" width="56" height="4" fill="#6b6457"/>
+    ${TG6(80, 114, "121,8 cm per 68,5 cm", 9.5, K, "middle", "700")}${TG6(130, 24, "16 : 9", 8, "#fff", "middle", "700")}`);
+  /* ==== FINE CAPITOLO G6 ==== */
   /* ==== NUOVE ILLUSTRAZIONI: un blocco per capitolo, sopra questa riga ==== */
   Object.entries(FOTO).forEach(([k, f]) => { I[k] = `<img class="foto" src="img/${k}.jpg" alt="${f[0]}" title="Foto: ${f[1]}, ${f[2]}, Wikimedia Commons">`; });
   /* cap. 12: gallo, gallina e pulcino affiancati */

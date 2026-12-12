@@ -1395,6 +1395,7 @@ table.g4-tab td,table.g4-tab th{text-align:center}
   .g4-dim{padding:10px 12px}
   .g4-riga figure{flex-basis:140px}
 }
+@media screen{ .paragrafo > .g4-riga{display:flex !important} } /* righe di figure affiancate anche con la colonna laterale (12/12/2026) */
 /* ==== FINE CAPITOLO G4 ==== */
 /* ==== CAPITOLO 12 ==== */
 /* matrici e determinanti: griglia di numeri fra barre (o parentesi) alte, come le parentesi grandi .gp */
@@ -1526,6 +1527,188 @@ figure.fig-stat.urna{max-width:220px}
   table.tab-prob{break-inside:avoid}
 }
 /* ==== FINE CAPITOLO S2 ==== */
+/* ==== CAPITOLO G5 ==== */
+/* figure geometriche (geoG5.py) */
+figure.g5-figc{margin:14px auto;padding:8px 10px;background:#fff;border:1px solid var(--bordo);max-width:360px;clear:both;text-align:center}
+figure.g5-figc svg{display:block;width:100%;height:auto}
+figure.g5-figc figcaption,.g5-riga figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
+.fig-testo.g5-figr{width:270px}
+.g5-figr~.definizione,.g5-figr~.regola,.g5-figr~.attenzione,.g5-figr~.esempio,.g5-figr~.approfondimento,.g5-figr~.g5-dim,.g5-figr~.anim,.g5-figr~h3,.g5-figr~.g5-riga,.g5-figr~figure.g5-figc,.g5-figr~table.g5-tab{clear:both}
+.g5-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
+.teoria-pagina .paragrafo > div.g5-riga.g5-riga{display:flex}   /* più forte della regola della colonna laterale (flow-root) */
+.g5-riga figure{flex:0 1 170px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g5-riga figure svg{display:block;width:100%;height:auto}
+/* teorema: figura e tabella ipotesi / tesi */
+.g5-teo>p{margin:4px 0 10px}
+.g5-ht{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:12px 18px;align-items:center}
+.g5-ht.sola{grid-template-columns:minmax(0,1fr)}
+.g5-ht figure.g5-fig{margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g5-ht figure.g5-fig svg{display:block;width:100%;height:auto}
+table.g5-it{border-collapse:collapse;width:100%;font-family:var(--serif);font-size:1rem;background:#fff}
+table.g5-it th{width:5.2em;text-align:left;vertical-align:top;padding:6px 10px;background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--bordo)}
+table.g5-it td{padding:6px 10px;border:1px solid var(--bordo);line-height:1.55}
+/* dimostrazione */
+.g5-dim{margin:10px 0 18px;padding:12px 18px 10px;background:#fff;border:1px solid var(--bordo);font-family:var(--serif);clear:both}
+.g5-dim>b:first-child{display:block;font-family:var(--sans);font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--blu-scuro);margin-bottom:4px}
+.g5-dim ol.passaggi{margin:4px 0}
+.g5-fine{position:relative;padding-right:1.7em}
+.g5-fine>.fine-dim{position:absolute;right:0;bottom:0;font-style:normal;font-weight:400;font-size:1.15rem;line-height:1.3;color:var(--testo);font-family:'Libro Serif','Times New Roman',serif}
+.g5-elenco li.g5-fine,.g5-elenco .g5-fine{padding-right:1.9em}
+.g5-elenco .g5-fine>.fine-dim{right:6px;bottom:2px}
+.g5-nota{margin:6px 0 0;font-family:var(--serif)}
+/* tabelle del capitolo */
+table.g5-tab{border-collapse:collapse;margin:12px auto;font-family:var(--serif);background:#fff;clear:both;max-width:100%}
+table.g5-tab th{background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.8rem;padding:6px 9px;border:1px solid var(--bordo)}
+table.g5-tab td{padding:5px 9px;border:1px solid var(--bordo);text-align:center}
+table.g5-tab td:first-child{text-align:left}
+.g5-si{color:#1a7a50;font-weight:700}.g5-no{color:#9a3a2f}
+/* animazioni del capitolo */
+.anim .g5-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g5-svg .g5-sfondo{fill-opacity:0;transition:fill-opacity .25s}
+.anim .g5-svg .g5-sfondo.on{fill-opacity:.85}
+.anim .g5-svg .on:not(.g5-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
+.g5-comandi{margin:10px 0 0}
+.g5-conta{color:#566079;font-family:var(--serif);min-width:9.5em;display:inline-block}
+.g5-elenco{margin:10px 0 0;padding-left:1.6em;font-family:var(--serif);font-size:1rem}
+.g5-elenco li{margin:3px 0;padding:2px 6px;color:var(--testo);border-left:3px solid transparent;transition:color .2s,background .2s}
+.g5-elenco li .perche{display:block;font-size:.9em;font-style:italic;color:#5b5446}
+.g5-elenco li.dafare,.g5-elenco li.dafare .perche{color:#6f7782}
+.g5-elenco li.ora{color:var(--testo);background:#eef2f9;border-left-color:#1f4fa3}
+.anim .g5-vertice{cursor:grab}
+.anim .g5-vertice:focus{outline:none}
+.anim .g5-vertice:focus circle.g5-maniglia{stroke:#f2b705;stroke-width:4}
+/* esercizi */
+.vuoto.g5-vuoto{min-width:4.5em}
+.g5-svfig{max-width:300px;margin:8px auto;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g5-svfig svg{display:block;width:100%;height:auto}
+.esercizio table.g5-it{margin:6px 0;max-width:560px}
+@media print{
+  figure.g5-figc{break-inside:avoid;max-width:85mm;margin:6px auto;padding:4px 6px}
+  .fig-testo.g5-figr{width:56mm}
+  .g5-riga{break-inside:avoid}.g5-riga figure{flex-basis:40mm}
+  .g5-ht{grid-template-columns:64mm 1fr}
+  .g5-dim{break-inside:avoid;padding:6px 10px}
+  .anim .g5-svg{max-width:85mm;max-height:62mm}   /* revisione: la regola generale (40 mm) rendeva illeggibili lettere e tacche */
+  .g5-elenco{font-size:9.5pt}
+  table.g5-tab{break-inside:avoid;font-size:9.5pt}
+  .esercizio.spezzabile .corpo>.fig:has(svg[data-d^="g5-"]){break-after:avoid}
+  .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g5-"]):not(:has(ol.voci, ol.opzioni)){break-inside:avoid!important}
+  .esercizio.spezzabile:has(table.g5-tab, table.g5-it){break-inside:avoid!important}
+  .esercizio .fig svg[data-d^="g5-"]{max-height:52mm;width:auto;max-width:100%;margin:0 auto}
+  /* revisione: un esercizio con figura non lascia il numero da solo in fondo alla pagina; i test non si separano dalle risposte */
+  .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g5-"]){break-inside:avoid!important}
+  .capitolo:has(svg[data-d^="g5-"]) .esercizio.spezzabile:has(ol.opzioni){break-inside:avoid!important}
+}
+@media screen and (max-width:600px){
+  .g5-ht{grid-template-columns:minmax(0,1fr)}
+  .g5-ht figure.g5-fig{max-width:330px;margin:0 auto}
+  .fig-testo.g5-figr{width:min(260px,100%)}
+  .g5-dim{padding:10px 12px}
+  .g5-riga figure{flex-basis:140px}
+  table.g5-tab{display:block;overflow-x:auto}
+}
+/* ==== FINE CAPITOLO G5 ==== */
+/* ==== CAPITOLO G6 ==== */
+/* figure geometriche (geoG6.py) */
+figure.g6-figc{margin:14px auto;padding:8px 10px;background:#fff;border:1px solid var(--bordo);max-width:360px;clear:both;text-align:center}
+figure.g6-figc.larga{max-width:560px}
+figure.g6-figc.piccola{max-width:290px}
+figure.g6-figc svg{display:block;width:100%;height:auto}
+figure.g6-figc figcaption,.g6-riga figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
+.fig-testo.g6-figr{width:270px}
+.g6-figr~.definizione,.g6-figr~.regola,.g6-figr~.attenzione,.g6-figr~.esempio,.g6-figr~.approfondimento,.g6-figr~.g6-dim,.g6-figr~.anim,.g6-figr~h3,.g6-figr~.g6-riga,.g6-figr~figure.g6-figc{clear:both}
+.g6-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
+.g6-riga figure{flex:0 1 170px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g6-riga figure svg{display:block;width:100%;height:auto}
+/* teorema: figura e tabella ipotesi / tesi */
+.g6-teo>p{margin:4px 0 10px}
+.g6-ht{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px 18px;align-items:center}
+.g6-ht.sola{grid-template-columns:minmax(0,1fr)}
+.g6-ht figure.g6-fig{margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g6-ht figure.g6-fig svg{display:block;width:100%;height:auto}
+table.g6-it{border-collapse:collapse;width:100%;font-family:var(--serif);font-size:1rem;background:#fff}
+table.g6-it th{width:5.2em;text-align:left;vertical-align:top;padding:6px 10px;background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--bordo)}
+table.g6-it td{padding:6px 10px;border:1px solid var(--bordo);line-height:1.55}
+/* dimostrazione */
+.g6-dim{margin:10px 0 18px;padding:12px 18px 10px;background:#fff;border:1px solid var(--bordo);border-left:0;font-family:var(--serif);clear:both}
+.g6-dim>b:first-child{display:block;font-family:var(--sans);font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--blu-scuro);margin-bottom:4px}
+.g6-dim ol.passaggi{margin:4px 0}
+/* fine della dimostrazione: quadratino vuoto □ a destra, sull'ultima riga (spazio riservato, non va a capo da solo) */
+.g6-fine{position:relative;padding-right:1.7em}
+.g6-fine>.fine-dim{position:absolute;right:0;bottom:0;font-style:normal;font-weight:400;font-size:1.15rem;line-height:1.3;color:var(--testo);font-family:'Libro Serif','Times New Roman',serif}
+.g6-elenco li.g6-fine,.g6-elenco .g6-fine{padding-right:1.9em}
+.g6-elenco .g6-fine>.fine-dim{right:6px;bottom:2px}
+.g6-nota{margin:6px 0 0;font-family:var(--serif)}
+/* tabella delle proprietà */
+table.g6-tab td:first-child{text-align:left}
+table.g6-tab td,table.g6-tab th{text-align:center}
+.g6-si{color:#1a7a50;font-weight:700}.g6-no{color:#9a3a2f}
+/* animazioni del capitolo */
+.anim .g6-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g6-svg .g6-sfondo{fill-opacity:0;transition:fill-opacity .25s}
+.anim .g6-svg .g6-sfondo.on{fill-opacity:.85}
+.anim .g6-svg .on:not(.g6-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
+/* passi delle dimostrazioni e delle costruzioni: elenco sempre visibile; corrente evidenziato, fatti neri, da fare grigi */
+.g6-comandi{margin:10px 0 0}
+.g6-conta{color:#566079;font-family:var(--serif);min-width:9.5em;display:inline-block}
+.g6-elenco{margin:10px 0 0;padding-left:1.6em;font-family:var(--serif);font-size:1rem}
+.g6-elenco li{margin:3px 0;padding:2px 6px;color:var(--testo);border-left:3px solid transparent;transition:color .2s,background .2s}
+.g6-elenco li .perche{display:block;font-size:.9em;font-style:italic;color:#5b5446}
+.g6-elenco li.dafare,.g6-elenco li.dafare .perche{color:#6f7782}
+.g6-elenco li.ora{color:var(--testo);background:#eef2f9;border-left-color:#1f4fa3}
+.anim .g6-vertice{cursor:grab}
+.anim .g6-vertice:focus{outline:none}
+.anim .g6-vertice:focus circle.g6-maniglia{stroke:#f2b705;stroke-width:4}
+.g6-pulsanti{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+/* esercizi: spazi da completare, figure negli svolgimenti, tabella ipotesi/tesi */
+.vuoto.g6-vuoto{min-width:4.5em}
+.g6-svfig{max-width:300px;margin:8px auto;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g6-svfig svg{display:block;width:100%;height:auto}
+.esercizio table.g6-it{margin:6px 0;max-width:560px}
+.esercizio .testo+table.g6-it,.esercizio .testo table.g6-it{font-size:.95rem}
+@media print{
+  figure.g6-figc{break-inside:avoid;max-width:85mm;margin:6px auto;padding:4px 6px}
+  figure.g6-figc.larga{max-width:125mm}
+  figure.g6-figc.piccola{max-width:62mm}
+  .fig-testo.g6-figr{width:56mm}
+  .g6-riga{break-inside:avoid}.g6-riga figure{flex-basis:40mm}
+  .g6-ht{grid-template-columns:68mm 1fr}
+  .g6-dim{break-inside:avoid;padding:6px 10px}
+  .anim .g6-svg{max-width:95mm}
+  /* figure alte delle animazioni passo passo (primo teorema di Euclide): nel PDF non oltre 115 mm, così il riquadro non viene rimpicciolito */
+  .anim svg.g6-svg{max-height:115mm;width:auto;margin-left:auto;margin-right:auto;display:block}
+  .g6-elenco{font-size:9.5pt}
+  table.g6-tab{break-inside:avoid}
+  /* esercizi con una figura del capitolo: la figura resta con il testo; se non ci sono voci o tabelle l'esercizio non si divide */
+  .esercizio.spezzabile .corpo>.fig:has(svg[data-d^="g6-"]){break-after:avoid}
+  .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g6-"]):not(:has(table, ol.voci, ol.opzioni, ol.passaggi)){break-inside:avoid!important}
+  /* figure alte degli esercizi: nel PDF non oltre 52 mm di altezza, così l'esercizio non si spezza */
+  .esercizio .fig svg[data-d^="g6-"]{max-height:52mm;width:auto;max-width:100%;margin:0 auto}
+}
+@media screen and (max-width:600px){
+  .g6-ht{grid-template-columns:minmax(0,1fr)}
+  .g6-ht figure.g6-fig{max-width:330px;margin:0 auto}
+  .fig-testo.g6-figr{width:min(260px,100%)}
+  .g6-dim{padding:10px 12px}
+  .g6-riga figure{flex-basis:140px}
+}
+
+/* G6: dimostrazione con la figura a fianco, tabelle, figure larghe in riga */
+.g6-dimcorpo{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:10px 16px;align-items:start}
+.g6-dimcorpo figure.g6-fig{margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g6-dimcorpo figure.g6-fig svg{display:block;width:100%;height:auto}
+table.g6-tab{margin:10px auto}
+.g6-riga.larga figure{flex:1 1 260px;max-width:340px}
+.anim .g6-lettura{font-family:var(--serif);margin:6px 0 0;text-align:center}
+.anim .g6-cursore{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 0;font-family:var(--sans);font-size:.85rem}
+.anim .g6-cursore input{width:min(260px,70vw)}
+.anim .g6-due{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.anim .g6-due svg{max-width:240px}
+@media screen and (max-width:600px){ .g6-dimcorpo{grid-template-columns:minmax(0,1fr)} .g6-dimcorpo figure.g6-fig{max-width:300px;margin:0 auto} }
+/* la colonna laterale (min-width 1180px) mette display:flow-root ai div del paragrafo: le righe di figure restano in fila */
+@media screen{ .paragrafo > .g6-riga{display:flex !important} }
+@media print{ .g6-dimcorpo{grid-template-columns:55mm 1fr;break-inside:avoid} table.g6-tab{break-inside:avoid} .anim .g6-due svg{max-width:60mm} }
+/* ==== FINE CAPITOLO G6 ==== */
 
 /* ==== TESTO GIUSTIFICATO (sito; 09/12/2026, decisione del docente) ====
    Solo sullo schermo: i PDF si rifaranno alla fine (allora basta togliere «@media screen»).

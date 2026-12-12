@@ -2628,64 +2628,6 @@
     disegna();
   };
 
-  /* G3-5 ─ Asse e bisettrice come luoghi: il punto P si sposta sul luogo (e fuori), le due distanze restano uguali solo sul luogo */
-  ANIM.g3_luogo = function (el, stampa) {
-    const bis = el.dataset.modo === "bisettrice";
-    let t = bis ? 4.5 : 2.5, o = 0;
-    const omax = () => bis ? Math.min(1.5, Math.round(t * Math.tan(28 * Math.PI / 180) * 10) / 10) : 1.5;
-    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    const rt = g3range(com, bis ? "P lungo la bisettrice" : "P lungo l'asse", bis ? 1.5 : -3, bis ? 6 : 4, 0.1, t, v => { t = v; o = Math.max(-omax(), Math.min(omax(), o)); ro.imposta(o); disegna(); });
-    const ro = g3range(com, "P fuori dal luogo", -1.5, 1.5, 0.1, o, v => { o = Math.max(-omax(), Math.min(omax(), v)); if (o !== v) ro.imposta(o); disegna(); });
-    bottone(com, "riporta P sul luogo", () => { o = 0; ro.imposta(0); disegna(); }, true);
-    const u = 40;
-    function disegna() {
-      box.innerHTML = ""; const W = 520, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
-      s.setAttribute("data-d", bis ? "anim-g3_luogo_bis" : "anim-g3_luogo_asse");
-      const X = (x, y) => [70 + x * u, 250 - y * u];
-      const seg = (p, q, col, w, d) => S("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, "stroke-width": w || 2, "stroke-dasharray": d || "" }, s);
-      const pt = (p, nome, dx, dy, col) => { S("circle", { cx: p[0], cy: p[1], r: 4, fill: col || C.testo }, s); g3txt(s, p[0] + dx, p[1] + dy, nome, col || C.testo, 17, false, 700); };
-      const quad = (v, a, b) => { const ua = [(a[0] - v[0]), (a[1] - v[1])], ub = [(b[0] - v[0]), (b[1] - v[1])], la = Math.hypot(...ua), lb = Math.hypot(...ub), k = 11;
-        const p1 = [v[0] + ua[0] / la * k, v[1] + ua[1] / la * k], p3 = [v[0] + ub[0] / lb * k, v[1] + ub[1] / lb * k], p2 = [p1[0] + ub[0] / lb * k, p1[1] + ub[1] / lb * k];
-        S("path", { d: `M${p1} L${p2} L${p3}`, fill: "none", stroke: C.testo, "stroke-width": 1.4 }, s); };
-      let d1, d2, Pp, testo;
-      if (!bis) {
-        const A = [1.5, 0], B = [7.5, 0], M = [4.5, 0], P = [4.5 + o, t];
-        seg(X(4.5, -1.2), X(4.5, 5.2), C.verde, 2, "7 4"); g3txt(s, X(4.5, 5.2)[0] + 14, X(4.5, 5.2)[1] + 6, "asse", C.verde, 14, true);
-        seg(X(...A), X(...B), C.testo, 2.4); quad(X(...M), X(...B), X(4.5, 1));
-        [[2.8, 0], [6.2, 0]].forEach(c => seg(X(c[0], -0.17), X(c[0], 0.17), C.testo, 1.8));
-        Pp = X(...P); d1 = Math.hypot(P[0] - A[0], P[1] - A[1]); d2 = Math.hypot(P[0] - B[0], P[1] - B[1]);
-        seg(Pp, X(...A), C.rosso, 2.2); seg(Pp, X(...B), C.blu, 2.2);
-        pt(X(...A), "A", -14, 6); pt(X(...B), "B", 14, 6); pt(X(...M), "M", 12, 20);
-        testo = ["PA", "PB"];
-      } else {
-        const O = [0, 0], a1 = 0, a2 = 64, bb = 32, rad = d => d * Math.PI / 180;
-        const P = [t * Math.cos(rad(bb)) - o * Math.sin(rad(bb)), t * Math.sin(rad(bb)) + o * Math.cos(rad(bb))];
-        const Hh2 = [P[0], 0], k = P[0] * Math.cos(rad(a2)) + P[1] * Math.sin(rad(a2)), K = [k * Math.cos(rad(a2)), k * Math.sin(rad(a2))];
-        seg(X(0, 0), X(10.4, 0), C.testo, 2.2); seg(X(0, 0), X(6.6 * Math.cos(rad(a2)), 6.6 * Math.sin(rad(a2))), C.testo, 2.2);
-        seg(X(0, 0), X(10 * Math.cos(rad(bb)), 10 * Math.sin(rad(bb))), C.verde, 2, "7 4");
-        const eb = X(10 * Math.cos(rad(bb)), 10 * Math.sin(rad(bb))); g3txt(s, eb[0] - 30, eb[1] + 2, "bisettrice", C.verde, 14, true);
-        Pp = X(...P); d1 = Math.hypot(P[0] - Hh2[0], P[1]); d2 = Math.hypot(P[0] - K[0], P[1] - K[1]);
-        seg(Pp, X(...Hh2), C.rosso, 2.2); seg(Pp, X(...K), C.blu, 2.2);
-        quad(X(...Hh2), X(0, 0), Pp); quad(X(...K), X(0, 0), Pp);
-        pt(X(0, 0), "O", -14, 6); pt(X(...Hh2), "H", 0, 22, C.rosso); pt(X(...K), "K", -14, -4, C.blu);
-        testo = ["PH", "PK"];
-      }
-      const ok = Math.abs(o) < 0.05;
-      const cP = S("circle", { cx: Pp[0], cy: Pp[1], r: 9, fill: ok ? C.verde : C.arancio, stroke: "#fff", "stroke-width": 2 }, s);
-      g3txt(s, Pp[0] + 16, Pp[1] - 10, "P", C.testo, 17, false, 700);
-      g3trascina(() => box.querySelector("svg"), cP, (x, y) => {
-        const mx = (x - 70) / u, my = (250 - y) / u;
-        if (!bis) { t = Math.max(-3, Math.min(4, Math.round(my * 10) / 10)); o = Math.max(-1.5, Math.min(1.5, Math.round((mx - 4.5) * 10) / 10)); }
-        else { const rad = Math.PI * 32 / 180; t = Math.max(1.5, Math.min(6, Math.round((mx * Math.cos(rad) + my * Math.sin(rad)) * 10) / 10)); o = Math.max(-omax(), Math.min(omax(), Math.round((-mx * Math.sin(rad) + my * Math.cos(rad)) * 10) / 10)); }
-        rt.imposta(t); ro.imposta(o); disegna();
-      });
-      lett.innerHTML = `<span style="color:#c8373b">${testo[0]} = ${g3n(d1)} cm</span> &emsp; <span style="color:#1f4fa3">${testo[1]} = ${g3n(d2)} cm</span><br>` +
-        (ok ? `<b style="color:#1a7a50">P è sul${bis ? "la bisettrice" : "l'asse"}, quindi le due distanze sono uguali, dovunque si trovi P.</b>`
-            : `P è fuori dal${bis ? "la bisettrice" : "l'asse"} e le due distanze sono diverse. P è più vicino ${bis ? (d1 < d2 ? "al lato OH" : "al lato OK") : (d1 < d2 ? "ad A" : "a B")}.`) +
-        " Puoi anche trascinare il punto P con il mouse o con il dito.";
-    }
-    disegna();
-  };
   /* ==== FINE CAPITOLO G3 ==== */
   /* ==== CAPITOLO G4 ==== */
   const g4n = (v, d) => { const k = Math.pow(10, d === undefined ? 1 : d); return String(Math.round(v * k) / k).replace(".", ",").replace("-", "−"); };
@@ -4098,6 +4040,467 @@
     disegna();
   };
   /* ==== FINE CAPITOLO S2 ==== */
+  /* ==== CAPITOLO G5 ==== */
+  const g5col = { k: "#2a2620", c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", o: "#b4501a", g: "#8a8577" };
+  const g5luce = { c1: "#f6d5d5", c2: "#dbe6f7", c3: "#d6ede0", c4: "#e6ddf6", o: "#fbe3cf" };
+  const g5n = (v, d) => { const k = Math.pow(10, d === undefined ? 1 : d); return String(Math.round(v * k) / k).replace(".", ",").replace("-", "−"); };
+  const g5gr = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : g5n(v, 1)) + "°";
+  const g5rad = d => d * Math.PI / 180;
+  /* punto della circonferenza (cx, cy, r) nella direzione a (gradi, in senso antiorario, y verso il basso nello schermo) */
+  const g5pt = (cx, cy, r, a) => [cx + r * Math.cos(g5rad(a)), cy - r * Math.sin(g5rad(a))];
+  /* archetto di un angolo con vertice V fra le direzioni a1 e a2 (gradi, antiorario da a1 ad a2) */
+  function g5arco(s, V, a1, a2, r, col, testo) {
+    let d = ""; const n = 24;
+    for (let i = 0; i <= n; i++) { const a = a1 + (a2 - a1) * i / n, p = g5pt(V[0], V[1], r, a); d += (i ? " L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+    S("path", { d: `M${V[0].toFixed(1)} ${V[1].toFixed(1)} ` + d.replace("M", "L") + " Z", fill: g5luce[col] || "#eee", stroke: "none" }, s);
+    S("path", { d, fill: "none", stroke: g5col[col], "stroke-width": 1.8 }, s);
+    if (testo) { const m = g5pt(V[0], V[1], r + 16, (a1 + a2) / 2); S("text", { x: m[0], y: m[1] + 5, "font-size": 14, "text-anchor": "middle", "font-weight": 700, fill: g5col[col], "font-family": "serif" }, s, testo); }
+  }
+  const g5dir = (P, Q) => Math.atan2(-(Q[1] - P[1]), Q[0] - P[0]) * 180 / Math.PI;
+  function g5etich(s, P, t, dx, dy, col) { S("text", { x: P[0] + dx, y: P[1] + dy, "font-size": 16, "text-anchor": "middle", fill: col || g5col.k, "font-family": "serif" }, s, t); }
+  /* trascinamento lungo una circonferenza: mosso(angolo in gradi) */
+  function g5trascinaCirc(s, g, cx, cy, mosso, getA) {
+    let attivo = false;
+    const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+    g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(Math.round(Math.atan2(-(p.y - cy), p.x - cx) * 180 / Math.PI)); });
+    const fine = () => { attivo = false; };
+    g.addEventListener("pointerup", fine); g.addEventListener("pointercancel", fine);
+    g.addEventListener("keydown", e => {
+      const d = { ArrowLeft: 3, ArrowUp: 3, ArrowRight: -3, ArrowDown: -3 }[e.key];
+      if (!d) return; e.preventDefault(); mosso(getA() + d);
+    });
+  }
+  function g5maniglia(s, nome, col) {
+    const g = S("g", { class: "g5-vertice", tabindex: 0, role: "button", "aria-label": "punto " + nome + ": trascinalo lungo la circonferenza o usa le frecce" }, s);
+    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 6.5, fill: "#fff", stroke: col || g5col.k, "stroke-width": 2.5, class: "g5-maniglia" }, g);
+    return g;
+  }
+  const g5norm = a => ((a % 360) + 360) % 360;
+
+  /* G5-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G5_PASSI, scritti da teoria_capG5.py).
+     L'elenco dei passaggi è sempre tutto visibile; avviata l'animazione il passaggio corrente è evidenziato, quelli fatti neri,
+     quelli da fare grigi. I pulsanti stanno sopra l'elenco e non si spostano. Nel PDF figura completa ed elenco. */
+  ANIM.g5_passi = function (el, stampa) {
+    const D = (window.G5_PASSI || {})[el.dataset.chiave]; if (!D) return;
+    const box = H("div", { class: "g5-pbox" }, el); box.innerHTML = D.svg;
+    const s = box.querySelector("svg"); s.classList.add("g5-svg");
+    const els = [...s.querySelectorAll("[data-p], [data-h]")], n = D.passi.length;
+    function spessore(e, on) {
+      const t = e.matches("line, polyline") ? [e] : [...e.querySelectorAll("line, polyline")];
+      t.forEach(x => { if (!x.dataset.sw) x.dataset.sw = x.getAttribute("stroke-width") || "1"; x.setAttribute("stroke-width", on ? +x.dataset.sw * 1.7 : x.dataset.sw); });
+    }
+    const qd = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
+    const dim = D.tipo === "dim";
+    const ultimo = k => dim && !D.fine && k === n - 1;
+    const voce = (p, k) => `<li${ultimo(k) ? ' class="g5-fine"' : ""}>${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}${ultimo(k) ? qd : ""}</li>`;
+    const corpo = D.passi.map(voce).join("");
+    const nota = D.fine ? `<p class="g5-nota${dim ? " g5-fine" : ""}">${D.fine}${dim ? qd : ""}</p>` : "";
+    if (stampa) { H("ol", { class: "g5-elenco" }, el, corpo); if (nota) H("div", {}, el, nota); return; }
+    let i = 0;
+    const com = H("div", { class: "comandi g5-comandi" }, el);
+    const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 0) { i--; mostra(); } }, true);
+    const avanti = bottone(com, "Passo successivo ▶", () => { if (i < n) { i++; mostra(); } });
+    const cont = H("span", { class: "g5-conta", "aria-live": "polite" }, com);
+    const elenco = H("ol", { class: "g5-elenco" }, el, corpo);
+    if (nota) H("div", {}, el, nota);
+    const voci = [...elenco.children];
+    function mostra() {
+      els.forEach(e => {
+        const p = +(e.dataset.p || 0), h = (e.dataset.h || "").split(" ").filter(Boolean).map(Number);
+        e.style.visibility = i > 0 && p > i ? "hidden" : "";
+        const on = i > 0 && h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g5-sfondo"));
+      });
+      voci.forEach((v, k) => { v.classList.toggle("ora", k + 1 === i); v.classList.toggle("dafare", i > 0 && k + 1 > i); });
+      voci.forEach((v, k) => { if (k + 1 === i) v.setAttribute("aria-current", "step"); else v.removeAttribute("aria-current"); });
+      cont.textContent = `Passaggio ${i} di ${n}`;
+      indietro.disabled = i === 0; avanti.disabled = i === n;
+      indietro.style.opacity = indietro.disabled ? .5 : 1; avanti.style.opacity = avanti.disabled ? .5 : 1;
+    }
+    mostra();
+  };
+
+  /* G5-2 ─ Retta e circonferenza: la retta si sposta con un cursore */
+  ANIM.g5_retta = function (el, stampa) {
+    const W = 420, H0 = 270, cx = 210, cy = 115, R = 80;   /* 1 cm = 20 px: raggio 4 cm */
+    const box = H("div", {}, el);
+    const s = svg(box, W, H0); s.classList.add("g5-svg"); s.setAttribute("data-d", "anim-g5-retta");
+    const lett = H("div", { class: "lettura" }, el);
+    let d = 6;   /* distanza in mezzi centimetri */
+    function disegna() {
+      s.innerHTML = "";
+      const dp = d * 10, y = cy + dp;
+      S("circle", { cx, cy, r: R, fill: g5luce.c2, "fill-opacity": .45, stroke: g5col.k, "stroke-width": 2.2 }, s);
+      S("line", { x1: 20, y1: y, x2: W - 20, y2: y, stroke: g5col.c2, "stroke-width": 2.4 }, s);
+      S("line", { x1: cx, y1: cy, x2: cx, y2: y, stroke: g5col.c1, "stroke-width": 2, "stroke-dasharray": "6 4" }, s);
+      S("polyline", { points: `${cx + 10},${y} ${cx + 10},${y - 10} ${cx},${y - 10}`, fill: "none", stroke: g5col.c1, "stroke-width": 1.5 }, s);
+      S("circle", { cx, cy, r: 3.5, fill: g5col.k }, s); g5etich(s, [cx, cy], "O", -14, -4);
+      const r2 = R * R - dp * dp; let tipo, pti = 0;
+      if (r2 < -1e-9) { tipo = "esterna"; g5etich(s, [cx, y], "H", -16, 20); }
+      else if (Math.abs(r2) < 1e-9) { tipo = "tangente"; pti = 1; S("circle", { cx, cy: y, r: 5, fill: g5col.c1 }, s); g5etich(s, [cx, y], "T", -16, 20); }
+      else { tipo = "secante"; pti = 2; const h = Math.sqrt(r2); [cx - h, cx + h].forEach((x, k) => { S("circle", { cx: x, cy: y, r: 5, fill: g5col.c1 }, s); g5etich(s, [x, y], k ? "B" : "A", k ? 12 : -12, 20); }); g5etich(s, [cx, y], "H", 14, 20); }
+      S("text", { x: cx + 14, y: (cy + y) / 2 + 5, "font-size": 15, fill: g5col.c1, "font-family": "serif", "font-style": "italic" }, s, "d");
+      const dd = g5n(d / 2, 1), rr = "4";
+      const conf = tipo === "esterna" ? "&gt;" : tipo === "tangente" ? "=" : "&lt;";
+      lett.innerHTML = `Raggio <i>r</i> = ${rr} cm, distanza dal centro <i>d</i> = ${dd} cm. Poiché <i>d</i> ${conf} <i>r</i>, la retta è <b>${tipo}</b> e ha ${pti === 0 ? "nessun punto" : pti === 1 ? "un solo punto" : "due punti"} in comune con la circonferenza.`;
+    }
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); cursore(com, "Distanza d in mezzi cm", 0, 13, d, v => { d = v; disegna(); }); }
+    disegna();
+  };
+
+  /* G5-3 ─ Due circonferenze: distanza dei centri e raggi con i cursori */
+  ANIM.g5_duecirc = function (el, stampa) {
+    const W = 520, H0 = 270, cy = 135, U = 18;
+    const box = H("div", {}, el);
+    const s = svg(box, W, H0); s.classList.add("g5-svg"); s.setAttribute("data-d", "anim-g5-duecirc");
+    const lett = H("div", { class: "lettura" }, el);
+    let d = 9, r1 = 6, r2 = 4;
+    function disegna() {
+      s.innerHTML = "";
+      const x1 = W / 2 - d * U / 2 - (r1 - r2) * U / 4, x2 = x1 + d * U;
+      S("circle", { cx: x1, cy, r: r1 * U, fill: g5luce.c2, "fill-opacity": .35, stroke: g5col.c2, "stroke-width": 2.2 }, s);
+      S("circle", { cx: x2, cy, r: r2 * U, fill: g5luce.c1, "fill-opacity": .35, stroke: g5col.c1, "stroke-width": 2.2 }, s);
+      if (d > 0) S("line", { x1, y1: cy, x2, y2: cy, stroke: g5col.g, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+      S("circle", { cx: x1, cy, r: 3.5, fill: g5col.c2 }, s); S("circle", { cx: x2, cy, r: 3.5, fill: g5col.c1 }, s);
+      S("text", { x: x1 - 6, y: cy + 20, "font-size": 15, fill: g5col.c2, "font-family": "serif", "text-anchor": "end" }, s, "O₁");
+      if (d > 0) S("text", { x: x2 + 6, y: cy + 20, "font-size": 15, fill: g5col.c1, "font-family": "serif" }, s, "O₂");
+      const som = r1 + r2, dif = Math.abs(r1 - r2);
+      let nome, pti;
+      if (d === 0 && r1 === r2) { nome = "coincidenti (sono la stessa circonferenza)"; pti = "infiniti"; }
+      else if (d === 0) { nome = "concentriche"; pti = "0"; }
+      else if (d > som) { nome = "esterne"; pti = "0"; }
+      else if (d === som) { nome = "tangenti esternamente"; pti = "1"; }
+      else if (d > dif) { nome = "secanti"; pti = "2"; }
+      else if (d === dif) { nome = "tangenti internamente"; pti = "1"; }
+      else { nome = "una interna all'altra"; pti = "0"; }
+      const conf = d > som ? `<i>d</i> &gt; <i>r</i>₁ + <i>r</i>₂` : d === som ? `<i>d</i> = <i>r</i>₁ + <i>r</i>₂` : d > dif ? `|<i>r</i>₁ − <i>r</i>₂| &lt; <i>d</i> &lt; <i>r</i>₁ + <i>r</i>₂` : d === dif ? `<i>d</i> = |<i>r</i>₁ − <i>r</i>₂|` : `<i>d</i> &lt; |<i>r</i>₁ − <i>r</i>₂|`;
+      lett.innerHTML = `<i>d</i> = O₁O₂ = ${d}, &ensp; <i>r</i>₁ = ${r1}, &ensp; <i>r</i>₂ = ${r2}, &ensp; <i>r</i>₁ + <i>r</i>₂ = ${som}, &ensp; |<i>r</i>₁ − <i>r</i>₂| = ${dif}.<br>${d === 0 && r1 === r2 ? "" : conf + " → "}le circonferenze sono <b>${nome}</b>; punti in comune ${pti}.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Distanza dei centri d", 0, 14, d, v => { d = v; disegna(); });
+      cursore(com, "r₁", 1, 7, r1, v => { r1 = v; disegna(); });
+      cursore(com, "r₂", 1, 7, r2, v => { r2 = v; disegna(); });
+    }
+    disegna();
+  };
+
+  /* G5-4 ─ L'angolo alla circonferenza: P si trascina lungo la circonferenza */
+  ANIM.g5_alla = function (el, stampa) {
+    const W = 400, H0 = 320, cx = 200, cy = 160, R = 115;
+    const box = H("div", {}, el);
+    const s = svg(box, W, H0); s.classList.add("g5-svg"); s.setAttribute("data-d", "anim-g5-alla");
+    const lett = H("div", { class: "lettura" }, el);
+    let arco = 110, aP = 100;          /* arco AB (gradi) centrato in basso; posizione di P */
+    const sfondo = S("g", {}, s), man = g5maniglia(s, "P", g5col.c1);
+    function disegna() {
+      sfondo.innerHTML = "";
+      const aA = 270 - arco / 2, aB = 270 + arco / 2;
+      const A = g5pt(cx, cy, R, aA), B = g5pt(cx, cy, R, aB), O = [cx, cy];
+      let p = g5norm(aP);
+      const sulMinore = p > g5norm(aA) && p < g5norm(aB);
+      const vicino = q => Math.min(g5norm(p - q), g5norm(q - p)) < 22;
+      if (vicino(aA) || vicino(aB)) { p = sulMinore ? 270 : 90; aP = p; }
+      const P = g5pt(cx, cy, R, p);
+      S("circle", { cx, cy, r: R, fill: "none", stroke: g5col.k, "stroke-width": 2.2 }, sfondo);
+      /* arco su cui insiste l'angolo in P (quello che non contiene P) */
+      let d = "", a1 = sulMinore ? aB : aA, a2 = sulMinore ? aA + 360 : aB;
+      for (let i = 0; i <= 48; i++) { const q = g5pt(cx, cy, R, a1 + (a2 - a1) * i / 48); d += (i ? " L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }
+      S("path", { d, fill: "none", stroke: g5col.c1, "stroke-width": 4.5, "stroke-linecap": "round" }, sfondo);
+      const centrale = sulMinore ? 360 - arco : arco, alla = centrale / 2;
+      if (!sulMinore) g5arco(sfondo, O, aA, aB, 26, "c2", g5gr(centrale));
+      else g5arco(sfondo, O, aB, aA + 360, 22, "c2", g5gr(centrale));
+      S("line", { x1: cx, y1: cy, x2: A[0], y2: A[1], stroke: g5col.c2, "stroke-width": 1.8 }, sfondo);
+      S("line", { x1: cx, y1: cy, x2: B[0], y2: B[1], stroke: g5col.c2, "stroke-width": 1.8 }, sfondo);
+      S("line", { x1: P[0], y1: P[1], x2: A[0], y2: A[1], stroke: g5col.k, "stroke-width": 2 }, sfondo);
+      S("line", { x1: P[0], y1: P[1], x2: B[0], y2: B[1], stroke: g5col.k, "stroke-width": 2 }, sfondo);
+      let dA = g5dir(P, A), dB = g5dir(P, B); let x1 = dA, x2 = dB; if (g5norm(x2 - x1) > 180) { const t = x1; x1 = x2; x2 = t; }
+      g5arco(sfondo, P, x1, x1 + g5norm(x2 - x1), 30, "c1", g5gr(alla));
+      S("circle", { cx, cy, r: 3.5, fill: g5col.k }, sfondo); g5etich(sfondo, O, "O", -16, -6);
+      g5etich(sfondo, A, "A", -14, 16); g5etich(sfondo, B, "B", 14, 16);
+      const ep = g5pt(cx, cy, R + 20, p); g5etich(sfondo, ep, "P", 0, 5, g5col.c1);
+      man.setAttribute("transform", `translate(${P[0].toFixed(1)},${P[1].toFixed(1)})`);
+      lett.innerHTML = `L'angolo alla circonferenza ∠APB misura <b>${g5gr(alla)}</b>; l'angolo al centro che insiste sullo stesso arco (in rosso) misura ${g5gr(centrale)}${sulMinore ? ", ed è un angolo concavo" : ""}. ` +
+        `${g5gr(alla)} è la metà di ${g5gr(centrale)}.` + (sulMinore ? ` Con P sull'arco minore l'angolo in P è il supplementare di ${g5gr(arco / 2)}.` : "");
+    }
+    if (!stampa) {
+      g5trascinaCirc(s, man, cx, cy, a => { aP = a; disegna(); }, () => aP);
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Ampiezza dell'arco AB (gradi)", 40, 170, arco, v => { arco = v; disegna(); });
+    } else man.style.display = "none";
+    disegna();
+  };
+
+  /* G5-5 ─ Quadrilatero inscritto: i vertici si trascinano lungo la circonferenza */
+  ANIM.g5_quadri = function (el, stampa) {
+    const W = 400, H0 = 330, cx = 200, cy = 165, R = 120;
+    const box = H("div", {}, el);
+    const s = svg(box, W, H0); s.classList.add("g5-svg"); s.setAttribute("data-d", "anim-g5-quadri");
+    const lett = H("div", { class: "lettura" }, el);
+    let ang = [215, 300, 20, 110];      /* A, B, C, D in senso antiorario */
+    const fondo = S("g", {}, s); const man = "ABCD".split("").map(t => g5maniglia(s, t));
+    function disegna() {
+      fondo.innerHTML = "";
+      const P = ang.map(a => g5pt(cx, cy, R, a));
+      S("circle", { cx, cy, r: R, fill: "none", stroke: g5col.k, "stroke-width": 2.2 }, fondo);
+      S("polygon", { points: P.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: g5luce.c2, "fill-opacity": .5, stroke: g5col.k, "stroke-width": 2.2 }, fondo);
+      /* angolo in un vertice = metà dell'arco opposto (fra i due vertici vicini, senza il vertice) */
+      const am = [0, 1, 2, 3].map(k => g5norm(ang[(k + 3) % 4] - ang[(k + 1) % 4]) / 2);
+      const cols = ["c1", "c3", "c1", "c3"];
+      [0, 1, 2, 3].forEach(k => {
+        const V = P[k], d1 = g5dir(V, P[(k + 1) % 4]), d2 = g5dir(V, P[(k + 3) % 4]);
+        g5arco(fondo, V, d1, d1 + g5norm(d2 - d1), 22, cols[k], g5gr(am[k]));
+        const e = g5pt(cx, cy, R + 22, ang[k]); g5etich(fondo, e, "ABCD"[k], 0, 5);
+      });
+      man.forEach((m, k) => m.setAttribute("transform", `translate(${P[k][0].toFixed(1)},${P[k][1].toFixed(1)})`));
+      lett.innerHTML = `∠A = ${g5gr(am[0])}, ∠C = ${g5gr(am[2])}, &ensp; ∠A + ∠C = <b>${g5gr(am[0] + am[2])}</b>; &emsp; ∠B = ${g5gr(am[1])}, ∠D = ${g5gr(am[3])}, &ensp; ∠B + ∠D = <b>${g5gr(am[1] + am[3])}</b>.`;
+    }
+    if (!stampa) man.forEach((m, k) => g5trascinaCirc(s, m, cx, cy, a => {
+      /* il vertice resta fra i due vicini, ad almeno 12° da loro */
+      const prev = ang[(k + 3) % 4], next = ang[(k + 1) % 4];
+      const span = g5norm(next - prev), rel = g5norm(a - prev);
+      if (rel < 12 || rel > span - 12) return;
+      ang[k] = g5norm(a); disegna();
+    }, () => ang[k]));
+    else man.forEach(m => { m.style.display = "none"; });
+    disegna();
+  };
+
+  /* G5-6 ─ Poligoni regolari: numero dei lati con un cursore */
+  ANIM.g5_regolari = function (el, stampa) {
+    const W = 400, H0 = 320, cx = 200, cy = 160, R = 125;
+    const box = H("div", {}, el);
+    const s = svg(box, W, H0); s.classList.add("g5-svg"); s.setAttribute("data-d", "anim-g5-regolari");
+    const lett = H("div", { class: "lettura" }, el);
+    let n = 6;
+    function disegna() {
+      s.innerHTML = "";
+      const V = [...Array(n)].map((_, k) => g5pt(cx, cy, R, 90 + 360 * k / n));
+      const ap = R * Math.cos(Math.PI / n);
+      S("circle", { cx, cy, r: R, fill: "none", stroke: g5col.c2, "stroke-width": 1.8 }, s);
+      S("polygon", { points: V.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: g5luce.c2, "fill-opacity": .45, stroke: g5col.k, "stroke-width": 2.2 }, s);
+      S("circle", { cx, cy, r: ap, fill: "none", stroke: g5col.c3, "stroke-width": 1.6 }, s);
+      const a1 = 90, a2 = 90 + 360 / n;
+      g5arco(s, [cx, cy], a1, a2, 24, "c4", "");
+      S("line", { x1: cx, y1: cy, x2: V[0][0], y2: V[0][1], stroke: g5col.c2, "stroke-width": 2.2 }, s);
+      S("line", { x1: cx, y1: cy, x2: V[1][0], y2: V[1][1], stroke: g5col.c4, "stroke-width": 1.4 }, s);
+      const mA = g5pt(cx, cy, ap, 90 + 180 + 180 / n);
+      S("line", { x1: cx, y1: cy, x2: mA[0], y2: mA[1], stroke: g5col.c3, "stroke-width": 2.2 }, s);
+      S("circle", { cx, cy, r: 3.5, fill: g5col.k }, s);
+      S("text", { x: cx + 8, y: cy - R / 2, "font-size": 15, fill: g5col.c2, "font-family": "serif", "font-style": "italic" }, s, "r");
+      const mt = g5pt(cx, cy, ap / 2, 90 + 180 + 180 / n); S("text", { x: mt[0] + 10, y: mt[1] + 4, "font-size": 15, fill: g5col.c3, "font-family": "serif", "font-style": "italic" }, s, "a");
+      const ac = 360 / n, ai = (n - 2) * 180 / n;
+      const f = v => Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) + "°" : "circa " + g5n(v, 1) + "°";
+      lett.innerHTML = `Poligono regolare con <b>${n}</b> lati. Angolo al centro 360° : ${n} = ${f(ac)}; angolo interno (${n} − 2) · 180° : ${n} = ${f(ai)}. ` +
+        `Il raggio <i>r</i> (blu) va dal centro a un vertice, l'apotema <i>a</i> (verde) dal centro al punto medio di un lato.`;
+    }
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); cursore(com, "Numero dei lati", 3, 12, n, v => { n = v; disegna(); }); }
+    disegna();
+  };
+  /* G5-7 ─ Asse e bisettrice come luoghi (paragrafo 1): il punto P si sposta sul luogo (e fuori), le due distanze restano uguali solo sul luogo.
+     Spostata dal G3 il 12/12/2026 (i luoghi si studiano nel G5); usa le funzioni di servizio g3range, g3trascina, g3txt, g3n del blocco G3. */
+  ANIM.g5_luogo = function (el, stampa) {
+    const bis = el.dataset.modo === "bisettrice";
+    let t = bis ? 4.5 : 2.5, o = 0;
+    const omax = () => bis ? Math.min(1.5, Math.round(t * Math.tan(28 * Math.PI / 180) * 10) / 10) : 1.5;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const rt = g3range(com, bis ? "P lungo la bisettrice" : "P lungo l'asse", bis ? 1.5 : -3, bis ? 6 : 4, 0.1, t, v => { t = v; o = Math.max(-omax(), Math.min(omax(), o)); ro.imposta(o); disegna(); });
+    const ro = g3range(com, "P fuori dal luogo", -1.5, 1.5, 0.1, o, v => { o = Math.max(-omax(), Math.min(omax(), v)); if (o !== v) ro.imposta(o); disegna(); });
+    bottone(com, "riporta P sul luogo", () => { o = 0; ro.imposta(0); disegna(); }, true);
+    const u = 40;
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", bis ? "anim-g5_luogo_bis" : "anim-g5_luogo_asse");
+      const X = (x, y) => [70 + x * u, 250 - y * u];
+      const seg = (p, q, col, w, d) => S("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, "stroke-width": w || 2, "stroke-dasharray": d || "" }, s);
+      const pt = (p, nome, dx, dy, col) => { S("circle", { cx: p[0], cy: p[1], r: 4, fill: col || C.testo }, s); g3txt(s, p[0] + dx, p[1] + dy, nome, col || C.testo, 17, false, 700); };
+      const quad = (v, a, b) => { const ua = [(a[0] - v[0]), (a[1] - v[1])], ub = [(b[0] - v[0]), (b[1] - v[1])], la = Math.hypot(...ua), lb = Math.hypot(...ub), k = 11;
+        const p1 = [v[0] + ua[0] / la * k, v[1] + ua[1] / la * k], p3 = [v[0] + ub[0] / lb * k, v[1] + ub[1] / lb * k], p2 = [p1[0] + ub[0] / lb * k, p1[1] + ub[1] / lb * k];
+        S("path", { d: `M${p1} L${p2} L${p3}`, fill: "none", stroke: C.testo, "stroke-width": 1.4 }, s); };
+      let d1, d2, Pp, testo;
+      if (!bis) {
+        const A = [1.5, 0], B = [7.5, 0], M = [4.5, 0], P = [4.5 + o, t];
+        seg(X(4.5, -1.2), X(4.5, 5.2), C.verde, 2, "7 4"); g3txt(s, X(4.5, 5.2)[0] + 14, X(4.5, 5.2)[1] + 6, "asse", C.verde, 14, true);
+        seg(X(...A), X(...B), C.testo, 2.4); quad(X(...M), X(...B), X(4.5, 1));
+        [[2.8, 0], [6.2, 0]].forEach(c => seg(X(c[0], -0.17), X(c[0], 0.17), C.testo, 1.8));
+        Pp = X(...P); d1 = Math.hypot(P[0] - A[0], P[1] - A[1]); d2 = Math.hypot(P[0] - B[0], P[1] - B[1]);
+        seg(Pp, X(...A), C.rosso, 2.2); seg(Pp, X(...B), C.blu, 2.2);
+        pt(X(...A), "A", -14, 6); pt(X(...B), "B", 14, 6); pt(X(...M), "M", 12, 20);
+        testo = ["PA", "PB"];
+      } else {
+        const O = [0, 0], a1 = 0, a2 = 64, bb = 32, rad = d => d * Math.PI / 180;
+        const P = [t * Math.cos(rad(bb)) - o * Math.sin(rad(bb)), t * Math.sin(rad(bb)) + o * Math.cos(rad(bb))];
+        const Hh2 = [P[0], 0], k = P[0] * Math.cos(rad(a2)) + P[1] * Math.sin(rad(a2)), K = [k * Math.cos(rad(a2)), k * Math.sin(rad(a2))];
+        seg(X(0, 0), X(10.4, 0), C.testo, 2.2); seg(X(0, 0), X(6.6 * Math.cos(rad(a2)), 6.6 * Math.sin(rad(a2))), C.testo, 2.2);
+        seg(X(0, 0), X(10 * Math.cos(rad(bb)), 10 * Math.sin(rad(bb))), C.verde, 2, "7 4");
+        const eb = X(10 * Math.cos(rad(bb)), 10 * Math.sin(rad(bb))); g3txt(s, eb[0] - 30, eb[1] + 2, "bisettrice", C.verde, 14, true);
+        Pp = X(...P); d1 = Math.hypot(P[0] - Hh2[0], P[1]); d2 = Math.hypot(P[0] - K[0], P[1] - K[1]);
+        seg(Pp, X(...Hh2), C.rosso, 2.2); seg(Pp, X(...K), C.blu, 2.2);
+        quad(X(...Hh2), X(0, 0), Pp); quad(X(...K), X(0, 0), Pp);
+        pt(X(0, 0), "O", -14, 6); pt(X(...Hh2), "H", 0, 22, C.rosso); pt(X(...K), "K", -14, -4, C.blu);
+        testo = ["PH", "PK"];
+      }
+      const ok = Math.abs(o) < 0.05;
+      const cP = S("circle", { cx: Pp[0], cy: Pp[1], r: 9, fill: ok ? C.verde : C.arancio, stroke: "#fff", "stroke-width": 2 }, s);
+      g3txt(s, Pp[0] + 16, Pp[1] - 10, "P", C.testo, 17, false, 700);
+      g3trascina(() => box.querySelector("svg"), cP, (x, y) => {
+        const mx = (x - 70) / u, my = (250 - y) / u;
+        if (!bis) { t = Math.max(-3, Math.min(4, Math.round(my * 10) / 10)); o = Math.max(-1.5, Math.min(1.5, Math.round((mx - 4.5) * 10) / 10)); }
+        else { const rad = Math.PI * 32 / 180; t = Math.max(1.5, Math.min(6, Math.round((mx * Math.cos(rad) + my * Math.sin(rad)) * 10) / 10)); o = Math.max(-omax(), Math.min(omax(), Math.round((-mx * Math.sin(rad) + my * Math.cos(rad)) * 10) / 10)); }
+        rt.imposta(t); ro.imposta(o); disegna();
+      });
+      lett.innerHTML = `<span style="color:#c8373b">${testo[0]} = ${g3n(d1)} cm</span> &emsp; <span style="color:#1f4fa3">${testo[1]} = ${g3n(d2)} cm</span><br>` +
+        (ok ? `<b style="color:#1a7a50">P è sul${bis ? "la bisettrice" : "l'asse"}, quindi le due distanze sono uguali, dovunque si trovi P (freccia ⟸).</b>`
+            : `P è fuori dal${bis ? "la bisettrice" : "l'asse"} e le due distanze sono diverse. P è più vicino ${bis ? (d1 < d2 ? "al lato OH" : "al lato OK") : (d1 < d2 ? "ad A" : "a B")}. Solo i punti del${bis ? "la bisettrice" : "l'asse"} soddisfano la proprietà (freccia ⟹).`) +
+        " Puoi anche trascinare il punto P con il mouse o con il dito.";
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G5 ==== */
+  /* ==== CAPITOLO G6 ==== */
+  const g6col = { k: "#2a2620", c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", o: "#b4501a", g: "#8a8577" };
+  const g6luce = { c1: "#f6d5d5", c2: "#dbe6f7", c3: "#d6ede0", c4: "#e6ddf6", o: "#fbe3cf", g: "#eeeae0", y: "#fbf0c4" };
+  const g6n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return String(Math.round(v * k) / k).replace(".", ",").replace("-", "−"); };
+  const g6pt = pts => pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+  /* trascinamento di un punto in un svg (mouse, dito e tastiera); mosso(x, y, tastiera) riceve le coordinate del viewBox */
+  function g6trascina(s, g, mosso, passoTastiera) {
+    let attivo = false;
+    const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+    g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
+    const fine = () => { attivo = false; };
+    g.addEventListener("pointerup", fine); g.addEventListener("pointercancel", fine);
+    g.addEventListener("keydown", e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d) return; e.preventDefault(); mosso(d[0] * passoTastiera, d[1] * passoTastiera, true);
+    });
+  }
+
+  /* G6-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G6_PASSI, scritti da teoria_capG6.py).
+     Come nei capitoli G3 e G4: elenco dei passaggi sempre visibile; passo 0 = figura completa e passaggi neri; poi il passaggio
+     corrente è evidenziato, i fatti neri, quelli da fare grigi; i pulsanti stanno sopra l'elenco e non si spostano. */
+  ANIM.g6_passi = function (el, stampa) {
+    const D = (window.G6_PASSI || {})[el.dataset.chiave]; if (!D) return;
+    const box = H("div", {}, el); box.innerHTML = D.svg;
+    const s = box.querySelector("svg"); s.classList.add("g6-svg");
+    const els = [...s.querySelectorAll("[data-p], [data-h]")], n = D.passi.length;
+    function spessore(e, on) {
+      const t = e.matches("line, polyline") ? [e] : [...e.querySelectorAll("line, polyline")];
+      t.forEach(x => { if (!x.dataset.sw) x.dataset.sw = x.getAttribute("stroke-width") || "1"; x.setAttribute("stroke-width", on ? +x.dataset.sw * 1.7 : x.dataset.sw); });
+    }
+    const qd = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
+    const dim = D.tipo === "dim";
+    const ultimo = k => dim && !D.fine && k === n - 1;
+    const voce = (p, k) => `<li${ultimo(k) ? ' class="g6-fine"' : ""}>${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}${ultimo(k) ? qd : ""}</li>`;
+    const corpo = D.passi.map(voce).join("");
+    const nota = D.fine ? `<p class="g6-nota${dim ? " g6-fine" : ""}">${D.fine}${dim ? qd : ""}</p>` : "";
+    if (stampa) { H("ol", { class: "g6-elenco" }, el, corpo); if (nota) H("div", {}, el, nota); return; }
+    let i = 0;
+    const com = H("div", { class: "comandi g6-comandi" }, el);
+    const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 0) { i--; mostra(); } }, true);
+    const avanti = bottone(com, "Passo successivo ▶", () => { if (i < n) { i++; mostra(); } });
+    const cont = H("span", { class: "g6-conta", "aria-live": "polite" }, com);
+    const elenco = H("ol", { class: "g6-elenco" }, el, corpo);
+    if (nota) H("div", {}, el, nota);
+    const voci = [...elenco.children];
+    function mostra() {
+      els.forEach(e => {
+        const p = +(e.dataset.p || 0), h = (e.dataset.h || "").split(" ").filter(Boolean).map(Number);
+        e.style.visibility = i > 0 && p > i ? "hidden" : "";
+        const on = i > 0 && h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g6-sfondo"));
+      });
+      voci.forEach((v, k) => { v.classList.toggle("ora", k + 1 === i); v.classList.toggle("dafare", i > 0 && k + 1 > i); });
+      if (i > 0) voci[i - 1].setAttribute("aria-current", "step"); voci.forEach((v, k) => { if (k + 1 !== i) v.removeAttribute("aria-current"); });
+      cont.textContent = `Passaggio ${i} di ${n}`;
+      indietro.disabled = i === 0; avanti.disabled = i === n;
+      indietro.style.opacity = indietro.disabled ? .5 : 1; avanti.style.opacity = avanti.disabled ? .5 : 1;
+    }
+    mostra();
+  };
+
+  /* G6-2 ─ Dal parallelogramma al rettangolo: il triangolo tagliato scorre lungo la base (cursore, nessun movimento automatico) */
+  ANIM.g6_taglia = function (el, stampa) {
+    const U = 40, O = 24, W = 8 * U + 2 * O + 10, Hh = 3 * U + 2 * O;
+    const X = x => O + x * U, Y = y => O + (3 - y) * U;
+    const s = svg(H("div", {}, el), W, Hh); s.classList.add("g6-svg"); s.setAttribute("data-d", "anim-g6-taglia"); s.style.maxWidth = "430px";
+    for (let x = 0; x <= 8; x++) S("line", { x1: X(x), y1: Y(0), x2: X(x), y2: Y(3), stroke: "#e2dccd", "stroke-width": 1 }, s);
+    for (let y = 0; y <= 3; y++) S("line", { x1: X(0), y1: Y(y), x2: X(8), y2: Y(y), stroke: "#e2dccd", "stroke-width": 1 }, s);
+    S("polygon", { points: g6pt([[X(2), Y(0)], [X(6), Y(0)], [X(6), Y(3)], [X(2), Y(3)]]), fill: g6luce.c2, stroke: g6col.c2, "stroke-width": 2 }, s);
+    S("polygon", { points: g6pt([[X(6), Y(0)], [X(8), Y(3)], [X(6), Y(3)]]), fill: "none", stroke: g6col.g, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+    const tri = S("polygon", { fill: g6luce.c1, stroke: g6col.c1, "stroke-width": 2.2 }, s);
+    S("line", { x1: X(2), y1: Y(0), x2: X(2), y2: Y(3), stroke: g6col.k, "stroke-width": 1.4, "stroke-dasharray": "4 3" }, s);
+    const lett = H("div", { class: "g6-lettura", "aria-live": "polite" }, el);
+    function disegna(t) {
+      const dx = 6 * t;
+      tri.setAttribute("points", g6pt([[X(0 + dx), Y(0)], [X(2 + dx), Y(3)], [X(2 + dx), Y(0)]]));
+      lett.innerHTML = t === 0 ? "Parallelogramma di base 6 e altezza 3, area 18 quadretti." : t === 1 ? "Rettangolo di base 6 e altezza 3, fatto degli stessi due pezzi, area 18 quadretti."
+        : "Il triangolo rosso scorre parallelamente alla base. I pezzi non cambiano, quindi l'area resta 18 quadretti.";
+    }
+    if (stampa) { disegna(0.55); return; }
+    const com = H("div", { class: "comandi g6-cursore" }, el);
+    cursore(com, "Sposta il triangolo", 0, 100, 0, v => disegna(v / 100));
+    disegna(0);
+  };
+
+  /* G6-3 ─ Triangoli con la stessa base e il vertice su una parallela: l'area non cambia */
+  ANIM.g6_triangoli = function (el, stampa) {
+    const U = 40, W = 420, Hh = 200, yB = 165, yC = 45, xA = 110, xB = 310;
+    const s = svg(H("div", {}, el), W, Hh); s.classList.add("g6-svg"); s.setAttribute("data-d", "anim-g6-triangoli");
+    S("line", { x1: 10, y1: yC, x2: W - 10, y2: yC, stroke: g6col.g, "stroke-width": 1.4, "stroke-dasharray": "6 4" }, s);
+    S("line", { x1: 10, y1: yB, x2: W - 10, y2: yB, stroke: g6col.g, "stroke-width": 1, "stroke-dasharray": "2 4" }, s);
+    const tri = S("polygon", { fill: g6luce.c2, stroke: g6col.c2, "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
+    const alt = S("line", { stroke: g6col.c1, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, s);
+    S("text", { x: xA - 6, y: yB + 20, "font-size": 16, "font-family": "serif", "text-anchor": "middle", fill: g6col.k }, s, "A");
+    S("text", { x: xB + 6, y: yB + 20, "font-size": 16, "font-family": "serif", "text-anchor": "middle", fill: g6col.k }, s, "B");
+    const nc = S("text", { y: yC - 10, "font-size": 16, "font-family": "serif", "text-anchor": "middle", fill: g6col.k }, s, "C");
+    const g = S("g", { tabindex: 0, role: "button", "aria-label": "vertice C: trascinalo o usa le frecce", class: "g6-vertice" }, s);
+    S("circle", { r: 15, fill: "transparent" }, g); S("circle", { r: 6.5, fill: "#fff", stroke: g6col.c1, "stroke-width": 2.5, class: "g6-maniglia" }, g);
+    const lett = H("div", { class: "g6-lettura", "aria-live": "polite" }, el);
+    let xC = 170;
+    function disegna() {
+      tri.setAttribute("points", g6pt([[xA, yB], [xB, yB], [xC, yC]]));
+      alt.setAttribute("x1", xC); alt.setAttribute("y1", yC); alt.setAttribute("x2", xC); alt.setAttribute("y2", yB);
+      g.setAttribute("transform", `translate(${xC},${yC})`); nc.setAttribute("x", xC);
+      const b = (xB - xA) / U, h = (yB - yC) / U, l1 = Math.hypot(xC - xA, yB - yC) / U, l2 = Math.hypot(xC - xB, yB - yC) / U;
+      lett.innerHTML = `base AB = ${g6n(b, 1)}, altezza = ${g6n(h, 1)}, area = ${g6n(b * h / 2, 1)} (sempre la stessa); perimetro ≈ ${g6n(b + l1 + l2, 1)} (cambia)`;
+    }
+    disegna(); if (stampa) return;
+    g6trascina(s, g, (x, y, tast) => { xC = Math.max(20, Math.min(W - 20, tast ? xC + x : x)); disegna(); }, 8);
+  };
+
+  /* G6-4 ─ Pitagora per equiscomponibilità: due quadrati di lato a + b con gli stessi quattro triangoli */
+  ANIM.g6_pitagora = function (el, stampa) {
+    const L = 200, P = 12;
+    const due = H("div", { class: "g6-due" }, el);
+    const s1 = svg(due, L + 2 * P, L + 2 * P), s2 = svg(due, L + 2 * P, L + 2 * P);
+    [s1, s2].forEach(s => s.classList.add("g6-svg")); s1.setAttribute("data-d", "anim-g6-pitagora"); s2.setAttribute("data-d", "anim-g6-pitagora-2");
+    const lett = H("div", { class: "g6-lettura", "aria-live": "polite" }, el);
+    function disegna(a) {
+      const b = 5 - a, k = L / 5, A = a * k, B = b * k, q = (x, y) => [P + x, P + L - y];
+      [s1, s2].forEach(s => { while (s.firstChild) s.removeChild(s.firstChild); });
+      const poli = (s, pts, f, st) => S("polygon", { points: g6pt(pts.map(p => q(p[0], p[1]))), fill: f, stroke: st || g6col.k, "stroke-width": 1.6, "stroke-linejoin": "round" }, s);
+      poli(s1, [[0, 0], [L, 0], [L, L], [0, L]], "#fff");
+      poli(s1, [[A, 0], [L, A], [B, L], [0, B]], g6luce.c1, g6col.c1);
+      [[[0, 0], [A, 0], [0, B]], [[A, 0], [L, 0], [L, A]], [[L, A], [L, L], [B, L]], [[B, L], [0, L], [0, B]]].forEach(t => poli(s1, t, g6luce.y));
+      poli(s2, [[0, 0], [L, 0], [L, L], [0, L]], "#fff");
+      poli(s2, [[0, 0], [A, 0], [A, A], [0, A]], g6luce.c2, g6col.c2); poli(s2, [[A, A], [L, A], [L, L], [A, L]], g6luce.c3, g6col.c3);
+      [[[A, 0], [L, 0], [A, A]], [[L, 0], [L, A], [A, A]], [[0, A], [A, A], [0, L]], [[A, A], [A, L], [0, L]]].forEach(t => poli(s2, t, g6luce.y));
+      const tx = (s, x, y, t, c) => S("text", { x: q(x, y)[0], y: q(x, y)[1] + 5, "font-size": 15, "font-family": "serif", "font-style": "italic", "text-anchor": "middle", fill: c, "font-weight": 700 }, s, t);
+      tx(s1, L / 2, L / 2, "c²", g6col.c1);
+      if (A > 28) tx(s2, A / 2, A / 2, "a²", g6col.c2);
+      tx(s2, A + B / 2, A + B / 2, "b²", g6col.c3);
+      const c2 = a * a + b * b;
+      lett.innerHTML = `a = ${g6n(a)}, b = ${g6n(b)} &emsp; a<sup>2</sup> + b<sup>2</sup> = ${g6n(a * a)} + ${g6n(b * b)} = ${g6n(c2)} = c<sup>2</sup>`;
+    }
+    if (stampa) { disegna(1.8); return; }
+    const com = H("div", { class: "comandi g6-cursore" }, el);
+    const l = H("label", {}, com, "Cateto <i>a</i> ");
+    const r = H("input", { type: "range", min: 5, max: 25, value: 18, step: 1, "aria-label": "lunghezza del cateto a" }, l);
+    r.addEventListener("input", () => disegna(+r.value / 10));
+    disegna(1.8);
+  };
+  /* ==== FINE CAPITOLO G6 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();

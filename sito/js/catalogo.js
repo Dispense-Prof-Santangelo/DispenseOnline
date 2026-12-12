@@ -78,7 +78,9 @@ window.SCUOLA = {
     cap16: "in revisione",
     cap17: "in revisione",
     cap18: "in revisione",
-    s2: "in revisione"
+    s2: "in revisione",
+    g5: "in revisione",
+    g6: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -110,8 +112,8 @@ window.SCUOLA = {
           { titolo: "Dati e previsioni", capitoli: [
             "s2"] },
           { titolo: "Geometria", capitoli: [
-            { n: "G5", titolo: "La circonferenza e i poligoni inscritti e circoscritti" },
-            { n: "G6", titolo: "L'equivalenza, i teoremi di Euclide e di Pitagora" },
+            "g5",
+            "g6",
             { n: "G7", titolo: "La proporzionalità e la similitudine" },
             { n: "G8", titolo: "Le trasformazioni geometriche" }] }
         ] },

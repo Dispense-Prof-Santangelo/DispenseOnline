@@ -47,7 +47,7 @@ window.LIBRO = {
         { n: "G2", id: "g2", titolo: "I triangoli", pronto: true,
           paragrafi: "Classificazione ed elementi · Primo criterio · Secondo criterio · Triangolo isoscele ed equilatero · Terzo criterio · Angolo esterno, altezze e disuguaglianze · Come si costruisce una dimostrazione" },
         { n: "G3", id: "g3", titolo: "Perpendicolari e parallele", pronto: true,
-          paragrafi: "Rette perpendicolari · Rette parallele · Angoli dei triangoli e dei poligoni · Triangoli rettangoli · Asse e bisettrice come luoghi" },
+          paragrafi: "Rette perpendicolari · Rette parallele · Angoli dei triangoli e dei poligoni · Triangoli rettangoli · Costruzioni con riga e compasso" },
         { n: "G4", id: "g4", titolo: "I parallelogrammi e i trapezi", pronto: true,
           paragrafi: "Parallelogramma · Rettangolo · Rombo · Quadrato · Trapezio · Fascio di parallele e punto medio" }
       ]}
