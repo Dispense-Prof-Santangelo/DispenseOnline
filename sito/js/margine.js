@@ -2571,7 +2571,7 @@
    {
     "tipo": "volo",
     "dove": "Che cos'è un luogo geometrico",
-    "html": "<p>Per dimostrare che F è il luogo geometrico dei punti che soddisfano una proprietà, che cosa si dimostra con la freccia ⟸?</p><details><summary>Risposta</summary><p>Che tutti i punti di F soddisfano la proprietà, cioè P ∈ F ⟹ P soddisfa la proprietà.</p></details><p>E con la freccia ⟹?</p><details><summary>Risposta</summary><p>Che solo i punti di F la soddisfano, cioè ogni punto che soddisfa la proprietà appartiene a F.</p></details>"
+    "html": "<p>Per dimostrare che F è il luogo geometrico dei punti che soddisfano una proprietà, che cosa si dimostra con l'implicazione necessaria (⟸)?</p><details><summary>Risposta</summary><p>Che tutti i punti di F soddisfano la proprietà, cioè P ∈ F ⟹ P soddisfa la proprietà.</p></details><p>E con l'implicazione sufficiente (⟹)?</p><details><summary>Risposta</summary><p>Che solo i punti di F la soddisfano, cioè ogni punto che soddisfa la proprietà appartiene a F.</p></details>"
    },
    {
     "tipo": "volo",

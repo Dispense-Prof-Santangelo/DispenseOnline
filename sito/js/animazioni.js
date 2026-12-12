@@ -4081,30 +4081,52 @@
 
   /* G5-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G5_PASSI, scritti da teoria_capG5.py).
      L'elenco dei passaggi è sempre tutto visibile; avviata l'animazione il passaggio corrente è evidenziato, quelli fatti neri,
-     quelli da fare grigi. I pulsanti stanno sopra l'elenco e non si spostano. Nel PDF figura completa ed elenco. */
+     quelli da fare grigi. I pulsanti non si spostano. Nel PDF figura completa ed elenco.
+     Dimostrazioni nel formato «proposta A» (docente, 12/12/2026): nessun titolo visibile (resta nella descrizione per i lettori
+     di schermo); la prima riga comincia con «Dim.» nel quadratino; le frasi delle due implicazioni dei luoghi geometrici
+     (passo [testo, "", 1]) sono in corsivo, senza numero, e la numerazione continua; figura e pulsanti a destra del testo
+     quando c'è posto (sotto i 640 px sopra il testo), nel PDF figura a destra. Le costruzioni restano «Costruzione · …». */
   ANIM.g5_passi = function (el, stampa) {
     const D = (window.G5_PASSI || {})[el.dataset.chiave]; if (!D) return;
-    const box = H("div", { class: "g5-pbox" }, el); box.innerHTML = D.svg;
+    const dim = D.tipo === "dim";
+    let lato = el, testo = el;
+    if (dim) {
+      const t = el.querySelector(":scope > .anim-titolo"); if (t) t.remove();
+      el.classList.add("g5-dimanim");
+      const corpo = H("div", { class: "g5-dimcorpo" }, el);
+      lato = H("div", { class: "g5-dimlato" }, corpo); testo = H("div", { class: "g5-dimtesto" }, corpo);
+    }
+    const box = H("div", { class: "g5-pbox" }, lato); box.innerHTML = D.svg;
     const s = box.querySelector("svg"); s.classList.add("g5-svg");
-    const els = [...s.querySelectorAll("[data-p], [data-h]")], n = D.passi.length;
+    const els = [...s.querySelectorAll("[data-p], [data-h]")];
     function spessore(e, on) {
       const t = e.matches("line, polyline") ? [e] : [...e.querySelectorAll("line, polyline")];
       t.forEach(x => { if (!x.dataset.sw) x.dataset.sw = x.getAttribute("stroke-width") || "1"; x.setAttribute("stroke-width", on ? +x.dataset.sw * 1.7 : x.dataset.sw); });
     }
     const qd = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
-    const dim = D.tipo === "dim";
-    const ultimo = k => dim && !D.fine && k === n - 1;
-    const voce = (p, k) => `<li${ultimo(k) ? ' class="g5-fine"' : ""}>${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}${ultimo(k) ? qd : ""}</li>`;
+    const frase = p => p[2] === 1;
+    const n = D.passi.filter(p => !frase(p)).length;
+    let ultimo = -1; D.passi.forEach((p, k) => { if (!frase(p)) ultimo = k; });
+    /* numero del passaggio di ogni riga (per una frase, quello del passaggio che la segue) */
+    const numero = []; let c = 0;
+    D.passi.forEach((p, k) => { if (!frase(p)) c++; numero[k] = frase(p) ? c + 1 : c; });
+    const voce = (p, k) => {
+      const dq = dim && k === 0 ? '<span class="g5-dimq">Dim.</span>' : "";
+      if (frase(p)) return `<li class="g5-frase${dq ? " g5-dimprima" : ""}" data-passo="${numero[k]}">${dq}<span class="g5-fr">${p[0]}</span></li>`;
+      const fine = dim && !D.fine && k === ultimo;
+      const cl = [dq ? "g5-dimprima" : "", fine ? "g5-fine" : ""].filter(Boolean).join(" ");
+      return `<li value="${numero[k]}"${cl ? ` class="${cl}"` : ""} data-passo="${numero[k]}">${dq}${dq ? `<span class="g5-dn">${numero[k]}.</span>` : ""}${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}${fine ? qd : ""}</li>`;
+    };
     const corpo = D.passi.map(voce).join("");
     const nota = D.fine ? `<p class="g5-nota${dim ? " g5-fine" : ""}">${D.fine}${dim ? qd : ""}</p>` : "";
-    if (stampa) { H("ol", { class: "g5-elenco" }, el, corpo); if (nota) H("div", {}, el, nota); return; }
+    if (stampa) { H("ol", { class: "g5-elenco" }, testo, corpo); if (nota) H("div", {}, testo, nota); return; }
     let i = 0;
-    const com = H("div", { class: "comandi g5-comandi" }, el);
+    const com = H("div", { class: "comandi g5-comandi" }, lato);
     const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 0) { i--; mostra(); } }, true);
     const avanti = bottone(com, "Passo successivo ▶", () => { if (i < n) { i++; mostra(); } });
     const cont = H("span", { class: "g5-conta", "aria-live": "polite" }, com);
-    const elenco = H("ol", { class: "g5-elenco" }, el, corpo);
-    if (nota) H("div", {}, el, nota);
+    const elenco = H("ol", { class: "g5-elenco" }, testo, corpo);
+    if (nota) H("div", {}, testo, nota);
     const voci = [...elenco.children];
     function mostra() {
       els.forEach(e => {
@@ -4112,8 +4134,11 @@
         e.style.visibility = i > 0 && p > i ? "hidden" : "";
         const on = i > 0 && h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g5-sfondo"));
       });
-      voci.forEach((v, k) => { v.classList.toggle("ora", k + 1 === i); v.classList.toggle("dafare", i > 0 && k + 1 > i); });
-      voci.forEach((v, k) => { if (k + 1 === i) v.setAttribute("aria-current", "step"); else v.removeAttribute("aria-current"); });
+      voci.forEach(v => {
+        const k = +v.dataset.passo, ora = k === i && !v.classList.contains("g5-frase");
+        v.classList.toggle("ora", ora); v.classList.toggle("dafare", i > 0 && k > i);
+        if (ora) v.setAttribute("aria-current", "step"); else v.removeAttribute("aria-current");
+      });
       cont.textContent = `Passaggio ${i} di ${n}`;
       indietro.disabled = i === 0; avanti.disabled = i === n;
       indietro.style.opacity = indietro.disabled ? .5 : 1; avanti.style.opacity = avanti.disabled ? .5 : 1;
@@ -4298,7 +4323,7 @@
     if (!stampa) { const com = H("div", { class: "comandi" }, el); cursore(com, "Numero dei lati", 3, 12, n, v => { n = v; disegna(); }); }
     disegna();
   };
-  /* G5-7 ─ Asse e bisettrice come luoghi (paragrafo 1): il punto P si sposta sul luogo (e fuori), le due distanze restano uguali solo sul luogo.
+  /* G5-7 ─ Asse e bisettrice come luoghi (paragrafo 1): il punto P si sposta sul luogo geometrico (e fuori), le due distanze restano uguali solo sul luogo geometrico.
      Spostata dal G3 il 12/12/2026 (i luoghi si studiano nel G5); usa le funzioni di servizio g3range, g3trascina, g3txt, g3n del blocco G3. */
   ANIM.g5_luogo = function (el, stampa) {
     const bis = el.dataset.modo === "bisettrice";
@@ -4306,8 +4331,8 @@
     const omax = () => bis ? Math.min(1.5, Math.round(t * Math.tan(28 * Math.PI / 180) * 10) / 10) : 1.5;
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
     const rt = g3range(com, bis ? "P lungo la bisettrice" : "P lungo l'asse", bis ? 1.5 : -3, bis ? 6 : 4, 0.1, t, v => { t = v; o = Math.max(-omax(), Math.min(omax(), o)); ro.imposta(o); disegna(); });
-    const ro = g3range(com, "P fuori dal luogo", -1.5, 1.5, 0.1, o, v => { o = Math.max(-omax(), Math.min(omax(), v)); if (o !== v) ro.imposta(o); disegna(); });
-    bottone(com, "riporta P sul luogo", () => { o = 0; ro.imposta(0); disegna(); }, true);
+    const ro = g3range(com, "P fuori dal luogo geometrico", -1.5, 1.5, 0.1, o, v => { o = Math.max(-omax(), Math.min(omax(), v)); if (o !== v) ro.imposta(o); disegna(); });
+    bottone(com, "riporta P sul luogo geometrico", () => { o = 0; ro.imposta(0); disegna(); }, true);
     const u = 40;
     function disegna() {
       box.innerHTML = ""; const W = 520, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
@@ -4351,8 +4376,8 @@
         rt.imposta(t); ro.imposta(o); disegna();
       });
       lett.innerHTML = `<span style="color:#c8373b">${testo[0]} = ${g3n(d1)} cm</span> &emsp; <span style="color:#1f4fa3">${testo[1]} = ${g3n(d2)} cm</span><br>` +
-        (ok ? `<b style="color:#1a7a50">P è sul${bis ? "la bisettrice" : "l'asse"}, quindi le due distanze sono uguali, dovunque si trovi P (freccia ⟸).</b>`
-            : `P è fuori dal${bis ? "la bisettrice" : "l'asse"} e le due distanze sono diverse. P è più vicino ${bis ? (d1 < d2 ? "al lato OH" : "al lato OK") : (d1 < d2 ? "ad A" : "a B")}. Solo i punti del${bis ? "la bisettrice" : "l'asse"} soddisfano la proprietà (freccia ⟹).`) +
+        (ok ? `<b style="color:#1a7a50">P è sul${bis ? "la bisettrice" : "l'asse"}, quindi le due distanze sono uguali, dovunque si trovi P (implicazione necessaria, ⟸).</b>`
+            : `P è fuori dal${bis ? "la bisettrice" : "l'asse"} e le due distanze sono diverse. P è più vicino ${bis ? (d1 < d2 ? "al lato OH" : "al lato OK") : (d1 < d2 ? "ad A" : "a B")}. Solo i punti del${bis ? "la bisettrice" : "l'asse"} soddisfano la proprietà (implicazione sufficiente, ⟹).`) +
         " Puoi anche trascinare il punto P con il mouse o con il dito.";
     }
     disegna();

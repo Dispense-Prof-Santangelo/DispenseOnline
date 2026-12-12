@@ -371,7 +371,7 @@
     });
     const inColonna = () => !!app.querySelector(".teoria-pagina") && matchMedia("(min-width: 1180px)").matches;
     const titolo = x => x.matches("h2, h3, h4, .sint-blocco, .fig-riga, .fig-testo");
-    const riquadro = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, .formula, .anim, .curiosita, figure");
+    const riquadro = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, .formula, .anim, .curiosita, figure, .g5-dimfig");   // .g5-dimfig: teorema del G5 con la figura a destra della dimostrazione (12/12/2026)
     const altezza = f => f.getBoundingClientRect().height;
     const adatta = (f, h) => {           // larghezza per cui l'altezza della figura è circa h
       const w0 = f.getBoundingClientRect().width;
@@ -959,7 +959,7 @@
      se resterebbe da sola a destra, viene centrata. */
   window.sistemaImmagini = function () {
     const flottanti = [...app.querySelectorAll(".anim.affianca, .fig-testo, .illustrazione, .esercizio .fig:not(.larga)")];
-    const ferma = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, h2, h3, .formula, .anim, figure, .fig-testo, .gruppo, .mostra-svolg, .opzioni, .associa");
+    const ferma = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, h2, h3, .formula, .anim, figure, .fig-testo, .gruppo, .mostra-svolg, .opzioni, .associa, .g5-dimfig");
     let cambiati = 0;
     flottanti.forEach(f => {
       if (f.classList.contains("centra")) return;
