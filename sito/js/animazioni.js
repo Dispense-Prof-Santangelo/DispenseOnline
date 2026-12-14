@@ -5268,7 +5268,7 @@
   /* 76 ─ Sposta, ribalta, dilata: y = k · f(±(x − a)) ± … + b a partire da un grafico noto */
   ANIM.trasf19 = function (el, stampa) {
     const BASE = [
-      { n: "<i>x</i><sup>2</sup>", f: x => x * x, h: u => /^[0-9a-z<>/]+$/.test(u.replace(/<\/?i>/g, "")) && !/[ −+]/.test(u) ? `${u}<sup>2</sup>` : `(${u})<sup>2</sup>` },
+      { n: "<i>x</i><sup>2</sup>", f: x => x * x, h: u => /^[0-9a-z<>/|]+$/.test(u.replace(/<\/?i>/g, "")) && !/[ −+]/.test(u) ? `${u}<sup>2</sup>` : `(${u})<sup>2</sup>` },
       { n: "|<i>x</i>|", f: x => Math.abs(x), h: u => `|${u}|` },
       { n: C19rad("<i>x</i>"), f: x => x >= 0 ? Math.sqrt(x) : null, h: u => C19rad(u) },
       { n: C19fr("1", "<i>x</i>"), f: x => x !== 0 ? 1 / x : null, h: u => C19fr("1", u) },
@@ -5283,37 +5283,42 @@
     c1.querySelector("input").addEventListener("change", e => { sx = e.target.checked; disegna(); });
     c2.querySelector("input").addEventListener("change", e => { sy = e.target.checked; disegna(); });
     C19scelta(com2, ["nessun valore assoluto", "|<i>f</i>(<i>x</i>)|", "<i>f</i>(|<i>x</i>|)"], 0, i => { modo = i; disegna(); });
-    /* argomento: ±(x − a) */
-    const arg = () => { const x = "<i>x</i>";
+    /* argomento: ±(x − a); con f(|x|) al posto di x si scrive |x| */
+    const arg = () => { const x = modo === 2 ? "|<i>x</i>|" : "<i>x</i>";
       if (!sy) return a === 0 ? x : `${x} ${a > 0 ? "−" : "+"} ${Math.abs(a)}`;
       if (a === 0) return "−" + x;
       return a > 0 ? `${a} − ${x}` : `−${x} − ${Math.abs(a)}`; };
     function disegna() {
       const B = BASE[k];
-      const g0 = modo === 1 ? (x => { const v = B.f(x); return v === null ? null : Math.abs(v); }) : modo === 2 ? (x => B.f(Math.abs(x))) : B.f;
-      const g = x => { const v = g0(sy ? -(x - a) : x - a); return v === null ? null : (sx ? -1 : 1) * d * v + b; };
-      const ar = modo === 2 ? `|${arg()}|` : arg();   /* f(|u|) con u = ±(x − a): |u| = |x − a| */
-      let corpo = B.h(ar);
-      if (modo === 1) corpo = `|${corpo}|`;
+      /* h = funzione trasformata con cursori e simmetrie; il valore assoluto si applica DOPO, a tutta h */
+      const h = x => { const v = B.f(sy ? -(x - a) : x - a); return v === null ? null : (sx ? -1 : 1) * d * v + b; };
+      const g = modo === 1 ? (x => { const v = h(x); return v === null ? null : Math.abs(v); })
+              : modo === 2 ? (x => h(Math.abs(x))) : h;
+      const ar = arg();
+      const corpo = B.h(ar);
       const coef = (sx ? "−" : "") + (d === 1 ? "" : C19n(d));
       let tf;
-      if (k === 3) tf = (sx ? "−" : "") + C19fr(d === 1 ? "1" : C19n(d), modo === 1 ? `|${ar}|` : ar);
+      if (k === 3) tf = (sx ? "−" : "") + C19fr(d === 1 ? "1" : C19n(d), ar);
       else tf = coef + (coef && /^[−0-9]/.test(corpo) ? `(${corpo})` : corpo);
       if (b) tf += ` ${b > 0 ? "+" : "−"} ${Math.abs(b)}`;
+      if (modo === 1) tf = `|${tf}|`;
       formula.innerHTML = "<i>y</i> = " + tf;
       box.innerHTML = "";
       const P = C19piano(box, -7, 7, -6, 7, 380);
       P.curva(B.f, -7, 7, C.grigio, 1.8, "5 4");
+      if (modo) P.curva(h, -7, 7, C.arancio || "#d9822b", 1.6, "3 3");
       P.curva(g, -7, 7, C.blu, 2.8);
       const passi = [];
-      if (modo === 1) passi.push("ribaltamento sopra l'asse <i>x</i> delle parti negative");
-      if (modo === 2) passi.push("parte sinistra sostituita dallo specchio della destra");
       if (sy) passi.push("simmetria rispetto all'asse <i>y</i>");
       if (a) passi.push(`traslazione orizzontale di ${Math.abs(a)} verso ${a > 0 ? "destra" : "sinistra"}`);
       if (d !== 1) passi.push(`${d > 1 ? "dilatazione" : "contrazione"} verticale con <i>k</i> = ${C19n(d)}`);
       if (sx) passi.push("simmetria rispetto all'asse <i>x</i>");
       if (b) passi.push(`traslazione verticale di ${Math.abs(b)} verso ${b > 0 ? "l'alto" : "il basso"}`);
-      lett.innerHTML = passi.length ? "In grigio <i>y</i> = " + B.n + ", in blu il grafico trasformato. Nell'ordine, " + passi.join(", poi ") + "." : "Muovi i cursori o scegli una simmetria per trasformare il grafico grigio.";
+      let t = passi.length ? "In grigio <i>y</i> = " + B.n + ". Nell'ordine: " + passi.join(", poi ") + "." : (modo ? "In grigio <i>y</i> = " + B.n + "." : "Muovi i cursori o scegli una simmetria per trasformare il grafico grigio.");
+      if (modo === 1) t += " Il valore assoluto si applica per ultimo a <b>tutta</b> la funzione ottenuta (in arancione tratteggiato): le parti che stanno <b>sotto</b> l'asse <i>x</i> si ribaltano sopra, quelle sopra restano uguali. Il risultato è in blu.";
+      if (modo === 2) t += " Infine si scrive |<i>x</i>| al posto di <i>x</i> nella funzione ottenuta (in arancione tratteggiato): la parte a <b>destra</b> dell'asse <i>y</i> resta, quella a sinistra si cancella e si sostituisce con la simmetrica della parte destra rispetto all'asse <i>y</i>. Il risultato, in blu, è simmetrico rispetto all'asse <i>y</i>.";
+      else if (!modo && passi.length) t += " In blu il grafico trasformato.";
+      lett.innerHTML = t;
     }
     disegna();
   };
