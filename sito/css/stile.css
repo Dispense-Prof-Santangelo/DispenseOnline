@@ -2437,3 +2437,47 @@ table.tab.c23-tab td,table.tab.c23-tab th{padding:5px 10px;vertical-align:middle
 /* revisione: nel PDF il Teorema non resta in fondo alla pagina separato dalla sua dimostrazione */
 @media print{ .c25-teo{break-after:avoid;page-break-after:avoid} .c25-teo+.g5-dim{break-before:avoid;page-break-before:avoid} }
 /* ==== FINE CAPITOLO 25 ==== */
+/* ==== CAPITOLO S3 ==== */
+/* quattro piccoli diagrammi di dispersione affiancati (forme della nuvola, valori di r) */
+.quattro-s3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0;clear:both}
+.teoria-pagina .paragrafo > div.quattro-s3.quattro-s3{display:grid}   /* più forte della regola della colonna laterale (flow-root) */
+.s3-coppia{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:10px 0;clear:both}
+.teoria-pagina .paragrafo > div.s3-coppia.s3-coppia{display:flex}
+table.tab-freq.s3-dati th,table.tab-freq.s3-dati td{padding:3px 7px}
+.quattro-s3 figure.fig-stat{margin:0;max-width:none;padding:4px 6px}
+.quattro-s3 figure.fig-stat figcaption{font-size:.74rem}
+@media (max-width:860px){ .quattro-s3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* tabelle affiancate con la didascalia (frequenze teoriche e contingenze) */
+.s3-coppia table.tab-freq{margin:4px 0}
+table.tab-freq caption{caption-side:top;font-family:var(--sans);font-size:.8rem;font-style:italic;color:var(--testo-2);padding-bottom:3px}
+/* animazioni */
+.s3-tabanim{overflow-x:auto;max-width:100%;min-width:0}
+.s3-tabanim table.tab-freq{display:block;overflow-x:auto;max-width:100%;width:fit-content}
+.anim[data-anim="tabellaS3"]{min-width:0;max-width:100%}
+.s3-tabanim table.tab-freq{margin:6px auto}
+.s3-vista{text-align:center;font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--blu-scuro);margin:4px 0 0}
+p.formula.s3-scorre{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.sint-blocco .sint-lista .mat{overflow-wrap:anywhere}
+.s3-punto{cursor:grab}
+.s3-punto:focus{outline:none;stroke-width:3.5}
+@media print{
+  .quattro-s3{break-inside:avoid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm}
+  .quattro-s3 figure.fig-stat{max-width:none}
+}
+/* ==== FINE CAPITOLO S3 ==== */
+/* ==== CAPITOLO 27 ==== */
+/* tabelle della teoria (valori del logaritmo, proprietà della funzione, grafici deducibili) */
+table.tab.c27-tab{margin:10px 0 14px}
+table.tab.c27-tab td,table.tab.c27-tab th{padding:5px 10px;vertical-align:middle;text-align:center}
+table.tab.c27-tab td:first-child,table.tab.c27-tab th:first-child{text-align:left}
+@media (max-width:640px){ table.tab.c27-tab{display:block;overflow-x:auto} }
+/* base di un logaritmo con la radice (log in base √2): la radice classica resta piccola e a pedice */
+sub > .c13-rq{font-size:.78em;vertical-align:-.15em}
+/* titoli delle serie di esercizi con lettere in corsivo: le variabili restano minuscole anche nei titoli in maiuscolo */
+.c27-tit i,.c27-tit sub{text-transform:none}
+/* ==== FINE CAPITOLO 27 ==== */
+/* ==== CAPITOLO 26 ==== */
+table.tab.c26-tabo td{text-align:center;white-space:nowrap}
+table.tab.c26-tabo th{white-space:nowrap}
+table.tab.c26-tab td{white-space:normal}
+/* ==== FINE CAPITOLO 26 ==== */

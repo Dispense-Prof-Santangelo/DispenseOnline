@@ -89,7 +89,10 @@ window.SCUOLA = {
     cap22: "in revisione",
     cap23: "in revisione",
     cap24: "in revisione",
-    cap25: "in revisione"
+    cap25: "in revisione",
+    cap26: "in revisione",
+    cap27: "in revisione",
+    s3: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -137,10 +140,10 @@ window.SCUOLA = {
             "cap23",
             "cap24",
             "cap25",
-            { n: 26, titolo: "La funzione esponenziale" },
-            { n: 27, titolo: "La funzione logaritmica" }] },
+            "cap26",
+            "cap27"] },
           { titolo: "Dati e previsioni", capitoli: [
-            { n: "S3", titolo: "Statistica bivariata: regressione e correlazione" }] }
+            "s3"] }
         ] },
       "scienze-applicate-3": { usa: "scientifico-3" },
       "scientifico-4": {

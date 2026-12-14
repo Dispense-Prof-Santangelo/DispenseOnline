@@ -6760,6 +6760,592 @@
     costruisci();
   };
   /* ==== FINE CAPITOLO 25 ==== */
+  /* ==== CAPITOLO 26 ==== */
+  /* strumenti comuni delle animazioni del cap. 26 (funzione esponenziale) */
+  const C26n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); const r = Math.round(v * k) / k; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C26fix = (v, d) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(d).replace(".", ",");
+  function C26range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const f = fmt || (v => C26n(v));
+    const o = H("output", {}, l, f(val));
+    r.addEventListener("input", () => { o.textContent = f(+r.value); cb(+r.value); });
+    return r;
+  }
+  function C26casella(com, et, val, cb) {
+    const l = H("label", {}, com);
+    const c = H("input", { type: "checkbox" }, l); c.checked = !!val;
+    H("span", {}, l, et);
+    c.addEventListener("change", () => cb(c.checked));
+    return c;
+  }
+  /* piano con griglia: x in [x0; x1], y in [y0; y1], unità ux, uy (pixel) */
+  function C26piano(s, W, Hh, x0, x1, y0, y1, px, py, nx, ny) {
+    const m = 26, X = x => m + (x - x0) * (W - 2 * m) / (x1 - x0), Y = y => Hh - m - (y - y0) * (Hh - 2 * m) / (y1 - y0);
+    for (let k = Math.ceil(x0 / px) * px; k <= x1 + 1e-9; k += px) S("line", { x1: X(k), y1: m, x2: X(k), y2: Hh - m, stroke: "#eef1f6" }, s);
+    for (let k = Math.ceil(y0 / py) * py; k <= y1 + 1e-9; k += py) S("line", { x1: m, y1: Y(k), x2: W - m, y2: Y(k), stroke: "#eef1f6" }, s);
+    const ax = y0 <= 0 && 0 <= y1 ? Y(0) : Hh - m, ay = x0 <= 0 && 0 <= x1 ? X(0) : m;
+    S("line", { x1: m - 6, y1: ax, x2: W - m + 8, y2: ax, stroke: C.testo, "stroke-width": 1.3 }, s);
+    S("line", { x1: ay, y1: Hh - m + 6, x2: ay, y2: m - 10, stroke: C.testo, "stroke-width": 1.3 }, s);
+    for (let k = Math.ceil(x0 / px) * px; k <= x1 + 1e-9; k += px) if (Math.abs(k) > 1e-9)
+      S("text", { x: X(k), y: ax + 14, "font-size": 10, "text-anchor": "middle", fill: C.grigio }, s, C26n(k));
+    for (let k = Math.ceil(y0 / py) * py; k <= y1 + 1e-9; k += py) if (Math.abs(k) > 1e-9)
+      S("text", { x: ay - 5, y: Y(k) + 4, "font-size": 10, "text-anchor": "end", fill: C.grigio }, s, C26n(k));
+    S("text", { x: W - m + 6, y: ax - 7, "font-size": 13, "font-style": "italic", "text-anchor": "end", fill: C.testo, "font-family": "serif" }, s, nx || "x");
+    S("text", { x: ay + 6, y: m - 4, "font-size": 13, "font-style": "italic", fill: C.testo, "font-family": "serif" }, s, ny || "y");
+    return { X, Y, x0, x1, y0, y1, m, W, Hh };
+  }
+  /* grafico di f su [a; b], tagliato alla finestra */
+  function C26curva(s, P, f, a, b, attr) {
+    let d = "", su = false;
+    for (let i = 0; i <= 500; i++) {
+      const t = a + (b - a) * i / 500, v = f(t);
+      if (!isFinite(v) || v > P.y1 + (P.y1 - P.y0) || v < P.y0 - (P.y1 - P.y0)) { su = false; continue; }
+      d += (su ? " L" : " M") + P.X(t).toFixed(1) + " " + P.Y(v).toFixed(1); su = true;
+    }
+    const cp = "c26clip" + Math.random().toString(36).slice(2, 8);
+    const cl = S("clipPath", { id: cp }, s); S("rect", { x: P.m, y: P.m, width: P.W - 2 * P.m, height: P.Hh - 2 * P.m }, cl);
+    return S("path", Object.assign({ d, fill: "none", stroke: C.blu, "stroke-width": 2.6, "clip-path": `url(#${cp})` }, attr || {}), s);
+  }
+  const C26pt = (s, x, y, col, r) => S("circle", { cx: x, cy: y, r: r || 5, fill: col, stroke: "#fff", "stroke-width": 1.3 }, s);
+  const C26tx = (s, x, y, t, col, an, sz) => S("text", { x, y, "font-size": sz || 13, "font-weight": 700, "text-anchor": an || "middle", fill: col || C.testo, "font-family": "serif", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s, t);
+  const C26base = a => Math.abs(a - Math.round(a)) < 1e-9 ? String(Math.round(a)) : C26n(a, 2);
+
+  /* 1 ─ Le approssimazioni di 2^√2 (passo passo, con lo zoom) */
+  ANIM.radice26 = function (el, stampa) {
+    const passi = [[1, 2], [1.4, 1.5], [1.41, 1.42], [1.414, 1.415], [1.4142, 1.4143]];
+    let k = stampa ? 2 : 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    const dec = [0, 1, 2, 3, 4];
+    function asse(s, y, lo, hi, a, b, val, col, nome, fmt) {
+      const W = 560, m = 40, X = v => m + (v - lo) * (W - 2 * m) / (hi - lo);
+      S("line", { x1: m - 20, y1: y, x2: W - m + 20, y2: y, stroke: C.testo, "stroke-width": 1.5 }, s);
+      S("rect", { x: X(a), y: y - 9, width: X(b) - X(a), height: 18, fill: col, opacity: 0.22 }, s);
+      [a, b].forEach((v, j) => {
+        S("line", { x1: X(v), y1: y - 12, x2: X(v), y2: y + 12, stroke: col, "stroke-width": 2.2 }, s);
+        C26tx(s, X(v), y + (j ? 30 : 30), fmt(v), col, "middle", 12);
+      });
+      S("line", { x1: X(val), y1: y - 16, x2: X(val), y2: y + 16, stroke: C.rosso, "stroke-width": 2, "stroke-dasharray": "3 2" }, s);
+      const tn = C26tx(s, X(val), y - 22, "", C.rosso, "middle", 13); tn.innerHTML = nome;
+    }
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, 560, 220); s.style.maxWidth = "580px"; s.style.margin = "0 auto";
+      const [a, b] = passi[k], w = b - a, c = (a + b) / 2, r2 = Math.SQRT2, v = Math.pow(2, r2);
+      asse(s, 62, c - 0.8 * w, c + 0.8 * w, a, b, r2, C.blu, "√2", t => C26fix(t, dec[k]));
+      const pa = Math.pow(2, a), pb = Math.pow(2, b), w2 = pb - pa, c2 = (pa + pb) / 2;
+      asse(s, 160, c2 - 0.8 * w2, c2 + 0.8 * w2, pa, pb, v, C.verde, "2<tspan dy=\"-6\" font-size=\"10\">√2</tspan>", t => C26fix(t, k ? k + 2 : 0));
+      C26tx(s, 8, 30, "esponenti", C.blu, "start", 12); C26tx(s, 8, 128, "potenze di 2", C.verde, "start", 12);
+      lett.innerHTML = `Passo ${k + 1} di ${passi.length}. &ensp; ${C26fix(a, dec[k])} &lt; √2 &lt; ${C26fix(b, dec[k])} &ensp;→&ensp; ` +
+        `2<sup>${C26fix(a, dec[k])}</sup> ${k ? "≈ " + C26fix(pa, k + 2) : "= 2"} &lt; 2<sup>√2</sup> &lt; 2<sup>${C26fix(b, dec[k])}</sup> ${k ? "≈ " + C26fix(pb, k + 2) : "= 4"}.<br>` +
+        `L'intervallo degli esponenti è largo ${C26fix(w, dec[k])}, quello delle potenze circa ${C26fix(w2, k + 2)}. ` +
+        (k < passi.length - 1 ? "A ogni passo la scala si ingrandisce 10 volte: gli intervalli si stringono sempre di più attorno a un solo numero." : "Le potenze individuano un solo numero, 2<sup>√2</sup> ≈ 2,66514.");
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      bottone(com, "Passo successivo", () => { if (k < passi.length - 1) { k++; disegna(); } });
+      bottone(com, "Ricomincia", () => { k = 0; disegna(); }, true);
+    }
+    disegna();
+  };
+
+  /* 2 ─ Il grafico di y = a^x con il cursore sulla base */
+  ANIM.grafico26 = function (el, stampa) {
+    let a = 2, rec = false;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, 420, 340); s.style.maxWidth = "440px"; s.style.margin = "0 auto";
+      const P = C26piano(s, 420, 340, -4, 4, -1, 8, 1, 1);
+      formula.innerHTML = `<i>y</i> = ${C26base(a)}<sup><i>x</i></sup>` + (rec ? ` &emsp; e &emsp; <i>y</i> = (1 : ${C26base(a)})<sup><i>x</i></sup>` : "");
+      if (Math.abs(a - 1) < 1e-9) {
+        S("line", { x1: P.X(-4), y1: P.Y(1), x2: P.X(4), y2: P.Y(1), stroke: C.grigio, "stroke-width": 2.4, "stroke-dasharray": "6 4" }, s);
+        C26pt(s, P.X(0), P.Y(1), C.rosso);
+        lett.innerHTML = "Con la base 1 si ottiene la funzione costante <i>y</i> = 1: per questo la base 1 si esclude.";
+        return;
+      }
+      if (rec) C26curva(s, P, t => Math.pow(1 / a, t), -4, 4, { stroke: C.grigio, "stroke-width": 1.8, "stroke-dasharray": "6 4" });
+      C26curva(s, P, t => Math.pow(a, t), -4, 4);
+      C26pt(s, P.X(0), P.Y(1), C.rosso); C26tx(s, P.X(0) - 8, P.Y(1) - 10, "(0; 1)", C.rosso, "end", 12);
+      if (a <= 8) { C26pt(s, P.X(1), P.Y(a), C.verde); C26tx(s, P.X(1) + 8, P.Y(a) + 14, `(1; ${C26base(a)})`, C.verde, "start", 12); }
+      const cr = a > 1;
+      lett.innerHTML = `Base <i>a</i> = ${C26base(a)}: la funzione è <b>${cr ? "crescente" : "decrescente"}</b>, perché la base è ${cr ? "maggiore di 1" : "compresa fra 0 e 1"}. ` +
+        `Il grafico passa sempre per (0; 1) e per (1; <i>a</i>), sta tutto sopra l'asse <i>x</i> e si avvicina all'asse <i>x</i> ${cr ? "verso sinistra" : "verso destra"}. ` +
+        (Math.abs(a - 1) < 0.35 ? "La base è vicina a 1, quindi il grafico è quasi piatto, vicino alla retta <i>y</i> = 1." : "Più la base è lontana da 1, più il grafico è ripido.") +
+        (rec ? ` La curva grigia, con la base reciproca, è la simmetrica rispetto all'asse <i>y</i>.` : "");
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C26range(com, "base <i>a</i> =", 0.2, 4, 0.1, a, v => { a = v; disegna(); }, v => C26n(v, 1));
+      C26casella(com, "mostra la base reciproca", rec, v => { rec = v; disegna(); });
+    }
+    disegna();
+  };
+
+  /* 3 ─ I grafici deducibili: traslazioni, simmetrie, valore assoluto */
+  ANIM.trasf26 = function (el, stampa) {
+    let a = 2, h = 1, k = -2, sx = false, sy = false, ab = false;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    const g = t => { const u = sy ? -(t - h) : t - h; const v = (sx ? -1 : 1) * Math.pow(a, u) + k; return ab ? Math.abs(v) : v; };
+    function testo() {
+      const b = a === 2 ? "2" : "(1 : 2)";
+      let e = sy ? `−(<i>x</i> ${h >= 0 ? "−" : "+"} ${C26n(Math.abs(h))})` : `<i>x</i> ${h >= 0 ? "−" : "+"} ${C26n(Math.abs(h))}`;
+      if (h === 0) e = sy ? "−<i>x</i>" : "<i>x</i>";
+      let f = `${sx ? "−" : ""}${b}<sup>${e}</sup>` + (k ? ` ${k > 0 ? "+" : "−"} ${C26n(Math.abs(k))}` : "");
+      return "<i>y</i> = " + (ab ? `|${f}|` : f);
+    }
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, 420, 340); s.style.maxWidth = "440px"; s.style.margin = "0 auto";
+      const P = C26piano(s, 420, 340, -5, 5, -5, 7, 1, 1);
+      formula.innerHTML = testo();
+      C26curva(s, P, t => Math.pow(a, t), -5, 5, { stroke: C.grigio, "stroke-width": 1.6, "stroke-dasharray": "6 4" });
+      const as = ab ? Math.abs(k) : k;
+      S("line", { x1: P.X(-5), y1: P.Y(as), x2: P.X(5), y2: P.Y(as), stroke: C.viola, "stroke-width": 1.8, "stroke-dasharray": "7 5" }, s);
+      C26curva(s, P, g, -5, 5);
+      const yy = g(0); if (yy > -5 && yy < 7) { C26pt(s, P.X(0), P.Y(yy), C.rosso, 4.5); }
+      const base = sx ? [-Infinity, k] : [k, Infinity];   /* insieme immagine senza valore assoluto (estremi esclusi) */
+      let imm = sx ? `]−∞; ${C26n(k)}[` : `]${C26n(k)}; +∞[`;
+      if (ab) imm = (base[0] < 0 && base[1] > 0) ? "[0; +∞[" : `]${C26n(Math.min(Math.abs(base[0]), Math.abs(base[1])))}; +∞[`;
+      lett.innerHTML = `Partenza (grigia) <i>y</i> = ${a === 2 ? "2" : "(1 : 2)"}<sup><i>x</i></sup>. ` +
+        `${h || k ? `Traslazione di vettore (${C26n(h)}; ${C26n(k)}). ` : ""}${sx ? "Simmetria rispetto all'asse <i>x</i> (il segno meno davanti). " : ""}${sy ? "Simmetria rispetto alla retta verticale <i>x</i> = " + C26n(h) + " (il segno meno nell'esponente). " : ""}${ab ? "Valore assoluto: le parti sotto l'asse <i>x</i> si ribaltano sopra. " : ""}` +
+        `Asintoto orizzontale (viola) <i>y</i> = ${C26n(as)}; il grafico incontra l'asse <i>y</i> nel punto rosso (0; ${C26n(yy)}).` + ` Insieme immagine <span class="nw">${imm}</span>.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C26range(com, "<i>h</i> =", -3, 3, 1, h, v => { h = v; disegna(); }, v => C26n(v));
+      C26range(com, "<i>k</i> =", -3, 3, 1, k, v => { k = v; disegna(); }, v => C26n(v));
+      C26casella(com, "base 1 : 2", false, v => { a = v ? 0.5 : 2; disegna(); });
+      C26casella(com, "meno davanti", sx, v => { sx = v; disegna(); });
+      C26casella(com, "meno nell'esponente", sy, v => { sy = v; disegna(); });
+      C26casella(com, "valore assoluto", ab, v => { ab = v; disegna(); });
+    }
+    disegna();
+  };
+
+  /* 4 ─ Soluzioni grafiche di 2^x = mx + q */
+  ANIM.solgraf26 = function (el, stampa) {
+    let m = 1, q = 2;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    const f = t => Math.pow(2, t) - m * t - q;
+    function radici() {
+      const out = []; let a = -12, fa = f(a);
+      for (let i = 1; i <= 2400; i++) {
+        const b = -12 + i * 0.01, fb = f(b);
+        if (Math.abs(fb) < 1e-12) { out.push(b); }
+        else if (fa * fb < 0) { let lo = a, hi = b; for (let j = 0; j < 60; j++) { const c = (lo + hi) / 2; if (f(lo) * f(c) <= 0) hi = c; else lo = c; } out.push((lo + hi) / 2); }
+        else if (i > 1 && Math.abs(fa) < 1e-6) { /* tangenza */ }
+        a = b; fa = fb;
+      }
+      /* tangenza: minimo di f vicino a 0 */
+      if (m > 0) { const t0 = Math.log(m / Math.LN2) / Math.LN2; if (Math.abs(f(t0)) < 1e-3 && !out.some(r => Math.abs(r - t0) < 0.02)) out.push(t0); }
+      return out.filter((r, i, A) => !A.slice(0, i).some(z => Math.abs(z - r) < 1e-6)).sort((u, w) => u - w);
+    }
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, 420, 340); s.style.maxWidth = "440px"; s.style.margin = "0 auto";
+      const P = C26piano(s, 420, 340, -4, 4, -2, 8, 1, 1);
+      const qs = q ? ` ${q > 0 ? "+" : "−"} ${C26n(Math.abs(q))}` : "", ms = m === 0 ? "" : (m === 1 ? "" : m === -1 ? "−" : C26n(m));
+      formula.innerHTML = `2<sup><i>x</i></sup> = ${m === 0 ? C26n(q) : ms + "<i>x</i>" + qs}`;
+      C26curva(s, P, t => Math.pow(2, t), -4, 4);
+      C26curva(s, P, t => m * t + q, -4, 4, { stroke: C.arancio, "stroke-width": 2.2 });
+      const R = radici();
+      R.forEach(r => { if (r > -4 && r < 4) C26pt(s, P.X(r), P.Y(Math.pow(2, r)), C.rosso); });
+      const n = R.length;
+      lett.innerHTML = (n === 0 ? "La retta e la curva non hanno punti comuni: l'equazione è <b>impossibile</b>." :
+        `La retta e la curva hanno ${n === 1 ? "<b>un</b> punto comune" : "<b>" + n + "</b> punti comuni"}: l'equazione ha ${n === 1 ? "una soluzione" : n + " soluzioni"}, ` +
+        R.map(r => `<i>x</i> ≈ ${C26fix(r, 2)}`).join(" e ") + ".") +
+        " Le ascisse dei punti comuni si possono poi migliorare per tentativi, con la calcolatrice.";
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C26range(com, "<i>m</i> =", -3, 3, 0.5, m, v => { m = v; disegna(); }, v => C26n(v, 1));
+      C26range(com, "<i>q</i> =", -2, 5, 0.5, q, v => { q = v; disegna(); }, v => C26n(v, 1));
+    }
+    disegna();
+  };
+
+  /* 5 ─ Crescita lineare contro crescita esponenziale */
+  ANIM.lineare26 = function (el, stampa) {
+    let d = 50, p = 20;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      const L = t => 100 + d * t, E = t => 100 * Math.pow(1 + p / 100, t);
+      let sorp = 1; while (E(sorp) <= L(sorp) && sorp < 500) sorp++;
+      const T = Math.max(10, Math.min(60, Math.ceil(sorp * 1.35)));
+      const top = Math.max(L(T), Math.min(E(T), 3 * L(T))) * 1.1;
+      const passi = [100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000], py = passi.find(v => top / v <= 8) || 100000;
+      const px = T <= 12 ? 2 : T <= 30 ? 5 : 10;
+      box.innerHTML = ""; const s = svg(box, 460, 320); s.style.maxWidth = "480px"; s.style.margin = "0 auto";
+      const P = C26piano(s, 460, 320, 0, T, 0, Math.ceil(top / py) * py, px, py, "t", "y");
+      C26curva(s, P, L, 0, T, { stroke: C.arancio, "stroke-width": 2.4 });
+      C26curva(s, P, E, 0, T);
+      if (sorp <= T) { C26pt(s, P.X(sorp), P.Y(E(sorp)), C.rosso, 4.5); }
+      S("rect", { x: 70, y: 30, width: 12, height: 4, fill: C.arancio }, s); S("text", { x: 88, y: 36, "font-size": 12, fill: C.testo }, s).innerHTML = `lineare 100 + ${d}<tspan font-style="italic">t</tspan>`;
+      S("rect", { x: 70, y: 48, width: 12, height: 4, fill: C.blu }, s); S("text", { x: 88, y: 54, "font-size": 12, fill: C.testo }, s).innerHTML = `esponenziale 100 · ${C26n(1 + p / 100, 2)}<tspan dy="-5" font-size="9" font-style="italic">t</tspan>`;
+      lett.innerHTML = `La crescita lineare aggiunge ${d} a ogni passo, quella esponenziale moltiplica per ${C26n(1 + p / 100, 2)}, cioè aumenta del ${p}%. ` +
+        `All'inizio la lineare può stare sopra, ma per <i>t</i> = ${sorp} l'esponenziale la supera${sorp <= T ? " (punto rosso)" : ", fuori dalla parte di piano disegnata"}: ${C26n(L(sorp), 0)} contro ${C26n(E(sorp), 1)}, e da lì in poi non si fa più raggiungere.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C26range(com, "aumento lineare", 10, 200, 10, d, v => { d = v; disegna(); }, v => String(v));
+      C26range(com, "aumento percentuale", 5, 50, 1, p, v => { p = v; disegna(); }, v => v + "%");
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 26 ==== */
+  /* ==== CAPITOLO 27 ==== */
+  /* helper propri del capitolo 27 (prefisso C27): numeri con la virgola e il meno tipografico, frazioni, piano cartesiano */
+  const C27n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C27fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  function C27range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(val) : C27n(val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C27n(+r.value); cb(+r.value); });
+    return r;
+  }
+  function C27piano(box, x0, x1, y0, y1, u, desc, passo) {
+    const m = 18, W = (x1 - x0) * u + 2 * m, Hh = (y1 - y0) * u + 2 * m;
+    const s = svg(box, W, Hh); s.style.maxWidth = Math.min(W, 460) + "px"; s.style.display = "block"; s.style.margin = "0 auto";
+    if (desc) s.setAttribute("data-d", desc);
+    const X = x => m + (x - x0) * u, Y = y => m + (y1 - y) * u;
+    S("rect", { x: m, y: m, width: W - 2 * m, height: Hh - 2 * m, fill: "#fff" }, s);
+    for (let k = Math.ceil(x0); k <= x1; k++) S("line", { x1: X(k), y1: m, x2: X(k), y2: Hh - m, stroke: "#ece6d8" }, s);
+    for (let k = Math.ceil(y0); k <= y1; k++) S("line", { x1: m, y1: Y(k), x2: W - m, y2: Y(k), stroke: "#ece6d8" }, s);
+    S("line", { x1: m - 6, y1: Y(0), x2: W - m + 6, y2: Y(0), stroke: C.testo, "stroke-width": 1.3 }, s);
+    S("line", { x1: X(0), y1: Hh - m + 6, x2: X(0), y2: m - 6, stroke: C.testo, "stroke-width": 1.3 }, s);
+    const pas = passo || 1;
+    for (let k = Math.ceil(x0); k <= x1; k++) if (k && k % pas === 0 && k < x1) S("text", { x: X(k), y: Y(0) + 13, "font-size": 10, "text-anchor": "middle", fill: "#5a5448" }, s, C27n(k));
+    for (let k = Math.ceil(y0); k <= y1; k++) if (k && k % pas === 0 && k < y1) S("text", { x: X(0) - 4, y: Y(k) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448" }, s, C27n(k));
+    S("text", { x: W - m + 2, y: Y(0) - 6, "font-size": 13, "font-style": "italic", "font-family": "serif", fill: C.testo }, s, "x");
+    S("text", { x: X(0) + 6, y: m - 4, "font-size": 13, "font-style": "italic", "font-family": "serif", fill: C.testo }, s, "y");
+    const g = S("g", {}, s);
+    const id = "c27clip" + Math.random().toString(36).slice(2, 8);
+    const cp = S("clipPath", { id }, S("defs", {}, s));
+    S("rect", { x: m, y: m, width: W - 2 * m, height: Hh - 2 * m }, cp);
+    g.setAttribute("clip-path", `url(#${id})`);
+    const sopra = S("g", {}, s);
+    return { s, g, sopra, X, Y, u, W, Hh, x0, x1, y0, y1 };
+  }
+  /* curva y = f(x) da a a b; i tratti fuori dalla finestra (o non definiti) interrompono la linea */
+  function C27curva(P, g, f, a, b, col, w, tratt, n) {
+    n = n || 400; let pts = [];
+    const fine = () => { if (pts.length > 1) S("polyline", { points: pts.join(" "), fill: "none", stroke: col, "stroke-width": w || 2.4, "stroke-dasharray": tratt ? "6 4" : "none", "stroke-linejoin": "round" }, g); pts = []; };
+    for (let k = 0; k <= n; k++) {
+      /* passo più fitto vicino ad a (dove c'è l'asintoto verticale del logaritmo) */
+      const t = a + (b - a) * Math.pow(k / n, 2.2), v = f(t);
+      if (!isFinite(v) || v < P.y0 - 3 || v > P.y1 + 3) { if (isFinite(v)) pts.push(`${P.X(t).toFixed(1)},${P.Y(Math.max(P.y0 - 3, Math.min(P.y1 + 3, v))).toFixed(1)}`); fine(); continue; }
+      pts.push(`${P.X(t).toFixed(1)},${P.Y(v).toFixed(1)}`);
+    }
+    fine();
+  }
+  function C27punto(P, g, x, y, col, nome, dx, dy, vuoto) {
+    S("circle", { cx: P.X(x), cy: P.Y(y), r: 4.5, fill: vuoto ? "#fff" : col, stroke: vuoto ? col : "#fff", "stroke-width": vuoto ? 1.8 : 1.2 }, g);
+    if (nome) S("text", { x: P.X(x) + (dx === undefined ? 8 : dx), y: P.Y(y) + (dy === undefined ? -7 : dy), "font-size": 13, "font-weight": 700, "font-family": "serif", fill: col, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, g, nome);
+  }
+  const C27base = a => (Math.abs(a - 0.5) < 1e-9 ? C27fr(1, 2) : Math.abs(a - 1 / 3) < 1e-9 ? C27fr(1, 3) : Math.abs(a - 0.25) < 1e-9 ? C27fr(1, 4) : C27n(a));
+
+  /* 27-1 ─ Esponenziale e logaritmo allo specchio: y = a^x, y = log_a x, simmetria rispetto a y = x; cursori sulla base e sul punto */
+  ANIM.inversa27 = function (el, stampa) {
+    const basi = [0.25, 1 / 3, 0.5, 0.7, 1.5, 2, 3, 4];
+    let kb = 5, x0 = 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const P = C27piano(box, -3, 6, -3, 6, 30, "anim-inversa27");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C27range(com, "base <i>a</i> =", 0, basi.length - 1, 1, kb, v => { kb = v; disegna(); }, v => C27base(basi[v]));
+      C27range(com, "ascissa di P =", -2, 2, 0.5, x0, v => { x0 = v; disegna(); });
+    }
+    function disegna() {
+      P.g.innerHTML = ""; P.sopra.innerHTML = "";
+      const a = basi[kb], L = Math.log(a);
+      S("line", { x1: P.X(-3), y1: P.Y(-3), x2: P.X(6), y2: P.Y(6), stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "6 4" }, P.g);
+      C27curva(P, P.g, x => Math.pow(a, x), -3, 6, C.blu, 2.6);
+      C27curva(P, P.g, x => Math.log(x) / L, 1e-6, 6, C.verde, 2.6);
+      const y0 = Math.pow(a, x0);
+      if (y0 <= 6) {
+        S("line", { x1: P.X(x0), y1: P.Y(y0), x2: P.X(y0), y2: P.Y(x0), stroke: C.rosso, "stroke-width": 1.2, "stroke-dasharray": "3 3" }, P.sopra);
+        C27punto(P, P.sopra, x0, y0, C.rosso, "P", -18, -6); C27punto(P, P.sopra, y0, x0, C.rosso, "P′", 6, 16);
+      }
+      C27punto(P, P.sopra, 0, 1, C.blu, null); C27punto(P, P.sopra, 1, 0, C.verde, null);
+      const cresce = a > 1;
+      lett.innerHTML = `In blu <i>y</i> = ${C27base(a).includes("fr") ? "(" + C27base(a) + ")" : C27base(a)}<sup><i>x</i></sup>, in verde <i>y</i> = log<sub>${C27base(a)}</sub> <i>x</i>. ` +
+        (y0 <= 6 ? `P(${C27n(x0)}; ${C27n(y0)}) sta sul primo grafico e il simmetrico P′(${C27n(y0)}; ${C27n(x0)}) sul secondo, perché la retta <i>y</i> = <i>x</i> scambia le coordinate. ` : "") +
+        `Con la base ${cresce ? "maggiore" : "minore"} di 1 tutte e due le funzioni sono ${cresce ? "crescenti" : "decrescenti"}; il punto (0; 1) del primo grafico diventa il punto (1; 0) del secondo.`;
+    }
+    disegna();
+  };
+
+  /* 27-2 ─ Il regolo calcolatore: due scale logaritmiche; spostando la scala superiore si sommano le lunghezze log a + log b */
+  ANIM.regolo27 = function (el, stampa) {
+    let a = 2, b = 3.5;
+    const W = 620, Hh = 150, x0 = 40, L = 540;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const s = svg(box, W, Hh); s.style.maxWidth = "620px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-regolo27");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C27range(com, "<i>a</i> =", 1, 9.9, 0.1, a, v => { a = v; disegna(); });
+      C27range(com, "<i>b</i> =", 1, 9.9, 0.1, b, v => { b = v; disegna(); });
+    }
+    const X = v => x0 + L * Math.log10(v);
+    function scala(g, y, dx, giu, col) {
+      S("rect", { x: x0 + dx - 6, y: giu ? y : y - 34, width: L + 12, height: 34, fill: giu ? "#f3ead2" : "#fbf5e4", stroke: col, "stroke-width": 1.2 }, g);
+      for (let k = 10; k <= 100; k++) {
+        const v = k / 10, x = X(v) + dx, lungo = k % 10 === 0, medio = k % 5 === 0;
+        const h = lungo ? 14 : medio ? 10 : 6;
+        S("line", { x1: x, y1: y, x2: x, y2: giu ? y + h : y - h, stroke: C.testo, "stroke-width": lungo ? 1.4 : 0.8 }, g);
+        if (lungo) S("text", { x, y: giu ? y + 27 : y - 19, "font-size": 12, "text-anchor": "middle", "font-family": "serif", fill: C.testo }, g, String(k / 10));
+      }
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const g = S("g", {}, s);
+      const dx = L * Math.log10(a);
+      const p = a * b, fuori = p > 10;
+      /* scala inferiore D fissa, scala superiore C spostata di log a */
+      scala(g, 88, 0, true, C.blu);
+      if (!fuori) scala(g, 86, dx, false, C.arancio);
+      else scala(g, 86, dx - L, false, C.arancio);
+      const shift = fuori ? dx - L : dx;
+      S("line", { x1: X(1) + shift, y1: 40, x2: X(1) + shift, y2: 120, stroke: C.rosso, "stroke-width": 1.4, "stroke-dasharray": "4 3" }, g);
+      const xr = X(b) + shift;
+      S("line", { x1: xr, y1: 40, x2: xr, y2: 120, stroke: C.verde, "stroke-width": 2 }, g);
+      S("text", { x: 10, y: 74, "font-size": 12, "font-weight": 700, fill: C.arancio, "font-family": "serif" }, g, "C");
+      S("text", { x: 10, y: 106, "font-size": 12, "font-weight": 700, fill: C.blu, "font-family": "serif" }, g, "D");
+      const pp = fuori ? p / 10 : p;
+      lett.innerHTML = `Si porta l'1 della scala superiore sopra <i>a</i> = ${C27n(a, 1)} della scala inferiore, e la scala si sposta di log ${C27n(a, 1)}. ` +
+        `Sopra <i>b</i> = ${C27n(b, 1)} la linea verde indica sulla scala inferiore il numero che dista log ${C27n(a, 1)} + log ${C27n(b, 1)} dall'1, cioè ${C27n(pp, 2)}` +
+        (fuori ? `. Il prodotto supera 10, quindi si usa il 10 della scala superiore al posto dell'1, e si legge ${C27n(pp, 2)} · 10 = ${C27n(p, 2)}.` : `, e infatti ${C27n(a, 1)} · ${C27n(b, 1)} = ${C27n(p, 2)}.`) +
+        ` Su un regolo vero si legge con due o tre cifre.`;
+    }
+    disegna();
+  };
+
+  /* 27-3 ─ Una soluzione approssimata passo per passo: ln x = 2 − x, dimezzando l'intervallo in cui d(x) = ln x + x − 2 cambia segno */
+  ANIM.grafica27 = function (el, stampa) {
+    const d = x => Math.log(x) + x - 2;
+    let a = 1, b = 2, passo = 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const P = C27piano(box, -1, 4, -2, 3, 54, "anim-grafica27");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      bottone(com, "Passo successivo", () => { if (passo < 7) { const m = (a + b) / 2; if (d(m) < 0) a = m; else b = m; passo++; disegna(); } });
+      bottone(com, "Ricomincia", () => { a = 1; b = 2; passo = 0; disegna(); }, true);
+    } else { for (let k = 0; k < 4; k++) { const m = (a + b) / 2; if (d(m) < 0) a = m; else b = m; passo++; } }
+    function disegna() {
+      P.g.innerHTML = ""; P.sopra.innerHTML = "";
+      S("rect", { x: P.X(a), y: P.Y(3), width: (b - a) * P.u, height: 5 * P.u, fill: C.giallo, opacity: 0.28 }, P.g);
+      C27curva(P, P.g, x => Math.log(x), 1e-6, 4, C.verde, 2.6);
+      C27curva(P, P.g, x => 2 - x, -1, 4, C.arancio, 2.4);
+      S("text", { x: P.X(2.4), y: P.Y(1.65), "font-size": 12, fill: C.verde, "font-family": "serif", "font-style": "italic", "font-weight": 700, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, P.sopra, "y = ln x");
+      S("text", { x: P.X(0.15), y: P.Y(2.65), "font-size": 12, fill: C.arancio, "font-family": "serif", "font-style": "italic", "font-weight": 700, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, P.sopra, "y = 2 − x");
+      C27punto(P, P.sopra, a, 0, C.rosso, null); C27punto(P, P.sopra, b, 0, C.rosso, null);
+      const cifre = passo < 2 ? 2 : 4;
+      lett.innerHTML = `Passo ${passo}. La differenza <i>d</i>(<i>x</i>) = ln <i>x</i> + <i>x</i> − 2 è crescente; <i>d</i>(${C27n(a, 4)}) ≈ ${C27n(d(a), 3)} &lt; 0 e <i>d</i>(${C27n(b, 4)}) ≈ ${C27n(d(b), 3)} &gt; 0, ` +
+        `quindi la soluzione sta fra ${C27n(a, cifre)} e ${C27n(b, cifre)} (intervallo largo ${C27n(b - a, 4)}). ` +
+        (passo < 7 ? `Si calcola <i>d</i> nel punto medio ${C27n((a + b) / 2, 4)} e si tiene la metà in cui <i>d</i> cambia segno.` : `Con due cifre decimali la soluzione è <i>x</i> ≈ ${C27n((a + b) / 2, 2)}.`);
+    }
+    disegna();
+  };
+
+  /* 27-4 ─ Scala normale e scala logaritmica: gli stessi dati y = 3 · 2^x, con un pulsante per cambiare la scala dell'asse y */
+  ANIM.scala27 = function (el, stampa) {
+    let log = !!stampa, n = 6;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 360, Hh = 260, m = 46, xs = 6;
+    const s = svg(box, W, Hh); s.style.maxWidth = "380px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-scala27");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      bottone(com, "Scala normale / logaritmica", () => { log = !log; disegna(); });
+      C27range(com, "fino a <i>x</i> =", 3, 9, 1, n, v => { n = v; disegna(); }, v => String(v));
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const g = S("g", {}, s);
+      const X = x => m + x * (W - m - 20) / 9;
+      const ymax = 3 * Math.pow(2, n);
+      const top = log ? Math.ceil(Math.log10(ymax)) : ymax;
+      const Y = v => (Hh - 30) - (log ? Math.log10(v) / top : v / top) * (Hh - 50);
+      S("rect", { x: m, y: 20, width: W - m - 20, height: Hh - 50, fill: "#fff" }, g);
+      if (log) {
+        for (let k = 0; k <= top; k++) {
+          for (let c = 1; c < 10 && k < top || (c === 1 && k === top); c++) { const v = Math.pow(10, k) * c, y = Y(v); S("line", { x1: m, y1: y, x2: W - 20, y2: y, stroke: c === 1 ? "#d9d1bf" : "#f0eadd" }, g); }
+          S("text", { x: m - 5, y: Y(Math.pow(10, k)) + 4, "font-size": 11, "text-anchor": "end", "font-family": "serif", fill: C.testo }, g, String(Math.pow(10, k)).replace(/\B(?=(\d{3})+(?!\d))/g, " "));
+        }
+      } else {
+        const st = Math.pow(10, Math.floor(Math.log10(ymax))) / (ymax / Math.pow(10, Math.floor(Math.log10(ymax))) < 3 ? 2 : 1);
+        for (let v = 0; v <= ymax; v += st) { S("line", { x1: m, y1: Y(v), x2: W - 20, y2: Y(v), stroke: "#e9e2d2" }, g); S("text", { x: m - 5, y: Y(v) + 4, "font-size": 11, "text-anchor": "end", "font-family": "serif", fill: C.testo }, g, String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ")); }
+      }
+      S("line", { x1: m, y1: Hh - 30, x2: W - 14, y2: Hh - 30, stroke: C.testo, "stroke-width": 1.4 }, g);
+      S("line", { x1: m, y1: Hh - 30, x2: m, y2: 14, stroke: C.testo, "stroke-width": 1.4 }, g);
+      for (let x = 0; x <= 9; x++) S("text", { x: X(x), y: Hh - 15, "font-size": 11, "text-anchor": "middle", "font-family": "serif", fill: C.testo }, g, String(x));
+      const pts = [];
+      for (let x = 0; x <= n; x++) pts.push([X(x), Y(3 * Math.pow(2, x))]);
+      S("polyline", { points: pts.map(p => p.map(z => z.toFixed(1)).join(",")).join(" "), fill: "none", stroke: C.blu, "stroke-width": 2.2 }, g);
+      for (const p of pts) S("circle", { cx: p[0], cy: p[1], r: 4, fill: C.rosso, stroke: "#fff", "stroke-width": 1 }, g);
+      S("text", { x: W - 18, y: 14, "font-size": 12, "text-anchor": "end", "font-family": "serif", "font-weight": 700, fill: C.blu }, g, log ? "scala logaritmica" : "scala normale");
+      lett.innerHTML = log
+        ? `Con la scala logaritmica sull'asse <i>y</i> i punti di <i>y</i> = 3 · 2<sup><i>x</i></sup> stanno su una <b>retta</b>. A ogni passo verso destra il valore raddoppia, e un raddoppio è sempre la stessa salita, log 2 ≈ 0,301 unità.`
+        : `Con la scala normale i punti di <i>y</i> = 3 · 2<sup><i>x</i></sup> stanno su una curva che sale sempre più ripida. Per <i>x</i> = ${n} il valore è ${String(3 * Math.pow(2, n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} e i primi punti sembrano sull'asse <i>x</i>.`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 27 ==== */
+  /* ==== CAPITOLO S3 ==== */
+  const S3n = (v, d) => { if (!isFinite(v)) return "—"; const k = Math.pow(10, d === undefined ? 2 : d), r = Math.round(v * k) / k; return String(r).replace("-", "−").replace(".", ","); };
+  const S3pct = (v, d) => S3n(100 * v, d === undefined ? 1 : d) + "%";
+  function S3cur(com, etichetta, min, max, step, val, fmt, cb) { /* cursore con passo decimale */
+    const l = H("label", {}, com, etichetta + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt(val));
+    r.addEventListener("input", () => { o.textContent = fmt(+r.value); cb(+r.value); });
+    return { set: v => { r.value = v; o.textContent = fmt(v); } };
+  }
+  function S3stat(P) { /* indici di n coppie [x, y] */
+    const n = P.length, mx = P.reduce((a, p) => a + p[0], 0) / n, my = P.reduce((a, p) => a + p[1], 0) / n;
+    let vx = 0, vy = 0, c = 0; P.forEach(([x, y]) => { vx += (x - mx) ** 2; vy += (y - my) ** 2; c += (x - mx) * (y - my); });
+    vx /= n; vy /= n; c /= n;
+    const m = vx > 1e-12 ? c / vx : NaN, q = my - m * mx, r = vx > 1e-12 && vy > 1e-12 ? c / Math.sqrt(vx * vy) : NaN;
+    return { n, mx, my, vx, vy, c, m, q, r };
+  }
+  const S3ORE = [[3, 5], [8, 7], [1, 5], [11, 9], [6, 6], [10, 10], [2, 5], [7, 9]];
+
+  /* S3-1 ─ Tabella a doppia entrata: condizionate, frequenze teoriche, indipendenza */
+  ANIM.tabellaS3 = function (el, stampa) {
+    const TAB = {
+      mezzo: { r: ["meno di 2 km", "da 2 a 10 km", "oltre 10 km"], c: ["a piedi o in bici", "autobus", "auto o moto"], f: [[30, 6, 4], [16, 42, 22], [4, 46, 30]], nr: "distanza", nc: "mezzo" },
+      colazione: { r: ["colazione sì", "colazione no"], c: ["insufficiente", "sufficiente", "buono"], f: [[22, 56, 42], [28, 34, 18]], nr: "colazione", nc: "esito" },
+      mano: { r: ["destra", "sinistra"], c: ["prima", "seconda", "terza"], f: [[45, 54, 36], [5, 6, 4]], nr: "mano", nc: "classe" } };
+    let chiave = "mezzo", perRiga = true, vista = 0, t = 0;
+    const COL = ["#9db8e6", "#f2b48a", "#93cfae", "#c3b0ea"];
+    const box = H("div", { class: "s3-tabanim" }, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sel = H("select", { "aria-label": "tabella" }, com, '<option value="mezzo">distanza e mezzo</option><option value="colazione">colazione ed esito</option><option value="mano">mano e classe</option>');
+    sel.addEventListener("change", () => { chiave = sel.value; disegna(); });
+    const b1 = bottone(com, "condizionate per colonna", () => { perRiga = !perRiga; b1.textContent = perRiga ? "condizionate per colonna" : "condizionate per riga"; disegna(); }, true);
+    const NOMIV = ["frequenze osservate", "frequenze teoriche", "contingenze"];
+    const b2 = bottone(com, "mostra le frequenze teoriche", () => { vista = (vista + 1) % 3; b2.textContent = "mostra le " + NOMIV[(vista + 1) % 3]; disegna(); }, true);
+    const cur = S3cur(com, "verso l'indipendenza", 0, 100, 10, 0, v => v + "%", v => { t = v / 100; disegna(); });
+    function disegna() {
+      const T = TAB[chiave], h = T.r.length, k = T.c.length;
+      const tr = T.f.map(r => r.reduce((a, b) => a + b, 0)), tc = T.c.map((_, j) => T.f.reduce((a, r) => a + r[j], 0)), n = tr.reduce((a, b) => a + b, 0);
+      const teo = (i, j) => tr[i] * tc[j] / n, f = (i, j) => (1 - t) * T.f[i][j] + t * teo(i, j);
+      let chi = 0; for (let i = 0; i < h; i++) for (let j = 0; j < k; j++) chi += (f(i, j) - teo(i, j)) ** 2 / teo(i, j);
+      const C = chi / (n * (Math.min(h, k) - 1));
+      const val = (i, j) => vista === 0 ? S3n(f(i, j), 1) : vista === 1 ? S3n(teo(i, j), 1) : (f(i, j) - teo(i, j) > 0.005 ? "+" : "") + S3n(f(i, j) - teo(i, j), 1);
+      let html = `<p class="s3-vista">${NOMIV[vista]}</p><table class="tab tab-freq"><tr><th>${T.nr} ↓ ${T.nc} →</th>` + T.c.map(c => `<th>${c}</th>`).join("") + (vista < 2 ? "<th>totale</th>" : "") + "</tr>";
+      T.r.forEach((r, i) => { html += `<tr><th>${r}</th>` + T.c.map((_, j) => `<td>${val(i, j)}</td>`).join("") + (vista < 2 ? `<td>${tr[i]}</td>` : "") + "</tr>"; });
+      if (vista < 2) html += `<tr class="tot"><td>totale</td>` + tc.map(v => `<td>${v}</td>`).join("") + `<td>${n}</td></tr>`;
+      box.innerHTML = html + "</table>";
+      /* barre al 100% */
+      const gruppi = perRiga ? T.r : T.c, parti = perRiga ? T.c : T.r;
+      const W = 520, bh = 24, x0 = 130, x1 = W - 14, H_ = 30 + gruppi.length * (bh + 10) + 40;
+      const s = svg(box, W, H_); s.style.maxWidth = "520px"; s.style.margin = "8px auto 0"; s.style.display = "block"; s.setAttribute("data-d", "anim-tabellaS3");
+      gruppi.forEach((g, a) => {
+        const y = 14 + a * (bh + 10);
+        const vals = parti.map((_, b) => perRiga ? f(a, b) : f(b, a)), tot = vals.reduce((u, v) => u + v, 0);
+        let xa = x0;
+        vals.forEach((v, b) => { const w = (x1 - x0) * v / tot;
+          S("rect", { x: xa, y, width: Math.max(0, w), height: bh, fill: COL[b], stroke: "#fff" }, s);
+          if (w > 38) S("text", { x: xa + w / 2, y: y + bh / 2 + 4, "font-size": 11, "text-anchor": "middle", fill: C.testo, "font-weight": 700 }, s, S3pct(v / tot, 1));
+          xa += w; });
+        S("text", { x: x0 - 8, y: y + bh / 2 + 4, "font-size": 12, "text-anchor": "end", fill: C.testo }, s, g);
+      });
+      let lx = x0; const ly = H_ - 10;
+      parti.forEach((p, b) => { S("rect", { x: lx, y: ly - 10, width: 11, height: 11, fill: COL[b], stroke: C.testo, "stroke-width": 0.6 }, s);
+        S("text", { x: lx + 15, y: ly, "font-size": 11, fill: C.testo }, s, p); lx += 15 + p.length * 6.2 + 14; });
+      lett.innerHTML = `${perRiga ? "Distribuzioni condizionate per riga" : "Distribuzioni condizionate per colonna"}. ` +
+        `χ² ≈ <b>${S3n(chi, 2)}</b>, indice di contingenza C ≈ <b>${S3n(C, 3)}</b>. ` +
+        (C < 0.0005 ? "Le barre sono tutte divise allo stesso modo: i caratteri sono indipendenti." : t > 0 ? "Mescolando i dati verso le frequenze teoriche le barre si somigliano sempre di più e C diminuisce." : "Le barre sono divise in modo diverso: i caratteri dipendono l'uno dall'altro.");
+    }
+    disegna();
+  };
+
+  /* S3-2 ─ Nuvola di punti trascinabili: baricentro, covarianza, retta di regressione, r */
+  ANIM.nuvolaS3 = function (el, stampa) {
+    const tutto = el.dataset.modo !== "cov";
+    const PRE = { ore: S3ORE, cresc: [[1, 2], [2, 3.5], [3, 3], [4, 5], [5, 5.5], [6, 7], [7, 6.5], [8, 8.5], [9, 9], [10, 10]],
+      decr: [[1, 10], [2, 9], [3, 9.5], [4, 7], [5, 7.5], [6, 5], [7, 5.5], [8, 3], [9, 3.5], [10, 1.5]],
+      nessuna: [[1, 5], [2, 9], [3, 3], [4, 7], [5, 6], [6, 2], [7, 8], [8, 4], [9, 9], [10, 5]],
+      parabola: [[3, 10], [4, 6.5], [5, 4], [6, 2.5], [7, 2], [8, 2.5], [9, 4], [10, 6.5], [11, 10]] };
+    let P = PRE.ore.map(p => p.slice()), drag = -1, selez = -1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sel = H("select", { "aria-label": "nuvola di partenza" }, com, '<option value="ore">ore di studio e voti</option><option value="cresc">crescente</option><option value="decr">decrescente</option><option value="nessuna">senza tendenza</option><option value="parabola">a forma di parabola</option>');
+    sel.addEventListener("change", () => { P = PRE[sel.value].map(p => p.slice()); selez = -1; disegna(); });
+    bottone(com, "aggiungi un punto", () => { if (P.length < 16) { const k = P.length; P.push([1 + (k * 7) % 11, 1 + (k * 5) % 10]); selez = P.length - 1; disegna(); } }, true);
+    bottone(com, "dati iniziali", () => { sel.value = "ore"; P = PRE.ore.map(p => p.slice()); selez = -1; disegna(); }, true);
+    const W = 460, H_ = 330, x0 = 40, y0 = 300, x1 = 446, y1 = 14, XM = 12, YM = 12;
+    const X = v => x0 + v / XM * (x1 - x0), Y = v => y0 - v / YM * (y0 - y1);
+    const s = svg(box, W, H_); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.style.display = "block"; s.style.touchAction = "none";
+    s.setAttribute("data-d", tutto ? "anim-nuvolaS3" : "anim-nuvolaS3");
+    function verso(e) { const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse());
+      return [Math.max(0, Math.min(XM, Math.round((q.x - x0) / (x1 - x0) * XM * 2) / 2)), Math.max(0, Math.min(YM, Math.round((y0 - q.y) / (y0 - y1) * YM * 2) / 2))]; }
+    s.addEventListener("pointermove", e => { if (drag < 0) return; P[drag] = verso(e); disegna(); });
+    s.addEventListener("pointerup", () => { drag = -1; });
+    s.addEventListener("pointerleave", () => { drag = -1; });
+    function disegna() {
+      s.innerHTML = "";
+      for (let v = 0; v <= 12; v++) {
+        S("line", { x1: X(v), y1: y0, x2: X(v), y2: y1, stroke: "#ece7dc" }, s); S("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), stroke: "#ece7dc" }, s);
+        if (v % 2 === 0) { S("text", { x: X(v), y: y0 + 15, "font-size": 11, "text-anchor": "middle", fill: C.testo }, s, v);
+          S("text", { x: x0 - 6, y: Y(v) + 4, "font-size": 11, "text-anchor": "end", fill: C.testo }, s, v); }
+      }
+      S("line", { x1: x0, y1: y0, x2: x1, y2: y0, stroke: C.testo, "stroke-width": 1.3 }, s); S("line", { x1: x0, y1: y0, x2: x0, y2: y1, stroke: C.testo, "stroke-width": 1.3 }, s);
+      const st = S3stat(P);
+      /* quadranti */
+      S("line", { x1: X(st.mx), y1: y1, x2: X(st.mx), y2: y0, stroke: C.viola, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, s);
+      S("line", { x1: x0, y1: Y(st.my), x2: x1, y2: Y(st.my), stroke: C.viola, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, s);
+      [[1, 1, "+"], [-1, 1, "−"], [-1, -1, "+"], [1, -1, "−"]].forEach(([a, b, t]) => S("text", { x: a > 0 ? x1 - 12 : x0 + 12, y: b > 0 ? y1 + 18 : y0 - 8, "font-size": 18, "text-anchor": "middle", fill: C.viola, "font-weight": 700 }, s, t));
+      if (tutto && isFinite(st.m)) { /* retta di regressione nel riquadro */
+        const pts = []; [0, XM].forEach(x => { const y = st.m * x + st.q; if (y >= 0 && y <= YM) pts.push([x, y]); });
+        if (Math.abs(st.m) > 1e-9) [0, YM].forEach(y => { const x = (y - st.q) / st.m; if (x >= 0 && x <= XM) pts.push([x, y]); });
+        if (pts.length >= 2) { pts.sort((a, b) => a[0] - b[0]); S("line", { x1: X(pts[0][0]), y1: Y(pts[0][1]), x2: X(pts[pts.length - 1][0]), y2: Y(pts[pts.length - 1][1]), stroke: C.arancio, "stroke-width": 2.4 }, s); }
+      }
+      P.forEach((p, i) => {
+        const pr = (p[0] - st.mx) * (p[1] - st.my), col = pr > 1e-9 ? C.blu : pr < -1e-9 ? C.rosso : C.grigio;
+        const c = S("circle", { cx: X(p[0]), cy: Y(p[1]), r: i === selez ? 9 : 7.5, fill: pr > 1e-9 ? C.bluc : pr < -1e-9 ? "#f6d5d5" : "#e8e8e8", stroke: col, "stroke-width": i === selez ? 3 : 2, tabindex: 0, class: "s3-punto",
+          role: "button", "aria-label": `punto ${i + 1}, x ${S3n(p[0], 1)}, y ${S3n(p[1], 1)}. Si sposta con le frecce.` }, s);
+        c.addEventListener("pointerdown", e => { drag = i; selez = i; s.setPointerCapture(e.pointerId); e.preventDefault(); });
+        c.addEventListener("keydown", e => { const d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+          if (!d) return; e.preventDefault(); P[i] = [Math.max(0, Math.min(XM, p[0] + d[0])), Math.max(0, Math.min(YM, p[1] + d[1]))]; selez = i; disegna();
+          const nuovo = s.querySelectorAll(".s3-punto")[i]; if (nuovo) nuovo.focus(); });
+      });
+      S("path", { d: `M${X(st.mx) - 6} ${Y(st.my) - 6} l12 12 M${X(st.mx) - 6} ${Y(st.my) + 6} l12 -12`, stroke: C.rosso, "stroke-width": 2.6 }, s);
+      S("text", { x: X(st.mx) + 9, y: Y(st.my) + 17, "font-size": 13, fill: C.rosso, "font-weight": 700 }, s, "G");
+      let t = `Baricentro G(${S3n(st.mx)}; ${S3n(st.my)}). Covarianza σ<sub>xy</sub> ≈ <b>${S3n(st.c)}</b>: ` +
+        (st.c > 0.05 ? "positiva, i punti stanno soprattutto nei quadranti con il più (in blu)." : st.c < -0.05 ? "negativa, i punti stanno soprattutto nei quadranti con il meno (in rosso)." : "quasi zero, nessuna tendenza lineare.");
+      if (tutto) t += isFinite(st.m) ? ` Retta di regressione <i>y</i> = ${S3n(st.m)}<i>x</i> ${st.q < 0 ? "−" : "+"} ${S3n(Math.abs(st.q))}; <i>r</i> ≈ <b>${S3n(st.r, 3)}</b>, <i>r</i><sup>2</sup> ≈ ${S3n(st.r * st.r, 3)}.` : " Le x sono tutte uguali: la retta di regressione non esiste.";
+      lett.innerHTML = t + (stampa ? "" : " Trascina i punti (o selezionali e usa le frecce).");
+    }
+    disegna();
+  };
+
+  /* S3-3 ─ La somma dei quadrati dei residui al variare della retta */
+  ANIM.residuiS3 = function (el, stampa) {
+    let m = 0.2, q = 6;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const cm = S3cur(com, "m", 0, 1, 0.05, m, v => S3n(v), v => { m = v; disegna(); });
+    const cq = S3cur(com, "q", 1, 7, 0.1, q, v => S3n(v, 1), v => { q = v; disegna(); });
+    bottone(com, "retta dei minimi quadrati", () => { m = 0.5; q = 4; cm.set(m); cq.set(q); disegna(); });
+    const W = 460, H_ = 320, x0 = 40, y0 = 290, x1 = 446, y1 = 14, XM = 12, YMIN = 2, YM = 12;
+    const X = v => x0 + v / XM * (x1 - x0), Y = v => y0 - (v - YMIN) / (YM - YMIN) * (y0 - y1), k = (y0 - y1) / (YM - YMIN);
+    function disegna() {
+      box.innerHTML = ""; const s = svg(box, W, H_); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-residuiS3");
+      for (let v = 0; v <= XM; v++) { S("line", { x1: X(v), y1: y0, x2: X(v), y2: y1, stroke: "#ece7dc" }, s); if (v % 2 === 0) S("text", { x: X(v), y: y0 + 15, "font-size": 11, "text-anchor": "middle", fill: C.testo }, s, v); }
+      for (let v = YMIN; v <= YM; v++) { S("line", { x1: x0, y1: Y(v), x2: x1, y2: Y(v), stroke: "#ece7dc" }, s); if (v % 2 === 0) S("text", { x: x0 - 6, y: Y(v) + 4, "font-size": 11, "text-anchor": "end", fill: C.testo }, s, v); }
+      S("line", { x1: x0, y1: y0, x2: x1, y2: y0, stroke: C.testo, "stroke-width": 1.3 }, s); S("line", { x1: x0, y1: y0, x2: x0, y2: y1, stroke: C.testo, "stroke-width": 1.3 }, s);
+      let Q = 0;
+      /* tutto ciò che dipende dalla retta resta dentro il riquadro del grafico */
+      const clip = S("clipPath", { id: "s3clipRes" }, S("defs", {}, s)); S("rect", { x: x0, y: y1, width: x1 - x0, height: y0 - y1 }, clip);
+      const gr = S("g", { "clip-path": "url(#s3clipRes)" }, s);
+      S3ORE.forEach(([x, y]) => { const e = y - (m * x + q); Q += e * e; const lato = Math.abs(e) * k;
+        S("rect", { x: X(x), y: Math.min(Y(y), Y(m * x + q)), width: lato, height: lato, fill: C.verdec, stroke: C.verde, "stroke-width": 0.8, opacity: 0.75 }, gr);
+        S("line", { x1: X(x), y1: Y(y), x2: X(x), y2: Y(m * x + q), stroke: C.verde, "stroke-width": 1.8 }, gr); });
+      S("line", { x1: X(0), y1: Y(q), x2: X(XM), y2: Y(m * XM + q), stroke: C.arancio, "stroke-width": 2.4 }, gr);
+      S3ORE.forEach(([x, y]) => S("circle", { cx: X(x), cy: Y(y), r: 5, fill: C.bluc, stroke: C.blu, "stroke-width": 1.8 }, s));
+      const minimo = Math.abs(m - 0.5) < 1e-9 && Math.abs(q - 4) < 1e-9;
+      lett.innerHTML = `Retta <i>y</i> = ${S3n(m)}<i>x</i> + ${S3n(q, 1)}. Somma dei quadrati dei residui (area verde) <b>Q = ${S3n(Q)}</b>. ` +
+        (minimo ? "È la retta dei minimi quadrati: nessun'altra retta dà un valore più piccolo di 6." : "Muovi i cursori per rendere Q più piccola possibile.");
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO S3 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();

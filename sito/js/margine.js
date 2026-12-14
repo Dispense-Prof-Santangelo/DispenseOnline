@@ -2633,6 +2633,400 @@
    }
   ]
  },
+ "cap26": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le potenze con esponente razionale e la loro definizione con i radicali.</p>",
+    "vai": "cap13:p11"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>potenza</dt><dd>power</dd><dt>base</dt><dd>base</dd><dt>esponente</dt><dd>exponent</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'esponente irrazionale",
+    "html": "<p>I numeri irrazionali e le loro approssimazioni per difetto e per eccesso.</p>",
+    "vai": "cap3:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'esponente irrazionale",
+    "html": "<dl><dt>esponente reale</dt><dd>real exponent</dd><dt>approssimazione per difetto</dt><dd>lower approximation</dd><dt>approssimazione per eccesso</dt><dd>upper approximation</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il confronto fra potenze",
+    "html": "<dl><dt>confronto</dt><dd>comparison</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>È maggiore <span class=\"pot\">3<sup><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span></sup></span> o <span class=\"pot\">3<sup>1,5</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">3<sup>1,5</sup></span>, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span> ≈ 1,414 &lt; 1,5 e la base è maggiore di 1.</p></details><p>Quanto vale <span class=\"pot\">16<sup>3/4</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">(∜16)<sup>3</sup></span> = <span class=\"pot\">2<sup>3</sup></span> = 8.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzioni crescenti e decrescenti, iniettive, e la simmetria del grafico.</p>",
+    "vai": "cap19:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione esponenziale</dt><dd>exponential function</dd><dt>asintoto orizzontale</dt><dd>horizontal asymptote</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il grafico con la base maggiore di 1",
+    "html": "<p>L'asintoto di una curva, definito con le distanze.</p>",
+    "vai": "cap24:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il numero",
+    "html": "<dl><dt>numero di Nepero</dt><dd>Euler's number, e</dd><dt>funzione esponenziale naturale</dt><dd>natural exponential function</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il numero",
+    "html": "<p>L'interesse composto e le progressioni geometriche.</p>",
+    "vai": "cap20:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La funzione <i>y</i> = <span class=\"pot\">0,7<sup><i>x</i></sup></span> è crescente?</p><details><summary>Risposta</summary><p>No, la base è minore di 1: è decrescente.</p></details><p>Per quale punto passano tutti i grafici <i>y</i> = <span class=\"pot\"><i>a</i><sup><i>x</i></sup></span>?</p><details><summary>Risposta</summary><p>(0; 1), perché <span class=\"pot\"><i>a</i><sup>0</sup></span> = 1.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Traslazioni, simmetrie, dilatazioni e i grafici di |<i>f</i>(<i>x</i>)| e <i>f</i>(|<i>x</i>|).</p>",
+    "vai": "cap19:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>grafico deducibile</dt><dd>transformed graph</dd><dt>traslazione</dt><dd>translation</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Dominio e segno",
+    "html": "<p>Dominio, zeri e segno di una funzione con il quadro dei segni.</p>",
+    "vai": "cap19:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Dominio e segno",
+    "html": "<dl><dt>dominio</dt><dd>domain</dd><dt>segno</dt><dd>sign</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'asintoto di <i>y</i> = <span class=\"pot\">3<sup><i>x</i></sup></span> − 5?</p><details><summary>Risposta</summary><p>La retta <i>y</i> = −5.</p></details><p>Qual è il dominio di <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\">2<sup><i>x</i></sup></span> − 2</span></span>?</p><details><summary>Risposta</summary><p>[1; +∞[, perché <span class=\"pot\">2<sup><i>x</i></sup></span> ≥ <span class=\"pot\">2<sup>1</sup></span>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Equazioni di primo e di secondo grado e la formula risolutiva.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione esponenziale</dt><dd>exponential equation</dd><dt>stessa base</dt><dd>same base</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'incognita ausiliaria",
+    "html": "<p>Le equazioni biquadratiche con l'incognita ausiliaria.</p>",
+    "vai": "cap16:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'incognita ausiliaria",
+    "html": "<dl><dt>incognita ausiliaria</dt><dd>substitution variable</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Risolvere con il grafico",
+    "html": "<dl><dt>per tentativi</dt><dd>by trial and error</dd><dt>soluzione approssimata</dt><dd>approximate solution</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi <span class=\"pot\">2<sup><i>x</i></sup></span> = 64.</p><details><summary>Risposta</summary><p><i>x</i> = 6.</p></details><p>Quante soluzioni ha <span class=\"pot\">5<sup><i>x</i></sup></span> = −1?</p><details><summary>Risposta</summary><p>Nessuna: una potenza con base positiva è positiva.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Disequazioni di secondo grado, valori esterni e interni.</p>",
+    "vai": "cap17:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disequazione esponenziale</dt><dd>exponential inequality</dd><dt>verso</dt><dd>direction of the inequality</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Disequazioni fratte e prodotti",
+    "html": "<p>Le disequazioni fratte e il quadro dei segni.</p>",
+    "vai": "cap17:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Sistemi",
+    "html": "<p>I sistemi di disequazioni e l'intersezione delle soluzioni.</p>",
+    "vai": "cap11:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Risolvi <span class=\"pot\">(1/2)<sup><i>x</i></sup></span> &gt; 1/4.</p><details><summary>Risposta</summary><p><i>x</i> &lt; 2: base minore di 1, il verso cambia.</p></details><p>Quando è vera <span class=\"pot\">3<sup><i>x</i></sup></span> &gt; 0?</p><details><summary>Risposta</summary><p>Per ogni <i>x</i> reale.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le progressioni geometriche e la loro ragione.</p>",
+    "vai": "cap20:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>crescita esponenziale</dt><dd>exponential growth</dd><dt>decadimento esponenziale</dt><dd>exponential decay</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Crescita, raddoppio, dimezzamento",
+    "html": "<dl><dt>tempo di raddoppio</dt><dd>doubling time</dd><dt>emivita</dt><dd>half-life</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Un modello dai dati",
+    "html": "<dl><dt>modello</dt><dd>model</dd><dt>rapporto</dt><dd>ratio</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con quale fattore si moltiplica ogni anno una quantità che cala del 30%?</p><details><summary>Risposta</summary><p>0,7.</p></details><p>100 batteri raddoppiano ogni ora: quanti sono dopo 3 ore?</p><details><summary>Risposta</summary><p>100 · <span class=\"pot\">2<sup>3</sup></span> = 800.</p></details>"
+   }
+  ]
+ },
+ "cap27": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La funzione esponenziale <i>y</i> = <span class=\"pot\"><i>a</i><sup><i>x</i></sup></span>: dominio ℝ, insieme immagine ]0; +∞[, monotona e iniettiva.</p>",
+    "vai": "cap26:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>logaritmo</dt><dd>logarithm</dd><dt>base</dt><dd>base</dd><dt>argomento</dt><dd>argument</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Calcolare un logaritmo con la definizione",
+    "html": "<p>Le equazioni esponenziali con potenze della stessa base.</p>",
+    "vai": "cap26:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Calcolare un logaritmo con la definizione",
+    "html": "<p>Le potenze con esponente razionale, <span class=\"pot\"><i>a</i><sup><span class=\"fr\"><span><i>m</i></span><span><i>n</i></span></span></sup></span>.</p>",
+    "vai": "cap13:p11"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Logaritmi decimali e logaritmi naturali",
+    "html": "<dl><dt>logaritmo decimale</dt><dd>common logarithm</dd><dt>logaritmo naturale</dt><dd>natural logarithm</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale log<sub>8</sub> 2?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>3</span></span>, perché <span class=\"pot\">8<sup><span class=\"fr\"><span>1</span><span>3</span></span></sup></span> = ∛8 = 2.</p></details><p>Esiste log<sub>3</sub> 0?</p><details><summary>Risposta</summary><p>No: nessuna potenza di 3 vale 0.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le potenze con esponente reale e le loro proprietà: prodotto e quoziente di potenze con la stessa base, potenza di una potenza.</p>",
+    "vai": "cap26:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>proprietà del prodotto</dt><dd>product rule</dd><dt>proprietà del quoziente</dt><dd>quotient rule</dd><dt>proprietà della potenza</dt><dd>power rule</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il cambiamento di base",
+    "html": "<dl><dt>cambiamento di base</dt><dd>change of base</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le condizioni di esistenza",
+    "html": "<p>Il valore assoluto e la radice di un quadrato, <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\"><i>x</i><sup>2</sup></span></span></span> = |<i>x</i>|.</p>",
+    "vai": "cap13:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale log<sub>6</sub> 2 + log<sub>6</sub> 3?</p><details><summary>Risposta</summary><p>1, perché è log<sub>6</sub> 6.</p></details><p>È vero che log (<i>a</i> + <i>b</i>) = log <i>a</i> + log <i>b</i>?</p><details><summary>Risposta</summary><p>No, in generale: per <i>a</i> = <i>b</i> = 5 si ha log 10 = 1 e log 5 + log 5 ≈ 1,4.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La funzione inversa e il suo grafico, simmetrico rispetto alla bisettrice <i>y</i> = <i>x</i>.</p>",
+    "vai": "cap19:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione logaritmica</dt><dd>logarithmic function</dd><dt>funzione inversa</dt><dd>inverse function</dd><dt>asintoto verticale</dt><dd>vertical asymptote</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il dominio delle funzioni con i logaritmi",
+    "html": "<p>Il dominio di una funzione e le condizioni da imporre.</p>",
+    "vai": "cap19:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Grafici deducibili",
+    "html": "<p>Le trasformazioni dei grafici: traslazioni, simmetrie, dilatazioni, valore assoluto.</p>",
+    "vai": "cap19:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'asintoto di <i>y</i> = log<sub>2</sub> (<i>x</i> − 5)?</p><details><summary>Risposta</summary><p>La retta <i>x</i> = 5.</p></details><p><i>y</i> = log<sub>0,5</sub> <i>x</i> è crescente?</p><details><summary>Risposta</summary><p>No, decrescente: la base è minore di 1.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni di secondo grado e la formula risolutiva.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione logaritmica</dt><dd>logarithmic equation</dd><dt>condizioni di esistenza</dt><dd>conditions of existence (domain)</dd><dt>soluzione non accettabile</dt><dd>extraneous solution</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'incognita ausiliaria",
+    "html": "<p>L'incognita ausiliaria nelle equazioni biquadratiche e fratte.</p>",
+    "vai": "cap16:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La risoluzione grafica",
+    "html": "<dl><dt>risoluzione grafica</dt><dd>graphical solution</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Perché in log <i>x</i> + log (<i>x</i> − 3) = 1 la soluzione −2 si scarta?</p><details><summary>Risposta</summary><p>Perché per <i>x</i> = −2 i logaritmi di partenza non esistono: le C.E. chiedono <i>x</i> &gt; 3.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi di disequazioni e gli intervalli.</p>",
+    "vai": "cap11:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Disequazioni fratte e prodotti",
+    "html": "<p>Le disequazioni fratte e il quadro dei segni.</p>",
+    "vai": "cap17:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disequazione logaritmica</dt><dd>logarithmic inequality</dd><dt>verso della disequazione</dt><dd>direction of the inequality sign</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le soluzioni di log<sub><span class=\"fr\"><span>1</span><span>2</span></span></sub> <i>x</i> &gt; 0?</p><details><summary>Risposta</summary><p>0 &lt; <i>x</i> &lt; 1, perché con la base minore di 1 il verso cambia.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni esponenziali risolte per tentativi e graficamente.</p>",
+    "vai": "cap26:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le disequazioni esponenziali",
+    "html": "<p>Le disequazioni esponenziali con la stessa base: il verso secondo la base.</p>",
+    "vai": "cap26:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione esponenziale</dt><dd>exponential equation</dd><dt>valore approssimato</dt><dd>approximate value</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la soluzione di <span class=\"pot\">10<sup><i>x</i></sup></span> = 7?</p><details><summary>Risposta</summary><p><i>x</i> = log 7 ≈ 0,85.</p></details><p>Quante cifre ha <span class=\"pot\">2<sup>20</sup></span>?</p><details><summary>Risposta</summary><p>7, perché 20 log 2 ≈ 6,02.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La crescita e il decadimento esponenziali, <i>N</i>(<i>t</i>) = <i>N</i><sub>0</sub> · <span class=\"pot\"><i>a</i><sup><i>t</i></sup></span>.</p>",
+    "vai": "cap26:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Emivita, tempo di raddoppio e carbonio-14",
+    "html": "<p>L'interesse composto e il montante.</p>",
+    "vai": "cap20:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>scala logaritmica</dt><dd>logarithmic scale</dd><dt>grafico semilogaritmico</dt><dd>semi-log plot</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Emivita, tempo di raddoppio e carbonio-14",
+    "html": "<dl><dt>emivita</dt><dd>half-life</dd><dt>tempo di raddoppio</dt><dd>doubling time</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Di quanti dB aumenta un suono se l'intensità diventa 1000 volte maggiore?</p><details><summary>Risposta</summary><p>Di 30 dB, perché 10 log 1000 = 30.</p></details><p>Quanto resta dopo tre emivite?</p><details><summary>Risposta</summary><p>Un ottavo, perché <span class=\"pot\"><span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\"><span class=\"fr\"><span>1</span><span>2</span></span></span><span class=\"gpR\"></span></span><sup>3</sup></span> = <span class=\"fr\"><span>1</span><span>8</span></span>.</p></details>"
+   }
+  ]
+ },
  "cap10": {
   "p1": [
    {
@@ -4921,6 +5315,196 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Quante isometrie portano un esagono regolare in sé stesso?</p><details><summary>Risposta</summary><p>12, cioè sei rotazioni e sei simmetrie assiali.</p></details>"
+   }
+  ]
+ },
+ "s3": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Frequenze assolute, relative e percentuali di un carattere.</p>",
+    "vai": "s1:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>distribuzione doppia</dt><dd>bivariate distribution</dd><dt>tabella a doppia entrata</dt><dd>two-way table</dd><dt>frequenza congiunta</dt><dd>joint frequency</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le distribuzioni marginali",
+    "html": "<dl><dt>distribuzione marginale</dt><dd>marginal distribution</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le distribuzioni condizionate",
+    "html": "<dl><dt>distribuzione condizionata</dt><dd>conditional distribution</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I grafici",
+    "html": "<p>Diagrammi a barre e aerogrammi.</p>",
+    "vai": "s1:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In una riga con totale 40 c'è una casella con 10. Quanto vale la condizionata di riga in quella casella?</p><details><summary>Risposta</summary><p>25%, perché 10 : 40 = 0,25.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il «sapendo che» del capitolo S2, calcolato restringendo i casi possibili.</p>",
+    "vai": "s2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'indipendenza",
+    "html": "<dl><dt>caratteri indipendenti</dt><dd>independent variables</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le frequenze teoriche",
+    "html": "<dl><dt>frequenza teorica</dt><dd>expected frequency</dd><dt>contingenza</dt><dd>contingency</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'indice",
+    "html": "<dl><dt>chi quadrato</dt><dd>chi-squared</dd><dt>indice di contingenza</dt><dd>contingency coefficient</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Riga con totale 50, colonna con totale 40, <i>n</i> = 200. Qual è la frequenza teorica della casella?</p><details><summary>Risposta</summary><p>10, perché 50 · 40 : 200 = 10.</p></details><p>Se le contingenze sono tutte 0, quanto vale C?</p><details><summary>Risposta</summary><p>0, perché i caratteri sono indipendenti.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il piano cartesiano e le coordinate di un punto.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>diagramma di dispersione</dt><dd>scatter plot</dd><dt>nuvola di punti</dt><dd>point cloud</dd><dt>valore anomalo</dt><dd>outlier</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il baricentro",
+    "html": "<p>La media aritmetica e gli scarti dalla media.</p>",
+    "vai": "s1:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il baricentro",
+    "html": "<dl><dt>baricentro</dt><dd>centroid</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La covarianza",
+    "html": "<dl><dt>covarianza</dt><dd>covariance</dd><dt>scarto</dt><dd>deviation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il baricentro è G(5; 8). Il punto (3; 10) dà un prodotto degli scarti positivo o negativo?</p><details><summary>Risposta</summary><p>Negativo, perché (3 − 5)(10 − 8) = −4.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La retta in forma esplicita <i>y</i> = mx + <i>q</i>, coefficiente angolare e intercetta.</p>",
+    "vai": "cap14:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>retta di regressione</dt><dd>regression line</dd><dt>residuo</dt><dd>residual</dd><dt>minimi quadrati</dt><dd>least squares</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I coefficienti",
+    "html": "<p>Il vertice della parabola <i>y</i> = <span class=\"pot\"><i>ax</i><sup>2</sup></span> + <i>bx</i> + <i>c</i> ha ascissa −<i>b</i> : (2<i>a</i>).</p>",
+    "vai": "cap15:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Previsioni",
+    "html": "<dl><dt>interpolazione</dt><dd>interpolation</dd><dt>estrapolazione</dt><dd>extrapolation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con σ<sub>xy</sub> = 6, σ<span class=\"pot\"><sub>x</sub><sup>2</sup></span> = 4, M<sub>x</sub> = 2 e M<sub>y</sub> = 5, qual è la retta di regressione?</p><details><summary>Risposta</summary><p><i>y</i> = 1,5<i>x</i> + 2, perché <i>m</i> = 6 : 4 = 1,5 e <i>q</i> = 5 − 3 = 2.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La varianza e lo scarto quadratico medio σ.</p>",
+    "vai": "s1:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>coefficiente di correlazione</dt><dd>correlation coefficient</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il coefficiente di determinazione",
+    "html": "<dl><dt>coefficiente di determinazione</dt><dd>coefficient of determination</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Correlazione non",
+    "html": "<dl><dt>causalità</dt><dd>causation</dd><dt>correlazione spuria</dt><dd>spurious correlation</dd><dt>variabile nascosta</dt><dd>lurking variable</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>σ<sub>xy</sub> = 3, σ<sub>x</sub> = 2, σ<sub>y</sub> = 2,5. Quanto vale <i>r</i>?</p><details><summary>Risposta</summary><p>0,6, perché 3 : (2 · 2,5) = 0,6.</p></details><p>Con <i>r</i> = 0,6, quale frazione della variabilità di <i>y</i> spiega la retta?</p><details><summary>Risposta</summary><p>Il 36%, perché <span class=\"pot\"><i>r</i><sup>2</sup></span> = 0,36.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le funzioni statistiche del foglio elettronico.</p>",
+    "vai": "s1:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>foglio elettronico</dt><dd>spreadsheet</dd><dt>linea di tendenza</dt><dd>trendline</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Progettare",
+    "html": "<dl><dt>popolazione</dt><dd>population</dd><dt>campione casuale</dt><dd>random sample</dd><dt>campione rappresentativo</dt><dd>representative sample</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "fine",
+    "html": "<p>La funzione esponenziale <i>y</i> = <span class=\"pot\"><i>a</i><sup><i>x</i></sup></span> e il numero e.</p>",
+    "vai": "cap26:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "fine",
+    "html": "<p>Il logaritmo naturale ln e le sue proprietà.</p>",
+    "vai": "cap27:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Le <i>x</i> sono da A2 ad A11 e le <i>y</i> da B2 a B11. Che formula dà la pendenza della retta di regressione?</p><details><summary>Risposta</summary><p>=PENDENZA(da B2 a B11; da A2 a A11), con prima le <i>y</i>.</p></details>"
    }
   ]
  }

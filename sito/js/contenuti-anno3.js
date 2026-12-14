@@ -18,7 +18,15 @@ LIBRO.anno3 = {
       { n: 24, id: "cap24", titolo: "L'iperbole",
         paragrafi: "L'iperbole come luogo geometrico · Le caratteristiche dell'iperbole · Iperbole e rette · Determinare l'equazione di un'iperbole · Iperbole traslata e grafici deducibili · L'iperbole equilatera · La funzione omografica · L'iperbole al lavoro" },
       { n: 25, id: "cap25", titolo: "Le coniche e i luoghi geometrici",
-        paragrafi: "Le sezioni coniche · Fuoco, direttrice, eccentricità · L'equazione di secondo grado in x e y · Luoghi geometrici nel piano cartesiano · Disequazioni di secondo grado in due incognite · I sistemi parametrici · Le coniche al lavoro" }
+        paragrafi: "Le sezioni coniche · Fuoco, direttrice, eccentricità · L'equazione di secondo grado in x e y · Luoghi geometrici nel piano cartesiano · Disequazioni di secondo grado in due incognite · I sistemi parametrici · Le coniche al lavoro" },
+      { n: 26, id: "cap26", titolo: "La funzione esponenziale",
+        paragrafi: "Le potenze con esponente reale · La funzione esponenziale · Grafici deducibili · Le equazioni esponenziali · Le disequazioni esponenziali · L'esponenziale al lavoro" },
+      { n: 27, id: "cap27", titolo: "La funzione logaritmica",
+        paragrafi: "Il logaritmo · Le proprietà dei logaritmi · La funzione logaritmica · Le equazioni logaritmiche · Le disequazioni logaritmiche · Equazioni e disequazioni esponenziali con i logaritmi · Scale logaritmiche e logaritmi al lavoro" }
+    ]},
+    { titolo: "Dati e previsioni", capitoli: [
+      { n: "S3", id: "s3", titolo: "Statistica bivariata: regressione e correlazione",
+        paragrafi: "Dati a due caratteri · Dipendenza e indipendenza · Il diagramma di dispersione · La regressione lineare · La correlazione · La statistica bivariata al lavoro" }
     ]}
   ]
 };
