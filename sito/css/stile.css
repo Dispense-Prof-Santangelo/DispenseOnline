@@ -2370,6 +2370,9 @@ ol.c19-dl>li{margin:4px 0}
 .c19-schema{max-width:430px;margin:6px auto 4px}
 .c19-schema svg{width:100%;height:auto;display:block}
 .anim p.c19-et{margin:6px 0 0;text-align:center;font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--testo-2,#4a5262)}
+/* definizioni di minimo e massimo su righe distinte (richiesta del docente, 14/12/2026) */
+.definizione p.c19-def-riga{margin:.5em 0 .2em}
+.definizione p.c19-simb{margin:.15em 0 .6em;padding-left:1.2em}
 /* ==== FINE CAPITOLO 19 ==== */
 
 /* ==== CAPITOLO 20 ==== */

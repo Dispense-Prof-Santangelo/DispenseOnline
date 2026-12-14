@@ -632,7 +632,7 @@
    {
     "tipo": "parole",
     "dove": "Gli zeri",
-    "html": "<dl><dt>zero di una funzione</dt><dd>zero of a function</dd><dt>intersezione con gli assi</dt><dd>intercept</dd></dl>"
+    "html": "<dl><dt>zero di una funzione</dt><dd>zero of a function</dd><dt>intersezione con gli assi</dt><dd>intercept</dd><dt>ordinata all'origine</dt><dd><i>y</i>-intercept</dd></dl>"
    },
    {
     "tipo": "parole",
@@ -655,7 +655,7 @@
    {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>iniettiva</dt><dd>injective, one-to-one</dd><dt>suriettiva</dt><dd>surjective, onto</dd><dt>biiettiva</dt><dd>bijective</dd></dl>"
+    "html": "<dl><dt>iniettiva</dt><dd>injective, one-to-one</dd><dt>suriettiva</dt><dd>surjective, onto</dd><dt>biiettiva</dt><dd>bijective</dd><dt>controimmagine</dt><dd>preimage</dd></dl>"
    },
    {
     "tipo": "parole",
@@ -665,7 +665,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>La funzione <i>x</i> ↦ 3<i>x</i> − 1 da ℝ a ℝ è biiettiva?</p><details><summary>Risposta</summary><p>Sì, ogni <i>y</i> ha la sola controimmagine (<i>y</i> + 1) : 3.</p></details>"
+    "html": "<p>La funzione <i>f</i>: ℝ → ℝ, <i>f</i>(<i>x</i>) = 3<i>x</i> − 1, è biiettiva?</p><details><summary>Risposta</summary><p>Sì, ogni <i>y</i> ha la sola controimmagine (<i>y</i> + 1) : 3.</p></details>"
    }
   ],
   "p4": [
@@ -707,7 +707,7 @@
    {
     "tipo": "parole",
     "dove": "Massimo e minimo",
-    "html": "<dl><dt>massimo, minimo</dt><dd>maximum, minimum</dd></dl>"
+    "html": "<dl><dt>massimo, minimo</dt><dd>maximum, minimum</dd><dt>punto di minimo, di massimo</dt><dd>minimum point, maximum point</dd></dl>"
    },
    {
     "tipo": "ricorda",
@@ -744,6 +744,11 @@
     "html": "<dl><dt>funzione composta</dt><dd>composite function</dd><dt>composizione</dt><dd>composition</dd></dl>"
    },
    {
+    "tipo": "parole",
+    "dove": "La composizione non è commutativa",
+    "html": "<dl><dt>commutativa</dt><dd>commutative</dd></dl>"
+   },
+   {
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Con <i>f</i>(<i>x</i>) = <i>x</i> + 1 e <i>g</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span>, quanto vale (<i>g</i> ∘ <i>f</i>)(2)?</p><details><summary>Risposta</summary><p><i>g</i>(3) = 9.</p></details>"
@@ -763,8 +768,8 @@
    },
    {
     "tipo": "parole",
-    "dove": "Le dilatazioni",
-    "html": "<dl><dt>dilatazione</dt><dd>stretch</dd></dl>"
+    "dove": "Dilatazioni e contrazioni",
+    "html": "<dl><dt>dilatazione</dt><dd>stretch</dd><dt>contrazione</dt><dd>compression</dd></dl>"
    },
    {
     "tipo": "ricorda",

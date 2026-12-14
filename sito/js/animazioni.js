@@ -5086,7 +5086,8 @@
   /* ==== FINE CAPITOLO G8 ==== */
   /* ==== CAPITOLO 19 ==== */
   /* strumenti comuni delle animazioni del cap. 19 */
-  const C19n = (v, d) => { const p = Math.pow(10, d === undefined ? 2 : d); const r = Math.round(v * p) / p; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  /* arrotondamento simmetrico (−8,125 → −8,13 come 8,125 → 8,13), così due numeri opposti si scrivono opposti */
+  const C19n = (v, d) => { const p = Math.pow(10, d === undefined ? 2 : d); const r = Math.sign(v) * Math.round(Math.abs(v) * p + 1e-9) / p; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
   const C19rad = t => `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${t}</span></span>`;
   const C19fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
   function C19range(com, et, min, max, step, val, cb) {
@@ -5162,40 +5163,64 @@
     disegna();
   };
 
-  /* 74 ─ Pari, dispari o nessuna delle due? Il punto P(a; f(a)) e il punto di ascissa −a */
+  /* 74 ─ Pari, dispari o nessuna delle due? Il punto P(a; f(a)) e il punto Q(−a; f(−a))
+     Corretto il 14/12/2026 (richiesta del docente): il cursore di a ha per ogni funzione un intervallo in cui P, Q e i due
+     simmetrici restano dentro il piano; con a = 0 o con le due immagini uguali a 0 non si trae nessuna conclusione;
+     «=» o «≈» secondo il valore; numeri opposti scritti opposti; Q è un anello, così il punto che copre resta visibile;
+     la conclusione si appoggia sul calcolo di f(−x); comandi subito sotto il grafico (comodi sul cellulare). */
   ANIM.simmetrie19 = function (el, stampa) {
+    const X_ = "<i>x</i>", MX = "(−<i>x</i>)";
     const FUN = [
-      { b: "<i>x</i><sup>4</sup> − 3<i>x</i><sup>2</sup>", f: x => x ** 4 - 3 * x * x, t: "pari" },
-      { b: "<i>x</i><sup>3</sup> − 3<i>x</i>", f: x => x ** 3 - 3 * x, t: "dispari" },
-      { b: "<i>x</i><sup>2</sup> + <i>x</i>", f: x => x * x + x, t: "né" },
-      { b: C19fr("4<i>x</i>", "<i>x</i><sup>2</sup> + 1"), f: x => 4 * x / (x * x + 1), t: "dispari" },
-      { b: "|<i>x</i>| − 2", f: x => Math.abs(x) - 2, t: "pari" }];
+      { b: "<i>x</i><sup>4</sup> − 3<i>x</i><sup>2</sup>", f: x => x ** 4 - 3 * x * x, t: "pari", am: 1.9,
+        c: `<i>f</i>(−<i>x</i>) = ${MX}<sup>4</sup> − 3${MX}<sup>2</sup> = <i>x</i><sup>4</sup> − 3<i>x</i><sup>2</sup> = <i>f</i>(<i>x</i>)` },
+      { b: "<i>x</i><sup>3</sup> − 3<i>x</i>", f: x => x ** 3 - 3 * x, t: "dispari", am: 2.1,
+        c: `<i>f</i>(−<i>x</i>) = ${MX}<sup>3</sup> − 3${MX} = −<i>x</i><sup>3</sup> + 3<i>x</i> = −<i>f</i>(<i>x</i>)` },
+      { b: "<i>x</i><sup>2</sup> + <i>x</i>", f: x => x * x + x, t: "né", am: 1.4,
+        c: `<i>f</i>(−<i>x</i>) = ${MX}<sup>2</sup> + ${MX} = <i>x</i><sup>2</sup> − <i>x</i>, che non è uguale né a <i>f</i>(<i>x</i>) né a −<i>f</i>(<i>x</i>) = −<i>x</i><sup>2</sup> − <i>x</i>` },
+      { b: C19fr("4<i>x</i>", "<i>x</i><sup>2</sup> + 1"), f: x => 4 * x / (x * x + 1), t: "dispari", am: 3,
+        c: `<i>f</i>(−<i>x</i>) = ${C19fr("4" + MX, MX + "<sup>2</sup> + 1")} = −${C19fr("4<i>x</i>", "<i>x</i><sup>2</sup> + 1")} = −<i>f</i>(<i>x</i>)` },
+      { b: "|<i>x</i>| − 2", f: x => Math.abs(x) - 2, t: "pari", am: 3,
+        c: "<i>f</i>(−<i>x</i>) = |−<i>x</i>| − 2 = |<i>x</i>| − 2 = <i>f</i>(<i>x</i>)" }];
+    const XM = 3.5, YM = 3.5;              /* finestra del piano: x e y fra −3,5 e 3,5 */
     let k = 0, a = 1.5;
-    const scelta = H("div", {}, el), formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    C19scelta(scelta, FUN.map(F => F.b), 0, i => { k = i; disegna(); });
-    C19range(com, "<i>a</i> =", -2.5, 2.5, 0.1, a, v => { a = v; disegna(); });
+    const scelta = H("div", {}, el), formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), com = H("div", { class: "comandi" }, el), lett = H("div", { class: "lettura" }, el);
+    C19scelta(scelta, FUN.map(F => F.b), 0, i => { k = i; limiti(); disegna(); });
+    const rng = C19range(com, "<i>a</i> =", -FUN[0].am, FUN[0].am, 0.1, a, v => { a = v; disegna(); });
+    const out = rng.parentNode.querySelector("output");
+    function limiti() {                    /* intervallo del cursore della funzione scelta; a resta dentro */
+      const m = FUN[k].am; rng.min = -m; rng.max = m;
+      a = Math.max(-m, Math.min(m, a)); rng.value = a; a = +rng.value; out.textContent = C19n(a);
+    }
+    const scrivi = v => (Math.abs(v - Math.round(v * 100) / 100) < 1e-9 ? "= " : "≈ ") + C19n(v);
     function disegna() {
       const F = FUN[k];
       formula.innerHTML = "<i>f</i>(<i>x</i>) = " + F.b;
       box.innerHTML = "";
-      const P = C19piano(box, -3.5, 3.5, -4, 4, 340);
-      P.curva(F.f, -3.5, 3.5, C.blu, 2.8);
+      const P = C19piano(box, -XM, XM, -YM, YM, 340);
+      P.curva(F.f, -XM, XM, C.blu, 2.8);
       const fa = F.f(a), fm = F.f(-a);
       S("line", { x1: P.X(a), y1: P.Y(fa), x2: P.X(-a), y2: P.Y(fa), stroke: C.verde, "stroke-width": 1.3, "stroke-dasharray": "4 3" }, P.s);
       S("line", { x1: P.X(a), y1: P.Y(fa), x2: P.X(-a), y2: P.Y(-fa), stroke: C.viola, "stroke-width": 1.3, "stroke-dasharray": "4 3" }, P.s);
       P.punto(-a, fa, C.verde); P.punto(-a, -fa, C.viola);
-      P.punto(a, fa, C.blu, "P", 8, -8); P.punto(-a, fm, C.rosso, "Q", -18, -8);
+      /* Q è un anello rosso: se coincide con il punto verde o con quello viola, quel punto si vede dentro */
+      S("circle", { cx: P.X(-a), cy: P.Y(fm), r: 8.5, fill: "none", stroke: C.rosso, "stroke-width": 2.6 }, P.s);
+      S("text", { x: P.X(-a) - 12, y: P.Y(fm) - 11, "font-size": 13, "font-weight": 700, fill: C.rosso, "font-family": "serif", "text-anchor": "end", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, P.s, "Q");
+      P.punto(a, fa, C.blu, "P", 9, -9);
       const ug = (u, v) => Math.abs(u - v) < 1e-9;
-      let t = `<i>f</i>(${C19n(a)}) ≈ ${C19n(fa)} e <i>f</i>(${C19n(-a)}) ≈ ${C19n(fm)}. `;
-      if (Math.abs(a) < 1e-9) t += "Con <i>a</i> = 0 i punti coincidono, scegli un altro valore. ";
-      else if (ug(fm, fa) && ug(fm, -fa)) t += "Le due immagini sono 0. ";
-      else if (ug(fm, fa)) t += "Le immagini sono <b>uguali</b>: Q coincide con il punto verde, simmetrico di P rispetto all'asse <i>y</i>. ";
-      else if (ug(fm, -fa)) t += "Le immagini sono <b>opposte</b>: Q coincide con il punto viola, simmetrico di P rispetto all'origine. ";
-      else t += "Le immagini non sono né uguali né opposte: Q non coincide con il punto verde né con quello viola. ";
-      t += F.t === "pari" ? "Succede per ogni <i>a</i>, quindi la funzione è <b>pari</b>." : F.t === "dispari" ? "Succede per ogni <i>a</i>, quindi la funzione è <b>dispari</b>." : "Basta un valore così per dire che la funzione <b>non è né pari né dispari</b>.";
-      lett.innerHTML = t.replace(/: Q/g, ", e Q");
+      let t = `P(${C19n(a)}; ${C19n(fa)}) e Q(${C19n(-a)}; ${C19n(fm)}), &ensp; perché <i>f</i>(${C19n(a)}) ${scrivi(fa)} e <i>f</i>(${C19n(-a)}) ${scrivi(fm)}. `;
+      let conclusione = true;
+      if (Math.abs(a) < 1e-9) { t = `Con <i>a</i> = 0 i numeri <i>a</i> e −<i>a</i> coincidono, quindi P e Q sono lo stesso punto, (0; ${C19n(fa)}). Il confronto non dice nulla, scegli un altro valore di <i>a</i>.`; conclusione = false; }
+      else if (ug(fa, 0) && ug(fm, 0)) { t += "Le due immagini sono entrambe 0, quindi sono sia uguali sia opposte, e con questo valore non si può decidere. Scegli un altro valore di <i>a</i>."; conclusione = false; }
+      else if (ug(fm, fa)) t += "Le immagini sono <b>uguali</b>, e Q coincide con il punto verde, simmetrico di P rispetto all'asse <i>y</i>. ";
+      else if (ug(fm, -fa)) t += "Le immagini sono <b>opposte</b>, e Q coincide con il punto viola, simmetrico di P rispetto all'origine. ";
+      else t += "Le immagini non sono né uguali né opposte, e Q non coincide né con il punto verde né con quello viola. ";
+      if (conclusione) {
+        if (F.t === "né") t += `Basta un valore così per dire che la funzione <b>non è né pari né dispari</b>. Infatti ${F.c}.`;
+        else t += `Un solo valore non basta a concludere, ma il calcolo vale <span style="white-space:nowrap">∀ <i>x</i> ∈ ℝ</span>, ${F.c}. Quindi la funzione è <b>${F.t}</b>.`;
+      }
+      lett.innerHTML = t;
     }
-    disegna();
+    limiti(); disegna();
   };
 
   /* 75 ─ Due macchine in fila: x → f(x) → g(f(x)), e nell'altro ordine */
@@ -5285,7 +5310,7 @@
       if (modo === 2) passi.push("parte sinistra sostituita dallo specchio della destra");
       if (sy) passi.push("simmetria rispetto all'asse <i>y</i>");
       if (a) passi.push(`traslazione orizzontale di ${Math.abs(a)} verso ${a > 0 ? "destra" : "sinistra"}`);
-      if (d !== 1) passi.push(`dilatazione verticale con <i>k</i> = ${C19n(d)}`);
+      if (d !== 1) passi.push(`${d > 1 ? "dilatazione" : "contrazione"} verticale con <i>k</i> = ${C19n(d)}`);
       if (sx) passi.push("simmetria rispetto all'asse <i>x</i>");
       if (b) passi.push(`traslazione verticale di ${Math.abs(b)} verso ${b > 0 ? "l'alto" : "il basso"}`);
       lett.innerHTML = passi.length ? "In grigio <i>y</i> = " + B.n + ", in blu il grafico trasformato. Nell'ordine, " + passi.join(", poi ") + "." : "Muovi i cursori o scegli una simmetria per trasformare il grafico grigio.";
