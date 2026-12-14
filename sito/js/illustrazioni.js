@@ -1508,6 +1508,223 @@
     <rect x="70" y="90" width="20" height="10" fill="#6b6457"/><rect x="52" y="100" width="56" height="4" fill="#6b6457"/>
     ${TG6(80, 114, "121,8 cm per 68,5 cm", 9.5, K, "middle", "700")}${TG6(130, 24, "16 : 9", 8, "#fff", "middle", "700")}`);
   /* ==== FINE CAPITOLO G6 ==== */
+  /* ==== CAPITOLO G7 ==== */
+  const sG7 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG7 = (x, y, t, sz, col, an, w, st) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}${st?` font-style="${st}"`:""}>${t}</text>`;
+  const PG7 = pts => pts.map(p => p.map(v => +v.toFixed(1)).join(",")).join(" ");
+  const polyG7 = (pts, f, st, w) => `<polygon points="${PG7(pts)}" fill="${f}" stroke="${st||K}" stroke-width="${w||1.2}" stroke-linejoin="round"/>`;
+  const segG7 = (a, b, col, w, tr) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${col||K}" stroke-width="${w||1.2}"${tr?` stroke-dasharray="${tr}"`:""} stroke-linecap="round"/>`;
+  /* il lato e la diagonale del quadrato: il righello non «torna» sulla diagonale */
+  I.g7_ippaso = sG7("g7_ippaso", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += `<path d="M0 106 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H0 Z" fill="#9db8e6"/>`;
+    t += polyG7([[20, 84], [70, 84], [70, 34], [20, 34]], "#fff", K, 1.6) + segG7([20, 84], [70, 34], R, 2);
+    for (let i = 0; i <= 5; i++) t += segG7([20 + 10 * i, 84], [20 + 10 * i, 89], K, 1.2);
+    const u = [1 / Math.SQRT2, -1 / Math.SQRT2], n = [u[1], -u[0]];
+    for (let i = 0; i <= 7; i++) { const p = [20 + u[0] * 10 * i, 84 + u[1] * 10 * i]; t += segG7(p, [p[0] + n[0] * 5, p[1] + n[1] * 5], R, 1.2); }
+    t += TG7(45, 98, "lato = 5 tacche", 8.5, K) + TG7(78, 30, "diagonale ?", 9, R, "start", "700");
+    t += `<path d="M108 74 h32 l-5 8 h-22 z" fill="#8a5a2b"/><line x1="122" y1="74" x2="122" y2="48" stroke="${K}" stroke-width="1.2"/><path d="M123 50 l14 18 h-14 z" fill="#fff" stroke="${K}" stroke-width=".8"/>`;
+    return t;
+  })());
+  /* la ruota della bicicletta e la circonferenza srotolata */
+  I.g7_ruota = sG7("g7_ruota", (() => {
+    const cx = 34, cy = 54, r = 18;
+    let t = `<rect width="160" height="120" fill="${C}"/>` + segG7([4, cy + r], [70, cy + r], K, 1.4);
+    t += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${K}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="2.4" fill="${K}"/>`;
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; t += segG7([cx, cy], [cx + r * Math.cos(a), cy + r * Math.sin(a)], "#8a8577", 0.7); }
+    t += `<rect x="${cx + 7}" y="${cy - 3}" width="5" height="4" fill="${R}"/>` + segG7([cx, cy], [cx + 26, cy - 22], K, 2) + `<rect x="${cx + 13}" y="${cy - 9}" width="5" height="4" fill="${B}"/>`;
+    t += TG7(84, 30, "calamita e sensore", 8.5, K, "start") + segG7([82, 28], [cx + 14, cy - 6], K, 0.6, "2 2");
+    const L = 2 * Math.PI * r;
+    t += segG7([cx, 98], [cx + L, 98], B, 2.6) + segG7([cx, 93], [cx, 103], "#fff", 2.2) + segG7([cx + L, 93], [cx + L, 103], "#fff", 2.2);
+    t += segG7([cx, 93], [cx, 103], K, 0.6) + segG7([cx + L, 93], [cx + L, 103], K, 0.6);
+    t += TG7(cx + L / 2, 114, "un giro = una circonferenza", 9, B, "middle", "700");
+    return t;
+  })());
+  /* il compasso di proporzione */
+  I.g7_compasso = sG7("g7_compasso", (() => {
+    const O = [18, 62], a = -0.24, b = 0.24, L = 136;
+    const P = (ang, d) => [O[0] + d * Math.cos(ang), O[1] + d * Math.sin(ang)];
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    [a, b].forEach(ang => { const n = [-Math.sin(ang) * 4, Math.cos(ang) * 4], e = P(ang, L);
+      t += polyG7([[O[0] - n[0], O[1] - n[1]], [e[0] - n[0], e[1] - n[1]], [e[0] + n[0], e[1] + n[1]], [O[0] + n[0], O[1] + n[1]]], "#e6c27a", "#8a6a2b", 1);
+      for (let d = 15; d <= 130; d += 10) { const p = P(ang, d); t += segG7([p[0] - n[0] * 0.6, p[1] - n[1] * 0.6], [p[0] + n[0] * 0.6, p[1] + n[1] * 0.6], "#5a4520", 0.7); } });
+    t += `<circle cx="${O[0]}" cy="${O[1]}" r="5" fill="#8a6a2b"/>`;
+    t += segG7(P(a, 55), P(b, 55), R, 1.8) + segG7(P(a, 125), P(b, 125), R, 1.8);
+    t += TG7(80, 112, "segmenti paralleli e proporzionali", 8.5, R, "middle", "700") + TG7(80, 14, "Galileo, 1606", 9, K);
+    return t;
+  })());
+  /* il pantografo: la punta ripassa la casetta piccola, la matita disegna quella grande */
+  I.g7_pantografo = sG7("g7_pantografo", (() => {
+    const O = [14, 108], k = 2.2, J1 = [52, 22];
+    const S_ = (p, s) => [O[0] + s * (p[0] - O[0]), O[1] + s * (p[1] - O[1])];
+    const casa = [[38, 92], [52, 92], [52, 80], [45, 72], [38, 80]];
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += polyG7(casa, "#c9ecd9", V, 1.2) + polyG7(casa.map(p => S_(p, k)), "#cfdcf5", B, 1.6);
+    const Pp = casa[3], Pk = S_(Pp, k);
+    const M1 = S_(J1, 1 / k), Pc = [M1[0] + (Pk[0] - J1[0]) / k, M1[1] + (Pk[1] - J1[1]) / k], M2 = [J1[0] + Pc[0] - M1[0], J1[1] + Pc[1] - M1[1]];
+    t += segG7(O, J1, "#8a6a2b", 2.6) + segG7(J1, Pk, "#8a6a2b", 2.6) + segG7(M1, Pc, "#8a6a2b", 2.2) + segG7(Pc, M2, "#8a6a2b", 2.2);
+    t += segG7(O, Pk, R, 0.8, "3 2");
+    [O, J1, M1, M2].forEach(p => { t += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="${K}"/>`; });
+    t += `<circle cx="${Pc[0].toFixed(1)}" cy="${Pc[1].toFixed(1)}" r="2.6" fill="${V}"/><circle cx="${Pk[0].toFixed(1)}" cy="${Pk[1].toFixed(1)}" r="2.6" fill="${B}"/>`;
+    t += TG7(O[0] + 4, O[1] + 9, "punto fisso", 8, K, "start") + TG7(118, 16, "matita", 8.5, B, "middle", "700") + TG7(22, 62, "punta", 8.5, V, "middle", "700");
+    return t;
+  })());
+  /* i fogli A3, A4 e A5 */
+  I.g7_carta = sG7("g7_carta", (() => {
+    const w = 120, h = w / Math.SQRT2, x0 = 20, y0 = 14;
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += `<rect x="${x0}" y="${y0}" width="${w}" height="${h.toFixed(1)}" fill="#fff" stroke="${K}" stroke-width="1.6"/>`;
+    t += segG7([x0 + w / 2, y0], [x0 + w / 2, y0 + h], K, 1.4) + segG7([x0 + w / 2, y0 + h / 2], [x0 + w, y0 + h / 2], K, 1.2);
+    t += segG7([x0, y0 + h], [x0 + w, y0], R, 0.9, "3 2") + segG7([x0 + w / 2, y0 + h / 2], [x0 + w, y0], R, 0.9, "3 2");
+    t += TG7(x0 + w / 4, y0 + h / 2 + 4, "A4", 13, B, "middle", "700") + TG7(x0 + 3 * w / 4, y0 + h / 4 + 4, "A5", 11, B, "middle", "700") + TG7(x0 + 3 * w / 4, y0 + 3 * h / 4 + 4, "A5", 11, B, "middle", "700");
+    t += TG7(80, 114, "A3 = due A4 = quattro A5 · lati come √2 : 1", 8.5, K, "middle", "700");
+    return t;
+  })());
+  /* tre triangoli rettangoli con lo stesso angolo α */
+  I.g7_trigo = sG7("g7_trigo", (() => {
+    const O = [18, 96], m = 0.62;
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    [[124, "#cfdcf5", B], [84, "#c9ecd9", V], [46, "#f3d2d1", R]].forEach(([x, f, st]) => { t += polyG7([O, [O[0] + x, O[1]], [O[0] + x, O[1] - m * x]], f, st, 1.4); });
+    t += `<path d="M${O[0] + 16} ${O[1]} A16 16 0 0 0 ${(O[0] + 16 * Math.cos(Math.atan(m))).toFixed(1)} ${(O[1] - 16 * Math.sin(Math.atan(m))).toFixed(1)}" fill="none" stroke="${A}" stroke-width="1.6"/>`;
+    t += TG7(O[0] + 22, O[1] - 4, "α", 11, A, "start", "700", "italic");
+    t += TG7(80, 112, "cateto opposto : ipotenusa = stesso numero", 8.5, K, "middle", "700");
+    return t;
+  })());
+  /* la divina proporzione: un poliedro appeso e il rettangolo aureo */
+  I.g7_pacioli = sG7("g7_pacioli", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/>` + segG7([42, 0], [42, 20], K, 0.8);
+    const c = [42, 56], R1 = 30, R2 = 15;
+    const est = [...Array(6)].map((_, i) => [c[0] + R1 * Math.cos(Math.PI / 6 + i * Math.PI / 3), c[1] + R1 * Math.sin(Math.PI / 6 + i * Math.PI / 3)]);
+    const int = [...Array(6)].map((_, i) => [c[0] + R2 * Math.cos(i * Math.PI / 3), c[1] + R2 * Math.sin(i * Math.PI / 3)]);
+    t += polyG7(est, "#f1e6cf", "#5a4520", 1.2) + polyG7(int, "#e6d3a8", "#5a4520", 1);
+    for (let i = 0; i < 6; i++) { t += segG7(int[i], est[i], "#5a4520", 0.9) + segG7(int[i], est[(i + 5) % 6], "#5a4520", 0.9); }
+    const phi = (1 + Math.sqrt(5)) / 2, w = 70, hh = w / phi, x0 = 82, y0 = 30;
+    t += `<rect x="${x0}" y="${y0}" width="${w}" height="${hh.toFixed(1)}" fill="#cfdcf5" stroke="${B}" stroke-width="1.4"/>`;
+    t += segG7([x0 + hh, y0], [x0 + hh, y0 + hh], B, 1.1) + `<path d="M${x0} ${(y0 + hh).toFixed(1)} A${hh.toFixed(1)} ${hh.toFixed(1)} 0 0 1 ${(x0 + hh).toFixed(1)} ${y0}" fill="none" stroke="${R}" stroke-width="1.4"/>`;
+    t += TG7(117, 92, "φ ≈ 1,618", 12, R, "middle", "700") + TG7(80, 114, "De divina proportione, 1509", 9, K, "middle", "", "italic");
+    return t;
+  })());
+  /* la lunula di Ippocrate */
+  I.g7_lunula = sG7("g7_lunula", (() => {
+    const O = [80, 92], r = 52, A_ = [O[0] - r, O[1]], B_ = [O[0] + r, O[1]], C_ = [O[0], O[1] - r];
+    const M = [(A_[0] + C_[0]) / 2, (A_[1] + C_[1]) / 2], rs = r / Math.SQRT2;
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += `<path d="M${A_[0]} ${A_[1]} A${rs.toFixed(2)} ${rs.toFixed(2)} 0 0 1 ${C_[0]} ${C_[1]} A${r} ${r} 0 0 0 ${A_[0]} ${A_[1]} Z" fill="#f2c86b" stroke="${A}" stroke-width="1.4"/>`;
+    t += `<path d="M${A_[0]} ${A_[1]} A${r} ${r} 0 0 1 ${B_[0]} ${B_[1]} Z" fill="none" stroke="${K}" stroke-width="1.4"/>`;
+    t += polyG7([A_, O, C_], "#f2c86b", A, 1.2) + polyG7([A_, B_, C_], "none", K, 1.6);
+    t += `<path d="M${A_[0]} ${A_[1]} A${rs.toFixed(2)} ${rs.toFixed(2)} 0 0 1 ${C_[0]} ${C_[1]}" fill="none" stroke="${K}" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+    t += TG7(22, 30, "lunula", 10, A, "middle", "700") + TG7(80, 112, "stessa area", 10, A, "middle", "700");
+    return t;
+  })());
+  /* Eratostene: i raggi paralleli del Sole, l'ombra ad Alessandria e l'angolo al centro */
+  I.g7_eratostene = sG7("g7_eratostene", (() => {
+    const O = [104, 66], r = 40, a = 22 * Math.PI / 180;
+    const S_ = [O[0] - r, O[1]], Al = [O[0] - r * Math.cos(a), O[1] - r * Math.sin(a)], G1 = [O[0] - (r + 14) * Math.cos(a), O[1] - (r + 14) * Math.sin(a)];
+    let t = `<rect width="160" height="120" fill="${C}"/><circle cx="12" cy="20" r="8" fill="${G}"/>`;
+    [18, 66, 92].forEach(y => { t += segG7([4, y], [O[0] - Math.sqrt(Math.max(0, r * r - (y - O[1]) ** 2)), y], G, 1, "4 3"); });
+    t += segG7([4, G1[1]], G1, G, 1, "4 3");
+    t += `<circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="#cfdcf5" stroke="${B}" stroke-width="1.6"/>`;
+    t += segG7(O, S_, K, 1) + segG7(O, G1, K, 1) + segG7(Al, G1, K, 2.4);
+    t += `<path d="M${O[0] - 14} ${O[1]} A14 14 0 0 1 ${(O[0] - 14 * Math.cos(a)).toFixed(1)} ${(O[1] - 14 * Math.sin(a)).toFixed(1)}" fill="none" stroke="${R}" stroke-width="1.6"/>`;
+    t += `<path d="M${(G1[0] + 9).toFixed(1)} ${G1[1].toFixed(1)} A9 9 0 0 1 ${(G1[0] + 9 * Math.cos(a)).toFixed(1)} ${(G1[1] + 9 * Math.sin(a)).toFixed(1)}" fill="none" stroke="${R}" stroke-width="1.6"/>`;
+    t += segG7(G1, [G1[0] + 20, G1[1]], G, 1, "4 3");
+    t += TG7(S_[0] + 4, S_[1] + 12, "Siene", 8, K, "start") + TG7(Al[0] + 8, Al[1] - 4, "Alessandria", 8, K, "start");
+    t += TG7(80, 116, "angolo dell'ombra = angolo al centro", 8.5, R, "middle", "700");
+    return t;
+  })());
+  /* ==== FINE CAPITOLO G7 ==== */
+/* ==== CAPITOLO G8 ==== */
+  const sG8 = (id, corpo) => `<svg data-d="ill-${id}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${corpo}</svg>`;
+  const TG8 = (x, y, t, sz, col, an, w, st) => `<text x="${x}" y="${y}" font-size="${sz||10}" text-anchor="${an||"middle"}" font-family="serif" fill="${col||K}"${w?` font-weight="${w}"`:""}${st?` font-style="${st}"`:""}>${t}</text>`;
+  const PG8 = pts => pts.map(p => p.map(v => +v.toFixed(1)).join(",")).join(" ");
+  const polyG8 = (pts, f, st, w) => `<polygon points="${PG8(pts)}" fill="${f}" stroke="${st||K}" stroke-width="${w||1.2}" stroke-linejoin="round"/>`;
+  const frecciaG8 = (x1, y1, x2, y2, col, w) => { const a = Math.atan2(y2 - y1, x2 - x1), L = 6, Wd = 2.8;
+    return `<line x1="${x1}" y1="${y1}" x2="${(x2 - 4 * Math.cos(a)).toFixed(1)}" y2="${(y2 - 4 * Math.sin(a)).toFixed(1)}" stroke="${col}" stroke-width="${w||1.6}"/>` +
+      polyG8([[x2, y2], [x2 - L * Math.cos(a) + Wd * Math.sin(a), y2 - L * Math.sin(a) - Wd * Math.cos(a)], [x2 - L * Math.cos(a) - Wd * Math.sin(a), y2 - L * Math.sin(a) + Wd * Math.cos(a)]], col, col, 0.5); };
+  /* videogioco: l'omino di quadratini e la sua immagine allo specchio */
+  I.g8_videogioco = sG8("g8_videogioco", (() => {
+    const om = ["..XXX..", "..XXXX.", "...X...", ".XXXXX.", "X.XXX.X", "..X.X..", ".X...X.", "X.....X"];
+    let t = `<rect width="160" height="120" fill="#1c2333"/><rect x="6" y="6" width="148" height="96" fill="#29406b"/>`;
+    om.forEach((r, i) => [...r].forEach((c, j) => { if (c === "X") { t += `<rect x="${26 + j * 5}" y="${30 + i * 5}" width="5" height="5" fill="#f2c86b"/>`; t += `<rect x="${134 - (j + 1) * 5}" y="${30 + i * 5}" width="5" height="5" fill="#9fd3b5"/>`; } }));
+    t += `<line x1="80" y1="14" x2="80" y2="96" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    t += frecciaG8(30, 82, 60, 82, "#f2c86b", 2) + frecciaG8(130, 82, 100, 82, "#9fd3b5", 2);
+    return t + TG8(80, 114, "la stessa immagine, specchiata", 9.5, "#ffffff", "middle", "700");
+  })());
+  /* il cavallo degli scacchi e le otto mosse */
+  I.g8_cavallo = sG8("g8_cavallo", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/>`; const q = 14, x0 = 45, y0 = 4;
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) t += `<rect x="${x0 + j * q}" y="${y0 + i * q}" width="${q}" height="${q}" fill="${(i + j) % 2 ? "#b58a5a" : "#f0dcb4"}"/>`;
+    const cx = x0 + 2.5 * q, cy = y0 + 2.5 * q;
+    [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]].forEach(([a, b]) => { t += frecciaG8(cx, cy, cx + a * q, cy - b * q, R, 1.3); });
+    t += `<path d="M${cx - 5} ${cy + 6} l10 0 l-1 -4 q2 -6 -2 -9 l-4 -2 l-3 4 l2 2 l-3 3 z" fill="${K}"/>`;
+    return t + TG8(80, 92, "8 vettori di modulo √5", 9.5, K, "middle", "700") + TG8(80, 106, "(±1; ±2) e (±2; ±1)", 9.5, R, "middle", "700");
+  })());
+  /* la turbina eolica a tre pale */
+  I.g8_eolica = sG8("g8_eolica", (() => {
+    let t = `<rect width="160" height="120" fill="#dcecf7"/><rect x="0" y="104" width="160" height="16" fill="#b9dc8f"/>`;
+    t += `<polygon points="78,48 82,48 85,108 75,108" fill="#f4f4f2" stroke="#8a8577" stroke-width="0.8"/>`;
+    const cx = 80, cy = 46;
+    [90, 210, 330].forEach(a => { const r = Math.PI * a / 180, p = [cx + 38 * Math.cos(r), cy - 38 * Math.sin(r)], q1 = [cx + 6 * Math.cos(r + 0.5), cy - 6 * Math.sin(r + 0.5)], q2 = [cx + 6 * Math.cos(r - 0.5), cy - 6 * Math.sin(r - 0.5)];
+      t += polyG8([q1, p, q2], "#ffffff", "#6f6a5f", 0.9); });
+    t += `<circle cx="${cx}" cy="${cy}" r="4" fill="#d0ccc2" stroke="#6f6a5f"/>`;
+    t += `<path d="M${cx + 20} ${cy - 12} A24 24 0 0 1 ${cx + 12} ${cy + 20}" fill="none" stroke="${R}" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+    return t + TG8(cx + 30, cy + 8, "120°", 10, R, "start", "700");
+  })());
+  /* la carta da gioco con la figura doppia */
+  I.g8_carte = sG8("g8_carte", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/><rect x="52" y="6" width="56" height="108" rx="5" fill="#fff" stroke="${K}" stroke-width="1.4"/>`;
+    const testa = (cx, cy, s) => `<g transform="translate(${cx} ${cy}) rotate(${s > 0 ? 0 : 180})"><circle cx="0" cy="-14" r="7" fill="#f2d7b6" stroke="${K}" stroke-width="0.8"/>` +
+      `<path d="M-7 -21 l3 -6 l4 4 l4 -4 l3 6 z" fill="${G}" stroke="${K}" stroke-width="0.6"/><path d="M-14 4 q14 -14 28 0 l-2 6 l-24 0 z" fill="${R}" stroke="${K}" stroke-width="0.6"/></g>`;
+    t += testa(80, 42, 1) + testa(80, 78, -1) + `<line x1="56" y1="60" x2="104" y2="60" stroke="${K}" stroke-width="0.6"/>`;
+    t += TG8(60, 20, "K", 10, R, "middle", "700") + `<text x="100" y="100" font-size="10" text-anchor="middle" font-family="serif" fill="${R}" font-weight="700" transform="rotate(180 100 96.5)">K</text>`;
+    return t + `<circle cx="80" cy="60" r="2.6" fill="${R}"/>`;
+  })());
+  /* l'ambulanza e lo specchietto */
+  I.g8_ambulanza = sG8("g8_ambulanza", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    t += `<rect x="20" y="58" width="120" height="44" rx="6" fill="#fff" stroke="${K}" stroke-width="1.2"/><rect x="20" y="70" width="120" height="12" fill="#f2c86b"/>`;
+    t += `<text x="80" y="80" font-size="11" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="${R}" transform="translate(160 0) scale(-1 1)">AMBULANZA</text>`;
+    t += `<circle cx="42" cy="102" r="8" fill="${K}"/><circle cx="118" cy="102" r="8" fill="${K}"/><rect x="70" y="52" width="20" height="6" fill="#6aa0e0"/>`;
+    t += `<rect x="30" y="8" width="100" height="28" rx="10" fill="#cfd8e3" stroke="${K}" stroke-width="1.4"/>`;
+    t += `<text x="80" y="27" font-size="11" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="${R}">AMBULANZA</text>`;
+    return t + TG8(80, 48, "nello specchietto", 9, K, "middle", "", "italic");
+  })());
+  /* il caleidoscopio: sei spicchi con il motivo ribaltato */
+  I.g8_caleidoscopio = sG8("g8_caleidoscopio", (() => {
+    let t = `<rect width="160" height="120" fill="#1c2333"/>`; const cx = 80, cy = 60, R0 = 52;
+    t += `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="#2d3b57"/>`;
+    const mot = [[[10, 3], [30, 6], [22, 14]], [[16, 18], [36, 14], [30, 24]], [[38, 4], [46, 9], [40, 13]]], col = ["#f2c86b", "#e8a0a0", "#9fd3b5"];
+    for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k, sp = k % 2 ? -1 : 1;
+      mot.forEach((tr, i) => { const pts = tr.map(([x, y]) => { const yy = sp * y, xr = x * Math.cos(a) - yy * Math.sin(a), yr = x * Math.sin(a) + yy * Math.cos(a); return [cx + xr, cy - yr]; });
+        t += polyG8(pts, col[i], "#1c2333", 0.6); }); }
+    for (let k = 0; k < 3; k++) { const a = Math.PI / 3 * k; t += `<line x1="${cx - R0 * Math.cos(a)}" y1="${cy + R0 * Math.sin(a)}" x2="${cx + R0 * Math.cos(a)}" y2="${cy - R0 * Math.sin(a)}" stroke="#fff" stroke-width="0.8" stroke-dasharray="3 2"/>`; }
+    return t;
+  })());
+  /* il pantografo: parallelogramma articolato AMDP; O, P e Q allineati, OQ = 2 · OP (omotetia di centro O e rapporto 2) */
+  I.g8_pantografo = sG8("g8_pantografo", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/>`;
+    const O = [14, 100], M = [60, 30], A = [37, 65], Q = [134, 46], P = [74, 73], D = [97, 38];
+    t += `<line x1="${O[0]}" y1="${O[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="3 2"/>`;
+    [[O, M], [M, Q], [A, P], [P, D]].forEach(([u, v]) => { t += `<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>`; });
+    [A, M, D].forEach(p => { t += `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#fff" stroke="${K}" stroke-width="1"/>`; });
+    const casa = (x, y, s, col) => polyG8([[x, y], [x + 9 * s, y], [x + 9 * s, y - 7 * s], [x + 4.5 * s, y - 12 * s], [x, y - 7 * s]], "none", col, 1.3);
+    t += casa(P[0], P[1], 1, B) + casa(Q[0], Q[1], 2, R);
+    t += `<circle cx="${P[0]}" cy="${P[1]}" r="2.4" fill="${B}"/><circle cx="${Q[0]}" cy="${Q[1]}" r="2.4" fill="${R}"/>`;
+    t += `<circle cx="${O[0]}" cy="${O[1]}" r="3.6" fill="${K}"/>` + TG8(O[0] + 2, O[1] + 13, "punto fisso", 8.5, K, "start");
+    return t + TG8(80, 88, "punta", 8.5, B, "start") + TG8(124, 60, "matita", 8.5, R, "start");
+  })());
+  /* il colpo di sponda */
+  I.g8_biliardo = sG8("g8_biliardo", (() => {
+    let t = `<rect width="160" height="120" fill="${C}"/><rect x="14" y="10" width="132" height="70" rx="4" fill="#2f7a4f" stroke="#6b4423" stroke-width="5"/>`;
+    const Py = 77.5, A = [40, 56], B = [118, 50], B2 = [118, 2 * Py - 50];
+    const Px = A[0] + (B2[0] - A[0]) * (Py - A[1]) / (B2[1] - A[1]);
+    t += `<line x1="${A[0]}" y1="${A[1]}" x2="${Px.toFixed(1)}" y2="${Py}" stroke="#fff" stroke-width="1.6"/><line x1="${Px.toFixed(1)}" y1="${Py}" x2="${B[0]}" y2="${B[1]}" stroke="#fff" stroke-width="1.6"/>`;
+    t += `<line x1="${Px.toFixed(1)}" y1="${Py}" x2="${B2[0]}" y2="${B2[1]}" stroke="${R}" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+    t += `<circle cx="${A[0]}" cy="${A[1]}" r="4.5" fill="#fff" stroke="${K}" stroke-width="0.8"/><circle cx="${B[0]}" cy="${B[1]}" r="4.5" fill="${G}" stroke="${K}" stroke-width="0.8"/>`;
+    t += `<circle cx="${B2[0]}" cy="${B2[1]}" r="4.5" fill="none" stroke="${R}" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+    return t + TG8(110, 110, "immagine", 9, R, "end", "700");
+  })());
+  /* ==== FINE CAPITOLO G8 ==== */
   /* ==== NUOVE ILLUSTRAZIONI: un blocco per capitolo, sopra questa riga ==== */
   Object.entries(FOTO).forEach(([k, f]) => { I[k] = `<img class="foto" src="img/${k}.jpg" alt="${f[0]}" title="Foto: ${f[1]}, ${f[2]}, Wikimedia Commons">`; });
   /* cap. 12: gallo, gallina e pulcino affiancati */

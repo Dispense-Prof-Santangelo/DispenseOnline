@@ -2919,6 +2919,475 @@
     "html": "<p>Quanto misura l'altezza di un triangolo equilatero di lato 6 cm?</p><details><summary>Risposta</summary><p>3<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span> cm, cioè circa 5,2 cm.</p></details>"
    }
   ]
+ },
+ "g7": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Rapporti e proporzioni fra numeri, la proprietà fondamentale e le proprietà dell'invertire, del comporre e dello scomporre.</p>",
+    "vai": "cap3:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Multipli e sottomultipli di segmenti e angoli, il postulato dei sottomultipli.</p>",
+    "vai": "g1:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Grandezze commensurabili",
+    "html": "<p>La dimostrazione che <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span> non è un numero razionale.</p>",
+    "vai": "cap3:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Grandezze omogenee",
+    "html": "<dl><dt>grandezze omogenee</dt><dd>homogeneous magnitudes</dd><dt>multiplo, sottomultiplo</dt><dd>multiple, submultiple</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Grandezze commensurabili",
+    "html": "<dl><dt>commensurabile</dt><dd>commensurable</dd><dt>incommensurabile</dt><dd>incommensurable</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le proporzioni fra grandezze",
+    "html": "<dl><dt>rapporto</dt><dd>ratio</dd><dt>proporzione</dt><dd>proportion</dd><dt>medio proporzionale</dt><dd>mean proportional</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il medio proporzionale fra due segmenti di 2 cm e 32 cm?</p><details><summary>Risposta</summary><p>8 cm, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2 · 32</span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">64</span></span> = 8.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Grandezze direttamente proporzionali (rapporto costante) e inversamente proporzionali (prodotto costante).</p>",
+    "vai": "cap3:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Angoli al centro e archi",
+    "html": "<p>Angoli al centro congruenti insistono su archi congruenti.</p>",
+    "vai": "g5:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Classi di grandezze proporzionali",
+    "html": "<dl><dt>direttamente proporzionali</dt><dd>directly proportional</dd><dt>inversamente proporzionali</dt><dd>inversely proportional</dd><dt>costante di proporzionalità</dt><dd>constant of proportionality</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che frazione della circonferenza è un arco con l'angolo al centro di 45°?</p><details><summary>Risposta</summary><p>Un ottavo, perché 45 : 360 = 1/8.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema del fascio di rette parallele e il teorema del punto medio.</p>",
+    "vai": "g4:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il teorema della bisettrice",
+    "html": "<p>Un triangolo con due angoli congruenti è isoscele.</p>",
+    "vai": "g2:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema di Talete",
+    "html": "<dl><dt>fascio di rette parallele</dt><dd>pencil of parallel lines</dd><dt>trasversale</dt><dd>transversal</dd><dt>teorema di Talete</dt><dd>intercept theorem</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema della bisettrice",
+    "html": "<dl><dt>bisettrice</dt><dd>angle bisector</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un triangolo AB = 10 cm, AC = 15 cm, BC = 20 cm. Quanto misura il segmento BD staccato dalla bisettrice di ∠A?</p><details><summary>Risposta</summary><p>8 cm, perché BD : DC = 2 : 3 e BC = 20.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I criteri di congruenza dei triangoli.</p>",
+    "vai": "g2:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I criteri di similitudine",
+    "html": "<p>La somma degli angoli interni di un triangolo è 180°.</p>",
+    "vai": "g3:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Poligoni simili",
+    "html": "<dl><dt>poligoni simili</dt><dd>similar polygons</dd><dt>rapporto di similitudine</dt><dd>scale factor</dd><dt>lati omologhi</dt><dd>corresponding sides</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I criteri di similitudine",
+    "html": "<dl><dt>criterio di similitudine</dt><dd>similarity criterion</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due triangoli hanno gli angoli di 40° e 75° e di 75° e 65°. Sono simili?</p><details><summary>Risposta</summary><p>Sì, in tutti e due gli angoli sono 40°, 65° e 75°.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le aree del triangolo e dei poligoni regolari.</p>",
+    "vai": "g6:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I poligoni regolari",
+    "html": "<p>Poligoni regolari, raggio e apotema.</p>",
+    "vai": "g5:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>perimetro</dt><dd>perimeter</dd><dt>area</dt><dd>area</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due triangoli simili hanno $<i>k</i>$ = 3. Se il piccolo ha l'area di 5 <span class=\"pot\">cm<sup>2</sup></span>, quanto vale l'area del grande?</p><details><summary>Risposta</summary><p>45 <span class=\"pot\">cm<sup>2</sup></span>, perché 5 · <span class=\"pot\">3<sup>2</sup></span> = 45.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I teoremi di Euclide e di Pitagora con l'equivalenza.</p>",
+    "vai": "g6:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Costruire il medio proporzionale",
+    "html": "<p>L'angolo inscritto in una semicirconferenza è retto.</p>",
+    "vai": "g5:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Tre triangoli simili",
+    "html": "<dl><dt>altezza relativa all'ipotenusa</dt><dd>altitude to the hypotenuse</dd><dt>proiezione</dt><dd>projection</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Le proiezioni dei cateti misurano 3 cm e 12 cm. Quanto misura l'altezza relativa all'ipotenusa?</p><details><summary>Risposta</summary><p>6 cm, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3 · 12</span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">36</span></span> = 6.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Angoli alla circonferenza e angolo fra una corda e la tangente.</p>",
+    "vai": "g5:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La sezione aurea",
+    "html": "<p>La formula risolutiva delle equazioni di secondo grado.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema delle corde",
+    "html": "<dl><dt>corda</dt><dd>chord</dd><dt>secante</dt><dd>secant</dd><dt>tangente</dt><dd>tangent</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La sezione aurea",
+    "html": "<dl><dt>sezione aurea</dt><dd>golden section</dd><dt>numero aureo</dt><dd>golden ratio</dd><dt>rettangolo aureo</dt><dd>golden rectangle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Da un punto P la secante incontra la circonferenza a 2 cm e a 8 cm da P. Quanto misura il segmento di tangente da P?</p><details><summary>Risposta</summary><p>4 cm, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2 · 8</span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">16</span></span> = 4.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I poligoni regolari inscritti e circoscritti.</p>",
+    "vai": "g5:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'area del cerchio",
+    "html": "<p>L'area di un poligono regolare è il semiperimetro per l'apotema.</p>",
+    "vai": "g6:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Rettificare la circonferenza",
+    "html": "<dl><dt>circonferenza</dt><dd>circumference</dd><dt>pi greco</dt><dd>pi</dd><dt>classi contigue</dt><dd>contiguous classes</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Archi e settori",
+    "html": "<dl><dt>arco</dt><dd>arc</dd><dt>settore circolare</dt><dd>circular sector</dd><dt>corona circolare</dt><dd>annulus</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto è lungo un arco di 90° in una circonferenza di raggio 6 cm?</p><details><summary>Risposta</summary><p>3π cm, cioè un quarto di 12π cm.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni di secondo grado e le loro soluzioni accettabili.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Distanze inaccessibili",
+    "html": "<dl><dt>ombra</dt><dd>shadow</dd><dt>triangolazione</dt><dd>triangulation</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Scale e carte",
+    "html": "<dl><dt>scala</dt><dd>scale</dd><dt>carta geografica</dt><dd>map</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Su una carta in scala 1 : 50 000, quanti metri corrispondono a 3 cm?</p><details><summary>Risposta</summary><p>1500 m, perché 3 · 50 000 = 150 000 cm.</p></details>"
+   }
+  ]
+ },
+ "g8": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le funzioni biiettive, la composizione <i>g</i> ∘ <i>f</i> e la funzione inversa.</p>",
+    "vai": "cap5:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>trasformazione geometrica</dt><dd>geometric transformation</dd><dt>immagine</dt><dd>image</dd><dt>punto unito</dt><dd>fixed point</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Invarianti e isometrie",
+    "html": "<p>Il terzo criterio di congruenza (LLL) e la disuguaglianza triangolare.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Invarianti e isometrie",
+    "html": "<dl><dt>isometria</dt><dd>isometry</dd><dt>invariante</dt><dd>invariant</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La trasformazione di equazioni <i>x</i>′ = 3<i>x</i>, <i>y</i>′ = 3<i>y</i> è un'isometria?</p><details><summary>Risposta</summary><p>No. O(0; 0) e A(1; 0) distano 1, le loro immagini distano 3.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le condizioni sufficienti per un parallelogramma.</p>",
+    "vai": "g4:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>vettore</dt><dd>vector</dd><dt>segmento orientato</dt><dd>directed segment</dd><dt>modulo</dt><dd>magnitude</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le componenti di un vettore",
+    "html": "<p>La formula del punto medio e la distanza di due punti.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La traslazione",
+    "html": "<dl><dt>traslazione</dt><dd>translation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove va il punto (2; −1) nella traslazione di vettore (−3; 4)?</p><details><summary>Risposta</summary><p>Nel punto (−1; 3).</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>rotazione</dt><dd>rotation</dd><dt>senso orario, antiorario</dt><dd>clockwise, counterclockwise</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Figure con simmetria di rotazione",
+    "html": "<dl><dt>simmetria di rotazione</dt><dd>rotational symmetry</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le rotazioni di 90°",
+    "html": "<p>Rette perpendicolari, con i coefficienti angolari che hanno il prodotto −1.</p>",
+    "vai": "cap14:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove va il punto (3; 1) nella rotazione di 90° attorno all'origine?</p><details><summary>Risposta</summary><p>Nel punto (−1; 3).</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Angoli opposti al vertice e rette parallele tagliate da una trasversale.</p>",
+    "vai": "g3:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>simmetria centrale</dt><dd>point reflection</dd><dt>centro di simmetria</dt><dd>centre of symmetry</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le equazioni della simmetria centrale",
+    "html": "<p>La formula del punto medio.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Due simmetrie centrali di seguito",
+    "html": "<p>Il teorema del punto medio.</p>",
+    "vai": "g4:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il simmetrico di (5; −2) rispetto all'origine?</p><details><summary>Risposta</summary><p>(−5; 2).</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'asse di un segmento come luogo geometrico.</p>",
+    "vai": "g5:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>simmetria assiale</dt><dd>reflection in a line</dd><dt>asse di simmetria</dt><dd>axis of symmetry</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Isometrie dirette e inverse",
+    "html": "<dl><dt>isometria diretta, inversa</dt><dd>direct, opposite isometry</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le equazioni delle simmetrie assiali",
+    "html": "<p>La funzione inversa e il suo grafico.</p>",
+    "vai": "cap5:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il simmetrico di (4; 1) rispetto alla retta <i>x</i> = 2?</p><details><summary>Risposta</summary><p>(0; 1), perché 2 · 2 − 4 = 0.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La simmetria assiale e le sue proprietà.</p>",
+    "vai": "p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>composizione</dt><dd>composition</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La composizione non è commutativa",
+    "html": "<dl><dt>glissosimmetria</dt><dd>glide reflection</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due assi paralleli distano 2 cm. Che cosa si ottiene componendo le due simmetrie?</p><details><summary>Risposta</summary><p>Una traslazione di 4 cm, perpendicolare agli assi.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I criteri di similitudine dei triangoli e il rapporto delle aree di poligoni simili (capitolo G7).</p>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>omotetia</dt><dd>dilation</dd><dt>rapporto</dt><dd>scale factor</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La similitudine",
+    "html": "<dl><dt>similitudine</dt><dd>similarity</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nell'omotetia di rapporto 3 un cerchio di area 2π <span class=\"pot\">cm<sup>2</sup></span> diventa un cerchio di area…</p><details><summary>Risposta</summary><p>18π <span class=\"pot\">cm<sup>2</sup></span>, perché le aree si moltiplicano per 9.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La disuguaglianza triangolare.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>percorso più breve</dt><dd>shortest path</dd><dt>riflessione</dt><dd>reflection</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Fregi e rosoni",
+    "html": "<dl><dt>fregio</dt><dd>frieze</dd><dt>rosone</dt><dd>rosette</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le simmetrie dei poligoni regolari",
+    "html": "<p>I poligoni regolari, il centro e l'angolo al centro.</p>",
+    "vai": "g5:p8"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante isometrie portano un esagono regolare in sé stesso?</p><details><summary>Risposta</summary><p>12, cioè sei rotazioni e sei simmetrie assiali.</p></details>"
+   }
+  ]
  }
 };
   for (const k in M) if (window.LIBRO && LIBRO.capitoli[k]) LIBRO.capitoli[k].margine = M[k];

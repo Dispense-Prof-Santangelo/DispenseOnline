@@ -28,7 +28,11 @@ LIBRO.anno2 = {
       { n: "G5", id: "g5", titolo: "La circonferenza e i poligoni inscritti e circoscritti",
         paragrafi: "Luoghi geometrici, circonferenza e cerchio · Le corde · Circonferenza e retta · Due circonferenze · Angoli al centro e alla circonferenza · Poligoni inscritti e circoscritti, punti notevoli · Quadrilateri inscritti e circoscritti · Poligoni regolari" },
       { n: "G6", id: "g6", titolo: "L'equivalenza, i teoremi di Euclide e di Pitagora",
-        paragrafi: "L'equivalenza delle superfici · Parallelogrammi e triangoli equivalenti · Costruire poligoni equivalenti · Le aree dei poligoni · Il primo teorema di Euclide · Il teorema di Pitagora · Il secondo teorema di Euclide · Pitagora ed Euclide al lavoro" }
+        paragrafi: "L'equivalenza delle superfici · Parallelogrammi e triangoli equivalenti · Costruire poligoni equivalenti · Le aree dei poligoni · Il primo teorema di Euclide · Il teorema di Pitagora · Il secondo teorema di Euclide · Pitagora ed Euclide al lavoro" },
+      { n: "G7", id: "g7", titolo: "La proporzionalità e la similitudine",
+        paragrafi: "Grandezze, rapporti e proporzioni · Grandezze proporzionali · Il teorema di Talete · Poligoni simili e criteri di similitudine dei triangoli · Perimetri e aree di figure simili · La similitudine nel triangolo rettangolo · Similitudine e circonferenza · La lunghezza della circonferenza e l'area del cerchio · La similitudine al lavoro" },
+      { n: "G8", id: "g8", titolo: "Le trasformazioni geometriche",
+        paragrafi: "Le trasformazioni del piano · La traslazione · La rotazione · La simmetria centrale · La simmetria assiale · La composizione di isometrie · L'omotetia e la similitudine · Le trasformazioni al lavoro" }
     ]}
   ]
 };

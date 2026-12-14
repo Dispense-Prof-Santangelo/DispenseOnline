@@ -1788,6 +1788,363 @@ table.g6-tab{margin:10px auto}
 @media screen{ .paragrafo > .g6-riga{display:flex !important} }
 @media print{ .g6-dimcorpo{grid-template-columns:55mm 1fr;break-inside:avoid} table.g6-tab{break-inside:avoid} .anim .g6-due svg{max-width:60mm} }
 /* ==== FINE CAPITOLO G6 ==== */
+/* ==== CAPITOLO G7 ==== */
+/* Copia delle regole del G5 (dimostrazioni nel formato «proposta A», figure fuori dal riquadro del teorema) con il prefisso g7-,
+   più le regole proprie del G7 in fondo al blocco. */
+/* figure geometriche (geoG7.py) */
+figure.g7-figc{margin:14px auto;padding:8px 10px;background:#fff;border:1px solid var(--bordo);max-width:360px;clear:both;text-align:center}
+figure.g7-figc svg{display:block;width:100%;height:auto}
+figure.g7-figc figcaption,.g7-riga figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
+.fig-testo.g7-figr{width:270px}
+.g7-figr~.definizione,.g7-figr~.regola,.g7-figr~.attenzione,.g7-figr~.esempio,.g7-figr~.approfondimento,.g7-figr~.g7-dim,.g7-figr~.anim,.g7-figr~h3,.g7-figr~.g7-riga,.g7-figr~figure.g7-figc,.g7-figr~table.g7-tab{clear:both}
+.g7-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
+.teoria-pagina .paragrafo > div.g7-riga.g7-riga{display:flex}   /* più forte della regola della colonna laterale (flow-root) */
+.g7-riga figure{flex:0 1 170px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g7-riga figure svg{display:block;width:100%;height:auto}
+/* teorema: figura e tabella ipotesi / tesi */
+.g7-teo>p{margin:4px 0 10px}
+.g7-ht{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:12px 18px;align-items:center}
+.g7-ht.sola{grid-template-columns:minmax(0,1fr)}
+/* i tre casi del teorema dell'angolo alla circonferenza: titolo, ipotesi e tesi, dimostrazione passo passo (docente, 12/12/2026) */
+.g7-casob{clear:both}
+.teoria-pagina p.g7-caso{clear:both;margin:20px 0 6px}
+.g7-caso+.g7-ht.sola{margin:0 0 10px;max-width:620px}
+table.g7-it{border-collapse:collapse;width:100%;font-family:var(--serif);font-size:1rem;background:#fff}
+table.g7-it th{width:5.2em;text-align:left;vertical-align:top;padding:6px 10px;background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--bordo)}
+table.g7-it td{padding:6px 10px;border:1px solid var(--bordo);line-height:1.55}
+/* più ipotesi: elenco numerato 1., 2., 3. (docente, 12/12/2026) */
+table.g7-it ol.g7-ip{margin:0;padding:0 0 0 1.7em;list-style:decimal}
+table.g7-it ol.g7-ip>li{margin:0;padding:0 0 1px;line-height:1.55}
+table.g7-it ol.g7-ip>li::marker{font-family:var(--serif);color:var(--testo)}
+/* dimostrazione nel formato «proposta A» (docente, 12/12/2026): niente titolo, «Dim.» in un piccolo quadratino all'inizio
+   della prima riga, passaggi numerati con il perché sotto, frasi in corsivo delle due implicazioni dei luoghi geometrici
+   (non numerate, allineate a sinistra), □ in fondo a destra; nessuna cornice attorno alla dimostrazione */
+.g7-dim{margin:12px 0 18px;padding:0;font-family:var(--serif);clear:both}
+.g7-dimq{display:inline-block;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.7em;line-height:1.3;letter-spacing:.01em;padding:.1em .42em;border:1px solid #2a2620;color:#1c2333;background:#fff;margin-right:.6em;vertical-align:.14em;text-indent:0;white-space:nowrap}
+:is(ol.g7-dl,ol.g7-elenco){padding-left:1.6em;list-style:decimal;font-family:var(--serif)}
+ol.passaggi.g7-dl{margin:6px 0 8px}
+ol.passaggi.g7-dl>li{margin:3px 0;padding:2px 6px;border:0;border-left:3px solid transparent;line-height:1.75}
+:is(ol.g7-dl,ol.g7-elenco)>li::marker{font-family:var(--serif);font-style:normal;color:var(--testo)}
+/* prima riga: «Dim.» al margine sinistro, poi il numero 1. (scritto nel testo) e il passaggio; le righe seguenti allineate agli altri passaggi */
+:is(ol.g7-dl,ol.g7-elenco)>li.g7-dimprima{list-style:none;margin-left:-1.6em;padding-left:calc(1.6em + 6px);text-indent:calc(-1.6em - 6px)}
+:is(ol.g7-dl,ol.g7-elenco)>li.g7-dimprima *{text-indent:0}   /* i blocchi in linea (operatori .op-j, frazioni) non ereditano il rientro negativo */
+.g7-dn{margin-right:.4em}
+/* frasi delle due implicazioni: corsivo, su una riga loro, al margine sinistro come «Dim.», non giustificate */
+:is(ol.g7-dl,ol.g7-elenco)>li.g7-frase{display:block;list-style:none;margin:8px 0 4px -1.6em;padding:0 6px 0 0;text-indent:0;font-style:italic;text-align:left!important;hyphens:manual;-webkit-hyphens:manual}
+:is(ol.g7-dl,ol.g7-elenco)>li.g7-frase.g7-dimprima{margin-top:0}
+.g7-fine{position:relative;padding-right:1.7em}
+.g7-fine>.fine-dim{position:absolute;right:0;bottom:0;font-style:normal;font-weight:400;font-size:1.15rem;line-height:1.3;color:var(--testo);font-family:'Libro Serif','Times New Roman',serif}
+.g7-elenco li.g7-fine,.g7-elenco .g7-fine{padding-right:1.9em}
+.g7-elenco .g7-fine>.fine-dim{right:6px;bottom:2px}
+.g7-nota{margin:6px 0 0;font-family:var(--serif)}
+/* con la colonna laterale (da 1180 px) la dimostrazione non scende sotto le note a margine: segue subito il riquadro del teorema */
+/* testo che segue il riquadro, accanto alla figura del teorema: giustificato come i paragrafi */
+@media all{ .g7-dimfig .g7-dimtesto>p:not(.formula){text-align:justify;hyphens:auto;-webkit-hyphens:auto} }
+@media screen and (min-width:1180px){ .teoria-pagina .paragrafo > .anim.g7-dimanim,.teoria-pagina .paragrafo > .g7-dimfig{clear:none!important} }
+/* da 1180 px, se il testo accanto è corto (g7-breve: la dimostrazione ha già la sua figura), la figura del teorema va nella
+   colonna laterale, come le altre figure del testo (.fig-testo): nessun buco sotto il testo */
+@media screen and (min-width:1180px){
+  .teoria-pagina .paragrafo > .g7-dimfig.g7-breve,.teoria-pagina .paragrafo > .g7-dimfig.g7-breve > .g7-dimcorpo{display:contents}
+  .teoria-pagina .paragrafo > .g7-dimfig.g7-breve .g7-dimlato{float:right;clear:right;position:relative;top:auto;width:200px;box-sizing:border-box;margin:4px calc(-1 * var(--margine)) 18px 0;z-index:1}
+  .teoria-pagina .paragrafo > .g7-dimfig.g7-breve .g7-dimtesto{margin:14px 0 20px}
+}
+/* tabelle del capitolo */
+table.g7-tab{border-collapse:collapse;margin:12px auto;font-family:var(--serif);background:#fff;clear:both;max-width:100%}
+table.g7-tab th{background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.8rem;padding:6px 9px;border:1px solid var(--bordo)}
+table.g7-tab td{padding:5px 9px;border:1px solid var(--bordo);text-align:center}
+table.g7-tab td:first-child{text-align:left}
+.g7-si{color:#1a7a50;font-weight:700}.g7-no{color:#9a3a2f}
+/* animazioni del capitolo */
+.anim .g7-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g7-svg .g7-sfondo{fill-opacity:0;transition:fill-opacity .25s}
+.anim .g7-svg .g7-sfondo.on{fill-opacity:.85}
+.anim .g7-svg .on:not(.g7-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
+.g7-comandi{margin:10px 0 0}
+.g7-conta{color:#566079;font-family:var(--serif);min-width:9.5em;display:inline-block}
+.g7-elenco{margin:10px 0 0;padding-left:1.6em;font-family:var(--serif);font-size:1rem}
+/* dimostrazioni passo passo: testo a sinistra, figura e pulsanti a destra (fermi mentre si legge); se lo spazio è poco, figura e pulsanti sopra */
+@media screen{
+  .anim.g7-dimanim{container-type:inline-size;border:0;border-top:0;background:transparent;box-shadow:none;padding:0;margin:14px 0 20px}
+  .g7-dimcorpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,40%);column-gap:24px;align-items:start}
+  .g7-dimtesto{grid-column:1;grid-row:1;min-width:0}
+  .g7-dimlato{grid-column:2;grid-row:1;position:sticky;top:76px}
+  .g7-dimanim .g7-elenco{margin:0}
+  .g7-dimanim .g7-nota{font-size:1rem;margin-top:8px}
+  .g7-dimlato .g7-pbox{background:#fff;border:1px solid var(--bordo);padding:6px}
+  .g7-dimlato .g7-comandi{gap:8px 10px;margin-top:8px}
+  .g7-dimlato .g7-comandi button{flex:1 1 auto;padding:6px 10px}
+  .g7-dimlato .g7-conta{min-width:0;width:100%;text-align:center}
+  /* figura di un teorema fuori dal riquadro dell'enunciato (docente, 12/12/2026): come le dimostrazioni passo passo,
+     a destra della dimostrazione statica (o del testo che segue il riquadro); con poco spazio sopra, sotto il riquadro */
+  .g7-dimfig{container-type:inline-size;clear:both;margin:14px 0 20px}
+  .g7-dimfig .g7-dimtesto>:first-child{margin-top:0}
+  .g7-dimfig .g7-dimtesto>:last-child{margin-bottom:0}
+  .g7-dimlato figure.g7-fig{margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+  .g7-dimlato figure.g7-fig svg{display:block;width:100%;height:auto}
+  @container (min-width:701px){ .g7-dimfig.g7-breve .g7-dimcorpo{grid-template-columns:minmax(0,1fr) 210px} }
+  @container (max-width:700px){
+    .g7-dimlato figure.g7-fig{max-width:420px;margin:0 auto}
+    .g7-dimcorpo{grid-template-columns:minmax(0,1fr)}
+    .g7-dimlato{grid-column:1;grid-row:1;position:static;margin-bottom:12px}
+    .g7-dimtesto{grid-column:1;grid-row:2}
+    .g7-dimlato .g7-pbox{max-width:460px;margin:0 auto}
+    .g7-dimlato .g7-conta{width:auto;text-align:left}
+  }
+}
+.g7-elenco li{margin:3px 0;padding:2px 6px;color:var(--testo);border-left:3px solid transparent;transition:color .2s,background .2s}
+.g7-elenco li .perche{display:block;font-size:.9em;font-style:italic;color:#5b5446}
+.g7-elenco li.dafare,.g7-elenco li.dafare .perche{color:#6f7782}
+.g7-elenco li.ora{color:var(--testo);background:#eef2f9;border-left-color:#1f4fa3}
+.anim .g7-vertice{cursor:grab}
+.anim .g7-vertice:focus{outline:none}
+.anim .g7-vertice:focus circle.g7-maniglia{stroke:#f2b705;stroke-width:4}
+/* esercizi */
+.vuoto.g7-vuoto{min-width:4.5em}
+.g7-svfig{max-width:300px;margin:8px auto;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g7-svfig svg{display:block;width:100%;height:auto}
+.esercizio table.g7-it{margin:6px 0;max-width:560px}
+@media print{
+  figure.g7-figc{break-inside:avoid;max-width:85mm;margin:6px auto;padding:4px 6px}
+  .fig-testo.g7-figr{width:56mm}
+  .g7-riga{break-inside:avoid}.g7-riga figure{flex-basis:40mm}
+  .g7-ht{grid-template-columns:64mm 1fr}
+  .g7-dim{break-inside:avoid;padding:0;margin:4px 0 8px}
+  .g7-casob{break-inside:avoid}
+  .g7-caso+.g7-ht.sola table.g7-it td,.g7-caso+.g7-ht.sola table.g7-it th{padding:2px 8px}
+  p.g7-caso{margin:8px 0 3px}
+  .g7-caso+.g7-ht.sola{margin:0 0 4px}
+  .anim .g7-svg{max-width:85mm;max-height:62mm}   /* revisione: la regola generale (40 mm) rendeva illeggibili lettere e tacche */
+  .g7-elenco{font-size:9.5pt}
+  /* dimostrazioni passo passo (proposta A): senza cornice, figura a destra del testo; il testo continua sotto la figura */
+  .anim.g7-dimanim,.anim.g7-dimanim.affianca,.anim.g7-dimanim.centra{float:none!important;width:auto!important;margin:4px 0 8px!important;clear:both;border:0;padding:0;background:none}
+  .g7-dimcorpo{display:flow-root}
+  .g7-dimlato{float:right;width:58mm;margin:1mm 0 2mm 5mm}
+  .g7-dimlato .g7-pbox{border:.5pt solid #cfc8b8;background:#fff;padding:1mm}
+  .g7-dimanim .g7-svg{max-width:100%;max-height:62mm}
+  .g7-dimanim .g7-elenco{margin:0}
+  li.g7-frase{break-after:avoid}
+  /* figura del teorema a destra della dimostrazione statica (docente, 12/12/2026) */
+  /* la dimostrazione con la figura può continuare alla pagina dopo fra un passaggio e l'altro (niente buchi grandi):
+     la figura resta intera in cima, accanto ai primi passaggi; i passaggi non si spezzano */
+  .g7-dimfig{margin:4px 0 8px;clear:both}
+  .g7-dimfig .g7-dim{margin:0;clear:none;break-inside:auto}   /* il testo della dimostrazione scorre accanto alla figura */
+  .g7-dimfig .g7-dimlato,.g7-dimfig ol.g7-dl>li{break-inside:avoid}
+  .g7-dimfig ol.g7-dl>li:first-child{break-after:avoid}
+  .g7-dimfig.g7-breve .g7-dimlato{width:44mm}
+  .g7-dimfig .g7-dimtesto>p:first-child{margin-top:0}
+  .g7-dimlato figure.g7-fig{margin:0;border:.5pt solid #cfc8b8;background:#fff;padding:1mm}
+  .g7-dimlato figure.g7-fig svg{display:block;width:100%;height:auto;max-height:62mm}
+  table.g7-tab{break-inside:avoid;font-size:9.5pt}
+  .esercizio.spezzabile .corpo>.fig:has(svg[data-d^="g7-"]){break-after:avoid}
+  .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g7-"]):not(:has(ol.voci, ol.opzioni)){break-inside:avoid!important}
+  .esercizio.spezzabile:has(table.g7-tab, table.g7-it){break-inside:avoid!important}
+  .esercizio .fig svg[data-d^="g7-"]{max-height:52mm;width:auto;max-width:100%;margin:0 auto}
+  /* revisione: un esercizio con figura non lascia il numero da solo in fondo alla pagina; i test non si separano dalle risposte */
+  .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g7-"]){break-inside:avoid!important}
+  .capitolo:has(svg[data-d^="g7-"]) .esercizio.spezzabile:has(ol.opzioni){break-inside:avoid!important}
+}
+@media screen and (max-width:600px){
+  .g7-ht{grid-template-columns:minmax(0,1fr)}
+  .fig-testo.g7-figr{width:min(260px,100%)}
+  .g7-riga figure{flex-basis:140px}
+  table.g7-tab{display:block;overflow-x:auto}
+}
+/* ---- regole proprie del G7 ---- */
+figure.g7-figc.larga{max-width:560px}
+.g7-riga.larga figure{flex:1 1 220px;max-width:300px}
+@media screen{ .teoria-pagina .paragrafo > div.g7-riga.g7-riga{display:flex} }
+p.g7-semplice{margin:6px 0 0;font-size:.95em}
+.g7-nobr{white-space:nowrap}   /* revisione 14/12/2026: proporzioni nel testo che non si spezzano fra due righe */
+.anim .g7-lettura{font-family:var(--serif);margin:6px 0 0;text-align:center;line-height:1.6}
+.anim .g7-svg + .g7-lettura{margin-top:4px}
+table.g7-tab th .fr{font-size:.95em}
+@media print{ figure.g7-figc.larga{max-width:120mm} .anim .g7-lettura{font-size:9pt} }
+/* ==== FINE CAPITOLO G7 ==== */
+/* ==== CAPITOLO G8 ==== */
+/* figure geometriche (geoG5.py) */
+figure.g8-figc{margin:14px auto;padding:8px 10px;background:#fff;border:1px solid var(--bordo);max-width:360px;clear:both;text-align:center}
+figure.g8-figc svg{display:block;width:100%;height:auto}
+figure.g8-figc figcaption,.g8-riga figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
+.fig-testo.g8-figr{width:270px}
+.g8-figr~.definizione,.g8-figr~.regola,.g8-figr~.attenzione,.g8-figr~.esempio,.g8-figr~.approfondimento,.g8-figr~.g8-dim,.g8-figr~.anim,.g8-figr~h3,.g8-figr~.g8-riga,.g8-figr~figure.g8-figc,.g8-figr~table.g8-tab{clear:both}
+.g8-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
+.teoria-pagina .paragrafo > div.g8-riga.g8-riga{display:flex}   /* più forte della regola della colonna laterale (flow-root) */
+.g8-riga figure{flex:0 1 170px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g8-riga figure svg{display:block;width:100%;height:auto}
+/* teorema: figura e tabella ipotesi / tesi */
+.g8-teo>p{margin:4px 0 10px}
+.g8-ht{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:12px 18px;align-items:center}
+.g8-ht.sola{grid-template-columns:minmax(0,1fr)}
+/* i tre casi del teorema dell'angolo alla circonferenza: titolo, ipotesi e tesi, dimostrazione passo passo (docente, 12/12/2026) */
+.g8-casob{clear:both}
+.teoria-pagina p.g8-caso{clear:both;margin:20px 0 6px}
+.g8-caso+.g8-ht.sola{margin:0 0 10px;max-width:620px}
+table.g8-it{border-collapse:collapse;width:100%;font-family:var(--serif);font-size:1rem;background:#fff}
+table.g8-it th{width:5.2em;text-align:left;vertical-align:top;padding:6px 10px;background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--bordo)}
+table.g8-it td{padding:6px 10px;border:1px solid var(--bordo);line-height:1.55}
+/* più ipotesi: elenco numerato 1., 2., 3. (docente, 12/12/2026) */
+table.g8-it ol.g8-ip{margin:0;padding:0 0 0 1.7em;list-style:decimal}
+table.g8-it ol.g8-ip>li{margin:0;padding:0 0 1px;line-height:1.55}
+table.g8-it ol.g8-ip>li::marker{font-family:var(--serif);color:var(--testo)}
+/* dimostrazione nel formato «proposta A» (docente, 12/12/2026): niente titolo, «Dim.» in un piccolo quadratino all'inizio
+   della prima riga, passaggi numerati con il perché sotto, frasi in corsivo delle due implicazioni dei luoghi geometrici
+   (non numerate, allineate a sinistra), □ in fondo a destra; nessuna cornice attorno alla dimostrazione */
+.g8-dim{margin:12px 0 18px;padding:0;font-family:var(--serif);clear:both}
+.g8-dimq{display:inline-block;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.7em;line-height:1.3;letter-spacing:.01em;padding:.1em .42em;border:1px solid #2a2620;color:#1c2333;background:#fff;margin-right:.6em;vertical-align:.14em;text-indent:0;white-space:nowrap}
+:is(ol.g8-dl,ol.g8-elenco){padding-left:1.6em;list-style:decimal;font-family:var(--serif)}
+ol.passaggi.g8-dl{margin:6px 0 8px}
+ol.passaggi.g8-dl>li{margin:3px 0;padding:2px 6px;border:0;border-left:3px solid transparent;line-height:1.75}
+:is(ol.g8-dl,ol.g8-elenco)>li::marker{font-family:var(--serif);font-style:normal;color:var(--testo)}
+/* prima riga: «Dim.» al margine sinistro, poi il numero 1. (scritto nel testo) e il passaggio; le righe seguenti allineate agli altri passaggi */
+:is(ol.g8-dl,ol.g8-elenco)>li.g8-dimprima{list-style:none;margin-left:-1.6em;padding-left:calc(1.6em + 6px);text-indent:calc(-1.6em - 6px)}
+:is(ol.g8-dl,ol.g8-elenco)>li.g8-dimprima *{text-indent:0}   /* i blocchi in linea (operatori .op-j, frazioni) non ereditano il rientro negativo */
+.g8-dn{margin-right:.4em}
+/* frasi delle due implicazioni: corsivo, su una riga loro, al margine sinistro come «Dim.», non giustificate */
+:is(ol.g8-dl,ol.g8-elenco)>li.g8-frase{display:block;list-style:none;margin:8px 0 4px -1.6em;padding:0 6px 0 0;text-indent:0;font-style:italic;text-align:left!important;hyphens:manual;-webkit-hyphens:manual}
+:is(ol.g8-dl,ol.g8-elenco)>li.g8-frase.g8-dimprima{margin-top:0}
+.g8-fine{position:relative;padding-right:1.7em}
+.g8-fine>.fine-dim{position:absolute;right:0;bottom:0;font-style:normal;font-weight:400;font-size:1.15rem;line-height:1.3;color:var(--testo);font-family:'Libro Serif','Times New Roman',serif}
+.g8-elenco li.g8-fine,.g8-elenco .g8-fine{padding-right:1.9em}
+.g8-elenco .g8-fine>.fine-dim{right:6px;bottom:2px}
+.g8-nota{margin:6px 0 0;font-family:var(--serif)}
+/* con la colonna laterale (da 1180 px) la dimostrazione non scende sotto le note a margine: segue subito il riquadro del teorema */
+/* testo che segue il riquadro, accanto alla figura del teorema: giustificato come i paragrafi */
+@media all{ .g8-dimfig .g8-dimtesto>p:not(.formula){text-align:justify;hyphens:auto;-webkit-hyphens:auto} }
+@media screen and (min-width:1180px){ .teoria-pagina .paragrafo > .anim.g8-dimanim,.teoria-pagina .paragrafo > .g8-dimfig{clear:none!important} }
+/* da 1180 px, se il testo accanto è corto (g8-breve: la dimostrazione ha già la sua figura), la figura del teorema va nella
+   colonna laterale, come le altre figure del testo (.fig-testo): nessun buco sotto il testo */
+@media screen and (min-width:1180px){
+  .teoria-pagina .paragrafo > .g8-dimfig.g8-breve,.teoria-pagina .paragrafo > .g8-dimfig.g8-breve > .g8-dimcorpo{display:contents}
+  .teoria-pagina .paragrafo > .g8-dimfig.g8-breve .g8-dimlato{float:right;clear:right;position:relative;top:auto;width:200px;box-sizing:border-box;margin:4px calc(-1 * var(--margine)) 18px 0;z-index:1}
+  .teoria-pagina .paragrafo > .g8-dimfig.g8-breve .g8-dimtesto{margin:14px 0 20px}
+}
+/* tabelle del capitolo */
+table.g8-tab{border-collapse:collapse;margin:12px auto;font-family:var(--serif);background:#fff;clear:both;max-width:100%}
+table.g8-tab th{background:#e8eef8;color:var(--blu-scuro);font-family:var(--sans);font-size:.8rem;padding:6px 9px;border:1px solid var(--bordo)}
+table.g8-tab td{padding:5px 9px;border:1px solid var(--bordo);text-align:center}
+table.g8-tab td:first-child{text-align:left}
+.g8-si{color:#1a7a50;font-weight:700}.g8-no{color:#9a3a2f}
+/* animazioni del capitolo */
+.anim .g8-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g8-svg .g8-sfondo{fill-opacity:0;transition:fill-opacity .25s}
+.anim .g8-svg .g8-sfondo.on{fill-opacity:.85}
+.anim .g8-svg .on:not(.g8-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
+.g8-comandi{margin:10px 0 0}
+.g8-conta{color:#566079;font-family:var(--serif);min-width:9.5em;display:inline-block}
+.g8-elenco{margin:10px 0 0;padding-left:1.6em;font-family:var(--serif);font-size:1rem}
+/* dimostrazioni passo passo: testo a sinistra, figura e pulsanti a destra (fermi mentre si legge); se lo spazio è poco, figura e pulsanti sopra */
+@media screen{
+  .anim.g8-dimanim{container-type:inline-size;border:0;border-top:0;background:transparent;box-shadow:none;padding:0;margin:14px 0 20px}
+  .g8-dimcorpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,40%);column-gap:24px;align-items:start}
+  .g8-dimtesto{grid-column:1;grid-row:1;min-width:0}
+  .g8-dimlato{grid-column:2;grid-row:1;position:sticky;top:76px}
+  .g8-dimanim .g8-elenco{margin:0}
+  .g8-dimanim .g8-nota{font-size:1rem;margin-top:8px}
+  .g8-dimlato .g8-pbox{background:#fff;border:1px solid var(--bordo);padding:6px}
+  .g8-dimlato .g8-comandi{gap:8px 10px;margin-top:8px}
+  .g8-dimlato .g8-comandi button{flex:1 1 auto;padding:6px 10px}
+  .g8-dimlato .g8-conta{min-width:0;width:100%;text-align:center}
+  /* figura di un teorema fuori dal riquadro dell'enunciato (docente, 12/12/2026): come le dimostrazioni passo passo,
+     a destra della dimostrazione statica (o del testo che segue il riquadro); con poco spazio sopra, sotto il riquadro */
+  .g8-dimfig{container-type:inline-size;clear:both;margin:14px 0 20px}
+  .g8-dimfig .g8-dimtesto>:first-child{margin-top:0}
+  .g8-dimfig .g8-dimtesto>:last-child{margin-bottom:0}
+  .g8-dimlato figure.g8-fig{margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+  .g8-dimlato figure.g8-fig svg{display:block;width:100%;height:auto}
+  @container (min-width:701px){ .g8-dimfig.g8-breve .g8-dimcorpo{grid-template-columns:minmax(0,1fr) 210px} }
+  @container (max-width:700px){
+    .g8-dimlato figure.g8-fig{max-width:420px;margin:0 auto}
+    .g8-dimcorpo{grid-template-columns:minmax(0,1fr)}
+    .g8-dimlato{grid-column:1;grid-row:1;position:static;margin-bottom:12px}
+    .g8-dimtesto{grid-column:1;grid-row:2}
+    .g8-dimlato .g8-pbox{max-width:460px;margin:0 auto}
+    .g8-dimlato .g8-conta{width:auto;text-align:left}
+  }
+}
+.g8-elenco li{margin:3px 0;padding:2px 6px;color:var(--testo);border-left:3px solid transparent;transition:color .2s,background .2s}
+.g8-elenco li .perche{display:block;font-size:.9em;font-style:italic;color:#5b5446}
+.g8-elenco li.dafare,.g8-elenco li.dafare .perche{color:#6f7782}
+.g8-elenco li.ora{color:var(--testo);background:#eef2f9;border-left-color:#1f4fa3}
+.anim .g8-vertice{cursor:grab}
+.anim .g8-vertice:focus{outline:none}
+.anim .g8-vertice:focus circle.g8-maniglia{stroke:#f2b705;stroke-width:4}
+/* esercizi */
+.vuoto.g8-vuoto{min-width:4.5em}
+.g8-svfig{max-width:300px;margin:8px auto;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g8-svfig svg{display:block;width:100%;height:auto}
+.esercizio table.g8-it{margin:6px 0;max-width:560px}
+@media print{
+  figure.g8-figc{break-inside:avoid;max-width:85mm;margin:6px auto;padding:4px 6px}
+  .fig-testo.g8-figr{width:56mm}
+  .g8-riga{break-inside:avoid}.g8-riga figure{flex-basis:40mm}
+  .g8-ht{grid-template-columns:64mm 1fr}
+  .g8-dim{break-inside:avoid;padding:0;margin:4px 0 8px}
+  .g8-casob{break-inside:avoid}
+  .g8-caso+.g8-ht.sola table.g8-it td,.g8-caso+.g8-ht.sola table.g8-it th{padding:2px 8px}
+  p.g8-caso{margin:8px 0 3px}
+  .g8-caso+.g8-ht.sola{margin:0 0 4px}
+  .anim .g8-svg{max-width:85mm;max-height:62mm}   /* revisione: la regola generale (40 mm) rendeva illeggibili lettere e tacche */
+  .g8-elenco{font-size:9.5pt}
+  /* dimostrazioni passo passo (proposta A): senza cornice, figura a destra del testo; il testo continua sotto la figura */
+  .anim.g8-dimanim,.anim.g8-dimanim.affianca,.anim.g8-dimanim.centra{float:none!important;width:auto!important;margin:4px 0 8px!important;clear:both;border:0;padding:0;background:none}
+  .g8-dimcorpo{display:flow-root}
+  .g8-dimlato{float:right;width:58mm;margin:1mm 0 2mm 5mm}
+  .g8-dimlato .g8-pbox{border:.5pt solid #cfc8b8;background:#fff;padding:1mm}
+  .g8-dimanim .g8-svg{max-width:100%;max-height:62mm}
+  .g8-dimanim .g8-elenco{margin:0}
+  li.g8-frase{break-after:avoid}
+  /* figura del teorema a destra della dimostrazione statica (docente, 12/12/2026) */
+  /* la dimostrazione con la figura può continuare alla pagina dopo fra un passaggio e l'altro (niente buchi grandi):
+     la figura resta intera in cima, accanto ai primi passaggi; i passaggi non si spezzano */
+  .g8-dimfig{margin:4px 0 8px;clear:both}
+  .g8-dimfig .g8-dim{margin:0;clear:none;break-inside:auto}   /* il testo della dimostrazione scorre accanto alla figura */
+  .g8-dimfig .g8-dimlato,.g8-dimfig ol.g8-dl>li{break-inside:avoid}
+  .g8-dimfig ol.g8-dl>li:first-child{break-after:avoid}
+  .g8-dimfig.g8-breve .g8-dimlato{width:44mm}
+  .g8-dimfig .g8-dimtesto>p:first-child{margin-top:0}
+  .g8-dimlato figure.g8-fig{margin:0;border:.5pt solid #cfc8b8;background:#fff;padding:1mm}
+  .g8-dimlato figure.g8-fig svg{display:block;width:100%;height:auto;max-height:62mm}
+  table.g8-tab{break-inside:avoid;font-size:9.5pt}
+  .esercizio.spezzabile .corpo>.fig:has(svg[data-d^="g8-"]){break-after:avoid}
+  .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g8-"]):not(:has(ol.voci, ol.opzioni)){break-inside:avoid!important}
+  .esercizio.spezzabile:has(table.g8-tab, table.g8-it){break-inside:avoid!important}
+  .esercizio .fig svg[data-d^="g8-"]{max-height:52mm;width:auto;max-width:100%;margin:0 auto}
+  /* revisione: un esercizio con figura non lascia il numero da solo in fondo alla pagina; i test non si separano dalle risposte */
+  .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g8-"]){break-inside:avoid!important}
+  .capitolo:has(svg[data-d^="g8-"]) .esercizio.spezzabile:has(ol.opzioni){break-inside:avoid!important}
+}
+@media screen and (max-width:600px){
+  .g8-ht{grid-template-columns:minmax(0,1fr)}
+  .fig-testo.g8-figr{width:min(260px,100%)}
+  .g8-riga figure{flex-basis:140px}
+  table.g8-tab{display:block;overflow-x:auto}
+}
+/* vettori: la lettera con la freccia sopra (decisione del capitolo G8) */
+.g8-v{position:relative;display:inline-block;font-style:italic;padding-top:.32em;line-height:1}
+.g8-v::before{content:"";position:absolute;left:8%;right:2%;top:.08em;height:0;border-top:1.1px solid currentColor}
+.g8-v::after{content:"";position:absolute;right:0;top:-.1em;width:.28em;height:.28em;border-top:1.1px solid currentColor;border-right:1.1px solid currentColor;transform:rotate(45deg);transform-origin:center}
+.g8-v.dritto{font-style:normal}
+/* tabelle delle equazioni e delle proprietà delle trasformazioni */
+table.g8-tab .sistema{margin:2px 0}
+.g8-due{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:flex-start;margin:12px 0;clear:both}
+.teoria-pagina .paragrafo > div.g8-due.g8-due{display:flex}
+.g8-due figure{flex:0 1 240px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
+.g8-due figure svg{display:block;width:100%;height:auto}
+.g8-due figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
+.lettura.g8-lettura{font-family:var(--serif);margin:8px 0 0}
+@media print{ .g8-due{break-inside:avoid}.g8-due figure{flex-basis:56mm}
+  /* un box LE BASI resta sulla stessa pagina del primo esercizio che lo segue (il rimando «Esercizi da … → pag.» punta alla pagina giusta) */
+  .g8-dimfig:has(.g8-dimtesto > .esempio){break-inside:avoid}   /* esempio con il piano cartesiano accanto: insieme sulla stessa pagina */
+  /* la figura sta a destra dentro l'esempio, il testo dell'esempio le scorre accanto */
+  .g8-dimfig:has(.g8-dimtesto > .esempio) .g8-dimlato{width:56mm;margin:7mm 2mm 2mm 4mm;position:relative;z-index:1}
+  .g8-dimfig:has(.g8-dimtesto > .esempio) .g8-dimtesto > .esempio{display:block!important;overflow:visible!important;margin-top:0}
+  .capitolo[data-cap="g8"] .gruppo > .box-es{break-after:avoid}
+  .capitolo[data-cap="g8"] .gruppo > .box-es + .esercizio{break-before:avoid}
+  .capitolo[data-cap="g8"] .esercizio .fig svg[data-d^="g8-"]{max-height:58mm;width:auto;max-width:100%;margin:0 auto}
+  .capitolo[data-cap="g8"] .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g8-"]){break-inside:avoid!important}
+  .capitolo[data-cap="g8"] .esercizio.spezzabile:has(ol.opzioni){break-inside:avoid!important}
+}
+/* ==== FINE CAPITOLO G8 ==== */
 
 /* ==== TESTO GIUSTIFICATO (sito 09/12/2026; PDF dal 12/12/2026, decisioni del docente) ====
    Sullo schermo e nella stampa: vale per ogni PDF generato da ora (quelli già fatti non si rifanno).
@@ -1801,6 +2158,8 @@ table.g6-tab{margin:10px auto}
   .formula, p.formula, .passaggi, .passaggi li, .voci, .voci li, td, th, .sistema, figure, .fig,
   [style*="center"] { hyphens: manual; -webkit-hyphens: manual; }
   .op-j { display: inline-block; white-space: pre; }
+  /* le etichette dei riquadri (DEFINIZIONE · …) su due righe non si allargano (14/12/2026) */
+  :is(.definizione, .regola, .attenzione, .esempio) > b:first-child { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 }
 @media screen {
   .formula, p.formula, .passaggi, .passaggi li, .voci, .voci li, td, th, .sistema, figure, .fig,

@@ -4526,6 +4526,564 @@
     disegna(1.8);
   };
   /* ==== FINE CAPITOLO G6 ==== */
+  /* ==== CAPITOLO G7 ==== */
+  const g7col = { k: "#2a2620", c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", o: "#b4501a", g: "#8a8577" };
+  const g7luce = { c1: "#f6d5d5", c2: "#dbe6f7", c3: "#d6ede0", c4: "#e6ddf6", o: "#fbe3cf", g: "#eeeae0" };
+  const g7n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); return String(Math.round(v * k) / k).replace(".", ",").replace("-", "−"); };
+  const g7pt = pts => pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+  const g7fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  const g7mcd = (a, b) => (b ? g7mcd(b, a % b) : a);
+  /* multiplo razionale di π scritto in forma esatta: (n/d)π → 4π, π/3, 5π/2 */
+  function g7pi(n, d) {
+    const m = g7mcd(n, d); n /= m; d /= m;
+    const num = (n === 1 ? "" : String(n)) + "π";
+    return d === 1 ? num : g7fr(num, d);
+  }
+  /* trascinamento di un punto (mouse, dito e tastiera); mosso(x, y, tastiera) riceve le coordinate del viewBox */
+  function g7trascina(s, g, mosso, passo) {
+    let attivo = false;
+    const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+    g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
+    const fine = () => { attivo = false; };
+    g.addEventListener("pointerup", fine); g.addEventListener("pointercancel", fine);
+    g.addEventListener("keydown", e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d) return; e.preventDefault(); mosso(d[0] * passo, d[1] * passo, true);
+    });
+  }
+  function g7maniglia(s, nome, col) {
+    const g = S("g", { class: "g7-vertice", tabindex: 0, role: "button", "aria-label": "punto " + nome + ": trascinalo o usa le frecce" }, s);
+    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 6.5, fill: "#fff", stroke: col || g7col.k, "stroke-width": 2.5, class: "g7-maniglia" }, g);
+    return g;
+  }
+  const g7t = (s, x, y, t, col, an, sz, it) => S("text", { x, y, "font-size": sz || 16, "text-anchor": an || "middle", fill: col || g7col.k, "font-family": "serif", "font-style": it ? "italic" : "normal" }, s, t);
+
+  /* G7-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G7_PASSI, scritti da teoria_capG7.py).
+     Copia di ANIM.g5_passi (formato «proposta A» deciso dal docente il 12/12/2026) con il prefisso g7. */
+  ANIM.g7_passi = function (el, stampa) {
+    const D = (window.G7_PASSI || {})[el.dataset.chiave]; if (!D) return;
+    const dim = D.tipo === "dim";
+    let lato = el, testo = el;
+    if (dim) {
+      const t = el.querySelector(":scope > .anim-titolo"); if (t) t.remove();
+      el.classList.add("g7-dimanim");
+      const corpo = H("div", { class: "g7-dimcorpo" }, el);
+      lato = H("div", { class: "g7-dimlato" }, corpo); testo = H("div", { class: "g7-dimtesto" }, corpo);
+    }
+    const box = H("div", { class: "g7-pbox" }, lato); box.innerHTML = D.svg;
+    const s = box.querySelector("svg"); s.classList.add("g7-svg");
+    const els = [...s.querySelectorAll("[data-p], [data-h]")];
+    function spessore(e, on) {
+      const t = e.matches("line, polyline") ? [e] : [...e.querySelectorAll("line, polyline")];
+      t.forEach(x => { if (!x.dataset.sw) x.dataset.sw = x.getAttribute("stroke-width") || "1"; x.setAttribute("stroke-width", on ? +x.dataset.sw * 1.7 : x.dataset.sw); });
+    }
+    const qd = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
+    const frase = p => p[2] === 1;
+    const n = D.passi.filter(p => !frase(p)).length;
+    let ultimo = -1; D.passi.forEach((p, k) => { if (!frase(p)) ultimo = k; });
+    const numero = []; let c = 0;
+    D.passi.forEach((p, k) => { if (!frase(p)) c++; numero[k] = frase(p) ? c + 1 : c; });
+    const voce = (p, k) => {
+      const dq = dim && k === 0 ? '<span class="g7-dimq">Dim.</span>' : "";
+      if (frase(p)) return `<li class="g7-frase${dq ? " g7-dimprima" : ""}" data-passo="${numero[k]}">${dq}<span class="g7-fr">${p[0]}</span></li>`;
+      const fine = dim && !D.fine && k === ultimo;
+      const cl = [dq ? "g7-dimprima" : "", fine ? "g7-fine" : ""].filter(Boolean).join(" ");
+      return `<li value="${numero[k]}"${cl ? ` class="${cl}"` : ""} data-passo="${numero[k]}">${dq}${dq ? `<span class="g7-dn">${numero[k]}.</span>` : ""}${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}${fine ? qd : ""}</li>`;
+    };
+    const corpo = D.passi.map(voce).join("");
+    const nota = D.fine ? `<p class="g7-nota${dim ? " g7-fine" : ""}">${D.fine}${dim ? qd : ""}</p>` : "";
+    if (stampa) { H("ol", { class: "g7-elenco" }, testo, corpo); if (nota) H("div", {}, testo, nota); return; }
+    let i = 0;
+    const com = H("div", { class: "comandi g7-comandi" }, lato);
+    const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 0) { i--; mostra(); } }, true);
+    const avanti = bottone(com, "Passo successivo ▶", () => { if (i < n) { i++; mostra(); } });
+    const cont = H("span", { class: "g7-conta", "aria-live": "polite" }, com);
+    const elenco = H("ol", { class: "g7-elenco" }, testo, corpo);
+    if (nota) H("div", {}, testo, nota);
+    const voci = [...elenco.children];
+    function mostra() {
+      els.forEach(e => {
+        const p = +(e.dataset.p || 0), h = (e.dataset.h || "").split(" ").filter(Boolean).map(Number);
+        e.style.visibility = i > 0 && p > i ? "hidden" : "";
+        const on = i > 0 && h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g7-sfondo"));
+      });
+      voci.forEach(v => {
+        const k = +v.dataset.passo, ora = k === i && !v.classList.contains("g7-frase");
+        v.classList.toggle("ora", ora); v.classList.toggle("dafare", i > 0 && k > i);
+        if (ora) v.setAttribute("aria-current", "step"); else v.removeAttribute("aria-current");
+      });
+      cont.textContent = `Passaggio ${i} di ${n}`;
+      indietro.disabled = i === 0; avanti.disabled = i === n;
+      indietro.style.opacity = indietro.disabled ? .5 : 1; avanti.style.opacity = avanti.disabled ? .5 : 1;
+    }
+    mostra();
+  };
+
+  /* G7-2 ─ Perimetri e aree di triangoli simili: il triangolo grande ha i lati k volte quelli del piccolo;
+     con k intero è diviso in k · k triangolini congruenti al piccolo */
+  ANIM.g7_simili = function (el, stampa) {
+    const W = 520, H0 = 232, U = 54, u = [1, 0], v = [0.32, -0.85], O1 = [22, 205], O2 = [120, 205];
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g7-svg"); s.setAttribute("data-d", "anim-g7-simili");
+    const lett = H("div", { class: "g7-lettura", "aria-live": "polite" }, el);
+    let k = 3;
+    const P = (O, a, b, sc) => [O[0] + sc * (a * u[0] + b * v[0]), O[1] + sc * (a * u[1] + b * v[1])];
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      S("polygon", { points: g7pt([P(O1, 0, 0, U), P(O1, 1, 0, U), P(O1, 0, 1, U)]), fill: g7luce.c1, stroke: g7col.c1, "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
+      const sc = U * k;
+      S("polygon", { points: g7pt([P(O2, 0, 0, sc), P(O2, 1, 0, sc), P(O2, 0, 1, sc)]), fill: g7luce.c2, stroke: g7col.c2, "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
+      if (Number.isInteger(k)) {
+        for (let j = 1; j < k; j++) {
+          [[P(O2, 0, j, U), P(O2, k - j, j, U)], [P(O2, j, 0, U), P(O2, j, k - j, U)], [P(O2, j, 0, U), P(O2, 0, j, U)]].forEach(([a, b]) =>
+            S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: g7col.c2, "stroke-width": 1, opacity: .75 }, s));
+        }
+        S("polygon", { points: g7pt([P(O2, 0, 0, U), P(O2, 1, 0, U), P(O2, 0, 1, U)]), fill: g7luce.c1, stroke: g7col.c1, "stroke-width": 1.6 }, s);
+      }
+      g7t(s, P(O1, 0.45, 0, U)[0], O1[1] + 18, "1", g7col.c1, "middle", 15);
+      g7t(s, P(O2, 0.5, 0, sc)[0], O2[1] + 18, g7n(k, 1), g7col.c2, "middle", 15);
+      const kk = g7n(k, 1), k2 = g7n(k * k, 2);
+      lett.innerHTML = `Rapporto dei lati <i>k</i> = ${kk}; rapporto dei perimetri = ${kk}; rapporto delle aree = <i>k</i><sup>2</sup> = ${k2}` +
+        (Number.isInteger(k) ? `; il triangolo rosso sta ${k * k} volte in quello blu` : "");
+    }
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); cursore(com, "Rapporto k in mezze unità", 2, 8, 6, x => { k = x / 2; disegna(); }); }
+    disegna();
+  };
+
+  /* G7-3 ─ I teoremi di Euclide sulla semicirconferenza: A si trascina lungo la semicirconferenza di diametro BC */
+  ANIM.g7_euclide = function (el, stampa) {
+    const W = 520, H0 = 260, cx = 260, cy = 220, r = 200, U = 40;   /* BC = 10 unità */
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g7-svg"); s.setAttribute("data-d", "anim-g7-euclide");
+    S("path", { d: `M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`, fill: "none", stroke: g7col.g, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+    const tri = S("polygon", { fill: g7luce.c2, stroke: g7col.k, "stroke-width": 2.2, "stroke-linejoin": "round" }, s);
+    const alt = S("line", { stroke: g7col.c1, "stroke-width": 2.2 }, s);
+    const qH = S("polyline", { fill: "none", stroke: g7col.c1, "stroke-width": 1.5 }, s);
+    g7t(s, cx - r - 4, cy + 20, "B", g7col.k, "middle"); g7t(s, cx + r + 4, cy + 20, "C", g7col.k, "middle");
+    const nA = g7t(s, 0, 0, "A"), nH = g7t(s, 0, cy + 20, "H");
+    const g = g7maniglia(s, "A", g7col.c1);
+    const lett = H("div", { class: "g7-lettura", "aria-live": "polite" }, el);
+    let ang = 120;
+    function disegna() {
+      const t = ang * Math.PI / 180, A = [cx + r * Math.cos(t), cy - r * Math.sin(t)], Hh = [A[0], cy];
+      tri.setAttribute("points", g7pt([[cx - r, cy], [cx + r, cy], A]));
+      alt.setAttribute("x1", A[0]); alt.setAttribute("y1", A[1]); alt.setAttribute("x2", Hh[0]); alt.setAttribute("y2", cy);
+      const sg = A[0] < cx ? 1 : -1;
+      qH.setAttribute("points", g7pt([[Hh[0] + 10 * sg, cy], [Hh[0] + 10 * sg, cy - 10], [Hh[0], cy - 10]]));
+      g.setAttribute("transform", `translate(${A[0]},${A[1]})`);
+      nA.setAttribute("x", A[0] + (A[0] < cx ? -14 : 14)); nA.setAttribute("y", A[1] - 10); nH.setAttribute("x", Hh[0] - 14 * sg);
+      const bh = (Hh[0] - (cx - r)) / U, hc = (cx + r - Hh[0]) / U, ah = (cy - A[1]) / U, ab = Math.hypot(A[0] - (cx - r), A[1] - cy) / U;
+      lett.innerHTML = `BH = ${g7n(bh)}, HC = ${g7n(hc)}, AH = ${g7n(ah)}, AB = ${g7n(ab)} (BC = 10)<br>` +
+        `secondo teorema → AH<sup>2</sup> = ${g7n(ah * ah)} e BH · HC = ${g7n(bh * hc)}; primo teorema → AB<sup>2</sup> = ${g7n(ab * ab)} e BC · BH = ${g7n(10 * bh)}`;
+    }
+    disegna(); if (stampa) return;
+    g7trascina(s, g, (x, y, tast) => {
+      if (tast) ang = Math.max(8, Math.min(172, ang - x / 2 - y / 2));
+      else ang = Math.max(8, Math.min(172, Math.atan2(cy - y, x - cx) * 180 / Math.PI));
+      disegna();
+    }, 4);
+  };
+
+  /* G7-4 ─ Corde e secanti per un punto: il prodotto PA · PB non dipende dalla retta */
+  ANIM.g7_corde = function (el, stampa) {
+    const W = 520, H0 = 280, cx = 300, cy = 140, U = 20, R = 5;   /* raggio 5 unità */
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g7-svg"); s.setAttribute("data-d", "anim-g7-corde");
+    const lett = H("div", { class: "g7-lettura", "aria-live": "polite" }, el);
+    let d = 3, phi = 70;   /* distanza di P dal centro (unità) e angolo della retta blu */
+    const inters = (P, ang) => {   /* intersezioni della retta per P con direzione ang (gradi) con la circonferenza, in unità */
+      const u = [Math.cos(ang * Math.PI / 180), Math.sin(ang * Math.PI / 180)], f = [P[0], P[1]];
+      const b = 2 * (f[0] * u[0] + f[1] * u[1]), c = f[0] * f[0] + f[1] * f[1] - R * R, D = b * b - 4 * c;
+      if (D < 0) return [];
+      return [(-b - Math.sqrt(D)) / 2, (-b + Math.sqrt(D)) / 2].map(t => [P[0] + t * u[0], P[1] + t * u[1]]);
+    };
+    const X = q => [cx + q[0] * U, cy - q[1] * U];
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      S("circle", { cx, cy, r: R * U, fill: g7luce.c2, "fill-opacity": .4, stroke: g7col.k, "stroke-width": 2.2 }, s);
+      S("circle", { cx, cy, r: 3, fill: g7col.k }, s); g7t(s, cx + 12, cy + 16, "O", g7col.k, "middle", 14);
+      const P = [-d, 0], Pp = X(P);
+      const angR = Math.atan2(1.2 - P[1], 0.8 - P[0]) * 180 / Math.PI;
+      const righe = [];
+      [[angR, g7col.c1, ["A", "B"]], [phi, g7col.c2, ["C", "D"]]].forEach(([a, col, nomi]) => {
+        const u = [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)];
+        const e1 = X([P[0] - 12 * u[0], P[1] - 12 * u[1]]), e2 = X([P[0] + 12 * u[0], P[1] + 12 * u[1]]);
+        S("line", { x1: e1[0], y1: e1[1], x2: e2[0], y2: e2[1], stroke: col, "stroke-width": 2 }, s);
+        const I2 = inters(P, a);
+        if (I2.length === 2) {
+          const pr = Math.hypot(I2[0][0] - P[0], I2[0][1] - P[1]) * Math.hypot(I2[1][0] - P[0], I2[1][1] - P[1]);
+          I2.sort((p, q) => Math.hypot(p[0] - P[0], p[1] - P[1]) - Math.hypot(q[0] - P[0], q[1] - P[1]));
+          I2.forEach((q, i) => { const Q = X(q); S("circle", { cx: Q[0], cy: Q[1], r: 4.5, fill: col }, s); g7t(s, Q[0] + (q[0] > 0 ? 14 : -14), Q[1] + (q[1] > 0 ? -8 : 18), nomi[i], col, "middle", 15); });
+          righe.push(`P${nomi[0]} · P${nomi[1]} = ${g7n(Math.hypot(I2[0][0] - P[0], I2[0][1] - P[1]))} · ${g7n(Math.hypot(I2[1][0] - P[0], I2[1][1] - P[1]))} = ${g7n(pr)}`);
+        } else righe.push(`la retta ${col === g7col.c1 ? "rossa" : "blu"} non incontra la circonferenza`);
+      });
+      S("circle", { cx: Pp[0], cy: Pp[1], r: 5, fill: g7col.k }, s); g7t(s, Pp[0] - 4, Pp[1] + 22, "P", g7col.k, "middle", 16);
+      let tang = "";
+      if (d > R) {
+        const t = Math.sqrt(d * d - R * R), a0 = Math.acos(R / d), T = [-R * Math.cos(a0), R * Math.sin(a0)], Tp = X(T);
+        S("line", { x1: Pp[0], y1: Pp[1], x2: Tp[0], y2: Tp[1], stroke: g7col.c3, "stroke-width": 2, "stroke-dasharray": "6 4" }, s);
+        S("circle", { cx: Tp[0], cy: Tp[1], r: 4, fill: g7col.c3 }, s); g7t(s, Tp[0] - 12, Tp[1] - 8, "T", g7col.c3, "middle", 15);
+        tang = `; tangente PT<sup>2</sup> = ${g7n(t * t)}`;
+      }
+      lett.innerHTML = `P ${d < R ? "è interno" : d === R ? "sta sulla circonferenza" : "è esterno"} (OP = ${g7n(d, 1)}, raggio 5)<br>` + righe.join("; ") + tang;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Distanza OP in mezze unità", 0, 18, 6, x => { d = x / 2; disegna(); });
+      cursore(com, "Angolo della retta blu", 0, 179, phi, x => { phi = x; disegna(); });
+    }
+    disegna();
+  };
+
+  /* G7-5 ─ Poligoni regolari inscritti e circoscritti: perimetri e aree che si avvicinano a π */
+  ANIM.g7_poligoni = function (el, stampa) {
+    const W = 300, H0 = 300, cx = 150, cy = 150, r = 105, N = [3, 4, 6, 12, 24, 48, 96];
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g7-svg"); s.setAttribute("data-d", "anim-g7-poligoni");
+    const lett = H("div", { class: "g7-lettura", "aria-live": "polite" }, el);
+    let i = 2;
+    const f4 = (v, su) => (su ? Math.ceil(v * 1e4 - 1e-7) : Math.floor(v * 1e4 + 1e-7)) / 1e4;
+    const q = v => v.toFixed(4).replace(".", ",");
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      const n = N[i], Rc = r / Math.cos(Math.PI / n);
+      const pts = (rr) => [...Array(n)].map((_, k) => [cx + rr * Math.cos(Math.PI / 2 + 2 * Math.PI * k / n), cy - rr * Math.sin(Math.PI / 2 + 2 * Math.PI * k / n)]);
+      S("polygon", { points: g7pt(pts(Rc)), fill: g7luce.c1, "fill-opacity": .5, stroke: g7col.c1, "stroke-width": 1.6 }, s);
+      S("circle", { cx, cy, r, fill: "#fff", stroke: g7col.k, "stroke-width": 2 }, s);
+      S("polygon", { points: g7pt(pts(r)), fill: g7luce.c2, "fill-opacity": .6, stroke: g7col.c2, "stroke-width": 1.6 }, s);
+      S("circle", { cx, cy, r: 3, fill: g7col.k }, s);
+      const pi_ = n * Math.sin(Math.PI / n), Pi_ = n * Math.tan(Math.PI / n), ai = n * Math.sin(2 * Math.PI / n) / 2;
+      lett.innerHTML = `${n} lati → perimetri divisi per il diametro, inscritto ${q(f4(pi_, false))} e circoscritto ${q(f4(Pi_, true))}; ` +
+        `aree divise per <i>r</i><sup>2</sup>, inscritto ${q(f4(ai, false))} e circoscritto ${q(f4(Pi_, true))}; π ≈ 3,1416`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      const rr = cursore(com, "Numero dei lati", 0, N.length - 1, i, x => { i = x; disegna(); o.textContent = N[x]; });
+      const o = rr.parentNode.querySelector("output"); o.textContent = N[i];
+    }
+    disegna();
+  };
+
+  /* G7-6 ─ Lunghezza dell'arco e area del settore in un cerchio di raggio 6 cm */
+  ANIM.g7_settore = function (el, stampa) {
+    const W = 300, H0 = 280, cx = 150, cy = 140, r = 120;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g7-svg"); s.setAttribute("data-d", "anim-g7-settore");
+    const lett = H("div", { class: "g7-lettura", "aria-live": "polite" }, el);
+    let a = 120;
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      S("circle", { cx, cy, r, fill: "#fff", stroke: g7col.k, "stroke-width": 1.8 }, s);
+      const t = a * Math.PI / 180, E = [cx + r * Math.cos(t), cy - r * Math.sin(t)], grande = a > 180 ? 1 : 0;
+      if (a < 360) {
+        S("path", { d: `M${cx} ${cy} L${cx + r} ${cy} A${r} ${r} 0 ${grande} 0 ${E[0].toFixed(1)} ${E[1].toFixed(1)} Z`, fill: g7luce.c2, stroke: g7col.k, "stroke-width": 1.6 }, s);
+        S("path", { d: `M${cx + r} ${cy} A${r} ${r} 0 ${grande} 0 ${E[0].toFixed(1)} ${E[1].toFixed(1)}`, fill: "none", stroke: g7col.c1, "stroke-width": 5 }, s);
+      } else {
+        S("circle", { cx, cy, r, fill: g7luce.c2, stroke: g7col.c1, "stroke-width": 5 }, s);
+      }
+      S("circle", { cx, cy, r: 3, fill: g7col.k }, s);
+      const m = g7mcd(a, 360);
+      lett.innerHTML = `α = ${a}° → frazione del cerchio ${a === 360 ? "1" : g7fr(a / m, 360 / m)}; arco <i>l</i> = ${g7pi(a, 30)} cm ≈ ${g7n(Math.PI * a / 30)} cm; settore ${g7pi(a, 10)} cm<sup>2</sup> ≈ ${g7n(Math.PI * a / 10)} cm<sup>2</sup> (raggio 6 cm)`;
+    }
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); cursore(com, "Angolo al centro α in gradi", 10, 360, a, x => { a = Math.round(x / 10) * 10; disegna(); }).step = 10; }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G7 ==== */
+/* ==== CAPITOLO G8 ==== */
+  const g8col = { k: "#2a2620", c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", o: "#b4501a", g: "#8a8577" };
+  const g8luce = { c1: "#f6d5d5", c2: "#dbe6f7", c3: "#d6ede0", c4: "#e6ddf6", o: "#fbe3cf", g: "#eeeae0" };
+  const g8n = (v, d) => { const k = Math.pow(10, d === undefined ? 1 : d); return String(Math.round(v * k) / k).replace(".", ",").replace("-", "−"); };
+  const g8rad = d => d * Math.PI / 180;
+  const g8pts = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  /* trascinamento di un punto (mouse, dito e tastiera): mosso(x, y, tastiera) riceve le coordinate del viewBox */
+  function g8trascina(s, g, mosso, passoTastiera) {
+    let attivo = false;
+    const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+    g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
+    const fine = () => { attivo = false; };
+    g.addEventListener("pointerup", fine); g.addEventListener("pointercancel", fine);
+    g.addEventListener("keydown", e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d) return; e.preventDefault(); mosso(d[0] * passoTastiera, d[1] * passoTastiera, true);
+    });
+  }
+  function g8maniglia(s, nome, col) {
+    const g = S("g", { class: "g8-vertice", tabindex: 0, role: "button", "aria-label": nome + ": trascinalo o usa le frecce" }, s);
+    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 6.5, fill: "#fff", stroke: col || g8col.k, "stroke-width": 2.5, class: "g8-maniglia" }, g);
+    return g;
+  }
+  /* griglia leggera (quadretti di u px) */
+  function g8griglia(s, W, H0, u, cx, cy) {
+    for (let x = cx % u; x <= W; x += u) S("line", { x1: x, y1: 0, x2: x, y2: H0, stroke: "#ebe5d6", "stroke-width": 1 }, s);
+    for (let y = cy % u; y <= H0; y += u) S("line", { x1: 0, y1: y, x2: W, y2: y, stroke: "#ebe5d6", "stroke-width": 1 }, s);
+  }
+  function g8freccia(s, A, B, col, w) {
+    const a = Math.atan2(B[1] - A[1], B[0] - A[0]), L = 11, Wd = 4.6;
+    const B0 = [B[0] - 0.8 * L * Math.cos(a), B[1] - 0.8 * L * Math.sin(a)];
+    S("line", { x1: A[0], y1: A[1], x2: B0[0], y2: B0[1], stroke: col, "stroke-width": w || 2.4, "stroke-linecap": "round" }, s);
+    S("polygon", { points: g8pts([B, [B[0] - L * Math.cos(a) + Wd * Math.sin(a), B[1] - L * Math.sin(a) - Wd * Math.cos(a)], [B[0] - L * Math.cos(a) - Wd * Math.sin(a), B[1] - L * Math.sin(a) + Wd * Math.cos(a)]]), fill: col }, s);
+  }
+  function g8testo(s, x, y, t, col, opz) {
+    const o = Object.assign({ x, y, "font-size": 15, "text-anchor": "middle", fill: col || g8col.k, "font-family": "serif" }, opz || {});
+    return S("text", o, s, t);
+  }
+  /* la «bandierina» F: una figura senza simmetrie, che mostra il verso (unità della griglia, y verso l'alto) */
+  const g8BAND = [[0, 0], [0, 4], [2.5, 4], [2.5, 3.2], [0.9, 3.2], [0.9, 2.4], [2, 2.4], [2, 1.6], [0.9, 1.6], [0.9, 0]];
+  function g8poli(s, pts, col, riemp, op, tratt) {
+    return S("polygon", { points: g8pts(pts), fill: riemp ? g8luce[col] : "none", "fill-opacity": op === undefined ? 1 : op, stroke: g8col[col], "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-dasharray": tratt ? "6 4" : "none" }, s);
+  }
+
+  /* G8-1 ─ Dimostrazioni e costruzioni passo passo (figura e passaggi da window.G8_PASSI, scritti da teoria_capG8.py).
+     Come nel G5 (formato «proposta A», docente, 12/12/2026): elenco dei passaggi sempre visibile, «Dim.» nel quadratino all'inizio,
+     passaggio corrente evidenziato, fatti neri, da fare grigi, pulsanti fermi, □ in fondo; costruzioni «Costruzione passo passo · …». */
+  ANIM.g8_passi = function (el, stampa) {
+    const D = (window.G8_PASSI || {})[el.dataset.chiave]; if (!D) return;
+    const dim = D.tipo === "dim";
+    let lato = el, testo = el;
+    if (dim) {
+      const t = el.querySelector(":scope > .anim-titolo"); if (t) t.remove();
+      el.classList.add("g8-dimanim");
+      const corpo = H("div", { class: "g8-dimcorpo" }, el);
+      lato = H("div", { class: "g8-dimlato" }, corpo); testo = H("div", { class: "g8-dimtesto" }, corpo);
+    }
+    const box = H("div", { class: "g8-pbox" }, lato); box.innerHTML = D.svg;
+    const s = box.querySelector("svg"); s.classList.add("g8-svg");
+    const els = [...s.querySelectorAll("[data-p], [data-h]")];
+    function spessore(e, on) {
+      const t = e.matches("line, polyline") ? [e] : [...e.querySelectorAll("line, polyline")];
+      t.forEach(x => { if (!x.dataset.sw) x.dataset.sw = x.getAttribute("stroke-width") || "1"; x.setAttribute("stroke-width", on ? +x.dataset.sw * 1.7 : x.dataset.sw); });
+    }
+    const qd = '<span class="fine-dim" aria-label="fine della dimostrazione">□</span>';
+    const frase = p => p[2] === 1;
+    const n = D.passi.filter(p => !frase(p)).length;
+    let ultimo = -1; D.passi.forEach((p, k) => { if (!frase(p)) ultimo = k; });
+    const numero = []; let c = 0;
+    D.passi.forEach((p, k) => { if (!frase(p)) c++; numero[k] = frase(p) ? c + 1 : c; });
+    const voce = (p, k) => {
+      const dq = dim && k === 0 ? '<span class="g8-dimq">Dim.</span>' : "";
+      if (frase(p)) return `<li class="g8-frase${dq ? " g8-dimprima" : ""}" data-passo="${numero[k]}">${dq}<span class="g8-fr">${p[0]}</span></li>`;
+      const fine = dim && !D.fine && k === ultimo;
+      const cl = [dq ? "g8-dimprima" : "", fine ? "g8-fine" : ""].filter(Boolean).join(" ");
+      return `<li value="${numero[k]}"${cl ? ` class="${cl}"` : ""} data-passo="${numero[k]}">${dq}${dq ? `<span class="g8-dn">${numero[k]}.</span>` : ""}${p[0]}${p[1] ? ` <span class="perche">${p[1]}</span>` : ""}${fine ? qd : ""}</li>`;
+    };
+    const corpo = D.passi.map(voce).join("");
+    const nota = D.fine ? `<p class="g8-nota${dim ? " g8-fine" : ""}">${D.fine}${dim ? qd : ""}</p>` : "";
+    if (stampa) { H("ol", { class: "g8-elenco" }, testo, corpo); if (nota) H("div", {}, testo, nota); return; }
+    let i = 0;
+    const com = H("div", { class: "comandi g8-comandi" }, lato);
+    const indietro = bottone(com, "◀ Passo precedente", () => { if (i > 0) { i--; mostra(); } }, true);
+    const avanti = bottone(com, "Passo successivo ▶", () => { if (i < n) { i++; mostra(); } });
+    const cont = H("span", { class: "g8-conta", "aria-live": "polite" }, com);
+    const elenco = H("ol", { class: "g8-elenco" }, testo, corpo);
+    if (nota) H("div", {}, testo, nota);
+    const voci = [...elenco.children];
+    function mostra() {
+      els.forEach(e => {
+        const p = +(e.dataset.p || 0), h = (e.dataset.h || "").split(" ").filter(Boolean).map(Number);
+        e.style.visibility = i > 0 && p > i ? "hidden" : "";
+        const on = i > 0 && h.includes(i); e.classList.toggle("on", on); spessore(e, on && !e.classList.contains("g8-sfondo"));
+      });
+      voci.forEach(v => {
+        const k = +v.dataset.passo, ora = k === i && !v.classList.contains("g8-frase");
+        v.classList.toggle("ora", ora); v.classList.toggle("dafare", i > 0 && k > i);
+        if (ora) v.setAttribute("aria-current", "step"); else v.removeAttribute("aria-current");
+      });
+      cont.textContent = `Passaggio ${i} di ${n}`;
+      indietro.disabled = i === 0; avanti.disabled = i === n;
+      indietro.style.opacity = indietro.disabled ? .5 : 1; avanti.style.opacity = avanti.disabled ? .5 : 1;
+    }
+    mostra();
+  };
+
+  /* G8-2 ─ La traslazione: si trascina la punta del vettore v (anche con le frecce); il triangolo ABC si trasla */
+  ANIM.g8_traslazione = function (el, stampa) {
+    const W = 440, H0 = 300, u = 20, ox = 40, oy = 260;   /* origine della griglia in basso a sinistra */
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g8-traslazione");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    const T = [[2, 1], [7, 2], [4, 5]], nomi = ["A", "B", "C"];
+    const V0 = [12, 9]; let v = [6, 3];
+    const P = q => [ox + q[0] * u, oy - q[1] * u];
+    let man;
+    function disegna() {
+      [...s.childNodes].forEach(n => { if (n !== man) n.remove(); });
+      g8griglia(s, W, H0, u, ox, oy);
+      const T2 = T.map(q => [q[0] + v[0], q[1] + v[1]]);
+      g8poli(s, T.map(P), "c2", true, .8); g8poli(s, T2.map(P), "c1", true, .8);
+      T.forEach((q, k) => { const a = P(q), b = P(T2[k]); S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: g8col.g, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s); });
+      T.forEach((q, k) => { const a = P(q), b = P(T2[k]);
+        S("circle", { cx: a[0], cy: a[1], r: 3.2, fill: g8col.c2 }, s); S("circle", { cx: b[0], cy: b[1], r: 3.2, fill: g8col.c1 }, s);
+        g8testo(s, a[0] + (k === 1 ? 10 : -10), a[1] + (k === 2 ? -8 : 16), nomi[k], g8col.c2);
+        g8testo(s, b[0] + (k === 1 ? 12 : -12), b[1] + (k === 2 ? -8 : 16), nomi[k] + "′", g8col.c1); });
+      const a = P(V0), b = P([V0[0] + v[0], V0[1] + v[1]]);
+      if (v[0] || v[1]) g8freccia(s, a, b, g8col.k, 2.6);
+      S("circle", { cx: a[0], cy: a[1], r: 3, fill: g8col.k }, s);
+      g8testo(s, (a[0] + b[0]) / 2 - 12, (a[1] + b[1]) / 2 - 8, "v", g8col.k, { "font-style": "italic", "font-weight": 700 });
+      if (man) { s.appendChild(man); man.setAttribute("transform", `translate(${b[0]},${b[1]})`); }
+      const m = Math.hypot(v[0], v[1]);
+      lett.innerHTML = `Vettore <span class="g8-v">v</span>(${g8n(v[0])}; ${g8n(v[1])}), lungo ${Number.isInteger(m) ? m : `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${v[0] * v[0] + v[1] * v[1]}</span></span> ≈ ` + g8n(m, 2)} quadretti. ` +
+        `I segmenti AA′, BB′, CC′ sono paralleli, hanno lo stesso verso e la stessa lunghezza del vettore; il triangolo A′B′C′ è congruente ad ABC.`;
+    }
+    if (!stampa) {
+      man = g8maniglia(s, "punta del vettore v", g8col.k);
+      const muovi = (X, Y, tast) => {
+        let q = tast ? [v[0] + X, v[1] - Y] : [Math.round((X - ox) / u) - V0[0], Math.round((oy - Y) / u) - V0[1]];
+        q[0] = Math.max(-V0[0], Math.min(9, q[0])); q[1] = Math.max(-V0[1] + 1, Math.min(4, q[1]));
+        q[0] = Math.max(q[0], -9); v = q; disegna();
+      };
+      g8trascina(s, man, muovi, 1);
+    }
+    disegna();
+  };
+
+  /* G8-3 ─ La rotazione: un cursore cambia l'angolo α; la bandierina ruota attorno a O */
+  ANIM.g8_rotazione = function (el, stampa) {
+    const W = 420, H0 = 320, u = 22, cx = 210, cy = 165;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g8-rotazione");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    let a = 60;
+    const P = q => [cx + q[0] * u, cy - q[1] * u];
+    const B = g8BAND.map(q => [q[0] + 1.2, q[1] - 0.6]);
+    const ruota = (q, t) => [q[0] * Math.cos(g8rad(t)) - q[1] * Math.sin(g8rad(t)), q[0] * Math.sin(g8rad(t)) + q[1] * Math.cos(g8rad(t))];
+    function disegna() {
+      s.innerHTML = ""; g8griglia(s, W, H0, u, cx, cy);
+      const B2 = B.map(q => ruota(q, a));
+      g8poli(s, B.map(P), "c2", true, .85); g8poli(s, B2.map(P), "c1", true, .85);
+      const Q = B[2], Q2 = B2[2], r = Math.hypot(Q[0], Q[1]), a0 = Math.atan2(Q[1], Q[0]) * 180 / Math.PI;
+      let d = ""; for (let k = 0; k <= 40; k++) { const t = a0 + a * k / 40, p = P([r * Math.cos(g8rad(t)), r * Math.sin(g8rad(t))]); d += (k ? " L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+      if (a) S("path", { d, fill: "none", stroke: g8col.c3, "stroke-width": 2, "stroke-dasharray": "5 4" }, s);
+      const o = P([0, 0]), q1 = P(Q), q2 = P(Q2);
+      S("line", { x1: o[0], y1: o[1], x2: q1[0], y2: q1[1], stroke: g8col.c3, "stroke-width": 1.6 }, s);
+      S("line", { x1: o[0], y1: o[1], x2: q2[0], y2: q2[1], stroke: g8col.c3, "stroke-width": 1.6 }, s);
+      S("circle", { cx: o[0], cy: o[1], r: 3.6, fill: g8col.k }, s); g8testo(s, o[0] - 12, o[1] + 16, "O");
+      S("circle", { cx: q1[0], cy: q1[1], r: 3.2, fill: g8col.c2 }, s); S("circle", { cx: q2[0], cy: q2[1], r: 3.2, fill: g8col.c1 }, s);
+      g8testo(s, q1[0] + 12, q1[1] - 6, "P", g8col.c2); g8testo(s, q2[0] + (Q2[0] >= 0 ? 12 : -12), q2[1] - 6, "P′", g8col.c1);
+      const verso = a > 0 ? "antiorario" : a < 0 ? "orario" : "";
+      lett.innerHTML = a === 0 ? "Con α = 0° ogni punto resta al suo posto, cioè si ottiene l'identità." :
+        `α = ${g8n(a, 0)}°, rotazione in senso ${verso}. Il punto P percorre un arco della circonferenza di centro O, quindi OP′ = OP; l'angolo POP′ misura ${Math.abs(a)}°. ` +
+        (Math.abs(a) === 180 ? "Con 180° la rotazione è la simmetria centrale di centro O." : "La bandierina ruotata ha lo stesso verso di quella di partenza.");
+    }
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); cursore(com, "Angolo α in gradi", -180, 180, a, v => { a = v; disegna(); }).step = 15; }
+    disegna();
+  };
+
+  /* G8-4 ─ La simmetria assiale: un cursore inclina l'asse r; il punto P si trascina e si vede P′; il triangolo cambia verso */
+  ANIM.g8_simmetria = function (el, stampa) {
+    const W = 420, H0 = 320, u = 22, cx = 210, cy = 160;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g8-simmetria");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    let t = 90, p = [-5, -4], man;
+    const P = q => [cx + q[0] * u, cy - q[1] * u];
+    const T = [[-6, 1], [-2, 2], [-4, 5]], nomi = ["A", "B", "C"];
+    const rifletti = q => { const c = Math.cos(g8rad(t)), sn = Math.sin(g8rad(t)), k = q[0] * c + q[1] * sn; return [2 * k * c - q[0], 2 * k * sn - q[1]]; };
+    function disegna() {
+      [...s.childNodes].forEach(n => { if (n !== man) n.remove(); });
+      g8griglia(s, W, H0, u, cx, cy);
+      const c = Math.cos(g8rad(t)), sn = Math.sin(g8rad(t)), L = 12;
+      const a1 = P([-L * c, -L * sn]), a2 = P([L * c, L * sn]);
+      S("line", { x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1], stroke: g8col.c3, "stroke-width": 2.2, "stroke-dasharray": "8 5" }, s);
+      const T2 = T.map(rifletti);
+      g8poli(s, T.map(P), "c2", true, .85); g8poli(s, T2.map(P), "c1", true, .85);
+      T.forEach((q, k) => { const a = P(q), b = P(T2[k]); g8testo(s, a[0], a[1] + (k === 2 ? -9 : 17), nomi[k], g8col.c2); g8testo(s, b[0], b[1] + (T2[k][1] > T2.reduce((m, z) => m + z[1], 0) / 3 ? -9 : 17), nomi[k] + "′", g8col.c1); });
+      const p2 = rifletti(p), A = P(p), B = P(p2);
+      S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: g8col.c4, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, s);
+      const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+      S("circle", { cx: M[0], cy: M[1], r: 3, fill: g8col.c3 }, s);
+      S("circle", { cx: B[0], cy: B[1], r: 4, fill: g8col.c4 }, s); g8testo(s, B[0] + 12, B[1] - 8, "P′", g8col.c4);
+      g8testo(s, A[0] + 12, A[1] - 8, "P", g8col.c4);
+      g8testo(s, a2[0] + (c >= 0 ? -10 : 10), Math.max(16, Math.min(H0 - 6, a2[1] + 18)), "r", g8col.c3, { "font-style": "italic", "font-weight": 700 });
+      if (man) { s.appendChild(man); man.setAttribute("transform", `translate(${A[0]},${A[1]})`); }
+      const d1 = Math.hypot(p[0] - (p[0] + p2[0]) / 2, p[1] - (p[1] + p2[1]) / 2);
+      lett.innerHTML = `Asse <i>r</i> inclinato di ${t}°. PP′ è perpendicolare a <i>r</i> e il punto medio di PP′ sta su <i>r</i>; P e P′ distano da <i>r</i> ${g8n(d1 / 1, 1)} quadretti. ` +
+        `Il triangolo ABC è percorso in senso antiorario (A → B → C), il suo simmetrico A′B′C′ in senso orario, perché la simmetria assiale inverte il verso.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Inclinazione dell'asse in gradi", 0, 180, t, v => { t = v; disegna(); }).step = 15;
+      man = g8maniglia(s, "punto P", g8col.c4);
+      g8trascina(s, man, (X, Y, tast) => { p = tast ? [p[0] + X, p[1] - Y] : [Math.round((X - cx) / u * 2) / 2, Math.round((cy - Y) / u * 2) / 2];
+        p[0] = Math.max(-9, Math.min(9, p[0])); p[1] = Math.max(-7, Math.min(7, p[1])); disegna(); }, 0.5);
+    }
+    disegna();
+  };
+
+  /* G8-5 ─ Due simmetrie assiali di seguito: assi paralleli (traslazione) o incidenti (rotazione) */
+  ANIM.g8_composizione = function (el, stampa) {
+    const W = 440, H0 = 320, u = 20, cx = 150, cy = 170;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g8-composizione");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    let modo = "parallele", d = 3, a = 40;
+    const P = q => [cx + q[0] * u, cy - q[1] * u];
+    const Bf = g8BAND.map(q => [q[0] - 4.5, q[1] - 2]);
+    const rif = (q, t, h) => { /* simmetria rispetto alla retta per (h; 0) con inclinazione t */
+      const c = Math.cos(g8rad(t)), sn = Math.sin(g8rad(t)), x = q[0] - h, k = x * c + q[1] * sn; return [2 * k * c - x + h, 2 * k * sn - q[1]]; };
+    function asse(t, h, col, nome) {
+      const c = Math.cos(g8rad(t)), sn = Math.sin(g8rad(t)), L = 14;
+      const a1 = P([h - L * c, -L * sn]), a2 = P([h + L * c, L * sn]);
+      S("line", { x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1], stroke: col, "stroke-width": 2, "stroke-dasharray": "8 5" }, s);
+      const e = P([h + 6.6 * c, 6.6 * sn]); g8testo(s, e[0] + 10, e[1] + 4, nome, col, { "font-style": "italic", "font-weight": 700, "text-anchor": "start" });
+    }
+    function disegna() {
+      s.innerHTML = ""; g8griglia(s, W, H0, u, cx, cy);
+      let F1, F2;
+      if (modo === "parallele") { asse(90, 0, g8col.c3, "r"); asse(90, d, g8col.c4, "s"); F1 = Bf.map(q => rif(q, 90, 0)); F2 = F1.map(q => rif(q, 90, d)); }
+      else { asse(0, 0, g8col.c3, "r"); asse(a, 0, g8col.c4, "s"); F1 = Bf.map(q => rif(q, 0, 0)); F2 = F1.map(q => rif(q, a, 0)); }
+      g8poli(s, Bf.map(P), "c2", true, .85); g8poli(s, F1.map(P), "g", true, .6, true); g8poli(s, F2.map(P), "c1", true, .85);
+      const q0 = P(Bf[2]), q2 = P(F2[2]);
+      if (modo === "parallele") g8freccia(s, q0, q2, g8col.k, 2);
+      else { const o = P([0, 0]); S("circle", { cx: o[0], cy: o[1], r: 3.6, fill: g8col.k }, s); g8testo(s, o[0] - 12, o[1] + 16, "O");
+        S("line", { x1: o[0], y1: o[1], x2: q0[0], y2: q0[1], stroke: g8col.k, "stroke-width": 1.2, "stroke-dasharray": "3 3" }, s);
+        S("line", { x1: o[0], y1: o[1], x2: q2[0], y2: q2[1], stroke: g8col.k, "stroke-width": 1.2, "stroke-dasharray": "3 3" }, s); }
+      g8testo(s, P(Bf[1])[0], P(Bf[1])[1] - 8, "F", g8col.c2, { "font-weight": 700 });
+      g8testo(s, P(F1[1])[0], P(F1[1])[1] - 8, "F′", g8col.g, { "font-weight": 700 });
+      g8testo(s, P(F2[1])[0], P(F2[1])[1] - 8, "F″", g8col.c1, { "font-weight": 700 });
+      lett.innerHTML = modo === "parallele"
+        ? `Assi paralleli a distanza ${d} quadretti. F′ è la simmetrica di F rispetto a <i>r</i>, F″ la simmetrica di F′ rispetto a <i>s</i>. F″ si ottiene da F con una <b>traslazione</b> di ${2 * d} quadretti, perpendicolare agli assi, da <i>r</i> verso <i>s</i>.`
+        : `Assi incidenti in O che formano un angolo di ${a}°. F″ si ottiene da F con una <b>rotazione</b> di centro O e angolo ${2 * a}°, il doppio dell'angolo fra gli assi${a === 90 ? ", cioè con la simmetria centrale di centro O" : ""}.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      let cur;
+      const b1 = bottone(com, "Assi paralleli", () => { modo = "parallele"; aggiorna(); });
+      const b2 = bottone(com, "Assi incidenti", () => { modo = "incidenti"; aggiorna(); }, true);
+      const lab = H("span", {}, com);
+      function aggiorna() {
+        lab.innerHTML = "";
+        cur = modo === "parallele" ? cursore(lab, "Distanza fra gli assi", 2, 6, d, v => { d = v; disegna(); }) : cursore(lab, "Angolo fra gli assi in gradi", 15, 90, a, v => { a = v; disegna(); });
+        if (modo !== "parallele") cur.step = 5;
+        b1.classList.toggle("secondario", modo !== "parallele"); b2.classList.toggle("secondario", modo === "parallele"); disegna();
+      }
+      aggiorna();
+    } else disegna();
+  };
+
+  /* G8-6 ─ L'omotetia: un cursore cambia il rapporto k (da −3 a 3); il quadrilatero e la sua immagine */
+  ANIM.g8_omotetia = function (el, stampa) {
+    const W = 440, H0 = 330, u = 18, cx = 220, cy = 170;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g8-omotetia");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    let k2 = 4;   /* k = k2 / 2 */
+    const P = q => [cx + q[0] * u, cy - q[1] * u];
+    const Qd = [[1, 1], [3, 1], [3.5, 2.5], [1.5, 3]], nomi = ["A", "B", "C", "D"];
+    function disegna() {
+      s.innerHTML = ""; g8griglia(s, W, H0, u, cx, cy);
+      const k = k2 / 2, Q2 = Qd.map(q => [k * q[0], k * q[1]]);
+      const o = P([0, 0]);
+      Qd.forEach((q, i) => { const fa = [q[0] * 4, q[1] * 4], fb = [-q[0] * 3.4, -q[1] * 3.4];
+        const A = P(fa), B = P(fb); S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: "#c9c2b2", "stroke-width": 1.2 }, s); });
+      g8poli(s, Qd.map(P), "c2", true, .85); g8poli(s, Q2.map(P), "c1", true, .6);
+      Qd.forEach((q, i) => { const a = P(q); g8testo(s, a[0] + (i === 0 || i === 3 ? -10 : 11), a[1] + (i < 2 ? 15 : -6), nomi[i], g8col.c2, { "font-size": 13 }); });
+      Q2.forEach((q, i) => { const a = P(q); S("circle", { cx: a[0], cy: a[1], r: 3, fill: g8col.c1 }, s);
+        const sgn = k > 0 ? 1 : -1; g8testo(s, a[0] + sgn * (i === 0 || i === 3 ? -11 : 12), a[1] + sgn * (i < 2 ? 16 : -7), nomi[i] + "′", g8col.c1, { "font-size": 13 }); });
+      S("circle", { cx: o[0], cy: o[1], r: 3.8, fill: g8col.k }, s); g8testo(s, o[0] - 12, o[1] + 16, "O");
+      const tipo = k === 1 ? "l'identità" : k === -1 ? "la simmetria centrale di centro O" : Math.abs(k) > 1 ? "un ingrandimento" : "una riduzione";
+      lett.innerHTML = `Con <i>k</i> = ${g8n(k, 1)} l'omotetia è ${tipo}${k < 0 ? ", e le immagini stanno dalla parte opposta di O" : ""}. ` +
+        `Ogni lato di A′B′C′D′ è parallelo al lato corrispondente e lungo ${g8n(Math.abs(k), 1)} volte; il perimetro è moltiplicato per ${g8n(Math.abs(k), 1)}, l'area per ${g8n(k * k, 2)}.`;
+    }
+    if (!stampa) { const com = H("div", { class: "comandi" }, el);
+      const l = H("label", {}, com, "Rapporto <i>k</i> "); const r = H("input", { type: "range", min: -6, max: 6, value: k2, step: 1 }, l); const out = H("output", {}, l, "2");
+      r.addEventListener("input", () => { let v = +r.value; if (v === 0) v = k2 > 0 ? -1 : 1; r.value = v; k2 = v; out.textContent = g8n(v / 2, 1); disegna(); }); }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G8 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();

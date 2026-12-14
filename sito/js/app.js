@@ -371,7 +371,7 @@
     });
     const inColonna = () => !!app.querySelector(".teoria-pagina") && matchMedia("(min-width: 1180px)").matches;
     const titolo = x => x.matches("h2, h3, h4, .sint-blocco, .fig-riga, .fig-testo");
-    const riquadro = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, .formula, .anim, .curiosita, figure, .g5-dimfig");   // .g5-dimfig: teorema del G5 con la figura a destra della dimostrazione (12/12/2026)
+    const riquadro = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, .formula, .anim, .curiosita, figure, .g5-dimfig, .g7-dimfig, .g8-dimfig");   // .g5-dimfig, .g7-dimfig: teorema del G5 (G7) con la figura a destra della dimostrazione (12/12/2026)
     const altezza = f => f.getBoundingClientRect().height;
     const adatta = (f, h) => {           // larghezza per cui l'altezza della figura è circa h
       const w0 = f.getBoundingClientRect().width;
@@ -938,7 +938,7 @@
       if (x.matches(".riquadro")) alt.push([x.dataset.k !== undefined ? +x.dataset.k : j, Math.round(x.getBoundingClientRect().height)]);
     }
     /* G5 (revisione 12/12/2026): le dimostrazioni e costruzioni passo passo hanno testo e figura piccoli già al 100%, sotto l'85% non si leggono */
-    const minimo = e.matches('.anim[data-anim="g5_passi"]') ? 0.85 : e.matches(".fig-testo, .anim, .sint-blocco, .box-es") || e.querySelector(".sint-blocco, .box-es") ? 0.6 : 0.68;
+    const minimo = e.matches('.anim[data-anim="g5_passi"], .anim[data-anim="g7_passi"], .anim[data-anim="g8_passi"]') ? 0.85 : e.matches(".fig-testo, .anim, .sint-blocco, .box-es") || e.querySelector(".sint-blocco, .box-es") ? 0.6 : 0.68;
     return [id, Math.round(e.getBoundingClientRect().height), minimo, e.matches(".fig-testo"), alt];
   };
   window.applicaZoom = function (lista, figure, sposta) {
@@ -959,7 +959,7 @@
      se resterebbe da sola a destra, viene centrata. */
   window.sistemaImmagini = function () {
     const flottanti = [...app.querySelectorAll(".anim.affianca, .fig-testo, .illustrazione, .esercizio .fig:not(.larga)")];
-    const ferma = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, h2, h3, .formula, .anim, figure, .fig-testo, .gruppo, .mostra-svolg, .opzioni, .associa, .g5-dimfig");
+    const ferma = x => x.matches(".riquadro, .approfondimento, .definizione, .regola, .attenzione, .esempio, table, h2, h3, .formula, .anim, figure, .fig-testo, .gruppo, .mostra-svolg, .opzioni, .associa, .g5-dimfig, .g7-dimfig, .g8-dimfig");
     let cambiati = 0;
     flottanti.forEach(f => {
       if (f.classList.contains("centra")) return;
@@ -993,7 +993,7 @@
     pdfPunti = [];
     const segna = (el, chiave, dentro) => {
       const i = document.createElement("i"); i.className = dentro ? "pdf-segno" : "pdf-slot";
-      if (dentro) el.appendChild(i); else el.before(i);
+      if (dentro) el.prepend(i); else el.before(i);   // prepend: il segno sta in cima al numero, così non scivola alla pagina dopo (14/12/2026)
       i.dataset.n = pdfPunti.length; pdfPunti.push({ el: i, chiave });
       return i;
     };
@@ -1015,7 +1015,7 @@
     /* 2) segni negli esercizi: inizio di ogni paragrafo, di ogni gruppo e di ogni «Controlla cosa sai» */
     app.querySelectorAll(".capitolo.esercizi-stampa").forEach(c => {
       const cap = c.dataset.cap;
-      c.querySelectorAll("section.paragrafo.ex[id]").forEach(s => { const h = s.querySelector("h2") || s.querySelector(".esercizio > .nr"); if (h) segna(h, cap + "|" + s.id, true); });
+      c.querySelectorAll("section.paragrafo.ex[id]").forEach(s => { const h = s.querySelector(".esercizio > .nr") || s.querySelector("h2"); if (h) segna(h, cap + "|" + s.id, true); });   // pagina del primo esercizio, non del titolo (14/12/2026)
       c.querySelectorAll(".gruppo[id]").forEach(g => { const nr = g.querySelector(".esercizio > .nr"); if (nr) segna(nr, cap + "|" + g.id, true); });
     });
     if (fase === "misura") { pdfPunti.forEach((x, n) => { x.el.textContent = "zq" + n + "zq"; }); return pdfPunti.length; }

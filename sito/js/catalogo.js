@@ -80,7 +80,9 @@ window.SCUOLA = {
     cap18: "in revisione",
     s2: "in revisione",
     g5: "in revisione",
-    g6: "in revisione"
+    g6: "in revisione",
+    g7: "in revisione",
+    g8: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -114,8 +116,8 @@ window.SCUOLA = {
           { titolo: "Geometria", capitoli: [
             "g5",
             "g6",
-            { n: "G7", titolo: "La proporzionalità e la similitudine" },
-            { n: "G8", titolo: "Le trasformazioni geometriche" }] }
+            "g7",
+            "g8"] }
         ] },
       "scienze-applicate-2": { usa: "scientifico-2" },
       "scientifico-3": {
