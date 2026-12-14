@@ -571,6 +571,7 @@ p:has(.pg),li:has(.pg),.box-corpo:has(.pg) p,.sol-finale:has(.pg){line-height:2.
 .gp>.gpL,.gp>.gpR{flex:none;width:.42em;background-repeat:no-repeat;background-size:100% 100%}
 .gp.gb>.gpL,.gp.gb>.gpR{width:.3em}
 .gp>.gpR{transform:scaleX(-1)}
+.gp>.gpL.gi{transform:scaleX(-1)}.gp>.gpR.gi{transform:none}   /* intervalli con le quadre rovesciate: ]a; b], [a; b[ */
 .gp+sup{vertical-align:1.15em;margin-left:.02em}
 p:has(.gp),li:has(.gp),.box-corpo:has(.gp) p,.sol-finale:has(.gp){line-height:2.6}
 .esercizio ol.voci.affiancate:has(.gp){grid-template-columns:1fr}
@@ -2423,16 +2424,3 @@ table.tab.c21-tab td,table.tab.c21-tab th{padding:5px 10px;vertical-align:middle
 table.tab.c21-tab td:first-child{white-space:nowrap}
 @media (max-width:640px){ table.tab.c21-tab{display:block;overflow-x:auto} }
 /* ==== FINE CAPITOLO 21 ==== */
-/* ==== CAPITOLO 23 ==== */
-/* tabelle riassuntive della teoria (elementi dell'ellisse, fuochi su x o su y, condizioni, semiellissi) */
-table.tab.c23-tab{margin:10px 0 14px}
-table.tab.c23-tab td,table.tab.c23-tab th{padding:5px 10px;vertical-align:middle}
-@media (min-width:641px){ table.tab.c23-tab td:first-child{white-space:nowrap} }
-@media (max-width:640px){ table.tab.c23-tab td,table.tab.c23-tab th{padding:4px 6px} }
-/* ==== FINE CAPITOLO 23 ==== */
-/* ==== CAPITOLO 25 ==== */
-/* discussioni dei sistemi parametrici: una riga per tratto, con le frazioni ben distanziate */
-.c25-disc{display:inline-block;line-height:2;vertical-align:top}
-/* revisione: nel PDF il Teorema non resta in fondo alla pagina separato dalla sua dimostrazione */
-@media print{ .c25-teo{break-after:avoid;page-break-after:avoid} .c25-teo+.g5-dim{break-before:avoid;page-break-before:avoid} }
-/* ==== FINE CAPITOLO 25 ==== */
