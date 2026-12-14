@@ -1965,6 +1965,674 @@
    }
   ]
  },
+ "cap23": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza fra due punti, AB = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\">(<i>x</i><sub>B</sub> − <i>x</i><sub>A</sub>)<sup>2</sup></span> + <span class=\"pot\">(<i>y</i><sub>B</sub> − <i>y</i><sub>A</sub>)<sup>2</sup></span></span></span>.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La circonferenza come luogo geometrico e la sua equazione.</p>",
+    "vai": "cap22:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>ellisse</dt><dd>ellipse</dd><dt>fuoco, fuochi</dt><dd>focus, foci</dd><dt>luogo geometrico</dt><dd>locus</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La costruzione del giardiniere",
+    "html": "<p>In un triangolo ogni lato è minore della somma degli altri due.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'equazione dell'ellisse",
+    "html": "<p>Elevare al quadrato i due membri di un'equazione irrazionale.</p>",
+    "vai": "cap18:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'equazione dell'ellisse",
+    "html": "<dl><dt>equazione canonica</dt><dd>standard equation</dd><dt>semiasse</dt><dd>semi-axis</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>I fuochi sono (±3; 0) e 2<i>a</i> = 10. Quanto vale <span class=\"pot\"><i>b</i><sup>2</sup></span>?</p><details><summary>Risposta</summary><p>25 − 9 = 16.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le simmetrie rispetto agli assi e all'origine e le loro equazioni.</p>",
+    "vai": "g8:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>vertice</dt><dd>vertex</dd><dt>asse maggiore, asse minore</dt><dd>major axis, minor axis</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'eccentricità",
+    "html": "<dl><dt>eccentricità</dt><dd>eccentricity</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Punti interni",
+    "html": "<dl><dt>interno, esterno</dt><dd>inside, outside</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove stanno i fuochi di <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>16</span></span> + <span class=\"fr\"><span><span class=\"pot\"><i>y</i><sup>2</sup></span></span><span>25</span></span> = 1?</p><details><summary>Risposta</summary><p>Sull'asse <i>y</i>, in (0; ±3).</p></details><p>Quanto vale l'eccentricità di una circonferenza?</p><details><summary>Risposta</summary><p>0.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Retta e parabola, l'equazione risolvente e il suo discriminante.</p>",
+    "vai": "cap21:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il discriminante Δ e il numero delle soluzioni.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>secante, tangente, esterna</dt><dd>secant, tangent, external</dd><dt>equazione risolvente</dt><dd>resolvent equation</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le rette tangenti da un punto esterno",
+    "html": "<p>Il fascio di rette per un punto.</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le tangenti parallele",
+    "html": "<dl><dt>corda</dt><dd>chord</dd><dt>condizione di tangenza</dt><dd>tangency condition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La retta <i>y</i> = 3 rispetto a <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>25</span></span> + <span class=\"fr\"><span><span class=\"pot\"><i>y</i><sup>2</sup></span></span><span>9</span></span> = 1 è…</p><details><summary>Risposta</summary><p>tangente, nel vertice (0; 3).</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi lineari in due incognite.</p>",
+    "vai": "cap12:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Un fuoco e un punto",
+    "html": "<p>Le equazioni biquadratiche.</p>",
+    "vai": "cap16:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>condizione</dt><dd>condition</dd><dt>determinare</dt><dd>to determine</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Vertice (5; 0) e fuoco (3; 0). Equazione?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>25</span></span> + <span class=\"fr\"><span><span class=\"pot\"><i>y</i><sup>2</sup></span></span><span>16</span></span> = 1.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le dilatazioni e le traslazioni dei grafici.</p>",
+    "vai": "cap19:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'ellisse traslata",
+    "html": "<p>La traslazione e le sue equazioni.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Dall'equazione completa",
+    "html": "<p>Completare i quadrati per trovare centro e raggio.</p>",
+    "vai": "cap22:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>dilatazione</dt><dd>stretch</dd><dt>traslazione</dt><dd>translation</dd><dt>completare il quadrato</dt><dd>complete the square</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Centro di <span class=\"pot\">(<i>x</i> + 1)<sup>2</sup></span> + 4<span class=\"pot\">(<i>y</i> − 3)<sup>2</sup></span> = 4?</p><details><summary>Risposta</summary><p>(−1; 3).</p></details><p>Area racchiusa da <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>4</span></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> = 1?</p><details><summary>Risposta</summary><p>2π.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le disequazioni irrazionali con il metodo algebrico.</p>",
+    "vai": "cap18:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le semicirconferenze e le disequazioni risolte con il grafico.</p>",
+    "vai": "cap22:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>semiellisse</dt><dd>half-ellipse</dd><dt>arco</dt><dd>arc</dd><dt>dominio</dt><dd>domain</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dominio di <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">8 − 2<span class=\"pot\"><i>x</i><sup>2</sup></span></span></span>?</p><details><summary>Risposta</summary><p>[−2; 2].</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le distanze di un punto dell'ellisse dai fuochi, PF<sub>1</sub> = <i>a</i> + <i>ex</i>, PF<sub>2</sub> = <i>a</i> − <i>ex</i>.</p>",
+    "vai": "p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La proprietà di riflessione",
+    "html": "<p>I triangoli simili e i rapporti fra i lati.</p>",
+    "vai": "g7:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi con figure",
+    "html": "<p>L'area del cerchio π<span class=\"pot\"><i>r</i><sup>2</sup></span>.</p>",
+    "vai": "g7:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>orbita</dt><dd>orbit</dd><dt>perielio, afelio</dt><dd>perihelion, aphelion</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La proprietà di riflessione",
+    "html": "<dl><dt>riflessione</dt><dd>reflection</dd><dt>galleria dei sussurri</dt><dd>whispering gallery</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Distanze estreme 4 e 6 dal Sole. Eccentricità?</p><details><summary>Risposta</summary><p><i>a</i> = 5, <i>c</i> = 1, <i>e</i> = <span class=\"fr\"><span>1</span><span>5</span></span>.</p></details>"
+   }
+  ]
+ },
+ "cap24": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'ellisse come luogo dei punti per cui è costante la somma delle distanze dai fuochi.</p>",
+    "vai": "cap23:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza fra due punti, AB = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\">(<i>x</i><sub>B</sub> − <i>x</i><sub>A</sub>)<sup>2</sup></span> + <span class=\"pot\">(<i>y</i><sub>B</sub> − <i>y</i><sub>A</sub>)<sup>2</sup></span></span></span>.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>iperbole</dt><dd>hyperbola</dd><dt>fuoco, fuochi</dt><dd>focus, foci</dd><dt>ramo</dt><dd>branch</dd><dt>distanza focale</dt><dd>focal distance</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'equazione dell'iperbole",
+    "html": "<p>Le equazioni irrazionali: si eleva al quadrato e si controlla il viceversa.</p>",
+    "vai": "cap18:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Riconoscere l'equazione",
+    "html": "<dl><dt>forma canonica</dt><dd>standard form</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quale differenza delle distanze dai fuochi ha l'iperbole <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>25</span></span> − <span class=\"fr\"><span><span class=\"pot\"><i>y</i><sup>2</sup></span></span><span>11</span></span> = 1?</p><details><summary>Risposta</summary><p>10, cioè 2<i>a</i> con <i>a</i> = 5.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le simmetrie rispetto agli assi e all'origine.</p>",
+    "vai": "g8:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>vertice</dt><dd>vertex</dd><dt>asse trasverso</dt><dd>transverse axis</dd><dt>semiasse</dt><dd>semi-axis</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Gli asintoti",
+    "html": "<dl><dt>asintoto</dt><dd>asymptote</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli asintoti",
+    "html": "<p>La razionalizzazione, per esempio moltiplicando per <i>x</i> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\"><i>x</i><sup>2</sup></span> − <span class=\"pot\"><i>a</i><sup>2</sup></span></span></span>.</p>",
+    "vai": "cap13:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'eccentricità",
+    "html": "<dl><dt>eccentricità</dt><dd>eccentricity</dd><dt>iperboli coniugate</dt><dd>conjugate hyperbolas</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono gli asintoti di <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>4</span></span> − <span class=\"fr\"><span><span class=\"pot\"><i>y</i><sup>2</sup></span></span><span>25</span></span> = 1?</p><details><summary>Risposta</summary><p><i>y</i> = ±<span class=\"fr\"><span>5</span><span>2</span></span><i>x</i>.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Retta e circonferenza: il discriminante dell'equazione risolvente.</p>",
+    "vai": "cap22:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il fascio di rette per un punto.</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>secante</dt><dd>secant</dd><dt>tangente</dt><dd>tangent</dd><dt>equazione risolvente</dt><dd>resolvent equation</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le tangenti da un punto",
+    "html": "<p>La formula di sdoppiamento per l'ellisse.</p>",
+    "vai": "cap23:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La retta <i>y</i> = 2<i>x</i> + 5 è tangente all'iperbole <span class=\"pot\"><i>x</i><sup>2</sup></span> − <span class=\"pot\"><i>y</i><sup>2</sup></span> = 1?</p><details><summary>Risposta</summary><p>No. Sostituendo si ottiene 3<span class=\"pot\"><i>x</i><sup>2</sup></span> + 20<i>x</i> + 26 = 0, con <span class=\"fr\"><span>Δ</span><span>4</span></span> = 22 &gt; 0, quindi è secante.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi lineari di due equazioni in due incognite.</p>",
+    "vai": "cap12:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>condizione</dt><dd>condition</dd><dt>condizione di tangenza</dt><dd>tangency condition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante condizioni servono per un'iperbole con il centro in O e i fuochi sull'asse <i>x</i>?</p><details><summary>Risposta</summary><p>Due, per <span class=\"pot\"><i>a</i><sup>2</sup></span> e <span class=\"pot\"><i>b</i><sup>2</sup></span>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La traslazione di vettore <i>v</i>(<i>a</i>; <i>b</i>) e le sue equazioni.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Completare i quadrati, come per la circonferenza.</p>",
+    "vai": "cap22:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>iperbole traslata</dt><dd>translated hyperbola</dd><dt>centro</dt><dd>centre</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni e disequazioni irrazionali",
+    "html": "<p>Le disequazioni irrazionali con il metodo algebrico.</p>",
+    "vai": "cap18:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Archi di iperbole",
+    "html": "<dl><dt>arco</dt><dd>arc</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il centro di <span class=\"pot\">(<i>x</i> + 1)<sup>2</sup></span> − <span class=\"pot\">(<i>y</i> − 4)<sup>2</sup></span> = 9?</p><details><summary>Risposta</summary><p>O′(−1; 4).</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La proporzionalità inversa <i>y</i> = <span class=\"fr\"><span><i>k</i></span><span><i>x</i></span></span> e il suo grafico.</p>",
+    "vai": "cap5:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza di un punto da una retta.</p>",
+    "vai": "cap14:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "riferita agli asintoti",
+    "html": "<p>La rotazione è un'isometria: conserva le distanze.</p>",
+    "vai": "g8:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>iperbole equilatera</dt><dd>rectangular hyperbola</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove stanno i rami di <i>xy</i> = −6?</p><details><summary>Risposta</summary><p>Nel secondo e nel quarto quadrante.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il dominio di una funzione fratta.</p>",
+    "vai": "cap19:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Grafici deducibili",
+    "html": "<p>I grafici di |<i>f</i>(<i>x</i>)| e di <i>f</i>(|<i>x</i>|).</p>",
+    "vai": "cap19:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Grafici deducibili",
+    "html": "<p>Le disequazioni fratte con lo studio del segno.</p>",
+    "vai": "cap17:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione omografica</dt><dd>linear fractional function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono gli asintoti di <i>y</i> = <span class=\"fr\"><span>4<i>x</i> − 1</span><span>2<i>x</i> + 6</span></span>?</p><details><summary>Risposta</summary><p><i>x</i> = −3 e <i>y</i> = 2.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le funzioni come modelli della realtà.</p>",
+    "vai": "cap5:p9"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>legge di Boyle</dt><dd>Boyle's law</dd><dt>costo medio</dt><dd>average cost</dd><dt>localizzazione</dt><dd>positioning</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un gas occupa 8 L a 3 bar. Quanti litri occupa a 6 bar, a temperatura costante?</p><details><summary>Risposta</summary><p>4 L.</p></details>"
+   }
+  ]
+ },
+ "cap25": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'ellisse come luogo geometrico, P<i>F</i><sub>1</sub> + P<i>F</i><sub>2</sub> = 2<i>a</i>, e la sua equazione.</p>",
+    "vai": "cap23:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'iperbole come luogo geometrico, |P<i>F</i><sub>1</sub> − P<i>F</i><sub>2</sub>| = 2<i>a</i>.</p>",
+    "vai": "cap24:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sezione conica</dt><dd>conic section</dd><dt>superficie conica</dt><dd>conical surface</dd><dt>generatrice</dt><dd>generator (ruling)</dd><dt>vertice</dt><dd>apex</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le coniche degeneri",
+    "html": "<dl><dt>conica degenere</dt><dd>degenerate conic</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il punto di vista sintetico",
+    "html": "<p>La parabola come luogo geometrico, PF = PH.</p>",
+    "vai": "cap21:p1"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un piano perpendicolare all'asse, che non passa per il vertice, che sezione dà?</p><details><summary>Risposta</summary><p>Una circonferenza.</p></details><p>E un piano parallelo a una generatrice?</p><details><summary>Risposta</summary><p>Una parabola.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'eccentricità dell'ellisse, <i>e</i> = <span class=\"fr\"><span><i>c</i></span><span><i>a</i></span></span>, e la sua forma.</p>",
+    "vai": "cap23:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Eccentricità e asintoti dell'iperbole.</p>",
+    "vai": "cap24:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>eccentricità</dt><dd>eccentricity</dd><dt>direttrice</dt><dd>directrix</dd><dt>fuoco</dt><dd>focus</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La definizione unica delle coniche",
+    "html": "<p>Fuoco e direttrice della parabola.</p>",
+    "vai": "cap21:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le direttrici di <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>25</span></span> + <span class=\"fr\"><span><span class=\"pot\"><i>y</i><sup>2</sup></span></span><span>16</span></span> = 1?</p><details><summary>Risposta</summary><p><i>x</i> = ±<span class=\"fr\"><span>25</span><span>3</span></span>, perché <i>c</i> = 3.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Completare i quadrati per trovare centro e raggio di una circonferenza.</p>",
+    "vai": "cap22:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'ellisse traslata e il suo centro.</p>",
+    "vai": "cap23:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'iperbole traslata.</p>",
+    "vai": "cap24:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>completare il quadrato</dt><dd>complete the square</dd><dt>termine misto</dt><dd>cross term</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Discutere un'equazione al variare di un parametro",
+    "html": "<p>Il segno di un binomio e di un trinomio.</p>",
+    "vai": "cap17:p1"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che cosa rappresenta <span class=\"pot\"><i>x</i><sup>2</sup></span> − <span class=\"pot\"><i>y</i><sup>2</sup></span> = 0?</p><details><summary>Risposta</summary><p>Le due bisettrici <i>y</i> = ±<i>x</i>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Trovare l'equazione di un luogo geometrico (cap. 22) e il cerchio di Apollonio.</p>",
+    "vai": "cap22:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le equazioni parametriche",
+    "html": "<p>Vertice della parabola, <i>x</i><sub>V</sub> = −<span class=\"fr\"><span><i>b</i></span><span>2<i>a</i></span></span>.</p>",
+    "vai": "cap15:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le equazioni parametriche",
+    "html": "<dl><dt>parametro</dt><dd>parameter</dd><dt>equazioni parametriche</dt><dd>parametric equations</dd><dt>eliminare il parametro</dt><dd>eliminate the parameter</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Luoghi geometrici che sono archi",
+    "html": "<p>Somma delle soluzioni di un'equazione di secondo grado, −<span class=\"fr\"><span><i>b</i></span><span><i>a</i></span></span>.</p>",
+    "vai": "cap15:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che curva descrivono <i>x</i> = 2<i>t</i>, <i>y</i> = 4<span class=\"pot\"><i>t</i><sup>2</sup></span>?</p><details><summary>Risposta</summary><p>La parabola <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le disequazioni di primo grado in due incognite e i semipiani.</p>",
+    "vai": "cap14:p9"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il cerchio come soluzione di <span class=\"pot\"><i>x</i><sup>2</sup></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> ≤ <span class=\"pot\"><i>r</i><sup>2</sup></span>.</p>",
+    "vai": "cap22:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>regione del piano</dt><dd>region of the plane</dd><dt>punto di prova</dt><dd>test point</dd><dt>bordo</dt><dd>boundary</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Prodotti e quozienti",
+    "html": "<p>La regola del prodotto dei segni nelle disequazioni.</p>",
+    "vai": "cap17:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il punto (1; 1) è una soluzione di <span class=\"pot\"><i>x</i><sup>2</sup></span> + 4<span class=\"pot\"><i>y</i><sup>2</sup></span> &lt; 4?</p><details><summary>Risposta</summary><p>No, 1 + 4 = 5 &gt; 4.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I fasci di rette, propri e impropri.</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni di secondo grado con un parametro.</p>",
+    "vai": "cap15:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La discussione grafica con le semicirconferenze.</p>",
+    "vai": "cap22:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sistema parametrico</dt><dd>system with a parameter</dd><dt>limitazione</dt><dd>constraint</dd><dt>arco</dt><dd>arc</dd><dt>retta limite</dt><dd>boundary line</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante soluzioni ha il sistema <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span>, <i>y</i> = <i>k</i>, 0 ≤ <i>x</i> ≤ 1 per <i>k</i> = <span class=\"fr\"><span>1</span><span>2</span></span>?</p><details><summary>Risposta</summary><p>Una, <i>x</i> = <span class=\"fr\"><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span></span><span>2</span></span>.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'ellisse al lavoro, orbite e prima legge di Keplero.</p>",
+    "vai": "cap23:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le coniche nella realtà",
+    "html": "<p>Le proprietà di riflessione della parabola.</p>",
+    "vai": "cap21:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>perimetro massimo</dt><dd>greatest perimeter</dd><dt>orbita</dt><dd>orbit</dd><dt>perielio, afelio</dt><dd>perihelion, aphelion</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un'orbita ha perielio 1 e afelio 3. Quanto vale <i>e</i>?</p><details><summary>Risposta</summary><p><i>e</i> = <span class=\"fr\"><span>1</span><span>2</span></span>, perché <i>a</i> = 2 e <i>c</i> = 1.</p></details>"
+   }
+  ]
+ },
  "cap10": {
   "p1": [
    {
