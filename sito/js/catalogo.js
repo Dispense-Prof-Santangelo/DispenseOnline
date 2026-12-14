@@ -82,7 +82,11 @@ window.SCUOLA = {
     g5: "in revisione",
     g6: "in revisione",
     g7: "in revisione",
-    g8: "in revisione"
+    g8: "in revisione",
+    cap19: "in revisione",
+    cap20: "in revisione",
+    cap21: "in revisione",
+    cap22: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -123,19 +127,17 @@ window.SCUOLA = {
       "scientifico-3": {
         parti: [
           { titolo: "Relazioni e funzioni", capitoli: [
-            { n: 19, titolo: "Le funzioni e le loro proprietà" },
-            { n: 20, titolo: "Successioni, progressioni e principio di induzione" },
-            { n: 21, titolo: "La parabola" },
-            { n: 22, titolo: "La circonferenza nel piano cartesiano" },
+            "cap19",
+            "cap20",
+            "cap21",
+            "cap22",
             { n: 23, titolo: "L'ellisse" },
             { n: 24, titolo: "L'iperbole" },
             { n: 25, titolo: "Le coniche e i luoghi geometrici" },
             { n: 26, titolo: "La funzione esponenziale" },
             { n: 27, titolo: "La funzione logaritmica" }] },
           { titolo: "Dati e previsioni", capitoli: [
-            { n: "S3", titolo: "Statistica bivariata: regressione e correlazione" }] },
-          { titolo: "Geometria", capitoli: [
-            { n: "G9", titolo: "Lunghezza della circonferenza e area del cerchio" }] }
+            { n: "S3", titolo: "Statistica bivariata: regressione e correlazione" }] }
         ] },
       "scienze-applicate-3": { usa: "scientifico-3" },
       "scientifico-4": {

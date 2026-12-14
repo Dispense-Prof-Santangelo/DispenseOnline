@@ -2361,3 +2361,62 @@ table.g8-tab .sistema{margin:2px 0}
   .pdf-teoria .pdf-num { display: inline-block; width: 4.6mm; text-align: left; }
 }
 @media screen { .pdf-slot, .pdf-segno, .pdf-nota, .pdf-teoria, .pdf-prova { display: none; } }
+/* ==== CAPITOLO 19 ==== */
+/* dimostrazioni dei teoremi: quadratino «Dim.» all'inizio della prima riga e □ alla fine (come nei capitoli di geometria) */
+.c19-dim{margin:10px 0 18px;clear:both}
+.c19-dimq{display:inline-block;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.7em;line-height:1.3;letter-spacing:.01em;padding:.1em .42em;border:1px solid #2a2620;color:#1c2333;background:#fff;margin-right:.6em;vertical-align:.14em;text-indent:0;white-space:nowrap}
+ol.c19-dl>li{margin:4px 0}
+/* etichette sopra i pulsanti di scelta nelle animazioni */
+.c19-schema{max-width:430px;margin:6px auto 4px}
+.c19-schema svg{width:100%;height:auto;display:block}
+.anim p.c19-et{margin:6px 0 0;text-align:center;font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--testo-2,#4a5262)}
+/* ==== FINE CAPITOLO 19 ==== */
+
+/* ==== CAPITOLO 20 ==== */
+/* uguaglianze brevi nel testo della teoria: vanno a capo tutte intere */
+.c20-eq{display:inline-block;max-width:100%}
+.c20-it{display:inline-block;vertical-align:top;max-width:100%}
+/* teorema e dimostrazione: come le dimostrazioni dei capitoli di geometria (formato «proposta A», docente 12/12/2026) */
+.c20-teo>p{margin:4px 0 10px}
+.c20-dim{margin:12px 0 18px;padding:0;font-family:var(--serif);clear:both}
+.c20-dimq{display:inline-block;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.7em;line-height:1.3;letter-spacing:.01em;padding:.1em .42em;border:1px solid #2a2620;color:#1c2333;background:#fff;margin-right:.6em;vertical-align:.14em;text-indent:0;white-space:nowrap}
+ol.c20-dl{padding-left:1.6em;list-style:decimal;font-family:var(--serif)}
+ol.passaggi.c20-dl{margin:6px 0 8px}
+ol.passaggi.c20-dl>li{margin:3px 0;padding:2px 6px;border:0;border-left:3px solid transparent;line-height:1.75}
+ol.c20-dl>li::marker{font-family:var(--serif);font-style:normal;color:var(--testo)}
+ol.c20-dl>li.c20-dimprima{list-style:none;margin-left:-1.6em;padding-left:calc(1.6em + 6px);text-indent:calc(-1.6em - 6px)}
+ol.c20-dl>li.c20-dimprima *{text-indent:0}
+ol.c20-dl>li.c20-fine,ol.c20-dl>li:only-child{position:relative;padding-right:1.7em}
+ol.c20-dl>li>.fine-dim{position:absolute;right:0;bottom:2px;float:none;margin:0;font-style:normal;font-weight:400;font-size:1.15rem;line-height:1.3;color:var(--testo);font-family:'Libro Serif','Times New Roman',serif}
+/* animazioni del capitolo 20 */
+.c20-anim svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.c20-tab{border-collapse:collapse;margin:8px auto 4px;font-family:var(--serif);font-size:.92rem}
+.c20-tab th,.c20-tab td{border:1px solid #cfc8b8;padding:3px 8px;text-align:right}
+.c20-tab th{background:#eef2f8;text-align:center;font-weight:600}
+.c20-tab tr.c20-evid td{background:#fff3d6;font-weight:700}
+.c20-scorre{overflow:auto;max-width:100%;max-height:270px}
+figure.c20-figc{display:block;max-width:400px;margin:12px auto 16px;background:#fff;border:1px solid var(--bordo);padding:8px;clear:both}
+figure.c20-figc svg{display:block;width:100%;height:auto}
+figure.c20-figc figcaption{font-family:var(--sans);font-size:.82rem;color:var(--testo-2);margin-top:6px;text-align:left}
+.c20-tabn td{text-align:right}
+/* simbolo di sommatoria con gli estremi sopra e sotto (Un passo in più del paragrafo 3) */
+.c20-sigma{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-family:'STIX Two',var(--serif),serif}
+.c20-sg-s{font-size:1.45em;line-height:1}
+.c20-sg-su,.c20-sg-giu{font-size:.68em;white-space:nowrap}
+code.c20-c{font-family:'Inter',var(--sans),sans-serif;font-size:.9em;background:#eef2f8;padding:0 .25em;white-space:nowrap}
+.c20-scelta{font-family:var(--sans);font-size:.9rem;padding:4px 6px;border:1px solid #b8c0cf;background:#fff;max-width:100%}
+@media print{
+  .c20-dim{break-inside:avoid;margin:4px 0 8px}
+  .c20-scorre{display:none}
+  figure.c20-figc{max-width:85mm;break-inside:avoid}
+  .c20-eq{display:inline-block;max-width:100%}
+.c20-it{display:inline-block;vertical-align:top;max-width:100%}
+}
+/* ==== FINE CAPITOLO 20 ==== */
+/* ==== CAPITOLO 21 ==== */
+/* tabelle riassuntive della teoria (elementi della parabola, condizioni) */
+table.tab.c21-tab{margin:10px 0 14px}
+table.tab.c21-tab td,table.tab.c21-tab th{padding:5px 10px;vertical-align:middle}
+table.tab.c21-tab td:first-child{white-space:nowrap}
+@media (max-width:640px){ table.tab.c21-tab{display:block;overflow-x:auto} }
+/* ==== FINE CAPITOLO 21 ==== */

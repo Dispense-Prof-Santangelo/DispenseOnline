@@ -564,6 +564,250 @@
    }
   ]
  },
+ "cap19": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzione da <i>A</i> a <i>B</i>, dominio, codominio e immagine.</p>",
+    "vai": "cap5:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione reale di variabile reale</dt><dd>real-valued function of a real variable</dd><dt>variabile indipendente</dt><dd>independent variable</dd><dt>immagine</dt><dd>image</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il grafico e l'insieme immagine",
+    "html": "<dl><dt>insieme immagine</dt><dd>range</dd><dt>codominio</dt><dd>codomain</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La classificazione",
+    "html": "<p>Polinomi e frazioni algebriche.</p>",
+    "vai": "cap9:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La classificazione",
+    "html": "<dl><dt>funzione razionale intera</dt><dd>polynomial function</dd><dt>funzione razionale fratta</dt><dd>rational function</dd><dt>funzione irrazionale</dt><dd>irrational function</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Funzioni definite a tratti",
+    "html": "<p>Le funzioni definite a tratti e il pallino vuoto o pieno.</p>",
+    "vai": "cap5:p8"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <i>f</i>(−2) se <i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span> + 3<i>x</i>?</p><details><summary>Risposta</summary><p>4 − 6 = −2.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Condizioni di esistenza delle frazioni algebriche.</p>",
+    "vai": "cap9:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>dominio naturale</dt><dd>natural domain</dd><dt>condizioni di esistenza</dt><dd>existence conditions</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il dominio",
+    "html": "<p>Il radicando di una radice di indice pari non è negativo.</p>",
+    "vai": "cap13:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il segno",
+    "html": "<p>Le disequazioni fratte e il quadro dei segni.</p>",
+    "vai": "cap17:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Gli zeri",
+    "html": "<dl><dt>zero di una funzione</dt><dd>zero of a function</dd><dt>intersezione con gli assi</dt><dd>intercept</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il segno",
+    "html": "<dl><dt>segno</dt><dd>sign</dd><dt>quadro dei segni</dt><dd>sign chart</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il dominio di <i>f</i>(<i>x</i>) = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i> − 7</span></span>?</p><details><summary>Risposta</summary><p>[7; +∞[.</p></details><p>Quanti zeri ha <i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span> + 4?</p><details><summary>Risposta</summary><p>Nessuno, perché <span class=\"pot\"><i>x</i><sup>2</sup></span> + 4 ≥ 4.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzioni iniettive, suriettive e biiettive con i diagrammi a frecce.</p>",
+    "vai": "cap5:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>iniettiva</dt><dd>injective, one-to-one</dd><dt>suriettiva</dt><dd>surjective, onto</dd><dt>biiettiva</dt><dd>bijective</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Rendere biiettiva",
+    "html": "<dl><dt>restrizione</dt><dd>restriction</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La funzione <i>x</i> ↦ 3<i>x</i> − 1 da ℝ a ℝ è biiettiva?</p><details><summary>Risposta</summary><p>Sì, ogni <i>y</i> ha la sola controimmagine (<i>y</i> + 1) : 3.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La funzione inversa e come si trova disfacendo le operazioni.</p>",
+    "vai": "cap5:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione inversa</dt><dd>inverse function</dd><dt>invertibile</dt><dd>invertible</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il grafico della funzione inversa",
+    "html": "<p>Le equazioni della simmetria rispetto alla bisettrice <i>y</i> = <i>x</i>.</p>",
+    "vai": "g8:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'inversa di <i>f</i>(<i>x</i>) = 2<i>x</i> + 6?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>f</i><sup>−1</sup></span>(<i>x</i>) = (<i>x</i> − 6) : 2.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Crescente e decrescente lette in un grafico.</p>",
+    "vai": "cap5:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>crescente, decrescente</dt><dd>increasing, decreasing</dd><dt>monotona</dt><dd>monotonic</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Massimo e minimo",
+    "html": "<dl><dt>massimo, minimo</dt><dd>maximum, minimum</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Funzioni pari e funzioni dispari",
+    "html": "<p>Simmetria assiale e simmetria centrale e le loro equazioni.</p>",
+    "vai": "g8:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Funzioni pari e funzioni dispari",
+    "html": "<dl><dt>funzione pari, dispari</dt><dd>even, odd function</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Funzioni periodiche",
+    "html": "<dl><dt>funzione periodica</dt><dd>periodic function</dd><dt>periodo</dt><dd>period</dd><dt>parte intera</dt><dd>floor, integer part</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>3</sup></span> + <span class=\"pot\"><i>x</i><sup>2</sup></span> è pari o dispari?</p><details><summary>Risposta</summary><p>Nessuna delle due, perché <i>f</i>(1) = 2 e <i>f</i>(−1) = 0.</p></details><p>Quanto vale [−1,5]?</p><details><summary>Risposta</summary><p>−2.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La composizione <i>g</i> ∘ <i>f</i> e la funzione identità.</p>",
+    "vai": "cap5:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione composta</dt><dd>composite function</dd><dt>composizione</dt><dd>composition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con <i>f</i>(<i>x</i>) = <i>x</i> + 1 e <i>g</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span>, quanto vale (<i>g</i> ∘ <i>f</i>)(2)?</p><details><summary>Risposta</summary><p><i>g</i>(3) = 9.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Traslazioni, simmetrie e omotetie con le loro equazioni.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>traslazione</dt><dd>translation</dd><dt>simmetria</dt><dd>reflection</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le dilatazioni",
+    "html": "<dl><dt>dilatazione</dt><dd>stretch</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il valore assoluto nei grafici",
+    "html": "<p>Il grafico di <i>y</i> = |<i>f</i>(<i>x</i>)| punto per punto.</p>",
+    "vai": "cap18:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le traslazioni",
+    "html": "<p>Vertice e asse della parabola.</p>",
+    "vai": "cap15:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si ottiene il grafico di <i>y</i> = <span class=\"pot\">(<i>x</i> + 1)<sup>2</sup></span> − 3 da quello di <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span>?</p><details><summary>Risposta</summary><p>Con la traslazione di vettore (−1; −3).</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Disequazioni risolte con i grafici.</p>",
+    "vai": "cap17:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>metodo grafico</dt><dd>graphical method</dd><dt>modello</dt><dd>model</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Modelli",
+    "html": "<dl><dt>punto di pareggio</dt><dd>break-even point</dd><dt>costo, ricavo, guadagno</dt><dd>cost, revenue, profit</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante soluzioni ha |<i>x</i>| = 3?</p><details><summary>Risposta</summary><p>Due, −3 e 3.</p></details>"
+   }
+  ]
+ },
  "cap5": {
   "p1": [
    {
@@ -1095,6 +1339,624 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Se all'andata si va a 60 km/h e al ritorno a 40 km/h, la velocità media è 50 km/h?</p><details><summary>Risposta</summary><p>No, è 48 km/h, perché il ritorno dura di più. La media giusta è 2 · 60 · 40 : (60 + 40).</p></details>"
+   }
+  ]
+ },
+ "cap20": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Una funzione associa a ogni elemento del dominio uno e un solo valore; il grafico è l'insieme dei punti (<i>x</i>; <i>f</i>(<i>x</i>)) (capitolo 19 e capitolo 5).</p>",
+    "vai": "cap19:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le funzioni, il dominio e il codominio.</p>",
+    "vai": "cap5:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>successione</dt><dd>sequence</dd><dt>termine</dt><dd>term</dd><dt>indice</dt><dd>index</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Per ricorrenza",
+    "html": "<dl><dt>definita per ricorrenza</dt><dd>recursively defined</dd><dt>ricorrenza</dt><dd>recurrence relation</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Successioni monotone",
+    "html": "<p>Le funzioni crescenti e decrescenti (capitolo 19).</p>",
+    "vai": "cap19:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Successioni monotone",
+    "html": "<p>Addizione e sottrazione di frazioni algebriche.</p>",
+    "vai": "cap9:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Successioni monotone",
+    "html": "<dl><dt>crescente, decrescente</dt><dd>increasing, decreasing</dd><dt>monotona</dt><dd>monotonic</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Successioni limitate",
+    "html": "<dl><dt>limitata</dt><dd>bounded</dd><dt>maggiorante, minorante</dt><dd>upper bound, lower bound</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <i>a</i><sub>5</sub> se <i>a</i><sub>1</sub> = 2 e <i>a</i><sub><i>n</i>+1</sub> = 3<i>a</i><sub><i>n</i></sub> − 1?</p><details><summary>Risposta</summary><p>122, perché i termini sono 2, 5, 14, 41, 122.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il trinomio <span class=\"pot\"><i>n</i><sup>2</sup></span> + <i>n</i> + 41, che dà numeri primi fino a <i>n</i> = 39.</p>",
+    "vai": "cap15:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>principio di induzione</dt><dd>principle of mathematical induction</dd><dt>passo base</dt><dd>base case</dd><dt>passo induttivo</dt><dd>inductive step</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Dimostrare uguaglianze",
+    "html": "<dl><dt>ipotesi induttiva</dt><dd>inductive hypothesis</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Dimostrare disuguaglianze",
+    "html": "<p>Moltiplicando i due membri di una disuguaglianza per un numero positivo il verso non cambia.</p>",
+    "vai": "cap11:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Dimostrare la divisibilità",
+    "html": "<p>Multipli e divisori.</p>",
+    "vai": "cap1:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Dimostrare la divisibilità",
+    "html": "<dl><dt>divisibile per</dt><dd>divisible by</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se si dimostra solo che P(<i>n</i>) implica P(<i>n</i> + 1), la proprietà è vera per ogni <i>n</i>?</p><details><summary>Risposta</summary><p>No, serve anche il passo base. Per esempio «<span class=\"pot\">3<sup><i>n</i></sup></span> è pari» ha il passo induttivo ma è falsa.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il coefficiente angolare di una retta.</p>",
+    "vai": "cap14:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>progressione aritmetica</dt><dd>arithmetic sequence (progression)</dd><dt>ragione</dt><dd>common difference</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I medi aritmetici",
+    "html": "<dl><dt>media aritmetica</dt><dd>arithmetic mean</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La somma dei primi",
+    "html": "<p>La formula risolutiva delle equazioni di secondo grado.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La somma dei primi",
+    "html": "<dl><dt>somma dei primi <i>n</i> termini</dt><dd>sum of the first <i>n</i> terms</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale la somma dei numeri da 1 a 40?</p><details><summary>Risposta</summary><p>820, cioè 40 · 41 : 2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le potenze e le loro proprietà.</p>",
+    "vai": "cap1:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>progressione geometrica</dt><dd>geometric sequence (progression)</dd><dt>ragione</dt><dd>common ratio</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Monotonia e grafico",
+    "html": "<p>Rapporti, proporzioni e percentuali.</p>",
+    "vai": "cap3:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I medi geometrici",
+    "html": "<dl><dt>media geometrica</dt><dd>geometric mean</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I medi geometrici",
+    "html": "<p>La radice <i>n</i>-esima.</p>",
+    "vai": "cap13:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La somma dei primi",
+    "html": "<dl><dt>somma di una progressione geometrica</dt><dd>sum of a geometric sequence</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In una progressione geometrica <i>a</i><sub>1</sub> = 3 e <i>q</i> = 2. Quanto vale <i>a</i><sub>6</sub>?</p><details><summary>Risposta</summary><p>96, cioè 3 · <span class=\"pot\">2<sup>5</sup></span>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Rapporti, proporzioni e percentuali.</p>",
+    "vai": "cap3:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>capitale</dt><dd>principal</dd><dt>tasso di interesse</dt><dd>interest rate</dd><dt>montante</dt><dd>final amount</dd><dt>interesse semplice, composto</dt><dd>simple, compound interest</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'interesse composto",
+    "html": "<p>La disuguaglianza di Bernoulli.</p>",
+    "vai": "p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Versamenti periodici",
+    "html": "<dl><dt>rata</dt><dd>instalment</dd><dt>ammortamento</dt><dd>amortisation</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Crescita e decrescita",
+    "html": "<dl><dt>crescita, decrescita</dt><dd>growth, decay</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Con il foglio elettronico",
+    "html": "<p>Il foglio elettronico e le sue formule.</p>",
+    "vai": "s1:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Con il foglio elettronico",
+    "html": "<dl><dt>foglio elettronico</dt><dd>spreadsheet</dd><dt>cella</dt><dd>cell</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto diventano 1000 € dopo 2 anni al 10% composto?</p><details><summary>Risposta</summary><p>1210 €, cioè 1000 · <span class=\"pot\">1,1<sup>2</sup></span>.</p></details>"
+   }
+  ]
+ },
+ "cap21": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il luogo geometrico (P soddisfa la proprietà ⟺ P appartiene al luogo) e l'asse di un segmento come luogo geometrico.</p>",
+    "vai": "g5:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>parabola</dt><dd>parabola</dd><dt>fuoco</dt><dd>focus</dd><dt>direttrice</dt><dd>directrix</dd><dt>luogo geometrico</dt><dd>locus</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Dalla definizione all'equazione",
+    "html": "<p>La distanza fra due punti nel piano cartesiano.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Dalla definizione all'equazione",
+    "html": "<dl><dt>vertice</dt><dd>vertex</dd><dt>asse di simmetria</dt><dd>axis of symmetry</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove sono il fuoco e la direttrice di <i>y</i> = 2<span class=\"pot\"><i>x</i><sup>2</sup></span>?</p><details><summary>Risposta</summary><p>F(0; <span class=\"fr\"><span>1</span><span>8</span></span>) e <i>y</i> = −<span class=\"fr\"><span>1</span><span>8</span></span>, perché <span class=\"fr\"><span>1</span><span>4<i>a</i></span></span> = <span class=\"fr\"><span>1</span><span>8</span></span>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il grafico di <i>y</i> = <span class=\"pot\"><i>ax</i><sup>2</sup></span> + <i>bx</i> + <i>c</i>: vertice, asse, concavità.</p>",
+    "vai": "cap15:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La parabola traslata",
+    "html": "<p>Le equazioni della traslazione e l'immagine di una curva.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Vertice, asse, fuoco e direttrice",
+    "html": "<dl><dt>concavità</dt><dd>concavity</dd><dt>apertura</dt><dd>width (opening)</dd><dt>traslazione</dt><dd>translation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il fuoco di <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> − 2<i>x</i>?</p><details><summary>Risposta</summary><p>F(1; −<span class=\"fr\"><span>3</span><span>4</span></span>), perché il vertice è (1; −1) e il fuoco sta <span class=\"fr\"><span>1</span><span>4</span></span> più in alto.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La simmetria rispetto alla bisettrice <i>y</i> = <i>x</i> scambia le coordinate.</p>",
+    "vai": "g8:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Che cos'è una funzione, cioè a ogni <i>x</i> un solo <i>y</i>.</p>",
+    "vai": "cap5:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>asse orizzontale</dt><dd>horizontal axis</dd><dt>aperta verso destra</dt><dd>opening to the right</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove incontra l'asse <i>x</i> la parabola <i>x</i> = <span class=\"pot\"><i>y</i><sup>2</sup></span> − 3<i>y</i> + 2?</p><details><summary>Risposta</summary><p>Nel solo punto (2; 0), perché per <i>y</i> = 0 si ha <i>x</i> = 2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il discriminante e il numero di soluzioni di un'equazione di secondo grado.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le rette tangenti da un punto",
+    "html": "<p>Il fascio di rette per un punto, <i>y</i> − <i>y</i><sub>0</sub> = <i>m</i>(<i>x</i> − <i>x</i><sub>0</sub>).</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>retta secante</dt><dd>secant line</dd><dt>retta tangente</dt><dd>tangent line</dd><dt>punto di tangenza</dt><dd>point of tangency</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La tangente in un punto della parabola",
+    "html": "<dl><dt>formula di sdoppiamento</dt><dd>tangent line formula (doubling rule)</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La retta <i>y</i> = 2<i>x</i> − 1 è tangente a <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span>?</p><details><summary>Risposta</summary><p>Sì, perché <span class=\"pot\"><i>x</i><sup>2</sup></span> − 2<i>x</i> + 1 = 0 ha Δ = 0; il punto di tangenza è (1; 1).</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi lineari di tre equazioni in tre incognite.</p>",
+    "vai": "cap12:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>condizione</dt><dd>condition</dd><dt>sistema</dt><dd>system of equations</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Parabole con l'asse orizzontale e lettura del grafico",
+    "html": "<p>Scomporre il trinomio con le sue soluzioni, <i>a</i>(<i>x</i> − <i>x</i><sub>1</sub>)(<i>x</i> − <i>x</i><sub>2</sub>).</p>",
+    "vai": "cap15:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante parabole con l'asse verticale hanno il vertice in (0; 0)?</p><details><summary>Risposta</summary><p>Infinite, <i>y</i> = <span class=\"pot\"><i>ax</i><sup>2</sup></span> con <i>a</i> ≠ 0, perché il vertice dà solo due condizioni.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni e disequazioni irrazionali e con i valori assoluti.</p>",
+    "vai": "cap18:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>semiparabola</dt><dd>half-parabola</dd><dt>funzione definita a tratti</dt><dd>piecewise function</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Disequazioni risolte con il grafico",
+    "html": "<p>Le disequazioni di secondo grado.</p>",
+    "vai": "cap17:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Di quale parabola è metà il grafico di <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span>?</p><details><summary>Risposta</summary><p>Di <i>x</i> = <span class=\"pot\"><i>y</i><sup>2</sup></span>, la metà con <i>y</i> ≥ 0.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I fasci di rette e le loro due generatrici.</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>fascio di parabole</dt><dd>family (pencil) of parabolas</dd><dt>punto base</dt><dd>base point</dd><dt>parabola degenere</dt><dd>degenerate parabola</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono i punti base del fascio <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> + <i>k</i>(<span class=\"pot\"><i>x</i><sup>2</sup></span> − 1)?</p><details><summary>Risposta</summary><p>(−1; 1) e (1; 1), dalle soluzioni di <span class=\"pot\"><i>x</i><sup>2</sup></span> − 1 = 0.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza di un punto da una retta.</p>",
+    "vai": "cap14:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Massimi e minimi con il vertice",
+    "html": "<p>Massimo e minimo di una funzione quadratica nel vertice.</p>",
+    "vai": "cap15:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>segmento parabolico</dt><dd>parabolic segment</dd><dt>metodo di esaustione</dt><dd>method of exhaustion</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La traiettoria di un proiettile",
+    "html": "<dl><dt>traiettoria</dt><dd>trajectory</dd><dt>gittata</dt><dd>range</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'area del segmento parabolico fra <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> e <i>y</i> = 1?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>4</span><span>3</span></span>, perché il rettangolo 2 × 1 ha area 2 e il segmento ne è i <span class=\"fr\"><span>2</span><span>3</span></span>.</p></details>"
+   }
+  ]
+ },
+ "cap22": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La circonferenza come luogo geometrico dei punti equidistanti dal centro.</p>",
+    "vai": "g5:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza fra due punti, AB = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\">(<i>x</i><sub>B</sub> − <i>x</i><sub>A</sub>)<sup>2</sup></span> + <span class=\"pot\">(<i>y</i><sub>B</sub> − <i>y</i><sub>A</sub>)<sup>2</sup></span></span></span>.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>circonferenza</dt><dd>circle</dd><dt>centro</dt><dd>centre</dd><dt>raggio</dt><dd>radius</dd><dt>luogo geometrico</dt><dd>locus</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La forma normale",
+    "html": "<dl><dt>forma normale</dt><dd>general form</dd><dt>equazione</dt><dd>equation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'equazione della circonferenza di centro O e raggio 6?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>x</i><sup>2</sup></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> = 36.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Completare il quadrato, <span class=\"pot\"><i>x</i><sup>2</sup></span> + 6<i>x</i> = <span class=\"pot\">(<i>x</i> + 3)<sup>2</sup></span> − 9.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>completare il quadrato</dt><dd>complete the square</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Punti interni",
+    "html": "<dl><dt>interno, esterno</dt><dd>inside, outside</dd><dt>cerchio</dt><dd>disc</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le intersezioni con gli assi",
+    "html": "<p>La formula risolutiva e il discriminante Δ.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Centro e raggio di <span class=\"pot\"><i>x</i><sup>2</sup></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> − 10<i>y</i> = 0?</p><details><summary>Risposta</summary><p>C(0; 5), <i>r</i> = 5.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le posizioni di una retta rispetto a una circonferenza, con la distanza dal centro.</p>",
+    "vai": "g5:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza di un punto da una retta.</p>",
+    "vai": "cap14:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>secante</dt><dd>secant</dd><dt>tangente</dt><dd>tangent</dd><dt>esterna</dt><dd>external</dd><dt>corda</dt><dd>chord</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le rette tangenti da un punto esterno",
+    "html": "<p>Il fascio di rette per un punto.</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La retta <i>y</i> = 5 è tangente a <span class=\"pot\"><i>x</i><sup>2</sup></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> = 25?</p><details><summary>Risposta</summary><p>Sì, dista 5 dal centro, nel punto (0; 5).</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi di tre equazioni in tre incognite.</p>",
+    "vai": "cap12:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La circonferenza per tre punti",
+    "html": "<p>La circonferenza circoscritta a un triangolo e il circocentro.</p>",
+    "vai": "g5:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>condizione</dt><dd>condition</dd><dt>diametro</dt><dd>diameter</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante circonferenze passano per (0; 0), (1; 1) e (2; 2)?</p><details><summary>Risposta</summary><p>Nessuna, i punti sono allineati.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le posizioni di due circonferenze.</p>",
+    "vai": "g5:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>tangenti esternamente</dt><dd>externally tangent</dd><dt>concentriche</dt><dd>concentric</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'asse radicale",
+    "html": "<dl><dt>asse radicale</dt><dd>radical axis</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'asse radicale di <span class=\"pot\"><i>x</i><sup>2</sup></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> = 1 e <span class=\"pot\"><i>x</i><sup>2</sup></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> − 4<i>x</i> + 1 = 0?</p><details><summary>Risposta</summary><p><i>x</i> = <span class=\"fr\"><span>1</span><span>2</span></span>.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I fasci di rette e le loro due generatrici.</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>fascio di circonferenze</dt><dd>family of circles</dd><dt>punti base</dt><dd>base points</dd><dt>generatrici</dt><dd>generating circles</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quale <i>k</i> il fascio γ<sub>1</sub> + <i>k</i>γ<sub>2</sub> = 0 dà l'asse radicale?</p><details><summary>Risposta</summary><p><i>k</i> = −1.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le disequazioni irrazionali con il metodo algebrico.</p>",
+    "vai": "cap18:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>semicirconferenza</dt><dd>semicircle</dd><dt>dominio</dt><dd>domain</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Disequazioni irrazionali risolte con il grafico",
+    "html": "<p>Le traslazioni del grafico di una funzione.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il dominio di <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25 − <span class=\"pot\"><i>x</i><sup>2</sup></span></span></span>?</p><details><summary>Risposta</summary><p>[−5; 5].</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'area del cerchio π<span class=\"pot\"><i>r</i><sup>2</sup></span> e la lunghezza della circonferenza 2π<i>r</i>.</p>",
+    "vai": "g7:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Circonferenza e parabola",
+    "html": "<p>La parabola <i>y</i> = <span class=\"pot\"><i>ax</i><sup>2</sup></span> + <i>bx</i> + <i>c</i>.</p>",
+    "vai": "cap15:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>trilaterazione</dt><dd>trilateration</dd><dt>copertura</dt><dd>coverage</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Area del cerchio <span class=\"pot\"><i>x</i><sup>2</sup></span> + <span class=\"pot\"><i>y</i><sup>2</sup></span> ≤ 12?</p><details><summary>Risposta</summary><p>12π.</p></details>"
    }
   ]
  },
