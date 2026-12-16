@@ -1610,7 +1610,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Qual è il fuoco di <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> − 2<i>x</i>?</p><details><summary>Risposta</summary><p>F<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\">1; −<span class=\"fr\"><span>3</span><span>4</span></span></span><span class=\"gpR\"></span></span>, perché il vertice è (1; −1) e il fuoco sta <span class=\"fr\"><span>1</span><span>4</span></span> più in alto.</p></details>"
+    "html": "<p>Qual è il fuoco di <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> − 2<i>x</i>?</p><details><summary>Risposta</summary><p>F<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\">1; −<span class=\"fr\"><span>3</span><span>4</span></span></span><span class=\"gpR\"></span></span>, perché il vertice è (1; −1) e il fuoco si trova <span class=\"fr\"><span>1</span><span>4</span></span> più in alto.</p></details>"
    }
   ],
   "p3": [

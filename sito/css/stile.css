@@ -689,6 +689,9 @@ a.bottone-tema:hover .sfondo-tema{color:#fff}
 /* ====== CAPITOLO 4 — insiemi e logica ====== */
 /* complementare di un insieme e negazione di una proposizione: segno sopra */
 .compl{text-decoration:overline;text-decoration-thickness:1.3px;text-decoration-skip-ink:none}
+.seg{display:inline-block;border-top:1.2px solid currentColor;line-height:1.05;padding-top:1px;text-indent:0}   /* distanza fra due punti con il segmento sopra (docente, 17/12/2026) */
+.regola.osservazione{background:#eef0f6;border-top-color:#5b5f97} .regola.osservazione>b:first-child{color:#5b5f97}   /* riquadro Osservazione */
+@media print{.regola.osservazione{background:#fff;border-color:#d4d6ea}}
 /* tavole di verità */
 table.tav{width:auto;margin:10px auto;border-collapse:collapse}
 table.tav th,table.tav td{text-align:center;padding:4px 14px}

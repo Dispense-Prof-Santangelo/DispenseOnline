@@ -5603,8 +5603,8 @@
       C21pt(s, Hp[0], Hp[1], C.testo, 4); C21tx(s, Hp[0] + 8, Hp[1] + 16, "H", C.testo, "start");
       C21pt(s, P.X(0), P.Y(0), C.rosso, 4); C21tx(s, P.X(0) + 8, P.Y(0) + 15, "V", C.rosso, "start");
       const PF = Math.hypot(xp, yp - f), PH = yp + f;
-      lett.innerHTML = `P(${C21n(xp)}; ${C21n(yp)}) &emsp; PF = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${C21n(xp)}<sup>2</sup> + (${C21n(yp)} − ${C21n(f)})<sup>2</sup></span></span> = <b>${C21n(PF)}</b> &emsp; PH = ${C21n(yp)} − (${C21n(-f)}) = <b>${C21n(PH)}</b>.<br>` +
-        `Comunque si sposti P sulla parabola, le due distanze restano uguali. Il vertice V è a metà strada fra F e la direttrice; quanto più il fuoco è vicino al vertice, tanto più la parabola è stretta.`;
+      lett.innerHTML = `P(${C21n(xp)}; ${C21n(yp)}) &emsp; <span class="seg">PF</span> = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${C21n(xp)}<sup>2</sup> + (${C21n(yp)} − ${C21n(f)})<sup>2</sup></span></span> = <b>${C21n(PF)}</b> &emsp; <span class="seg">PH</span> = ${C21n(yp)} − (${C21n(-f)}) = <b>${C21n(PH)}</b>.<br>` +
+        `In qualunque punto della parabola si trovi P, le due distanze sono uguali. Il vertice V è il punto medio fra F e il punto in cui l'asse incontra la direttrice; quanto più il fuoco è vicino al vertice, tanto più la parabola è stretta.`;
     }
     if (!stampa) {
       const com = H("div", { class: "comandi" }, el);
