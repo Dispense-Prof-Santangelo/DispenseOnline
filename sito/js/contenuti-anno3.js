@@ -10,7 +10,7 @@ LIBRO.anno3 = {
       { n: 20, id: "cap20", titolo: "Successioni, progressioni e principio di induzione",
         paragrafi: "Successioni numeriche · Il principio di induzione · Progressioni aritmetiche · Progressioni geometriche · Successioni e progressioni al lavoro" },
       { n: 21, id: "cap21", titolo: "La parabola",
-        paragrafi: "La parabola come luogo geometrico · Asse parallelo all'asse y · Asse parallelo all'asse x · Retta e parabola, rette tangenti · Determinare l'equazione · Grafici deducibili e disequazioni · Fasci di parabole · La parabola al lavoro" },
+        paragrafi: "La parabola come luogo geometrico · Asse parallelo all'asse y · Asse parallelo all'asse x · Retta e parabola, rette tangenti · Determinare l'equazione · Fasci di parabole · Grafici deducibili e disequazioni · La parabola al lavoro" },
       { n: 22, id: "cap22", titolo: "La circonferenza nel piano cartesiano",
         paragrafi: "La circonferenza come luogo geometrico · Dall'equazione al grafico · Retta e circonferenza, rette tangenti · Determinare l'equazione · Due circonferenze e asse radicale · Fasci di circonferenze · Semicirconferenze e disequazioni · La circonferenza al lavoro" },
       { n: 23, id: "cap23", titolo: "L'ellisse",

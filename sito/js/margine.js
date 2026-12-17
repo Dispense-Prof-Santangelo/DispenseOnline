@@ -1690,7 +1690,7 @@
     "html": "<p>Quante parabole con l'asse verticale hanno il vertice in (0; 0)?</p><details><summary>Risposta</summary><p>Infinite, <i>y</i> = <span class=\"pot\"><i>ax</i><sup>2</sup></span> con <i>a</i> ≠ 0, perché il vertice dà solo due condizioni.</p></details>"
    }
   ],
-  "p6": [
+  "p7": [
    {
     "tipo": "ricorda",
     "dove": "inizio",
@@ -1714,7 +1714,7 @@
     "html": "<p>Di quale parabola è metà il grafico di <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span>?</p><details><summary>Risposta</summary><p>Di <i>x</i> = <span class=\"pot\"><i>y</i><sup>2</sup></span>, la metà con <i>y</i> ≥ 0.</p></details>"
    }
   ],
-  "p7": [
+  "p6": [
    {
     "tipo": "ricorda",
     "dove": "inizio",

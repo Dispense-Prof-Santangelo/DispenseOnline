@@ -2230,7 +2230,10 @@ table.g8-tab .sistema{margin:2px 0}
   .teoria-pagina .paragrafo .accanto-fig { display: revert; }
   /* i riquadri sono un contesto a sé: ciò che c'è dentro non "vede" le figure della colonna */
   .teoria-pagina .paragrafo > :is(.definizione, .regola, .attenzione, .esempio, .riquadro, .curiosita,
-    .approfondimento, .anim, .fig-riga, figure:not(.fig-testo), div:not(.fig-testo)) { display: flow-root; }
+    .approfondimento, .anim, figure:not(.fig-testo), div:not(.fig-testo):not(.fig-riga)) { display: flow-root; }
+  /* le righe di figure restano affiancate anche sul computer (17/12/2026: prima flow-root le metteva in colonna);
+     un contenitore flex è già un contesto a sé, come flow-root */
+  .teoria-pagina .paragrafo > .fig-riga { display: flex; }
   .teoria-pagina .paragrafo.storia { padding-right: var(--margine); }
 }
 
@@ -2491,3 +2494,7 @@ table.tab.c26-tab td{white-space:normal}
 table.c21-sdopp{width:auto;margin:10px auto}
 table.c21-sdopp td{text-align:center;padding:6px 18px;white-space:nowrap;font-family:var(--serif);font-size:1.08rem}
 @media print{.fig-riga.c21-tre figure{flex:1 1 0;max-width:40mm}}
+.fig-riga.c21-tipi{gap:8px}
+.fig-riga.c21-tipi figure{flex:1 1 140px;max-width:165px;padding:4px}
+.fig-riga.c21-tipi figcaption{font-size:.74rem}
+@media print{.fig-riga.c21-tipi figure{flex:1 1 0;max-width:38mm}}
