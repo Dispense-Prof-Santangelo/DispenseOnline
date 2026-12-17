@@ -111,8 +111,8 @@ sup{line-height:0}
 .paragrafo{background:var(--carta);border:1px solid var(--bordo);padding:30px 38px;margin-bottom:26px;scroll-margin-top:72px}
 .paragrafo h2:not(.punto-testa h2, .finale-testa h2){display:flex;align-items:baseline;gap:14px;margin:0 0 16px;font-size:1.75rem;border-bottom:2px solid var(--blu);padding-bottom:8px}
 .paragrafo h2:not(.punto-testa h2, .finale-testa h2) .num{flex:none;font-size:2.3rem;color:var(--blu);font-weight:700}
-.paragrafo h3{font-size:1.22rem;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
-.paragrafo h3::before{content:"";width:10px;height:10px;background:var(--rosso);flex:none}
+.paragrafo h3{font-size:1.22rem;margin:26px 0 8px;display:block}   /* block (non flex): un corsivo nel titolo non resta staccato */
+.paragrafo h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--rosso);margin-right:10px;vertical-align:.12em}
 .paragrafo p{margin:10px 0}
 .definizione,.regola,.attenzione{padding:12px 18px;margin:16px 0;font-family:var(--sans);font-size:1rem}
 .definizione{background:var(--blu-chiaro);border-top:3px solid var(--blu)}
@@ -2498,3 +2498,24 @@ table.c21-sdopp td{text-align:center;padding:6px 18px;white-space:nowrap;font-fa
 .fig-riga.c21-tipi figure{flex:1 1 140px;max-width:165px;padding:4px}
 .fig-riga.c21-tipi figcaption{font-size:.74rem}
 @media print{.fig-riga.c21-tipi figure{flex:1 1 0;max-width:38mm}}
+/* cap. 21 (17/12/2026): esempi «Dall'equazione al grafico», elementi due per riga e grafico grande a destra */
+.c21-studio{margin:10px 0 4px}
+.c21-el{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:10px 0 14px}
+.c21-cella{background:#fff;border:1px solid #dfe8df;border-radius:6px;padding:8px 12px;display:flex;flex-direction:column;gap:5px}
+.c21-cella>b{font-family:var(--sans);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--verde)}
+.c21-cella .perche{display:block}
+.c21-cella .ris{font-weight:600}
+.c21-sotto{display:flex;gap:20px;align-items:flex-start}
+.c21-int{flex:1 1 auto;min-width:0}
+.c21-int ol.passaggi{margin-top:0}
+.c21-fig{flex:0 0 330px;margin:0;padding:6px;background:#fff;border:1px solid #e3ddd0;border-radius:6px}
+.c21-fig svg{width:100%;height:auto}
+.c21-fig figcaption{font-size:.78rem}
+@media (max-width:760px){.c21-el{grid-template-columns:1fr}.c21-sotto{flex-direction:column}.c21-fig{flex-basis:auto;width:100%;max-width:360px;margin:0 auto}}
+@media print{.c21-cella{border-color:#cfd8cf}.c21-fig{flex-basis:62mm}}
+.c21-cella .c21-r{display:block;line-height:1.9}
+.c21-cella .ris{display:block;margin-top:2px;padding-top:5px;border-top:1px dashed #dfe8df;color:var(--verde)}
+.fig-riga.c21-quattro figure{max-width:150px}
+.fig-riga.c21-tipi figure{flex:1 1 120px;max-width:150px}
+table.c21-sdopp td{padding:8px 26px}
+table.c21-sdopp td+td{border-left:2px solid #c9c2b2}
