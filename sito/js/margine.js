@@ -3027,6 +3027,436 @@
    }
   ]
  },
+ "cap28": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Angoli, misura in gradi, primi e secondi.</p>",
+    "vai": "g1:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il radiante",
+    "html": "<p>La lunghezza della circonferenza 2π<i>r</i> e l'area del cerchio π<span class=\"pot\"><i>r</i><sup>2</sup></span>; archi proporzionali agli angoli al centro.</p>",
+    "vai": "g7:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>grado</dt><dd>degree</dd><dt>radiante</dt><dd>radian</dd><dt>angolo orientato</dt><dd>directed angle</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La circonferenza goniometrica",
+    "html": "<dl><dt>circonferenza goniometrica</dt><dd>unit circle</dd><dt>quadrante</dt><dd>quadrant</dd><dt>lato finale</dt><dd>terminal side</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto misura in radianti un angolo di 270°?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>3π</span><span>2</span></span>, perché 270 · <span class=\"fr\"><span>π</span><span>180</span></span> = <span class=\"fr\"><span>3π</span><span>2</span></span>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La similitudine dei triangoli e il primo criterio.</p>",
+    "vai": "g7:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La prima relazione fondamentale",
+    "html": "<p>Il teorema di Pitagora.</p>",
+    "vai": "g6:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni seno e coseno",
+    "html": "<p>Funzioni periodiche, pari e dispari.</p>",
+    "vai": "cap19:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>seno</dt><dd>sine</dd><dt>coseno</dt><dd>cosine</dd><dt>sinusoide</dt><dd>sine curve</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se cos α = 0,6 e α è nel IV quadrante, quanto vale sin α?</p><details><summary>Risposta</summary><p>−0,8, perché <span class=\"pot\">sin<sup>2</sup></span> α = 1 − 0,36 = 0,64 e nel IV quadrante il seno è negativo.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Coefficiente angolare di una retta e retta per l'origine <i>y</i> = <i>mx</i>.</p>",
+    "vai": "cap14:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La funzione tangente",
+    "html": "<p>Gli asintoti verticali, senza limiti, come per l'iperbole.</p>",
+    "vai": "cap24:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>tangente</dt><dd>tangent</dd><dt>asintoto verticale</dt><dd>vertical asymptote</dd><dt>pendenza</dt><dd>slope</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quale retta per l'origine forma con l'asse <i>x</i> l'angolo di 45°?</p><details><summary>Risposta</summary><p><i>y</i> = <i>x</i>, perché <i>m</i> = tan 45° = 1.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La tangente sulla retta <i>x</i> = 1.</p>",
+    "vai": "cap28:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>cotangente</dt><dd>cotangent</dd><dt>reciproco</dt><dd>reciprocal</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale cot α se tan α = −4?</p><details><summary>Risposta</summary><p>−<span class=\"fr\"><span>1</span><span>4</span></span>, il reciproco.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La formula di sdoppiamento per la tangente a una circonferenza.</p>",
+    "vai": "cap22:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il grafico della funzione reciproca",
+    "html": "<p>Le disuguaglianze fra reciproci di numeri con lo stesso segno.</p>",
+    "vai": "cap11:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>secante</dt><dd>secant</dd><dt>cosecante</dt><dd>cosecant</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Esiste un angolo con csc α = 0,5?</p><details><summary>Risposta</summary><p>No, perché sin α dovrebbe valere 2: |csc α| ≥ 1.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il triangolo equilatero, il triangolo rettangolo isoscele e la razionalizzazione.</p>",
+    "vai": "cap13:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>identità</dt><dd>identity</dd><dt>angoli particolari</dt><dd>special angles</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"pot\">sin<sup>2</sup></span> <span class=\"fr\"><span>π</span><span>3</span></span> + cos <span class=\"fr\"><span>π</span><span>3</span></span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>5</span><span>4</span></span>, perché <span class=\"fr\"><span>3</span><span>4</span></span> + <span class=\"fr\"><span>1</span><span>2</span></span> = <span class=\"fr\"><span>5</span><span>4</span></span>.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni delle simmetrie rispetto agli assi e alle bisettrici dei quadranti.</p>",
+    "vai": "g8:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni delle rotazioni di 90°, 180° e 270° con il centro nell'origine.</p>",
+    "vai": "g8:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I criteri di congruenza dei triangoli rettangoli: l'ipotenusa e un angolo acuto.</p>",
+    "vai": "g3:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>angoli associati</dt><dd>related angles</dd><dt>angoli complementari</dt><dd>complementary angles</dd><dt>angoli supplementari</dt><dd>supplementary angles</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale cos <span class=\"fr\"><span>5π</span><span>6</span></span>?</p><details><summary>Risposta</summary><p>−<span class=\"fr\"><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span><span>2</span></span>, perché cos<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\">π − <span class=\"fr\"><span>π</span><span>6</span></span></span><span class=\"gpR\"></span></span> = −cos <span class=\"fr\"><span>π</span><span>6</span></span>.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzione inversa e restrizione del dominio.</p>",
+    "vai": "cap19:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>arcoseno</dt><dd>arcsine</dd><dt>funzione inversa</dt><dd>inverse function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale arccos(−1)?</p><details><summary>Risposta</summary><p>π, perché cos π = −1 e π appartiene a [0; π].</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Traslazioni, simmetrie e dilatazioni dei grafici.</p>",
+    "vai": "cap19:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>ampiezza</dt><dd>amplitude</dd><dt>periodo</dt><dd>period</dd><dt>sfasamento</dt><dd>phase shift</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il periodo di <i>y</i> = cos 4<i>x</i>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>π</span><span>2</span></span>, perché <span class=\"fr\"><span>2π</span><span>4</span></span> = <span class=\"fr\"><span>π</span><span>2</span></span>.</p></details>"
+   }
+  ],
+  "p10": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le funzioni sinusoidali.</p>",
+    "vai": "cap28:p9"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>frequenza</dt><dd>frequency</dd><dt>pulsazione</dt><dd>angular frequency</dd><dt>moto armonico</dt><dd>simple harmonic motion</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il periodo di una corrente a 50 Hz?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>50</span></span> s = 0,02 s.</p></details>"
+   }
+  ]
+ },
+ "cap29": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I valori esatti di seno, coseno e tangente degli angoli particolari <span class=\"fr\"><span>π</span><span>6</span></span>, <span class=\"fr\"><span>π</span><span>4</span></span>, <span class=\"fr\"><span>π</span><span>3</span></span>.</p>",
+    "vai": "cap28:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>formule di addizione</dt><dd>angle addition formulas</dd><dt>formule di sottrazione</dt><dd>angle subtraction formulas</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La formula di sottrazione del coseno",
+    "html": "<p>La distanza fra due punti nel piano cartesiano.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La formula di sottrazione del coseno",
+    "html": "<p>In una circonferenza, ad angoli al centro congruenti corrispondono corde congruenti.</p>",
+    "vai": "g5:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le altre formule di addizione",
+    "html": "<p>Gli angoli associati: angoli opposti e complementari.</p>",
+    "vai": "cap28:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La formula di addizione e sottrazione della tangente",
+    "html": "<dl><dt>tangente</dt><dd>tangent</dd><dt>condizione di esistenza</dt><dd>existence condition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale cos 15°?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">6</span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span></span><span>4</span></span>, perché cos(45° − 30°) = cos 45° cos 30° + sin 45° sin 30°.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il coefficiente angolare <i>m</i> = tan α e l'angolo di inclinazione di una retta.</p>",
+    "vai": "cap28:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'angolo fra due rette",
+    "html": "<p>Rette perpendicolari, <i>m</i><sub>1</sub><i>m</i><sub>2</sub> = −1.</p>",
+    "vai": "cap14:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'angolo fra due rette",
+    "html": "<dl><dt>angolo fra due rette</dt><dd>angle between two lines</dd><dt>angolo di inclinazione</dt><dd>angle of inclination</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "angolo aggiunto",
+    "html": "<p>Le funzioni sinusoidali <i>y</i> = <i>A</i> sin(ω<i>x</i> + φ) e le trasformazioni dei grafici.</p>",
+    "vai": "cap28:p9"
+   },
+   {
+    "tipo": "parole",
+    "dove": "angolo aggiunto",
+    "html": "<dl><dt>angolo aggiunto</dt><dd>auxiliary angle</dd><dt>ampiezza</dt><dd>amplitude</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il massimo di <i>y</i> = 3 sin <i>x</i> + 4 cos <i>x</i>?</p><details><summary>Risposta</summary><p>5, perché <i>r</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9 + 16</span></span> = 5.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La prima relazione fondamentale <span class=\"pot\">sin<sup>2</sup></span> α + <span class=\"pot\">cos<sup>2</sup></span> α = 1.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>formule di duplicazione</dt><dd>double-angle formulas</dd><dt>formule di triplicazione</dt><dd>triple-angle formulas</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "fine",
+    "html": "<p>Il periodo di una funzione come <i>y</i> = sin 2<i>x</i>.</p>",
+    "vai": "cap28:p9"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>sin 2α è il doppio di sin α?</p><details><summary>Risposta</summary><p>No: sin 2α = 2 sin α cos α. Per α = π/2 si ha sin π = 0, mentre 2 sin π/2 = 2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il segno di seno, coseno e tangente nei quattro quadranti.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La radice quadrata del quadrato di un numero, <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"pot\"><i>a</i><sup>2</sup></span></span></span> = |<i>a</i>|.</p>",
+    "vai": "cap13:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le formule di bisezione",
+    "html": "<dl><dt>formule di bisezione</dt><dd>half-angle formulas</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le formule parametriche",
+    "html": "<p>L'angolo alla circonferenza è la metà dell'angolo al centro che insiste sullo stesso arco.</p>",
+    "vai": "g5:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le formule parametriche",
+    "html": "<dl><dt>formule parametriche</dt><dd>tangent half-angle substitution</dd><dt>terna pitagorica</dt><dd>Pythagorean triple</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se tan(α/2) = 1, quanto valgono sin α e cos α?</p><details><summary>Risposta</summary><p>sin α = 1 e cos α = 0, perché 2 · 1/2 = 1 e (1 − 1)/2 = 0.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le formule di addizione e sottrazione del seno e del coseno.</p>",
+    "vai": "p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le formule di prostaferesi",
+    "html": "<dl><dt>formule di prostaferesi</dt><dd>sum-to-product formulas</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le formule di Werner",
+    "html": "<dl><dt>formule di Werner</dt><dd>product-to-sum formulas</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le formule di Werner",
+    "html": "<p>I logaritmi trasformano i prodotti in somme.</p>",
+    "vai": "cap27:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Come si scrive sin 3<i>x</i> + sin <i>x</i> come prodotto?</p><details><summary>Risposta</summary><p>2 sin 2<i>x</i> cos <i>x</i>: semisomma 2<i>x</i>, semidifferenza <i>x</i>.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le identità e le condizioni di esistenza.</p>",
+    "vai": "cap28:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Identità ed espressioni",
+    "html": "<dl><dt>identità</dt><dd>identity</dd><dt>linearizzare</dt><dd>power reduction</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La somma di due onde",
+    "html": "<p>Il suono come funzione sinusoidale, la frequenza in hertz.</p>",
+    "vai": "cap28:p10"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La somma di due onde",
+    "html": "<dl><dt>battimenti</dt><dd>beats</dd><dt>frequenza</dt><dd>frequency</dd><dt>interferenza</dt><dd>interference</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi di geometria",
+    "html": "<p>La sezione aurea di un segmento e il lato del decagono regolare.</p>",
+    "vai": "g7:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanti battimenti al secondo danno due note di 440 Hz e 443 Hz?</p><details><summary>Risposta</summary><p>3, perché |443 − 440| = 3.</p></details>"
+   }
+  ]
+ },
  "cap10": {
   "p1": [
    {
@@ -3562,6 +3992,441 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Dove si incontrano <i>y</i> = <i>x</i> + 1 e <i>y</i> = −<i>x</i> + 5?</p><details><summary>Risposta</summary><p>Nel punto (2; 3), perché <i>x</i> + 1 = −<i>x</i> + 5 dà <i>x</i> = 2.</p></details>"
+   }
+  ]
+ },
+ "cap30": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Seno, coseno e circonferenza goniometrica: P(cos α; sin α).</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione goniometrica</dt><dd>trigonometric equation</dd><dt>equazione elementare</dt><dd>basic trigonometric equation</dd><dt>soluzione generale</dt><dd>general solution</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'equazione sin",
+    "html": "<p>I valori di seno e coseno degli angoli particolari.</p>",
+    "vai": "cap28:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le equazioni sin α = sin β",
+    "html": "<p>Gli angoli associati: π − α, −α, π + α, π/2 − α.</p>",
+    "vai": "cap28:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'equazione tan",
+    "html": "<p>La tangente letta sulla retta <i>x</i> = 1 e il suo periodo π.</p>",
+    "vai": "cap28:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'equazione cot",
+    "html": "<p>La cotangente letta sulla retta <i>y</i> = 1.</p>",
+    "vai": "cap28:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'equazione sin",
+    "html": "<dl><dt>arcoseno</dt><dd>arcsine</dd><dt>periodo</dt><dd>period</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante soluzioni ha sin <i>x</i> = 0,9 fra 0 e 2π?</p><details><summary>Risposta</summary><p>Due, perché 0,9 è compreso fra −1 e 1 e diverso da ±1.</p></details><p>Quali sono le soluzioni di cos <i>x</i> = −1?</p><details><summary>Risposta</summary><p><i>x</i> = π + 2<i>k</i>π, con <i>k</i> ∈ ℤ.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le funzioni goniometriche inverse e la calcolatrice.</p>",
+    "vai": "cap28:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni di secondo grado",
+    "html": "<p>La formula risolutiva delle equazioni di secondo grado.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni che si risolvono con le formule",
+    "html": "<p>Le formule di duplicazione.</p>",
+    "vai": "cap29:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni che si risolvono con le formule",
+    "html": "<p>Le formule di prostaferesi.</p>",
+    "vai": "cap29:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni fratte",
+    "html": "<p>Le condizioni di esistenza delle equazioni fratte.</p>",
+    "vai": "cap10:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>incognita ausiliaria</dt><dd>auxiliary unknown</dd><dt>legge di annullamento del prodotto</dt><dd>zero product property</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Ogni quanto si ripetono le soluzioni di sin 3<i>x</i> = <span class=\"fr\"><span>1</span><span>2</span></span>?</p><details><summary>Risposta</summary><p>Ogni <span class=\"fr\"><span>2π</span><span>3</span></span>, perché il periodo 2π si divide per 3.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'angolo aggiunto: a sin <i>x</i> + <i>b</i> cos <i>x</i> = <i>r</i> sin(<i>x</i> + φ).</p>",
+    "vai": "cap29:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il caso",
+    "html": "<p>Le formule parametriche con <i>t</i> = tan(x/2).</p>",
+    "vai": "cap29:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il caso",
+    "html": "<p>La distanza di un punto da una retta.</p>",
+    "vai": "cap14:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione lineare</dt><dd>linear equation</dd><dt>angolo aggiunto</dt><dd>auxiliary angle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>L'equazione 3 sin <i>x</i> + 4 cos <i>x</i> = 6 ha soluzioni?</p><details><summary>Risposta</summary><p>No, perché 6² = 36 è maggiore di 3² + 4² = 25.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La prima relazione fondamentale sin² x + cos² x = 1.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione omogenea</dt><dd>homogeneous equation</dd><dt>grado</dt><dd>degree</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Si può dividere per cos² <i>x</i> l'equazione sin <i>x</i> cos <i>x</i> − cos² <i>x</i> = 0?</p><details><summary>Risposta</summary><p>No: manca sin² <i>x</i>, e cos <i>x</i> = 0 dà soluzioni; si raccoglie cos <i>x</i>.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi e i metodi di sostituzione e di riduzione.</p>",
+    "vai": "cap12:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>sistema</dt><dd>system of equations</dd><dt>coppia ordinata</dt><dd>ordered pair</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Perché nelle soluzioni di un sistema compaiono due numeri interi <i>h</i> e <i>k</i>?</p><details><summary>Risposta</summary><p>Perché ciascuna incognita può variare indipendentemente di un multiplo del periodo.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Gli intervalli e la notazione con le parentesi quadre.</p>",
+    "vai": "cap11:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Disequazioni fratte",
+    "html": "<p>Il quadro dei segni e la regola del prodotto dei segni.</p>",
+    "vai": "cap11:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Disequazioni riconducibili",
+    "html": "<p>Valori esterni e valori interni nelle disequazioni di secondo grado.</p>",
+    "vai": "cap17:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il dominio",
+    "html": "<p>Il dominio di una funzione.</p>",
+    "vai": "cap19:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disequazione goniometrica</dt><dd>trigonometric inequality</dd><dt>arco</dt><dd>arc</dd><dt>intervallo</dt><dd>interval</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le soluzioni di cos <i>x</i> &gt; 0?</p><details><summary>Risposta</summary><p>−<span class=\"fr\"><span>π</span><span>2</span></span> + 2<i>k</i>π &lt; <i>x</i> &lt; <span class=\"fr\"><span>π</span><span>2</span></span> + 2<i>k</i>π, <i>k</i> ∈ ℤ.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi parametrici con il fascio di rette e l'arco.</p>",
+    "vai": "cap25:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Soluzioni approssimate",
+    "html": "<p>Le soluzioni approssimate per tentativi.</p>",
+    "vai": "cap26:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi",
+    "html": "<p>Le funzioni sinusoidali e i fenomeni periodici.</p>",
+    "vai": "cap28:p10"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>parametro</dt><dd>parameter</dd><dt>discussione</dt><dd>discussion</dd><dt>retta limite</dt><dd>boundary line</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Soluzioni approssimate",
+    "html": "<dl><dt>metodo di bisezione</dt><dd>bisection method</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante soluzioni ha cos <i>x</i> = <i>x</i>?</p><details><summary>Risposta</summary><p>Una sola, circa 0,739.</p></details>"
+   }
+  ]
+ },
+ "cap31": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Seno e coseno di un angolo con il punto P(cos α; sin α) della circonferenza goniometrica.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il primo criterio di similitudine, cioè due triangoli con due angoli congruenti sono simili.</p>",
+    "vai": "g7:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>triangolo rettangolo</dt><dd>right triangle</dd><dt>ipotenusa</dt><dd>hypotenuse</dd><dt>cateto</dt><dd>leg (cathetus)</dd><dt>trigonometria</dt><dd>trigonometry</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I teoremi dei triangoli rettangoli",
+    "html": "<p>La tangente e la cotangente, tan α = <span class=\"fr\"><span>sin α</span><span>cos α</span></span>, cot α = <span class=\"fr\"><span>cos α</span><span>sin α</span></span>.</p>",
+    "vai": "cap28:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Risolvere un triangolo rettangolo",
+    "html": "<dl><dt>risolvere un triangolo</dt><dd>to solve a triangle</dd><dt>cateto opposto</dt><dd>opposite side</dd><dt>cateto adiacente</dt><dd>adjacent side</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Risolvere un triangolo rettangolo",
+    "html": "<p>Le funzioni inverse arcsin, arccos e arctan e il loro uso con la calcolatrice.</p>",
+    "vai": "cap28:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Angoli di elevazione",
+    "html": "<dl><dt>angolo di elevazione</dt><dd>angle of elevation</dd><dt>angolo di depressione</dt><dd>angle of depression</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un triangolo rettangolo l'ipotenusa misura 10 e un angolo acuto 30°. Quanto misura il cateto opposto a quell'angolo?</p><details><summary>Risposta</summary><p>5, perché 10 · sin 30° = 10 · <span class=\"fr\"><span>1</span><span>2</span></span> = 5.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'area di un triangolo come metà del prodotto della base per l'altezza.</p>",
+    "vai": "g6:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Gli angoli associati, in particolare sin(180° − α) = sin α e cos(180° − α) = −cos α.</p>",
+    "vai": "cap28:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>area</dt><dd>area</dd><dt>angolo compreso</dt><dd>included angle</dd><dt>parallelogramma</dt><dd>parallelogram</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il teorema della corda",
+    "html": "<p>Angoli al centro e angoli alla circonferenza; l'angolo inscritto in una semicirconferenza è retto.</p>",
+    "vai": "g5:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il teorema della corda",
+    "html": "<p>Nei quadrilateri inscritti gli angoli opposti sono supplementari.</p>",
+    "vai": "g5:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema della corda",
+    "html": "<dl><dt>corda</dt><dd>chord</dd><dt>circonferenza circoscritta</dt><dd>circumscribed circle (circumcircle)</dd><dt>angolo alla circonferenza</dt><dd>inscribed angle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due lati di un triangolo misurano 4 e 5 e formano un angolo di 90°. Qual è l'area?</p><details><summary>Risposta</summary><p>10, perché <span class=\"fr\"><span>1</span><span>2</span></span> · 4 · 5 · sin 90° = 10.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il circocentro è il centro della circonferenza circoscritta a un triangolo.</p>",
+    "vai": "g5:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>In un triangolo al lato maggiore si oppone l'angolo maggiore.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema dei seni</dt><dd>law of sines</dd><dt>angolo opposto</dt><dd>opposite angle</dd><dt>proporzionale</dt><dd>proportional</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In un triangolo α = 30° e <i>a</i> = 6. Quanto misura il raggio della circonferenza circoscritta?</p><details><summary>Risposta</summary><p>6, perché 2<i>R</i> = <span class=\"fr\"><span>6</span><span>sin 30°</span></span> = 12.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza fra due punti nel piano cartesiano.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di Pitagora e il suo inverso.</p>",
+    "vai": "g6:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La prima relazione fondamentale, <span class=\"pot\">sin<sup>2</sup></span> α + <span class=\"pot\">cos<sup>2</sup></span> α = 1.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema del coseno</dt><dd>law of cosines</dd><dt>acutangolo</dt><dd>acute triangle</dd><dt>ottusangolo</dt><dd>obtuse triangle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un triangolo ha i lati 5, 6, 8. È acutangolo, rettangolo o ottusangolo?</p><details><summary>Risposta</summary><p>Ottusangolo, perché <span class=\"pot\">8<sup>2</sup></span> = 64 &gt; <span class=\"pot\">5<sup>2</sup></span> + <span class=\"pot\">6<sup>2</sup></span> = 61.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I criteri di congruenza dei triangoli LAL, ALA, LLL e il criterio LAA.</p>",
+    "vai": "g2:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La disuguaglianza triangolare, cioè ogni lato è minore della somma degli altri due.</p>",
+    "vai": "g2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>caso ambiguo</dt><dd>ambiguous case</dd><dt>dati</dt><dd>given data</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La formula di Erone",
+    "html": "<p>La formula di Erone ricavata con il teorema di Pitagora.</p>",
+    "vai": "g6:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La formula di Erone",
+    "html": "<dl><dt>semiperimetro</dt><dd>semiperimeter</dd><dt>formula di Erone</dt><dd>Heron's formula</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con <i>a</i> = 3, <i>b</i> = 8 e α = 30°, quanti triangoli ci sono?</p><details><summary>Risposta</summary><p>Nessuno, perché <i>h</i> = 8 sin 30° = 4 &gt; 3.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I vettori, le loro componenti e la somma con la regola del parallelogramma.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni goniometriche elementari, come sin <i>x</i> = <span class=\"fr\"><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span><span>2</span></span>.</p>",
+    "vai": "cap30:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>triangolazione</dt><dd>triangulation</dd><dt>rotta</dt><dd>course (heading)</dd><dt>componente di una forza</dt><dd>component of a force</dd><dt>risultante</dt><dd>resultant</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Rotte e navigazione",
+    "html": "<dl><dt>nord</dt><dd>north</dd><dt>in senso orario</dt><dd>clockwise</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Una forza di 10 N forma un angolo di 60° con l'asse <i>x</i>. Quanto vale la sua componente lungo l'asse <i>x</i>?</p><details><summary>Risposta</summary><p>5 N, perché 10 · cos 60° = 5.</p></details>"
    }
   ]
  },

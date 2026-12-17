@@ -2519,3 +2519,56 @@ table.c21-sdopp td{text-align:center;padding:6px 18px;white-space:nowrap;font-fa
 .fig-riga.c21-tipi figure{flex:1 1 120px;max-width:150px}
 table.c21-sdopp td{padding:8px 26px}
 table.c21-sdopp td+td{border-left:2px solid #c9c2b2}
+
+/* ==== CAPITOLO 28 ==== */
+table.tab.c28-tab{margin:10px auto 14px;width:auto}
+table.tab.c28-tab td,table.tab.c28-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+table.tab.c28-val td{min-width:3.2em}
+@media (max-width:640px){ table.tab.c28-tab{display:block;overflow-x:auto} }
+.paragrafo figure.c28-graf{display:block;margin:12px auto 16px;max-width:600px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c28-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c28-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c28-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c28-tre{gap:8px}
+.fig-riga.c28-tre figure{flex:1 1 190px;max-width:250px;padding:5px}
+.fig-riga.c28-due figcaption,.fig-riga.c28-tre figcaption{font-size:.76rem}
+.esempio .fig-riga.c28-due{margin:6px 0 10px}
+@media screen and (max-width:600px){.fig-riga.c28-due figure,.fig-riga.c28-tre figure{flex:1 1 100%;max-width:340px}}
+@media print{.paragrafo figure.c28-graf{max-width:120mm;break-inside:avoid}.fig-riga.c28-due figure{flex:0 1 56mm}.fig-riga.c28-tre figure{flex:0 1 44mm}}
+.c28-nf{white-space:nowrap}   /* revisione: nome della funzione attaccato alla parentesi alta */
+.regola>b:first-child .c28-nm{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi */
+/* ==== FINE CAPITOLO 28 ==== */
+/* ==== CAPITOLO 29 ==== */
+.c29-due{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.c29-due svg{flex:1 1 300px}
+.c29-due svg+svg{flex:0 0 170px}
+ol.c29-passi li{transition:opacity .2s}
+/* ==== FINE CAPITOLO 29 ==== */
+/* ==== CAPITOLO 30 ==== */
+/* formule brevi che non vanno a capo (equazioni nel testo) */
+.c30-nw{white-space:nowrap}
+/* tabelle della teoria (casi particolari, riepiloghi) */
+table.tab.c30-tab{margin:10px 0 14px}
+table.tab.c30-tab td,table.tab.c30-tab th{padding:5px 10px;vertical-align:middle}
+@media (max-width:640px){ table.tab.c30-tab{display:block;overflow-x:auto;font-size:.88em} table.tab.c30-tab td,table.tab.c30-tab th{padding:4px 6px} }
+/* quadro dei segni su un periodo: le etichette degli angoli sono frazioni */
+table.qsegni.c30-qs tr:first-child th.pt{font-size:.92rem}
+table.qsegni.c30-qs td.int{min-width:38px}
+@media (max-width:640px){ table.qsegni.c30-qs{display:block;overflow-x:auto;max-width:100%} }
+/* tabella della discussione delle equazioni parametriche */
+table.c30-disc{border-collapse:collapse;margin:8px 0}
+table.c30-disc td{padding:3px 10px;border-bottom:1px solid var(--filetto,#e3dccb);vertical-align:middle}
+/* grafici larghi nella colonna del testo */
+figure.c30-fig{margin:12px auto 18px;max-width:440px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+figure.c30-fig svg{display:block;width:100%;height:auto}
+figure.c30-fig figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+@media print{figure.c30-fig{max-width:95mm;break-inside:avoid}}
+/* pulsanti di scelta nelle animazioni */
+.c30-scelta{display:inline-flex;gap:6px;flex-wrap:wrap;margin:2px 10px 2px 0}
+.c30-scelta button{font-size:.85rem;padding:4px 10px}
+/* ==== FINE CAPITOLO 30 ==== */
+/* ==== CAPITOLO 31 ==== */
+/* figure dei teoremi nella colonna laterale (g7-breve): la dimostrazione segue subito il riquadro, senza il buco sotto la figura */
+@media screen and (min-width:1180px){ .teoria-pagina .paragrafo > .g7-dimfig.g7-breve.c31-dimfig .g7-dim{clear:none} }
+.c31-riga figure{flex:0 1 210px}
+/* ==== FINE CAPITOLO 31 ==== */

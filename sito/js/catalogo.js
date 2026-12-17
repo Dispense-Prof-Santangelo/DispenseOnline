@@ -92,7 +92,11 @@ window.SCUOLA = {
     cap25: "in revisione",
     cap26: "in revisione",
     cap27: "in revisione",
-    s3: "in revisione"
+    s3: "in revisione",
+    cap28: "in revisione",
+    cap29: "in revisione",
+    cap30: "in revisione",
+    cap31: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -149,10 +153,10 @@ window.SCUOLA = {
       "scientifico-4": {
         parti: [
           { titolo: "Relazioni e funzioni", capitoli: [
-            { n: 28, titolo: "Le funzioni goniometriche" },
-            { n: 29, titolo: "Le formule goniometriche" },
-            { n: 30, titolo: "Equazioni e disequazioni goniometriche" },
-            { n: 31, titolo: "La trigonometria" },
+            "cap28",
+            "cap29",
+            "cap30",
+            "cap31",
             { n: 32, titolo: "I numeri complessi" }] },
           { titolo: "Dati e previsioni", capitoli: [
             { n: "S4", titolo: "Il calcolo combinatorio" },

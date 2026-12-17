@@ -7412,6 +7412,943 @@
     disegna();
   };
   /* ==== FINE CAPITOLO S3 ==== */
+                                                                /* ==== CAPITOLO 28 ==== */
+  /* helper propri del capitolo 28 (prefisso C28): numeri con la virgola e il meno tipografico, frazioni, angoli in π */
+  const C28n = (v, d) => { const k = Math.pow(10, d === undefined ? 3 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C28fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  const C28mcd = (a, b) => (b ? C28mcd(b, a % b) : Math.abs(a));
+  /* angolo in gradi interi → radianti come frazione di π (html), se il grado è multiplo di 15; altrimenti null */
+  function C28pi(g) {
+    if (g === 0) return "0";
+    const s = g < 0 ? "−" : ""; g = Math.abs(g);
+    const m = C28mcd(g, 180), n = g / m, d = 180 / m;
+    const num = (n === 1 ? "" : n) + "π";
+    return s + (d === 1 ? num : C28fr(num, d));
+  }
+  const C28pit = (g) => { if (g === 0) return "0"; const s = g < 0 ? "−" : ""; g = Math.abs(g); const m = C28mcd(g, 180), n = g / m, d = 180 / m; return s + (n === 1 ? "" : n) + "π" + (d === 1 ? "" : "/" + d); };
+  function C28range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(+val) : C28n(+val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C28n(+r.value); cb(+r.value); });
+    return r;
+  }
+  function C28txt(par, x, y, t, col, size, anchor, it) {
+    return S("text", { x, y, "font-size": size || 13, "font-family": "serif", "font-weight": 700, "font-style": it ? "italic" : "normal", "text-anchor": anchor || "middle", fill: col || C.testo, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, par, t);
+  }
+  /* circonferenza goniometrica: centro (cx, cy), raggio R pixel; restituisce la funzione P(x, y) → pixel */
+  function C28circ(g, cx, cy, R, ext) {
+    const e = ext || 1.3;
+    S("line", { x1: cx - e * R, y1: cy, x2: cx + e * R, y2: cy, stroke: C.testo, "stroke-width": 1.2 }, g);
+    S("line", { x1: cx, y1: cy + e * R, x2: cx, y2: cy - e * R, stroke: C.testo, "stroke-width": 1.2 }, g);
+    S("circle", { cx, cy, r: R, fill: "none", stroke: C.testo, "stroke-width": 1.6 }, g);
+    C28txt(g, cx + e * R - 4, cy - 7, "x", C.testo, 12, "middle", true);
+    C28txt(g, cx + 9, cy - e * R + 10, "y", C.testo, 12, "middle", true);
+    return (x, y) => [cx + x * R, cy - y * R];
+  }
+  function C28arco(g, P, a0, a1, r, col) {
+    let d = "", n = Math.max(6, Math.ceil(Math.abs(a1 - a0) * 16));
+    for (let k = 0; k <= n; k++) { const t = a0 + (a1 - a0) * k / n, p = P(r * Math.cos(t), r * Math.sin(t)); d += (k ? " L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+    S("path", { d, fill: "none", stroke: col, "stroke-width": 1.8 }, g);
+  }
+  function C28pt(g, p, col, nome, dx, dy) {
+    S("circle", { cx: p[0], cy: p[1], r: 4.2, fill: col, stroke: "#fff", "stroke-width": 1.2 }, g);
+    if (nome) C28txt(g, p[0] + (dx === undefined ? 8 : dx), p[1] + (dy === undefined ? -7 : dy), nome, col, 13);
+  }
+  /* assi di un grafico: x da x0 a x1 (radianti), y da y0 a y1; tacche ogni π/2 */
+  function C28assi(g, X, Y, x0, x1, y0, y1, ty) {
+    S("line", { x1: X(x0), y1: Y(0), x2: X(x1) + 6, y2: Y(0), stroke: C.testo, "stroke-width": 1.2 }, g);
+    S("line", { x1: X(0), y1: Y(y0), x2: X(0), y2: Y(y1) - 6, stroke: C.testo, "stroke-width": 1.2 }, g);
+    for (let k = Math.ceil(x0 / (Math.PI / 2)); k * Math.PI / 2 <= x1 + 1e-9; k++) {
+      if (!k) continue;
+      const x = X(k * Math.PI / 2);
+      S("line", { x1: x, y1: Y(0) - 3, x2: x, y2: Y(0) + 3, stroke: C.testo }, g);
+      S("text", { x, y: Y(0) + 14, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, g, C28pit(k * 90));
+    }
+    for (const v of ty || [-1, 1]) {
+      S("line", { x1: X(0) - 3, y1: Y(v), x2: X(0) + 3, y2: Y(v), stroke: C.testo }, g);
+      S("text", { x: X(0) - 5, y: Y(v) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, g, C28n(v, 2));
+    }
+    C28txt(g, X(x1) + 2, Y(0) - 8, "x", C.testo, 12, "middle", true);
+  }
+  function C28curva(g, X, Y, f, a, b, col, w, tratt, y0, y1, salti) {
+    let pts = [], n = 400;
+    const fine = () => { if (pts.length > 1) S("polyline", { points: pts.join(" "), fill: "none", stroke: col, "stroke-width": w || 2.4, "stroke-dasharray": tratt ? "6 4" : "none", "stroke-linejoin": "round" }, g); pts = []; };
+    let prima = null;
+    for (let k = 0; k <= n; k++) {
+      const t = a + (b - a) * k / n, v = f(t);
+      if (salti && prima !== null && salti.some(s => prima < s && s <= t)) fine();
+      prima = t;
+      if (!isFinite(v) || v < y0 - 0.5 || v > y1 + 0.5) { fine(); continue; }
+      pts.push(`${X(t).toFixed(1)},${Y(v).toFixed(1)}`);
+    }
+    fine();
+  }
+  const C28quad = g => { g = ((g % 360) + 360) % 360; return g % 90 === 0 ? "su un asse" : ["nel I quadrante", "nel II quadrante", "nel III quadrante", "nel IV quadrante"][Math.floor(g / 90)]; };
+
+  /* 28-1 ─ Gradi e radianti: l'arco di un angolo al centro si «srotola» su una retta graduata in raggi */
+  ANIM.radiante28 = function (el, stampa) {
+    let g = 120;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 230, R = 70, cx = 100, cy = 115;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-radiante28");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C28range(com, "angolo α =", 0, 360, 15, g, v => { g = v; disegna(); }, v => v + "°"); }
+    function disegna() {
+      s.innerHTML = "";
+      const a = g * Math.PI / 180;
+      S("circle", { cx, cy, r: R, fill: "none", stroke: C.grigio, "stroke-width": 1.4 }, s);
+      S("line", { x1: cx, y1: cy, x2: cx + R, y2: cy, stroke: C.blu, "stroke-width": 2.4 }, s);
+      S("line", { x1: cx, y1: cy, x2: cx + R * Math.cos(a), y2: cy - R * Math.sin(a), stroke: C.blu, "stroke-width": 2.4 }, s);
+      let d = "";
+      for (let k = 0; k <= 80; k++) { const t = a * k / 80; d += (k ? " L" : "M") + (cx + R * Math.cos(t)).toFixed(1) + " " + (cy - R * Math.sin(t)).toFixed(1); }
+      if (g > 0) S("path", { d, fill: "none", stroke: C.rosso, "stroke-width": 4 }, s);
+      C28txt(s, cx + R / 2, cy + 16, "r", C.blu, 13, "middle", true);
+      /* retta graduata in raggi */
+      const x0 = 215, u = 62, yy = 150;
+      S("line", { x1: x0, y1: yy, x2: x0 + 6.6 * u, y2: yy, stroke: C.testo, "stroke-width": 1.3 }, s);
+      for (let k = 0; k <= 6; k++) {
+        S("line", { x1: x0 + k * u, y1: yy - 5, x2: x0 + k * u, y2: yy + 5, stroke: C.testo, "stroke-width": 1.2 }, s);
+        S("text", { x: x0 + k * u, y: yy + 20, "font-size": 12, "text-anchor": "middle", "font-family": "serif", fill: C.testo }, s, k === 0 ? "0" : k + "r");
+      }
+      const xp = x0 + Math.PI * u, x2p = x0 + 2 * Math.PI * u;
+      S("line", { x1: xp, y1: yy - 12, x2: xp, y2: yy + 12, stroke: C.verde, "stroke-width": 1.6, "stroke-dasharray": "3 3" }, s);
+      C28txt(s, xp, yy - 18, "πr", C.verde, 12);
+      S("line", { x1: x2p, y1: yy - 12, x2: x2p, y2: yy + 12, stroke: C.verde, "stroke-width": 1.6, "stroke-dasharray": "3 3" }, s);
+      C28txt(s, x2p, yy - 18, "2πr", C.verde, 12);
+      if (g > 0) S("line", { x1: x0, y1: yy, x2: x0 + a * u, y2: yy, stroke: C.rosso, "stroke-width": 5, "stroke-linecap": "round" }, s);
+      C28txt(s, x0 + 3.3 * u, 40, "l'arco rosso, srotolato, misura α raggi", C.testo, 13);
+      const frz = C28pi(g);
+      lett.innerHTML = `α = ${g}° = ${frz}${g % 180 === 0 && g ? "" : (g ? " ≈ " + C28n(a, 3) : "")}. L'arco rosso è lungo ${g ? (frz === "π" ? "π" : frz) + " volte il raggio, cioè circa " + C28n(a, 2) + " raggi" : "0"}: la misura in radianti dice quanti raggi sono contenuti nell'arco. Un giro intero contiene 2π ≈ 6,28 raggi.`;
+    }
+    disegna();
+  };
+
+  /* 28-2 ─ Il punto che gira: il punto P percorre la circonferenza goniometrica e intanto traccia sinusoide e cosinusoide */
+  ANIM.circgon28 = function (el, stampa) {
+    let g = stampa ? 135 : 60, timer = null;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 700, Hh = 250, R = 80, cx = 110, cy = 125;
+    const s = svg(box, W, Hh); s.style.maxWidth = "700px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-circgon28");
+    let rng;
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      rng = C28range(com, "α =", 0, 360, 1, g, v => { g = v; disegna(); }, v => v + "°");
+      bottone(com, "Avvia / ferma", () => {
+        if (timer) { cancelAnimationFrame(timer); timer = null; return; }
+        let t0 = null, g0 = g >= 360 ? 0 : g;
+        const passo = t => { if (!el.isConnected) return; if (t0 === null) t0 = t; g = Math.min(360, g0 + (t - t0) / 25); rng.value = Math.round(g); rng.dispatchEvent(new Event("input")); if (g < 360) timer = requestAnimationFrame(passo); else timer = null; };
+        timer = requestAnimationFrame(passo);
+      });
+    }
+    const gx0 = 250, ux = 68, X = x => gx0 + x * ux, Y = y => cy - y * R;
+    function disegna() {
+      s.innerHTML = "";
+      const a = g * Math.PI / 180, P = C28circ(s, cx, cy, R, 1.25);
+      C28assi(s, X, Y, 0, 2 * Math.PI + 0.25, -1.2, 1.2, [-1, 1]);
+      C28curva(s, X, Y, Math.sin, 0, 2 * Math.PI, "#e7c9c9", 1.6, false, -2, 2);
+      C28curva(s, X, Y, Math.cos, 0, 2 * Math.PI, "#c9d4ea", 1.6, false, -2, 2);
+      if (a > 0) { C28curva(s, X, Y, Math.sin, 0, a, C.rosso, 2.6, false, -2, 2); C28curva(s, X, Y, Math.cos, 0, a, C.blu, 2.6, false, -2, 2); }
+      const p = P(Math.cos(a), Math.sin(a)), q = P(Math.cos(a), 0), o = P(0, 0);
+      S("line", { x1: o[0], y1: o[1], x2: p[0], y2: p[1], stroke: C.testo, "stroke-width": 1.4 }, s);
+      S("line", { x1: q[0], y1: q[1], x2: p[0], y2: p[1], stroke: C.rosso, "stroke-width": 3 }, s);
+      S("line", { x1: o[0], y1: o[1], x2: q[0], y2: q[1], stroke: C.blu, "stroke-width": 3 }, s);
+      if (a > 0) C28arco(s, P, 0, a, 0.25, C.testo);
+      S("line", { x1: p[0], y1: p[1], x2: X(a), y2: Y(Math.sin(a)), stroke: C.rosso, "stroke-width": 1, "stroke-dasharray": "3 3" }, s);
+      C28pt(s, p, C.testo, "P"); C28pt(s, [X(a), Y(Math.sin(a))], C.rosso); C28pt(s, [X(a), Y(Math.cos(a))], C.blu);
+      const sn = Math.sin(a), cs = Math.cos(a);
+      lett.innerHTML = `α = ${g}°${g % 15 === 0 ? " = " + C28pi(g) : ""} ≈ ${C28n(a, 3)}, ${C28quad(g)}. P(cos α; sin α) con cos α ≈ <span class="c2">${C28n(cs, 3)}</span> e sin α ≈ <span class="c1">${C28n(sn, 3)}</span>. ` +
+        `L'ordinata di P (segmento rosso) diventa l'altezza della sinusoide rossa, l'ascissa (segmento blu) quella della cosinusoide blu, nel punto di ascissa α.`;
+    }
+    disegna();
+  };
+
+  /* 28-3 ─ La tangente sulla retta x = 1: il punto T e il grafico con gli asintoti */
+  ANIM.tangente28 = function (el, stampa) {
+    let g = 50;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 700, Hh = 290, R = 62, cx = 95, cy = 145;
+    const s = svg(box, W, Hh); s.style.maxWidth = "700px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-tangente28");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C28range(com, "α =", -80, 260, 2, g, v => { g = v; disegna(); }, v => C28n(v, 0) + "°"); }
+    const gx0 = 330, ux = 62, uy = 28, X = x => gx0 + x * ux, Y = y => cy - y * uy;
+    function disegna() {
+      s.innerHTML = "";
+      const a = g * Math.PI / 180, P = C28circ(s, cx, cy, R, 1.35);
+      const lx = P(1, 0)[0];
+      S("line", { x1: lx, y1: 12, x2: lx, y2: Hh - 12, stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+      C28txt(s, lx + 6, 24, "x = 1", C.grigio, 11, "start");
+      C28assi(s, X, Y, -Math.PI / 2 - 0.3, 3 * Math.PI / 2 + 0.25, -4.6, 4.6, [-4, -2, 2, 4]);
+      for (const z of [-Math.PI / 2, Math.PI / 2, 3 * Math.PI / 2]) S("line", { x1: X(z), y1: 10, x2: X(z), y2: Hh - 10, stroke: C.grigio, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, s);
+      C28curva(s, X, Y, Math.tan, -Math.PI / 2 + 0.001, 3 * Math.PI / 2 - 0.001, C.verde, 2.4, false, -5, 5, [Math.PI / 2]);
+      const p = P(Math.cos(a), Math.sin(a)), o = P(0, 0);
+      const esiste = Math.abs(Math.cos(a)) > 1e-9, t = Math.tan(a);
+      if (a !== 0) C28arco(s, P, 0, a, 0.25, C.testo);
+      S("line", { x1: o[0], y1: o[1], x2: p[0], y2: p[1], stroke: C.testo, "stroke-width": 1.6 }, s);
+      if (esiste && Math.abs(t) < 2.2) {
+        const T = P(1, t);
+        S("line", { x1: o[0], y1: o[1], x2: T[0], y2: T[1], stroke: C.testo, "stroke-width": 1, "stroke-dasharray": Math.cos(a) < 0 ? "4 3" : "none" }, s);
+        S("line", { x1: lx, y1: o[1], x2: lx, y2: T[1], stroke: C.verde, "stroke-width": 3.2 }, s);
+        C28pt(s, T, C.verde, "T");
+      }
+      C28pt(s, p, C.testo, "P");
+      if (esiste && Math.abs(t) <= 4.6) C28pt(s, [X(a), Y(t)], C.verde);
+      lett.innerHTML = !esiste ? `α = ${g}°: il coseno è 0, la retta OP è l'asse y, parallela alla retta x = 1, e la tangente non esiste. Nel grafico c'è un asintoto verticale.` :
+        `α = ${g}°${g % 15 === 0 ? " = " + C28pi(g) : ""}, ${C28quad(g)}: tan α ≈ <span class="c3">${C28n(t, 3)}</span>. ` +
+        (Math.abs(t) >= 2.2 ? "Il punto T è fuori dalla figura: quando α si avvicina a 90° (o a −90°, 270°) la tangente diventa grande quanto si vuole in valore assoluto. " : "T(1; tan α) è il punto in cui la retta OP incontra la retta x = 1. ") +
+        `Gli angoli α e α + 180° hanno la stessa tangente: il periodo è π.`;
+    }
+    disegna();
+  };
+
+  /* 28-4 ─ Gli angoli associati: P e il punto P′ di un angolo associato, con il triangolo trasformato */
+  ANIM.associati28 = function (el, stampa) {
+    const forme = [
+      ["−α", a => -a, (x, y) => [x, -y], "sin(−α) = −sin α, cos(−α) = cos α", "simmetria rispetto all'asse x"],
+      ["π − α", a => Math.PI - a, (x, y) => [-x, y], "sin(π − α) = sin α, cos(π − α) = −cos α", "simmetria rispetto all'asse y"],
+      ["π + α", a => Math.PI + a, (x, y) => [-x, -y], "sin(π + α) = −sin α, cos(π + α) = −cos α", "simmetria rispetto all'origine"],
+      ["2π − α", a => 2 * Math.PI - a, (x, y) => [x, -y], "sin(2π − α) = −sin α, cos(2π − α) = cos α", "stesso punto di −α"],
+      ["π/2 − α", a => Math.PI / 2 - a, (x, y) => [y, x], "sin(π/2 − α) = cos α, cos(π/2 − α) = sin α", "simmetria rispetto alla bisettrice y = x"],
+      ["π/2 + α", a => Math.PI / 2 + a, (x, y) => [-y, x], "sin(π/2 + α) = cos α, cos(π/2 + α) = −sin α", "rotazione di 90° attorno a O"],
+      ["3π/2 − α", a => 3 * Math.PI / 2 - a, (x, y) => [-y, -x], "sin(3π/2 − α) = −cos α, cos(3π/2 − α) = −sin α", "simmetria rispetto alla bisettrice y = −x"],
+      ["3π/2 + α", a => 3 * Math.PI / 2 + a, (x, y) => [y, -x], "sin(3π/2 + α) = −cos α, cos(3π/2 + α) = sin α", "rotazione di 270° attorno a O"]];
+    let g = 35, kf = 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 340, Hh = 300, R = 105, cx = 170, cy = 150;
+    const s = svg(box, W, Hh); s.style.maxWidth = "380px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-associati28");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C28range(com, "α =", 0, 360, 5, g, v => { g = v; disegna(); }, v => v + "°");
+      const sc = H("div", { class: "comandi" }, el);
+      forme.forEach((f, k) => { const b = bottone(sc, f[0], () => { kf = k; disegna(); [...sc.children].forEach((c, j) => c.classList.toggle("secondario", j !== kf)); }, k !== kf); });
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const a = g * Math.PI / 180, f = forme[kf], a2 = f[1](a), P = C28circ(s, cx, cy, R, 1.35);
+      const x = Math.cos(a), y = Math.sin(a), [x2, y2] = f[2](x, y);
+      if (kf === 4) S("line", { x1: P(-1.3, -1.3)[0], y1: P(-1.3, -1.3)[1], x2: P(1.3, 1.3)[0], y2: P(1.3, 1.3)[1], stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
+      if (kf === 6) S("line", { x1: P(-1.3, 1.3)[0], y1: P(-1.3, 1.3)[1], x2: P(1.3, -1.3)[0], y2: P(1.3, -1.3)[1], stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
+      const o = P(0, 0), p = P(x, y), q = P(x, 0), p2 = P(x2, y2), [qx, qy] = f[2](x, 0), q2 = P(qx, qy);
+      S("line", { x1: o[0], y1: o[1], x2: q[0], y2: q[1], stroke: C.blu, "stroke-width": 3 }, s);
+      S("line", { x1: q[0], y1: q[1], x2: p[0], y2: p[1], stroke: C.rosso, "stroke-width": 3 }, s);
+      S("line", { x1: o[0], y1: o[1], x2: q2[0], y2: q2[1], stroke: C.blu, "stroke-width": 3, "stroke-dasharray": "6 3" }, s);
+      S("line", { x1: q2[0], y1: q2[1], x2: p2[0], y2: p2[1], stroke: C.rosso, "stroke-width": 3, "stroke-dasharray": "6 3" }, s);
+      S("line", { x1: o[0], y1: o[1], x2: p[0], y2: p[1], stroke: C.testo, "stroke-width": 1.6 }, s);
+      S("line", { x1: o[0], y1: o[1], x2: p2[0], y2: p2[1], stroke: C.testo, "stroke-width": 1.6 }, s);
+      if (a > 0) C28arco(s, P, 0, a, 0.2, C.rosso);
+      C28arco(s, P, 0, a2, 0.34, C.blu);
+      C28pt(s, p, C.testo, "P"); C28pt(s, p2, C.blu, "P′");
+      const n2 = v => C28n(v, 3);
+      lett.innerHTML = `α = ${g}°, associato ${f[0]} (${f[4]}). Il punto P′ ha coordinate (${n2(x2)}; ${n2(y2)}), cioè cos(${f[0]}) ≈ ${n2(Math.cos(a2))} e sin(${f[0]}) ≈ ${n2(Math.sin(a2))}; ` +
+        `cos α ≈ ${n2(x)}, sin α ≈ ${n2(y)}. Formule: ${f[3]}. I cateti tratteggiati del triangolo trasformato sono le immagini dei cateti di OQP, con gli stessi colori.`;
+    }
+    disegna();
+  };
+
+  /* 28-5 ─ La funzione sinusoidale y = A sin(ωx + φ) + k con i quattro cursori */
+  ANIM.sinusoide28 = function (el, stampa) {
+    let A = 2, w = 2, kf = -2, k = 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 700, Hh = 270, x0 = -Math.PI / 2, x1 = 2 * Math.PI + 0.3, ux = 82, uy = 30;
+    const s = svg(box, W, Hh); s.style.maxWidth = "700px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-sinusoide28");
+    const X = x => 30 + (x - x0) * ux, Y = y => 135 - y * uy;
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C28range(com, "<i>A</i> =", -3, 3, 0.5, A, v => { A = v === 0 ? 0.5 : v; disegna(); }, v => C28n(v === 0 ? 0.5 : v, 1));
+      C28range(com, "ω =", 0.5, 4, 0.5, w, v => { w = v; disegna(); }, v => C28n(v, 1));
+      C28range(com, "φ =", -6, 6, 1, kf, v => { kf = v; disegna(); }, v => C28pi(v * 30));
+      C28range(com, "<i>k</i> =", -2, 2, 0.5, k, v => { k = v; disegna(); }, v => C28n(v, 1));
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const ph = kf * Math.PI / 6;
+      C28assi(s, X, Y, x0, x1, -4.2, 4.2, [-4, -3, -2, -1, 1, 2, 3, 4]);
+      C28curva(s, X, Y, Math.sin, x0, x1, C.grigio, 1.6, true, -5, 5);
+      S("line", { x1: X(x0), y1: Y(k), x2: X(x1), y2: Y(k), stroke: C.grigio, "stroke-width": 1, "stroke-dasharray": "3 3" }, s);
+      C28curva(s, X, Y, x => A * Math.sin(w * x + ph) + k, x0, x1, C.rosso, 2.6, false, -5, 5);
+      const T = 2 * Math.PI / w, sf = -ph / w;
+      const sfh = Math.abs(sf) < 1e-9 ? "0 (nessuno sfasamento)" : `${C28n(sf, 3)} (${sf > 0 ? "a destra" : "a sinistra"})`;
+      const arg = `${w === 1 ? "" : C28n(w, 1)}<i>x</i>` + (kf ? ` ${ph < 0 ? "−" : "+"} ${C28pi(Math.abs(kf) * 30)}` : "");
+      const par = kf ? `<span class="gp gt"><span class="gpL"></span><span class="gpC">${arg}</span><span class="gpR"></span></span>` : ` ${arg}`;   /* revisione: sin 3x senza parentesi */
+      lett.innerHTML = `<i>y</i> = ${A === 1 ? "" : A === -1 ? "−" : C28n(A, 1) + " "}sin${par}`   /* revisione: «y = sin …», non «y = 1 sin …» */ + `` + (k ? ` ${k < 0 ? "−" : "+"} ${C28n(Math.abs(k), 1)}` : "") + `. ` +
+        `Ampiezza |<i>A</i>| = ${C28n(Math.abs(A), 1)}, periodo 2π/ω ≈ ${C28n(T, 3)}, sfasamento −φ/ω ≈ ${sfh}, linea centrale <i>y</i> = ${C28n(k, 1)}, massimo ${C28n(k + Math.abs(A), 1)} e minimo ${C28n(k - Math.abs(A), 1)}. In grigio tratteggiato la sinusoide <i>y</i> = sin <i>x</i>.`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 28 ==== */
+  /* ==== CAPITOLO 29 ==== */
+  /* strumenti comuni delle animazioni del cap. 29 (formule goniometriche) */
+  const C29n = (v, d) => { const k = Math.pow(10, d === undefined ? 3 : d); const r = Math.round(v * k) / k; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C29fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  const C29tx = (s, x, y, t, col, an, sz) => S("text", { x, y, "font-size": sz || 14, "font-weight": 700, "text-anchor": an || "middle", fill: col || C.testo, "font-family": "serif", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s, t);
+  const C29pt = (s, x, y, col, r) => S("circle", { cx: x, cy: y, r: r || 5, fill: col, stroke: "#fff", "stroke-width": 1.3 }, s);
+  function C29range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(val) : C29n(val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C29n(+r.value); cb(+r.value); });
+    return r;
+  }
+  const C29gr = g => `${String(g).replace("-", "−")}°`;
+  const C29rad = t => `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${t}</span></span>`;
+  /* a sin x + b cos x con i segni e senza il coefficiente 1 */
+  const C29lin = (a, b) => {
+    const term = (c, f, primo) => { if (Math.abs(c) < 1e-12) return ""; const ab = Math.abs(c); const k = Math.abs(ab - 1) < 1e-12 ? "" : C29n(ab, 2) + " ";
+      return (c < 0 ? (primo ? "−" : " − ") : (primo ? "" : " + ")) + k + f + " <i>x</i>"; };
+    const p = term(a, "sin", true); return (p + term(b, "cos", !p)) || "0";
+  };
+  /* assi con la griglia: X(x), Y(y) */
+  function C29assi(s, W, Hh, cx, cy, ux, uy, opz) {
+    opz = opz || {};
+    const X = x => cx + x * ux, Y = y => cy - y * uy;
+    S("line", { x1: 0, y1: cy, x2: W, y2: cy, stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("line", { x1: cx, y1: 0, x2: cx, y2: Hh, stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("text", { x: W - 8, y: cy - 6, "font-size": 13, "font-style": "italic", "text-anchor": "end", fill: C.testo, "font-family": "serif" }, s, opz.nx || "x");
+    S("text", { x: cx + 6, y: 12, "font-size": 13, "font-style": "italic", fill: C.testo, "font-family": "serif" }, s, opz.ny || "y");
+    return { X, Y };
+  }
+  function C29curva(s, P, f, x0, x1, Hh, attr, n) {
+    let d = "", su = false; n = n || 500;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, y = f(x), px = P.X(x), py = P.Y(y);
+      if (!isFinite(py) || py < -20 || py > Hh + 20) { su = false; continue; }
+      d += (su ? " L" : " M") + px.toFixed(1) + " " + py.toFixed(1); su = true;
+    }
+    return S("path", Object.assign({ d, fill: "none", stroke: C.rosso, "stroke-width": 2.4 }, attr || {}), s);
+  }
+  /* tacche dell'asse x nei multipli di π/2 */
+  function C29tacchePi(s, P, x0, x1, cy) {
+    const nomi = { "-2": "−π", "-1": "−π/2", "1": "π/2", "2": "π", "3": "3π/2", "4": "2π", "5": "5π/2", "6": "3π" };
+    for (let k = Math.ceil(x0 / (Math.PI / 2)); k * Math.PI / 2 <= x1; k++) if (k) {
+      const x = P.X(k * Math.PI / 2);
+      S("line", { x1: x, y1: cy - 3, x2: x, y2: cy + 3, stroke: C.testo }, s);
+      if (nomi[k]) S("text", { x, y: cy + 15, "font-size": 10, "text-anchor": "middle", fill: C.grigio, "font-family": "serif" }, s, nomi[k]);
+    }
+  }
+  /* arco di angolo (angoli in radianti, verso antiorario) */
+  function C29arco(s, cx, cy, r, a0, a1, col, sw) {
+    const n = Math.max(6, Math.ceil(Math.abs(a1 - a0) * 16)); let d = "";
+    for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; d += (i ? " L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy - r * Math.sin(a)).toFixed(1); }
+    return S("path", { d, fill: "none", stroke: col || C.testo, "stroke-width": sw || 1.5 }, s);
+  }
+
+  /* 1 ─ La dimostrazione della formula di sottrazione del coseno, passo passo, con α e β variabili */
+  ANIM.cosdiff29 = function (el, stampa) {
+    let ag = 120, bg = 45, passo = stampa ? 4 : 1;
+    const PASSI = [
+      "I punti P e Q sono associati agli angoli α e β; R è associato ad α − β, A(1; 0) all'angolo 0.",
+      "L'angolo da OQ a OP e l'angolo da OA a OR misurano tutti e due α − β, quindi gli angoli al centro QOP e AOR sono congruenti.",
+      "Ad angoli al centro congruenti corrispondono corde congruenti, quindi <span class=\"seg\">PQ</span> = <span class=\"seg\">AR</span>.",
+      "Si calcolano i quadrati delle due corde con la formula della distanza e si confrontano, e ne segue la formula."];
+    const box = H("div", {}, el), lista = H("ol", { class: "passaggi c29-passi" }, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = ""; const W = 400, Hh = 330, s = svg(box, W, Hh); s.style.maxWidth = "420px"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-cosdiff29");
+      const R = 120, cx = 190, cy = 165, P = C29assi(s, W, Hh, cx, cy, R, R);
+      S("circle", { cx, cy, r: R, fill: "none", stroke: C.testo, "stroke-width": 1.4 }, s);
+      const a = ag * Math.PI / 180, b = bg * Math.PI / 180, d = a - b;
+      const A = [P.X(Math.cos(a)), P.Y(Math.sin(a))], B = [P.X(Math.cos(b)), P.Y(Math.sin(b))], Cc = [P.X(Math.cos(d)), P.Y(Math.sin(d))], D = [P.X(1), P.Y(0)];
+      [A, B, Cc, D].forEach(q => S("line", { x1: cx, y1: cy, x2: q[0], y2: q[1], stroke: C.grigio, "stroke-width": 1 }, s));
+      if (passo >= 2) {
+        let a0 = b, a1 = a; if (a1 < a0) a1 += 2 * Math.PI;
+        C29arco(s, cx, cy, 28, a0, a1, C.viola, 2);
+        let c1 = d; while (c1 < 0) c1 += 2 * Math.PI;
+        C29arco(s, cx, cy, 40, 0, c1, C.viola, 2);
+      }
+      if (passo >= 3) {
+        S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: C.arancio, "stroke-width": 2.6 }, s);
+        S("line", { x1: D[0], y1: D[1], x2: Cc[0], y2: Cc[1], stroke: C.arancio, "stroke-width": 2.6 }, s);
+      }
+      C29pt(s, A[0], A[1], C.rosso); C29pt(s, B[0], B[1], C.rosso); C29pt(s, Cc[0], Cc[1], C.blu); C29pt(s, D[0], D[1], C.blu);
+      const et = (q, t, col) => { const dx = q[0] - cx, dy = q[1] - cy, L = Math.hypot(dx, dy) || 1; const vic = Math.abs(dy) < 14 || Math.abs(dx) < 14; C29tx(s, q[0] + dx / L * 16 + (vic ? 10 : 0), q[1] + dy / L * 16 + 5 + (vic ? 14 : 0), t, col); };
+      et(A, "P", C.rosso); et(B, "Q", C.rosso); et(Cc, "R", C.blu); et(D, "A", C.blu);
+      [...lista.children].forEach((li, k) => { li.style.opacity = k < passo ? 1 : 0.35; li.style.fontWeight = k === passo - 1 ? 700 : 400; });
+      const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      const AB2 = (ca - cb) ** 2 + (sa - sb) ** 2, DC2 = (Math.cos(d) - 1) ** 2 + Math.sin(d) ** 2;
+      lett.innerHTML = `α = ${C29gr(ag)}, β = ${C29gr(bg)}, α − β = ${C29gr(ag - bg)}.` + (passo >= 4 ?
+        `<br><span class="seg">PQ</span><sup>2</sup> = ${C29n(AB2)} = 2 − 2(cos α cos β + sin α sin β), &ensp; <span class="seg">AR</span><sup>2</sup> = ${C29n(DC2)} = 2 − 2 cos(α − β).` +
+        `<br>cos(α − β) = <b>${C29n(Math.cos(d))}</b> &ensp; e &ensp; cos α cos β + sin α sin β = <b>${C29n(ca * cb + sa * sb)}</b>, uguali per ogni α e β.` : "");
+    }
+    PASSI.forEach(t => H("li", {}, lista, t));
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C29range(com, "α =", 0, 360, 5, ag, v => { ag = v; disegna(); }, C29gr);
+      C29range(com, "β =", 0, 360, 5, bg, v => { bg = v; disegna(); }, C29gr);
+      bottone(com, "◀ passo precedente", () => { passo = Math.max(1, passo - 1); disegna(); }, true);
+      bottone(com, "passo successivo ▶", () => { passo = Math.min(4, passo + 1); disegna(); });
+    }
+    disegna();
+  };
+
+  /* 2 ─ L'angolo fra due rette al variare dei coefficienti angolari */
+  ANIM.angolorette29 = function (el, stampa) {
+    let m1 = 3, m2 = 0.5;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = ""; const W = 380, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "400px"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-angolorette29");
+      const u = 40, cx = W / 2, cy = Hh / 2, P = C29assi(s, W, Hh, cx, cy, u, u);
+      const retta = (m, col) => { const xs = [-5, 5]; S("line", { x1: P.X(xs[0]), y1: P.Y(m * xs[0]), x2: P.X(xs[1]), y2: P.Y(m * xs[1]), stroke: col, "stroke-width": 2.4 }, s); };
+      retta(m1, C.blu); retta(m2, C.arancio);
+      const a1 = Math.atan(m1), a2 = Math.atan(m2);
+      const n1 = a1 < 0 ? a1 + Math.PI : a1, n2 = a2 < 0 ? a2 + Math.PI : a2;
+      C29arco(s, cx, cy, 30, 0, n1, C.blu, 1.6); C29arco(s, cx, cy, 44, 0, n2, C.arancio, 1.6);
+      let lo = Math.min(n1, n2), hi = Math.max(n1, n2), th = hi - lo;
+      if (th > Math.PI / 2) { C29arco(s, cx, cy, 62, hi, lo + Math.PI, C.testo, 2.2); th = Math.PI - th; } else C29arco(s, cx, cy, 62, lo, hi, C.testo, 2.2);
+      const lab = (m, t, col, dy) => { const x = 3 / Math.max(1, Math.abs(m)); C29tx(s, P.X(x) + 10, P.Y(m * x) + dy, t, col, "start"); };
+      lab(m1, "r", C.blu, -4); lab(m2, "s", C.arancio, 16);
+      const den = 1 + m1 * m2, mm = `<i>m</i><sub>1</sub>`, m_ = `<i>m</i><sub>2</sub>`;
+      let t = `${mm} = ${C29n(m1, 2)}, &ensp; ${m_} = ${C29n(m2, 2)}. &ensp; `;
+      if (Math.abs(m1 - m2) < 1e-9) t += "Le rette sono parallele: non formano un angolo.";
+      else if (Math.abs(den) < 1e-9) t += `1 + ${mm}${m_} = 0, quindi le rette sono <b>perpendicolari</b>, θ = ${C29fr("π", "2")}.`;
+      else { const tg = Math.abs((m1 - m2) / den), p2 = m2 < 0 ? `(${C29n(m2, 2)})` : C29n(m2, 2);
+        t += `tan θ = <span class="gp gb"><span class="gpL"></span><span class="gpC">${C29fr(`${C29n(m1, 2)} − ${p2}`, `1 + ${C29n(m1, 2)} · ${p2}`)}</span><span class="gpR"></span></span> = ${C29n(tg)}, &ensp; θ ≈ <b>${C29n(th, 2)}</b> (circa ${C29n(th * 180 / Math.PI, 1)}°).`; }
+      lett.innerHTML = t + "<br>L'arco nero indica l'angolo θ fra le due rette, il minore dei quattro angoli che formano; gli archi colorati sono gli angoli di inclinazione.";
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C29range(com, "<i>m</i><sub>1</sub> =", -4, 4, 0.25, m1, v => { m1 = v; disegna(); }, v => C29n(v, 2));
+      C29range(com, "<i>m</i><sub>2</sub> =", -4, 4, 0.25, m2, v => { m2 = v; disegna(); }, v => C29n(v, 2));
+    }
+    disegna();
+  };
+
+  /* 3 ─ a sin x + b cos x e la sinusoide r sin(x + φ) */
+  ANIM.aggiunto29 = function (el, stampa) {
+    let a = 1, b = 1.5;
+    const box = H("div", { class: "c29-due" }, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = "";
+      const W = 420, Hh = 260, s = svg(box, W, Hh); s.style.maxWidth = "440px"; s.setAttribute("data-d", "anim-aggiunto29");
+      const P = C29assi(s, W, Hh, 70, Hh / 2, 36, 30);
+      C29tacchePi(s, P, -Math.PI / 2, 3 * Math.PI, Hh / 2);
+      const r = Math.hypot(a, b), ph = Math.atan2(b, a);
+      C29curva(s, P, x => a * Math.sin(x), -1.9, 9.6, Hh, { stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "5 4" });
+      C29curva(s, P, x => b * Math.cos(x), -1.9, 9.6, Hh, { stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "2 3" });
+      C29curva(s, P, x => a * Math.sin(x) + b * Math.cos(x), -1.9, 9.6, Hh, { stroke: C.rosso, "stroke-width": 4, opacity: 0.45 });
+      C29curva(s, P, x => r * Math.sin(x + ph), -1.9, 9.6, Hh, { stroke: C.rosso, "stroke-width": 1.6 });
+      const s2 = svg(box, 170, 170); s2.style.maxWidth = "180px"; s2.setAttribute("data-d", "anim-aggiunto29-cerchio");
+      const k = 22, q = { X: x => 85 + x * k, Y: y => 85 - y * k };
+      S("line", { x1: 0, y1: 85, x2: 170, y2: 85, stroke: C.testo }, s2); S("line", { x1: 85, y1: 0, x2: 85, y2: 170, stroke: C.testo }, s2);
+      S("circle", { cx: 85, cy: 85, r: k, fill: "none", stroke: C.grigio }, s2);
+      S("line", { x1: 85, y1: 85, x2: q.X(a), y2: q.Y(b), stroke: C.rosso, "stroke-width": 2.2 }, s2);
+      C29arco(s2, 85, 85, 14, 0, ph < 0 ? ph + 2 * Math.PI : ph, C.testo, 1.4);
+      C29pt(s2, q.X(a), q.Y(b), C.rosso, 4); C29tx(s2, q.X(a) + (a >= 0 ? 10 : -10), q.Y(b) - 6, "(a; b)", C.rosso, a >= 0 ? "start" : "end", 11);
+      const fi = ph, fiTxt = C29n(fi, 2);
+      const fiS = fi < 0 ? ` − ${C29n(-fi, 2)}` : ` + ${fiTxt}`;
+      lett.innerHTML = `<i>y</i> = ${C29lin(a, b)} &emsp; <i>r</i> = ${C29rad("<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>")} = <b>${C29n(r, 3)}</b>, &ensp; φ ≈ <b>${fiTxt}</b> &emsp; → &emsp; <i>y</i> = ${C29n(r, 3)} sin(<i>x</i>${fiS}).<br>` +
+        `La curva rossa sottile è <i>r</i> sin(<i>x</i> + φ), quella spessa e chiara è <i>a</i> sin <i>x</i> + <i>b</i> cos <i>x</i>, e le due curve coincidono sempre. In grigio tratteggiato <i>a</i> sin <i>x</i>, in grigio punteggiato <i>b</i> cos <i>x</i>. Nel cerchio a destra il punto (<i>a</i>; <i>b</i>) a distanza <i>r</i> dall'origine forma l'angolo φ con l'asse <i>x</i>.`;
+      if (Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9) lett.innerHTML = "Con <i>a</i> = <i>b</i> = 0 la funzione è nulla, e il teorema richiede che <i>a</i> e <i>b</i> non siano entrambi nulli.";
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C29range(com, "<i>a</i> =", -3, 3, 0.5, a, v => { a = v; disegna(); }, v => C29n(v, 1));
+      C29range(com, "<i>b</i> =", -3, 3, 0.5, b, v => { b = v; disegna(); }, v => C29n(v, 1));
+    }
+    disegna();
+  };
+
+  /* 4 ─ La somma di due onde e i battimenti */
+  ANIM.battimenti29 = function (el, stampa) {
+    let f1 = 10, f2 = 12;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = ""; const W = 520, Hh = 220, s = svg(box, W, Hh); s.style.maxWidth = "560px"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-battimenti29");
+      const P = C29assi(s, W, Hh, 24, Hh / 2, 240, 45, { nx: "t (s)" });
+      for (let k = 1; k <= 2; k += 0.5) { const x = P.X(k); S("line", { x1: x, y1: Hh / 2 - 3, x2: x, y2: Hh / 2 + 3, stroke: C.testo }, s); S("text", { x, y: Hh / 2 + 15, "font-size": 10, "text-anchor": "middle", fill: C.grigio, "font-family": "serif" }, s, C29n(k, 1)); }
+      [2, -2].forEach(v => S("text", { x: 18, y: P.Y(v) + 4, "font-size": 10, "text-anchor": "end", fill: C.grigio, "font-family": "serif" }, s, C29n(v)));
+      const inv = t => 2 * Math.cos(Math.PI * (f1 - f2) * t);
+      C29curva(s, P, inv, 0, 2.05, Hh, { stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, 300);
+      C29curva(s, P, t => -inv(t), 0, 2.05, Hh, { stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, 300);
+      C29curva(s, P, t => Math.sin(2 * Math.PI * f1 * t) + Math.sin(2 * Math.PI * f2 * t), 0, 2.05, Hh, { stroke: C.rosso, "stroke-width": 1.5 }, 2400);
+      const db = Math.abs(f1 - f2), fm = (f1 + f2) / 2;
+      lett.innerHTML = `sin(2π · ${C29n(f1, 1)}<i>t</i>) + sin(2π · ${C29n(f2, 1)}<i>t</i>) = 2 cos(2π${Math.abs(f1 - f2) / 2 === 1 ? "" : " · " + C29n(Math.abs(f1 - f2) / 2, 2)}<i>t</i>) · sin(2π · ${C29n(fm, 2)}<i>t</i>)<br>` +
+        (db === 0 ? "Le frequenze sono uguali, quindi l'onda ha ampiezza costante 2 e non ci sono battimenti." :
+        `Onda di frequenza media <b>${C29n(fm, 2)} Hz</b>, con il volume massimo <b>${C29n(db, 1)}</b> ${db === 1 ? "volta" : "volte"} al secondo (|<i>f</i><sub>1</sub> − <i>f</i><sub>2</sub>|), e questi aumenti del volume sono i battimenti. Le curve grigie sono ±2 cos(π(<i>f</i><sub>1</sub> − <i>f</i><sub>2</sub>)<i>t</i>). Le frequenze sono basse per vedere bene le onde; con le note musicali, per esempio 440 Hz e 444 Hz, si sentono 4 battimenti al secondo.`);
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C29range(com, "<i>f</i><sub>1</sub> (Hz) =", 6, 16, 0.5, f1, v => { f1 = v; disegna(); }, v => C29n(v, 1));
+      C29range(com, "<i>f</i><sub>2</sub> (Hz) =", 6, 16, 0.5, f2, v => { f2 = v; disegna(); }, v => C29n(v, 1));
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 29 ==== */
+  /* ==== CAPITOLO 30 ==== */
+  /* strumenti comuni delle animazioni del cap. 30 (equazioni e disequazioni goniometriche).
+     Colori comuni ai cap. 28-31: seno rosso, coseno blu, tangente verde; circonferenza e assi neri, asintoti grigi tratteggiati. */
+  const C30n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C30fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  const C30rad = n => `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${n}</span></span>`;
+  /* coefficiente davanti a una lettera: 1 → niente, −1 → −, altrimenti il numero */
+  const C30co = (v, primo) => { const a = Math.abs(v), sg = v < 0 ? (primo ? "−" : " − ") : (primo ? "" : " + "); return sg + (Math.abs(a - 1) < 1e-12 ? "" : C30n(a)); };
+  /* angolo in radianti: multiplo di π/12 scritto con π (frazione), altrimenti con due decimali */
+  function C30ang(v) {
+    const q = v / Math.PI * 12, r = Math.round(q);
+    if (Math.abs(q - r) < 1e-7) {
+      if (r === 0) return "0";
+      const g = (a, b) => (b ? g(b, a % b) : a), m = g(Math.abs(r), 12), p = r / m, d = 12 / m;
+      const num = (Math.abs(p) === 1 ? "" : Math.abs(p)) + "π";
+      return (p < 0 ? "−" : "") + (d === 1 ? num : C30fr(num, d));
+    }
+    return C30n(v, 2);
+  }
+  /* angolo per le scritte SVG (testo semplice) */
+  function C30angT(v) {
+    const q = v / Math.PI * 12, r = Math.round(q);
+    if (Math.abs(q - r) < 1e-7) {
+      if (r === 0) return "0";
+      const g = (a, b) => (b ? g(b, a % b) : a), m = g(Math.abs(r), 12), p = r / m, d = 12 / m;
+      const num = (Math.abs(p) === 1 ? "" : Math.abs(p)) + "π";
+      return (p < 0 ? "−" : "") + (d === 1 ? num : num + "/" + d);
+    }
+    return C30n(v, 2);
+  }
+  function C30range(com, et, min, max, step, val, cb) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, C30n(val));
+    r.addEventListener("input", () => { o.textContent = C30n(+r.value); cb(+r.value); });
+    return r;
+  }
+  function C30scelta(com, voci, val, cb) {
+    const box = H("div", { class: "c30-scelta", role: "group" }, com);
+    const bb = voci.map(([v, t]) => { const b = H("button", { type: "button", class: v === val ? "" : "secondario", "aria-pressed": v === val ? "true" : "false" }, box, t);
+      b.addEventListener("click", () => { bb.forEach(x => { x.className = "secondario"; x.setAttribute("aria-pressed", "false"); }); b.className = ""; b.setAttribute("aria-pressed", "true"); cb(v); }); return b; });
+    return box;
+  }
+  /* circonferenza goniometrica: centro (cx; cy), raggio r; restituisce la funzione delle coordinate */
+  function C30circ(s, cx, cy, r, ax) {
+    ax = ax || ["x", "y"];
+    S("line", { x1: cx - r - 26, y1: cy, x2: cx + r + 26, y2: cy, stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("line", { x1: cx, y1: cy + r + 26, x2: cx, y2: cy - r - 26, stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("text", { x: cx + r + 22, y: cy - 7, "font-size": 14, "font-style": "italic", "font-family": "serif", fill: C.testo }, s, ax[0]);
+    S("text", { x: cx + 7, y: cy - r - 16, "font-size": 14, "font-style": "italic", "font-family": "serif", fill: C.testo }, s, ax[1]);
+    S("circle", { cx, cy, r, fill: "none", stroke: C.testo, "stroke-width": 1.5 }, s);
+    return (x, y) => [cx + x * r, cy - y * r];
+  }
+  const C30pt = (s, p, col, vuoto) => S("circle", { cx: p[0], cy: p[1], r: 4.6, fill: vuoto ? "#fff" : col, stroke: col, "stroke-width": 1.8 }, s);
+  const C30tx = (s, x, y, t, col, an, sz) => S("text", { x, y, "font-size": sz || 13, "font-weight": 700, "text-anchor": an || "middle", fill: col || C.testo, "font-family": "serif", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s, t);
+  /* grafico: x da x0 a x1 (radianti), y da y0 a y1; tacche ogni π/2 */
+  function C30graf(s, L, T, W, Hh, x0, x1, y0, y1) {
+    const X = x => L + (x - x0) / (x1 - x0) * W, Y = y => T + (y1 - y) / (y1 - y0) * Hh;
+    for (let k = Math.ceil(x0 / (Math.PI / 2)); k * Math.PI / 2 <= x1 + 1e-9; k++) {
+      const x = X(k * Math.PI / 2);
+      S("line", { x1: x, y1: T, x2: x, y2: T + Hh, stroke: "#eee7d8" }, s);
+      if (k) S("text", { x, y: Y(0) + 15, "font-size": 11, "text-anchor": "middle", fill: "#5a5448" }, s, C30angT(k * Math.PI / 2));
+    }
+    S("line", { x1: L - 4, y1: Y(0), x2: L + W + 8, y2: Y(0), stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("line", { x1: X(0), y1: T + Hh + 4, x2: X(0), y2: T - 6, stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("text", { x: L + W + 6, y: Y(0) - 7, "font-size": 14, "font-style": "italic", "font-family": "serif", fill: C.testo }, s, "x");
+    S("text", { x: X(0) + 6, y: T - 2, "font-size": 14, "font-style": "italic", "font-family": "serif", fill: C.testo }, s, "y");
+    for (const v of [-1, 1]) if (v >= y0 && v <= y1) S("text", { x: X(0) - 5, y: Y(v) + 4, "font-size": 11, "text-anchor": "end", fill: "#5a5448" }, s, C30n(v));
+    return { X, Y };
+  }
+  function C30curva(s, G, f, a, b, col, x0, x1, y0, y1) {
+    let d = "", su = false;
+    for (let i = 0; i <= 500; i++) {
+      const x = a + (b - a) * i / 500, y = f(x);
+      if (!isFinite(y) || y > y1 + 0.5 || y < y0 - 0.5) { su = false; continue; }
+      d += (su ? " L" : " M") + G.X(x).toFixed(1) + " " + G.Y(y).toFixed(1); su = true;
+    }
+    return S("path", { d, fill: "none", stroke: col, "stroke-width": 2.4 }, s);
+  }
+  /* soluzioni di sin x = a, cos x = a, tan x = a in [0; 2π[ */
+  function C30sol(f, a) {
+    if (f === "sin") { if (Math.abs(a) > 1) return []; const al = Math.asin(a); const v = [al, Math.PI - al].map(t => (t + 2 * Math.PI) % (2 * Math.PI)); return [...new Set(v.map(t => +t.toFixed(10)))].sort((p, q) => p - q); }
+    if (f === "cos") { if (Math.abs(a) > 1) return []; const be = Math.acos(a); const v = [be, 2 * Math.PI - be].map(t => t % (2 * Math.PI)); return [...new Set(v.map(t => +t.toFixed(10)))].sort((p, q) => p - q); }
+    const g = Math.atan(a); return [(g + Math.PI) % Math.PI, (g + Math.PI) % Math.PI + Math.PI].sort((p, q) => p - q);
+  }
+  const C30COL = { sin: C.rosso, cos: C.blu, tan: C.verde };
+
+  /* 1 ─ Le soluzioni di sin x = a, cos x = a, tan x = a sulla circonferenza goniometrica e sul grafico */
+  ANIM.soluzioni30 = function (el, stampa) {
+    let f = "sin", a = 0.5;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    let rng = null;
+    function disegna() {
+      box.innerHTML = "";
+      const W = 640, Hh = 250, s = svg(box, W, Hh); s.style.maxWidth = "660px"; s.style.display = "block"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-soluzioni30");
+      const col = C30COL[f];
+      const P = C30circ(s, 120, 125, 78);
+      const G = C30graf(s, 262, 30, 360, 190, -0.15, 2 * Math.PI + 0.15, f === "tan" ? -3 : -1.6, f === "tan" ? 3 : 1.6);
+      const y0 = f === "tan" ? -3 : -1.6, y1 = -y0;
+      /* retta sulla circonferenza */
+      if (f === "sin") { const q = P(0, a); S("line", { x1: 20, y1: q[1], x2: 220, y2: q[1], stroke: col, "stroke-width": 1.8, "stroke-dasharray": "6 4" }, s); }
+      else if (f === "cos") { const q = P(a, 0); S("line", { x1: q[0], y1: 25, x2: q[0], y2: 225, stroke: col, "stroke-width": 1.8, "stroke-dasharray": "6 4" }, s); }
+      else {
+        const t1 = P(1, 0); S("line", { x1: t1[0], y1: 20, x2: t1[0], y2: 230, stroke: C.grigio, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, s);
+        const k = 1.35 / Math.hypot(1, a), p1 = P(-k, -k * a), p2 = P(k, k * a);
+        S("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: col, "stroke-width": 1.8, "stroke-dasharray": "6 4" }, s);
+        const T = P(1, a); if (T[1] > 22 && T[1] < 228) { C30pt(s, T, col); C30tx(s, T[0] + 10, T[1] - 6, "T", col, "start"); }
+      }
+      /* grafico */
+      if (f === "tan") for (const z of [Math.PI / 2, 3 * Math.PI / 2]) S("line", { x1: G.X(z), y1: 30, x2: G.X(z), y2: 220, stroke: C.grigio, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, s);
+      const fn = f === "sin" ? Math.sin : f === "cos" ? Math.cos : (x => Math.abs(Math.cos(x)) < 1e-6 ? NaN : Math.tan(x));
+      C30curva(s, G, fn, -0.15, 2 * Math.PI + 0.15, col, 0, 0, y0, y1);
+      if (a >= y0 && a <= y1) S("line", { x1: 258, y1: G.Y(a), x2: 630, y2: G.Y(a), stroke: C.arancio, "stroke-width": 1.8 }, s);
+      const sol = C30sol(f, a);
+      sol.forEach((t, j) => {
+        const q = P(Math.cos(t), Math.sin(t)); C30pt(s, q, col); C30tx(s, q[0] + (Math.cos(t) >= 0 ? 12 : -12), q[1] - 8, j ? "P′" : "P", col, Math.cos(t) >= 0 ? "start" : "end");
+        C30pt(s, [G.X(t), G.Y(a)], C.testo);
+      });
+      const nome = f === "tan" ? "tan" : f;
+      formula.innerHTML = `${nome} <i>x</i> = ${C30n(a)}`;
+      let txt;
+      if (!sol.length) txt = `Il numero ${C30n(a)} non è compreso fra −1 e 1, quindi la retta non incontra la circonferenza goniometrica e il grafico non incontra la retta <i>y</i> = ${C30n(a)}. L'equazione è <b>impossibile</b>.`;
+      else {
+        const per = f === "tan" ? "<i>k</i>π" : "2<i>k</i>π";
+        const rap = f === "tan" ? [sol[0]] : sol;
+        txt = (sol.length === 1 ? `La retta è tangente alla circonferenza, quindi fra 0 e 2π c'è una sola soluzione, ${C30ang(sol[0])}. ` : `Le soluzioni fra 0 e 2π sono ${sol.map(C30ang).join(" e ")}. `) +
+          `Tutte le soluzioni sono ${rap.map(t => "<i>x</i> = " + C30ang(t) + " + " + per).join(" ∨ ")}, <i>k</i> ∈ ℤ.`;
+      }
+      lett.innerHTML = txt;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C30scelta(com, [["sin", "sin x = a"], ["cos", "cos x = a"], ["tan", "tan x = a"]], f, v => { f = v; if (f !== "tan" && Math.abs(a) > 1.5) a = 0.5; rng.max = f === "tan" ? 3 : 1.5; rng.min = f === "tan" ? -3 : -1.5; rng.value = a; rng.nextElementSibling.textContent = C30n(a); disegna(); });
+      rng = C30range(com, "<i>a</i> =", -1.5, 1.5, 0.05, a, v => { a = v; disegna(); });
+    }
+    disegna();
+  };
+
+  /* 2 ─ Il metodo grafico delle equazioni lineari: la retta bX + aY = c e la circonferenza goniometrica */
+  ANIM.lineare30 = function (el, stampa) {
+    let a = Math.sqrt(3), b = -1, c = 1, aI = 1.73, bI = -1;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = "";
+      const W = 360, Hh = 330, s = svg(box, W, Hh); s.style.maxWidth = "380px"; s.style.display = "block"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-lineare30");
+      const r = 95, cx = 180, cy = 165, P = C30circ(s, cx, cy, r, ["X", "Y"]);
+      /* retta b X + a Y = c: due punti lontani */
+      const n = Math.hypot(a, b), d = Math.abs(c) / n;
+      const ux = b / n, uy = a / n, px = c / n * ux, py = c / n * uy, L = 4;
+      const p1 = P(px - L * uy, py + L * ux), p2 = P(px + L * uy, py - L * ux);
+      const cp = S("clipPath", { id: "c30clipLin" }, S("defs", {}, s)); S("rect", { x: 4, y: 4, width: W - 8, height: Hh - 8 }, cp);
+      S("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: C.arancio, "stroke-width": 2.2, "clip-path": "url(#c30clipLin)" }, s);
+      const H0 = P(px, py); S("line", { x1: cx, y1: cy, x2: H0[0], y2: H0[1], stroke: C.grigio, "stroke-width": 1.2, "stroke-dasharray": "4 3" }, s);
+      const pts = [];
+      if (d <= 1 + 1e-9) {
+        const h = Math.sqrt(Math.max(0, 1 - d * d)), s0 = c / n;
+        for (const sg of (h < 1e-9 ? [1] : [1, -1])) { const X0 = s0 * ux + sg * h * (-uy), Y0 = s0 * uy + sg * h * ux; pts.push([X0, Y0]); }
+      }
+      pts.forEach(([X0, Y0], j) => { const q = P(X0, Y0); C30pt(s, q, C.rosso); C30tx(s, q[0] + (X0 >= 0 ? 12 : -12), q[1] - 8, j ? "B" : "A", C.rosso, X0 >= 0 ? "start" : "end"); });
+      const t1 = aI ? C30co(aI, true) + " sin <i>x</i>" : "", t2 = bI ? C30co(bI, !aI) + " cos <i>x</i>" : "";
+      const r1 = bI ? C30co(bI, true) + "<i>X</i>" : "", r2 = aI ? C30co(aI, !bI) + "<i>Y</i>" : "";
+      formula.innerHTML = `${t1}${t2} = ${C30n(c)} &emsp; → &emsp; retta ${r1}${r2} = ${C30n(c)}`;
+      const ang = pts.map(([X0, Y0]) => (Math.atan2(Y0, X0) + 2 * Math.PI) % (2 * Math.PI)).sort((p, q) => p - q);
+      lett.innerHTML = `La distanza della retta dal centro O è ${C30n(d)} &emsp; (<i>c</i><sup>2</sup> = ${C30n(c * c)}, <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = ${C30n(a * a + b * b)}).<br>` +
+        (d > 1 + 1e-9 ? "La distanza supera il raggio 1, quindi la retta non incontra la circonferenza e l'equazione è <b>impossibile</b>." :
+          (pts.length === 1 ? `La retta è <b>tangente</b> e in un giro c'è una sola soluzione, <i>x</i> = ${C30ang(ang[0])} + 2<i>k</i>π.` :
+            `La retta è <b>secante</b> e in un giro ci sono due soluzioni, ${ang.map(t => "<i>x</i> = " + C30ang(t) + " + 2<i>k</i>π").join(" ∨ ")}.`));
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C30range(com, "<i>a</i> =", -3, 3, 0.5, 1.5, v => { aI = v; a = v; if (a === 0 && b === 0) b = 1; disegna(); });
+      C30range(com, "<i>b</i> =", -3, 3, 0.5, -1, v => { bI = v; b = v; if (a === 0 && b === 0) a = 1; disegna(); });
+      C30range(com, "<i>c</i> =", -4, 4, 0.25, 1, v => { c = v; disegna(); });
+      a = 1.5; aI = 1.5;
+    }
+    disegna();
+  };
+
+  /* 3 ─ Disequazioni elementari: l'arco sulla circonferenza goniometrica e gli intervalli sul grafico */
+  ANIM.diseq30 = function (el, stampa) {
+    let f = "sin", rel = ">", a = 0.5;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function intervalli() {
+      /* intervalli (aperti) delle soluzioni in [0; 2π] */
+      const fn = f === "sin" ? Math.sin : Math.cos, out = []; let ini = null;
+      const N = 2000;
+      for (let i = 0; i <= N; i++) {
+        const x = 2 * Math.PI * i / N, ok = rel === ">" ? fn(x) > a + 1e-12 : fn(x) < a - 1e-12;
+        if (ok && ini === null) ini = x;
+        if ((!ok || i === N) && ini !== null) { out.push([ini, ok && i === N ? 2 * Math.PI : x]); ini = null; }
+      }
+      return out;
+    }
+    function disegna() {
+      box.innerHTML = "";
+      const W = 640, Hh = 250, s = svg(box, W, Hh); s.style.maxWidth = "660px"; s.style.display = "block"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-diseq30");
+      const col = C30COL[f];
+      const P = C30circ(s, 120, 125, 78);
+      const G = C30graf(s, 262, 30, 360, 190, -0.15, 2 * Math.PI + 0.15, -1.6, 1.6);
+      if (f === "sin") { const q = P(0, a); S("line", { x1: 20, y1: q[1], x2: 220, y2: q[1], stroke: col, "stroke-width": 1.6, "stroke-dasharray": "6 4" }, s); }
+      else { const q = P(a, 0); S("line", { x1: q[0], y1: 25, x2: q[0], y2: 225, stroke: col, "stroke-width": 1.6, "stroke-dasharray": "6 4" }, s); }
+      C30curva(s, G, f === "sin" ? Math.sin : Math.cos, -0.15, 2 * Math.PI + 0.15, col, 0, 0, -1.6, 1.6);
+      S("line", { x1: 258, y1: G.Y(a), x2: 630, y2: G.Y(a), stroke: C.arancio, "stroke-width": 1.6 }, s);
+      const iv = intervalli();
+      iv.forEach(([p, q]) => {
+        let d = "";
+        for (let i = 0; i <= 60; i++) { const t = p + (q - p) * i / 60, z = P(Math.cos(t), Math.sin(t)); d += (i ? " L" : "M") + z[0].toFixed(1) + " " + z[1].toFixed(1); }
+        S("path", { d, fill: "none", stroke: C.verde, "stroke-width": 6, opacity: 0.85 }, s);
+        S("line", { x1: G.X(p), y1: G.Y(0), x2: G.X(q), y2: G.Y(0), stroke: C.verde, "stroke-width": 6, opacity: 0.85 }, s);
+      });
+      const nome = f;
+      formula.innerHTML = `${nome} <i>x</i> ${rel === ">" ? "&gt;" : "&lt;"} ${C30n(a)}`;
+      /* scrittura delle soluzioni con un solo intervallo per periodo */
+      let txt;
+      if (!iv.length) txt = "Nessun punto della circonferenza soddisfa la disuguaglianza: la disequazione non ha soluzioni.";
+      else if (iv.length === 1 && iv[0][0] < 1e-9 && iv[0][1] > 2 * Math.PI - 1e-9) txt = "Tutti i punti della circonferenza soddisfano la disuguaglianza: ogni <i>x</i> ∈ ℝ è soluzione" + (Math.abs(a) === 1 ? ", tranne un angolo per giro." : ".");
+      else {
+        let lo = iv[0][0], hi = iv[0][1];
+        if (iv.length === 2) { lo = iv[1][0]; hi = iv[0][1] + 2 * Math.PI; }
+        else if (iv[0][0] < 1e-9) { lo = 0; }
+        const L = f === "sin" ? (rel === ">" ? Math.asin(a) : Math.PI - Math.asin(a)) : (rel === ">" ? -Math.acos(a) : Math.acos(a));
+        const R = f === "sin" ? (rel === ">" ? Math.PI - Math.asin(a) : 2 * Math.PI + Math.asin(a)) : (rel === ">" ? Math.acos(a) : 2 * Math.PI - Math.acos(a));
+        txt = `L'arco verde e gli intervalli verdi sull'asse <i>x</i> sono le soluzioni. In un periodo ${C30ang(L)} &lt; <i>x</i> &lt; ${C30ang(R)}; tutte le soluzioni sono ${C30ang(L)} + 2<i>k</i>π &lt; <i>x</i> &lt; ${C30ang(R)} + 2<i>k</i>π, <i>k</i> ∈ ℤ.`;
+      }
+      lett.innerHTML = txt;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C30scelta(com, [["sin", "seno"], ["cos", "coseno"]], f, v => { f = v; disegna(); });
+      C30scelta(com, [[">", "maggiore"], ["<", "minore"]], rel, v => { rel = v; disegna(); });
+      C30range(com, "<i>a</i> =", -0.95, 0.95, 0.05, a, v => { a = v; disegna(); });
+    }
+    disegna();
+  };
+
+  /* 4 ─ Equazioni parametriche: la retta del fascio si sposta (o ruota) e taglia l'arco */
+  ANIM.parametrica30 = function (el, stampa) {
+    let es = 1, k = 1.2;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    let rng = null;
+    function disegna() {
+      box.innerHTML = "";
+      const W = 380, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "400px"; s.style.display = "block"; s.style.margin = "0 auto";
+      s.setAttribute("data-d", "anim-parametrica30");
+      const r = 80, cx = es === 1 ? 150 : 230, cy = es === 1 ? 170 : 180, P = C30circ(s, cx, cy, r, ["X", "Y"]);
+      S("circle", { cx, cy, r, fill: "none", stroke: "#fff", "stroke-width": 2.2 }, s);
+      S("circle", { cx, cy, r, fill: "none", stroke: C.grigio, "stroke-width": 1.2, "stroke-dasharray": "4 4" }, s);
+      const a1 = 0, a2 = es === 1 ? Math.PI / 2 : Math.PI;
+      let d = ""; for (let i = 0; i <= 60; i++) { const t = a1 + (a2 - a1) * i / 60, z = P(Math.cos(t), Math.sin(t)); d += (i ? " L" : "M") + z[0].toFixed(1) + " " + z[1].toFixed(1); }
+      S("path", { d, fill: "none", stroke: C.blu, "stroke-width": 4 }, s);
+      const cp = S("clipPath", { id: "c30clipPar" }, S("defs", {}, s)); S("rect", { x: 4, y: 4, width: W - 8, height: Hh - 8 }, cp);
+      let sol = [];
+      if (es === 1) {
+        const p1 = P(k - 2, 2), p2 = P(k + 1, -1);
+        S("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: C.arancio, "stroke-width": 2, "clip-path": "url(#c30clipPar)" }, s);
+        /* soluzioni di sin x + cos x = k in [0; π/2]: √2 sin(x + π/4) = k */
+        const q = k / Math.SQRT2;
+        if (q <= 1 + 1e-9) { const al = Math.asin(Math.min(1, q)); for (const t of [al - Math.PI / 4, Math.PI - al - Math.PI / 4]) if (t > -1e-9 && t < Math.PI / 2 + 1e-9 && !sol.some(z => Math.abs(z - t) < 1e-7)) sol.push(t); }
+        formula.innerHTML = `sin <i>x</i> + cos <i>x</i> = <i>k</i>, &ensp; 0 ≤ <i>x</i> ≤ ${C30fr("π", 2)} &emsp; → &emsp; <i>X</i> + <i>Y</i> = ${C30n(k)}`;
+      } else {
+        const C0 = P(-2, 0), p2 = P(1.8, k * 3.8);
+        S("line", { x1: C0[0], y1: C0[1], x2: p2[0], y2: p2[1], stroke: C.arancio, "stroke-width": 2, "clip-path": "url(#c30clipPar)" }, s);
+        C30pt(s, C0, C.rosso); C30tx(s, C0[0], C0[1] + 20, "C", C.rosso);
+        /* sin x − k cos x = 2k in [0; π] */
+        const n = Math.hypot(1, k), q = 2 * k / n, ph = Math.atan2(-k, 1);
+        if (Math.abs(q) <= 1 + 1e-9) { const al = Math.asin(Math.max(-1, Math.min(1, q))); for (let t0 of [al - ph, Math.PI - al - ph]) { for (const t of [t0, t0 + 2 * Math.PI, t0 - 2 * Math.PI]) if (t > -1e-9 && t < Math.PI + 1e-9 && !sol.some(z => Math.abs(z - t) < 1e-7)) sol.push(t); } }
+        formula.innerHTML = `sin <i>x</i> − <i>k</i> cos <i>x</i> = 2<i>k</i>, &ensp; 0 ≤ <i>x</i> ≤ π &emsp; → &emsp; <i>Y</i> = ${C30n(k)}(<i>X</i> + 2)`;
+      }
+      sol.sort((p, q) => p - q);
+      sol.forEach(t => C30pt(s, P(Math.cos(t), Math.sin(t)), C.rosso));
+      const coinc = sol.length === 1 && ((es === 1 && Math.abs(k - Math.SQRT2) < 1e-6) || (es === 2 && Math.abs(k - Math.sqrt(3) / 3) < 1e-6));
+      lett.innerHTML = `Per <i>k</i> = ${C30n(k)} ` + (sol.length === 0 ? "la retta non incontra l'arco e non ci sono soluzioni." :
+        (coinc ? `la retta è tangente all'arco e ci sono due soluzioni coincidenti, <i>x</i> = ${C30ang(sol[0])}.` :
+          `${sol.length === 1 ? "c'è una soluzione" : "ci sono due soluzioni"}, ${sol.map(t => "<i>x</i> ≈ " + C30n(t, 2)).join(" e ")}.`)) +
+        (es === 1 ? ` Le rette limite sono <i>k</i> = 1 (per gli estremi) e <i>k</i> = ${C30rad(2)} (tangente).` : ` Le rette limite sono <i>k</i> = 0 (per gli estremi) e <i>k</i> = ${C30fr(C30rad(3), 3)} ≈ 0,58 (tangente).`);
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C30scelta(com, [[1, "primo esempio"], [2, "secondo esempio"]], es, v => { es = v; k = es === 1 ? 1.2 : 0.3; rng.min = es === 1 ? 0 : -0.6; rng.max = es === 1 ? 2 : 1.2; rng.step = es === 1 ? 0.01 : 0.01; rng.value = k; rng.nextElementSibling.textContent = C30n(k); disegna(); });
+      rng = C30range(com, "<i>k</i> =", 0, 2, 0.01, k, v => { k = v; if (es === 1 && Math.abs(k - 1.41) < 0.006) k = Math.SQRT2; if (es === 2 && Math.abs(k - 0.58) < 0.006) k = Math.sqrt(3) / 3; disegna(); });
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 30 ==== */
+  /* ==== CAPITOLO 31 ==== */
+  /* strumenti comuni delle animazioni del cap. 31 (trigonometria) */
+  const C31n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); const r = Math.round(v * k) / k; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C31g = g => { let m = Math.round(g * 60); const gg = Math.floor(m / 60), pp = m - gg * 60; return gg + "°" + (pp ? " " + pp + "′" : ""); };
+  const C31rad = g => g * Math.PI / 180;
+  const C31tx = (s, x, y, t, col, an, sz, it) => S("text", { x, y, "font-size": sz || 15, "font-weight": it ? 400 : 700, "font-style": it ? "italic" : "normal", "text-anchor": an || "middle", fill: col || C.testo, "font-family": "serif", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s, t);
+  const C31pt = (s, x, y, col, r) => S("circle", { cx: x, cy: y, r: r || 4, fill: col || C.testo }, s);
+  function C31range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, (fmt || C31n)(val));
+    r.addEventListener("input", () => { o.textContent = (fmt || C31n)(+r.value); cb(+r.value); });
+    return r;
+  }
+  /* archetto di un angolo con il vertice V, da direzione a1 a direzione a2 (radianti, coordinate dello schermo) */
+  function C31arco(s, V, a1, a2, r, col, riemp) {
+    const p1 = [V[0] + r * Math.cos(a1), V[1] - r * Math.sin(a1)], p2 = [V[0] + r * Math.cos(a2), V[1] - r * Math.sin(a2)];
+    const grande = Math.abs(a2 - a1) > Math.PI ? 1 : 0;
+    S("path", { d: `M${V[0]} ${V[1]} L${p1[0]} ${p1[1]} A${r} ${r} 0 ${grande} 0 ${p2[0]} ${p2[1]} Z`, fill: riemp || "none", "fill-opacity": 0.35, stroke: "none" }, s);
+    S("path", { d: `M${p1[0]} ${p1[1]} A${r} ${r} 0 ${grande} 0 ${p2[0]} ${p2[1]}`, fill: "none", stroke: col, "stroke-width": 1.8 }, s);
+  }
+  function C31quadratino(s, V, u, v, l) {
+    S("path", { d: `M${V[0] + u[0] * l} ${V[1] + u[1] * l} L${V[0] + (u[0] + v[0]) * l} ${V[1] + (u[1] + v[1]) * l} L${V[0] + v[0] * l} ${V[1] + v[1] * l}`, fill: "none", stroke: C.testo, "stroke-width": 1.4 }, s);
+  }
+
+  /* 1 ─ Risolvere un triangolo rettangolo: scegli i dati e muovi i cursori */
+  ANIM.rettangolo31 = function (el, stampa) {
+    let modo = 0, a = 10, be = 35, b = 6, c = 8;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    let com = null;
+    function calcola() {
+      if (modo === 0) { b = a * Math.sin(C31rad(be)); c = a * Math.cos(C31rad(be)); }
+      else if (modo === 1) { a = Math.hypot(b, c); be = Math.atan2(b, c) * 180 / Math.PI; }
+      else { a = b / Math.sin(C31rad(be)); c = b / Math.tan(C31rad(be)); }
+    }
+    function disegna() {
+      calcola();
+      box.innerHTML = ""; const W = 440, Hh = 300, s = svg(box, W, Hh); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-rettangolo31");
+      const k = Math.min(300 / c, 230 / b), A = [100, 260], B = [100 + c * k, 260], Cc = [100, 260 - b * k];
+      S("polygon", { points: `${A} ${B} ${Cc}`, fill: "#eef3fb", stroke: C.testo, "stroke-width": 2.2 }, s);
+      C31quadratino(s, A, [1, 0], [0, -1], 12);
+      C31arco(s, B, Math.PI, Math.PI - C31rad(be), 30, C.verde, C.verdec);
+      C31arco(s, Cc, -Math.PI / 2, -Math.PI / 2 + C31rad(90 - be), 24, C.viola, C.violac);
+      C31tx(s, A[0] - 12, A[1] + 16, "A"); C31tx(s, B[0] + 12, B[1] + 16, "B"); C31tx(s, Cc[0] - 12, Cc[1] - 6, "C");
+      const dato = [modo === 0 ? "a" : null, modo !== 0 ? "b" : null, modo === 1 ? "c" : null];
+      const colL = n => (dato.includes(n) ? C.blu : C.rosso);
+      C31tx(s, (A[0] + B[0]) / 2, A[1] + 22, "c = " + C31n(c), colL("c"), "middle", 15);
+      C31tx(s, A[0] - 8, (A[1] + Cc[1]) / 2, "b = " + C31n(b), colL("b"), "end", 15);
+      C31tx(s, (B[0] + Cc[0]) / 2 + 16, (B[1] + Cc[1]) / 2 - 8, "a = " + C31n(a), colL("a"), "start", 15);
+      C31tx(s, B[0] - 44, B[1] - 10, "β = " + C31g(be), modo === 1 ? C.rosso : C.blu, "end", 14);
+      C31tx(s, Cc[0] + 8, Cc[1] + 52, "γ = " + C31g(90 - be), C.rosso, "start", 14);
+      const r = [];
+      if (modo === 0) {
+        r.push(`γ = 90° − β = ${C31g(90 - be)}`);
+        r.push(`<i>b</i> = <i>a</i> sin β = ${C31n(a)} · sin ${C31g(be)} ≈ <b>${C31n(b)}</b>`);
+        r.push(`<i>c</i> = <i>a</i> cos β = ${C31n(a)} · cos ${C31g(be)} ≈ <b>${C31n(c)}</b>`);
+      } else if (modo === 1) {
+        r.push(`<i>a</i> = <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv"><i>b</i><sup>2</sup> + <i>c</i><sup>2</sup></span></span> ≈ <b>${C31n(a)}</b>`);
+        r.push(`tan β = <span class="fr"><span><i>b</i></span><span><i>c</i></span></span> ≈ ${C31n(b / c, 4)}, &ensp; β ≈ <b>${C31g(be)}</b>`);
+        r.push(`γ = 90° − β ≈ <b>${C31g(90 - be)}</b>`);
+      } else {
+        r.push(`γ = 90° − β = ${C31g(90 - be)}`);
+        r.push(`<i>a</i> = <span class="fr"><span><i>b</i></span><span>sin β</span></span> = <span class="fr"><span>${C31n(b)}</span><span>sin ${C31g(be)}</span></span> ≈ <b>${C31n(a)}</b>`);
+        r.push(`<i>c</i> = <span class="fr"><span><i>b</i></span><span>tan β</span></span> = <span class="fr"><span>${C31n(b)}</span><span>tan ${C31g(be)}</span></span> ≈ <b>${C31n(c)}</b>`);
+      }
+      lett.innerHTML = "Dati in blu, risultati in rosso.<br>" + r.join("<br>");
+    }
+    function comandi() {
+      if (stampa) return;
+      if (com) com.remove();
+      com = H("div", { class: "comandi" }, el);
+      const sel = H("select", { "aria-label": "dati noti" }, com);
+      ["ipotenusa e angolo β", "due cateti", "cateto b e angolo opposto β"].forEach((t, k) => { const o = H("option", { value: k }, sel, t); if (k === modo) o.selected = true; });
+      sel.addEventListener("change", () => { modo = +sel.value; if (modo === 1) { b = Math.round(b * 2) / 2; c = Math.round(c * 2) / 2; } if (modo === 2) b = Math.round(b * 2) / 2; comandi(); disegna(); });
+      if (modo === 0) {
+        C31range(com, "<i>a</i> =", 4, 12, 0.5, a, v => { a = v; disegna(); });
+        C31range(com, "β =", 10, 80, 1, Math.round(be), v => { be = v; disegna(); }, v => v + "°");
+      } else if (modo === 1) {
+        C31range(com, "<i>b</i> =", 2, 10, 0.5, b, v => { b = v; disegna(); });
+        C31range(com, "<i>c</i> =", 2, 10, 0.5, c, v => { c = v; disegna(); });
+      } else {
+        C31range(com, "<i>b</i> =", 2, 10, 0.5, b, v => { b = v; disegna(); });
+        C31range(com, "β =", 10, 80, 1, Math.round(be), v => { be = v; disegna(); }, v => v + "°");
+      }
+      el.appendChild(lett);
+    }
+    comandi(); disegna();
+  };
+
+  /* 2 ─ Il teorema del coseno: il triangolo si deforma da acutangolo a ottusangolo */
+  ANIM.coseno31 = function (el, stampa) {
+    let al = 60; const b = 4, c = 5;
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = ""; const W = 440, Hh = 290, s = svg(box, W, Hh); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-coseno31");
+      const u = 36, A = [180, 230], B = [180 + c * u, 230], Cc = [180 + b * u * Math.cos(C31rad(al)), 230 - b * u * Math.sin(C31rad(al))];
+      const a2 = b * b + c * c - 2 * b * c * Math.cos(C31rad(al)), a = Math.sqrt(a2), termine = -2 * b * c * Math.cos(C31rad(al));
+      S("line", { x1: 10, y1: 230, x2: W - 10, y2: 230, stroke: C.grigio, "stroke-dasharray": "4 4" }, s);
+      S("polygon", { points: `${A} ${B} ${Cc}`, fill: "#eef3fb", stroke: C.testo, "stroke-width": 2.2 }, s);
+      S("line", { x1: B[0], y1: B[1], x2: Cc[0], y2: Cc[1], stroke: C.rosso, "stroke-width": 3 }, s);
+      C31arco(s, A, 0, C31rad(al), 26, C.blu, C.bluc);
+      C31tx(s, A[0] - 12, A[1] + 18, "A"); C31tx(s, B[0] + 12, B[1] + 18, "B"); C31tx(s, Cc[0], Cc[1] - 10, "C");
+      C31tx(s, A[0] + 38 * Math.cos(C31rad(al / 2)), A[1] - 38 * Math.sin(C31rad(al / 2)) + 5, "α", C.blu, "middle", 15);
+      C31tx(s, (A[0] + B[0]) / 2, A[1] + 20, "c = 5", C.testo, "middle", 14);
+      C31tx(s, (A[0] + Cc[0]) / 2 - 12, (A[1] + Cc[1]) / 2, "b = 4", C.testo, "end", 14);
+      C31tx(s, (B[0] + Cc[0]) / 2 + 12, (B[1] + Cc[1]) / 2, "a ≈ " + C31n(a), C.rosso, "start", 14);
+      /* barre: a² confrontato con b² + c² */
+      const sc = 2.2, y0 = 262;
+      S("rect", { x: 20, y: y0, width: (b * b + c * c) * sc, height: 9, fill: C.grigio }, s);
+      S("rect", { x: 20, y: y0 + 12, width: a2 * sc, height: 9, fill: C.rosso }, s);
+      C31tx(s, 24 + (b * b + c * c) * sc, y0 + 9, "b² + c² = 41", C.grigio, "start", 11);
+      C31tx(s, 24 + a2 * sc, y0 + 21, "a² ≈ " + C31n(a2), C.rosso, "start", 11);
+      const tipo = Math.abs(al - 90) < 1e-9 ? "rettangolo in A" : (al > 90 ? "ottusangolo (α è ottuso)" : (Math.acos((a2 + c * c - b * b) / (2 * a * c)) > Math.PI / 2 || Math.acos((a2 + b * b - c * c) / (2 * a * b)) > Math.PI / 2 ? "ottusangolo (l'angolo ottuso non è α)" : "acutangolo"));
+      formula.innerHTML = `<i>a</i><sup>2</sup> = <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup> <span style="color:${termine >= 0 ? C.verde : C.rosso}">− 2<i>bc</i> cos α</span>`;
+      lett.innerHTML = `α = ${al}° &emsp; cos α ≈ ${C31n(Math.cos(C31rad(al)), 4)} &emsp; −2<i>bc</i> cos α = −40 · cos α ≈ <b style="color:${termine >= 0 ? C.verde : C.rosso}">${termine >= 0 ? "+" : ""}${C31n(termine)}</b><br>` +
+        `<i>a</i><sup>2</sup> = 16 + 25 ${termine >= 0 ? "+" : "−"} ${C31n(Math.abs(termine))} ≈ ${C31n(a2)}, &ensp; <i>a</i> ≈ ${C31n(a)}. ` +
+        (Math.abs(al - 90) < 1e-9 ? "Il termine è nullo e si ottiene il teorema di Pitagora." : (al < 90 ? "α è acuto, il termine è negativo e <i>a</i><sup>2</sup> &lt; <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup>." : "α è ottuso, il termine è positivo e <i>a</i><sup>2</sup> &gt; <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup>.")) + ` Il triangolo è ${tipo}.`;
+    }
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C31range(com, "α =", 10, 170, 1, al, v => { al = v; disegna(); }, v => v + "°"); }
+    disegna();
+  };
+
+  /* 3 ─ Il caso ambiguo: la circonferenza di centro C e raggio a taglia il secondo lato dell'angolo in 0, 1 o 2 punti */
+  ANIM.ambiguo31 = function (el, stampa) {
+    let al = 40, a = 4; const b = 5;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = ""; const W = 460, Hh = 280, s = svg(box, W, Hh); s.style.maxWidth = "480px"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-ambiguo31");
+      const u = 36, A = [al > 90 ? 270 : 60, 220], Cc = [A[0] + b * u * Math.cos(C31rad(al)), A[1] - b * u * Math.sin(C31rad(al))];
+      const h = b * Math.sin(C31rad(al)), xc = b * Math.cos(C31rad(al));
+      S("line", { x1: A[0], y1: A[1], x2: W - 8, y2: A[1], stroke: C.testo, "stroke-width": 2 }, s);
+      S("line", { x1: 8, y1: A[1], x2: A[0], y2: A[1], stroke: C.grigio, "stroke-width": 1, "stroke-dasharray": "4 4" }, s);
+      S("line", { x1: A[0], y1: A[1], x2: Cc[0], y2: Cc[1], stroke: C.testo, "stroke-width": 2.4 }, s);
+      S("circle", { cx: Cc[0], cy: Cc[1], r: a * u, fill: "none", stroke: C.viola, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+      S("line", { x1: Cc[0], y1: Cc[1], x2: Cc[0], y2: A[1], stroke: C.grigio, "stroke-dasharray": "3 3" }, s);
+      C31tx(s, Cc[0] + 6, (Cc[1] + A[1]) / 2, "h ≈ " + C31n(h), C.grigio, "start", 13);
+      C31arco(s, A, 0, C31rad(al), 24, C.rosso, "#f6d5d5");
+      C31tx(s, A[0] - 8, A[1] + 18, "A"); C31tx(s, Cc[0], Cc[1] - 10, "C"); C31pt(s, Cc[0], Cc[1]);
+      /* intersezioni con la semiretta (t > 0): t² − 2 xc t + b² − a² = 0 */
+      const D = xc * xc - (b * b - a * a), sol = [];
+      if (D >= -1e-12) { const r = Math.sqrt(Math.max(D, 0)); [xc - r, xc + r].forEach(t => { if (t > 1e-9 && !sol.some(z => Math.abs(z - t) < 1e-9)) sol.push(t); }); }
+      sol.forEach((t, k) => {
+        const Bp = [A[0] + t * u, A[1]];
+        S("line", { x1: Cc[0], y1: Cc[1], x2: Bp[0], y2: Bp[1], stroke: k ? C.blu : C.verde, "stroke-width": 2.6 }, s);
+        C31pt(s, Bp[0], Bp[1], k ? C.blu : C.verde, 5);
+        C31tx(s, Bp[0], Bp[1] + 20, sol.length > 1 ? "B" + (k ? "₂" : "₁") : "B", k ? C.blu : C.verde);
+      });
+      const n = sol.length;
+      lett.innerHTML = `α = ${al}°, <i>b</i> = 5, <i>a</i> = ${C31n(a, 1)}, &ensp; <i>h</i> = <i>b</i> sin α ≈ ${C31n(h)}. &emsp; <b>${n === 0 ? "Nessun triangolo" : n === 1 ? "Un triangolo" : "Due triangoli"}</b>. ` +
+        (al < 90 ? (a < h - 1e-9 ? "Il lato <i>a</i> è più corto della distanza <i>h</i>, quindi la circonferenza non raggiunge il secondo lato dell'angolo." :
+          Math.abs(a - h) < 1e-9 ? "<i>a</i> = <i>h</i>, quindi la circonferenza tocca il secondo lato in un solo punto e il triangolo è rettangolo in B." :
+          a < b ? "Si ha <i>h</i> &lt; <i>a</i> &lt; <i>b</i>, quindi due punti del secondo lato distano <i>a</i> da C." : "Si ha <i>a</i> ≥ <i>b</i>, quindi l'altra intersezione cade sul prolungamento del lato oltre A, oppure in A.")
+          : (a <= b + 1e-9 ? "α non è acuto e <i>a</i> ≤ <i>b</i>, quindi nessun punto del secondo lato." : "α non è acuto e <i>a</i> &gt; <i>b</i>, quindi un solo punto."));
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C31range(com, "α =", 20, 150, 1, al, v => { al = v; disegna(); }, v => v + "°");
+      C31range(com, "<i>a</i> =", 1, 9, 0.1, a, v => { a = v; disegna(); }, v => C31n(v, 1));
+    }
+    disegna();
+  };
+
+  /* 4 ─ L'altezza di una torre da due punti allineati con la base */
+  ANIM.torre31 = function (el, stampa) {
+    const hT = 40; let xB = 30, d = 40;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      box.innerHTML = ""; const W = 470, Hh = 250, s = svg(box, W, Hh); s.style.maxWidth = "490px"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-torre31");
+      const u = 3.1, Hx = W - 40, y0 = 215, X = x => Hx - x * u;
+      const al = Math.atan(hT / (xB + d)) * 180 / Math.PI, be = Math.atan(hT / xB) * 180 / Math.PI;
+      const alr = Math.round(al * 60) / 60, ber = Math.round(be * 60) / 60;
+      const ta = Math.tan(C31rad(alr)), tb = Math.tan(C31rad(ber)), hc = d * ta * tb / (tb - ta);
+      S("line", { x1: 0, y1: y0, x2: W, y2: y0, stroke: C.grigio, "stroke-width": 1.4 }, s);
+      S("rect", { x: Hx, y: y0 - hT * u, width: 14, height: hT * u, fill: "#e4ddcd", stroke: C.testo, "stroke-width": 1.5 }, s);
+      const Tt = [Hx, y0 - hT * u], A = [X(xB + d), y0], B = [X(xB), y0];
+      S("line", { x1: A[0], y1: A[1], x2: Tt[0], y2: Tt[1], stroke: C.rosso, "stroke-width": 1.6, "stroke-dasharray": "5 4" }, s);
+      S("line", { x1: B[0], y1: B[1], x2: Tt[0], y2: Tt[1], stroke: C.blu, "stroke-width": 1.6, "stroke-dasharray": "5 4" }, s);
+      C31arco(s, A, 0, C31rad(al), 34, C.rosso, "#f6d5d5"); C31arco(s, B, 0, C31rad(be), 24, C.blu, C.bluc);
+      C31pt(s, A[0], A[1], C.rosso); C31pt(s, B[0], B[1], C.blu);
+      C31tx(s, A[0], A[1] + 20, "A", C.rosso); C31tx(s, B[0], B[1] + 20, "B", C.blu); C31tx(s, Hx + 7, y0 + 20, "H"); C31tx(s, Hx + 7, Tt[1] - 8, "T");
+      C31tx(s, (A[0] + B[0]) / 2, y0 + 20, "d = " + d + " m", C.testo, "middle", 13);
+      lett.innerHTML = `Angoli misurati, arrotondati al primo &ensp; α ≈ <b>${C31g(alr)}</b> da A, &ensp; β ≈ <b>${C31g(ber)}</b> da B, &ensp; <i>d</i> = <span class="seg">AB</span> = ${d} m.<br>` +
+        `Altezza calcolata &ensp; <i>h</i> = <span class="fr"><span><i>d</i> tan α tan β</span><span>tan β − tan α</span></span> ≈ <b>${C31n(hc)} m</b> (la torre è alta ${hT} m; la piccola differenza dipende dagli angoli arrotondati).`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C31range(com, "distanza di B dalla torre =", 10, 60, 1, xB, v => { xB = v; disegna(); }, v => v + " m");
+      C31range(com, "distanza AB =", 10, 60, 1, d, v => { d = v; disegna(); }, v => v + " m");
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 31 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();
