@@ -692,7 +692,7 @@
   /* teoria: storia (apertura) + paragrafi + teoria in sintesi (chiusura) */
   function corpoTeoria(cap) {
     return (cap.storia ? `<section class="paragrafo storia" id="storia"><h2><span class="num">✦</span>Prima del come… perché?</h2>${cap.storia}</section>` : "")
-      + cap.paragrafi.map(p => `<section class="paragrafo" id="${p.id}"><h2><span class="num">${p.n}</span>${p.titolo}</h2>${p.html}</section>`).join("")
+      + cap.paragrafi.map(p => `<section class="paragrafo" id="${p.id}"><h2><span class="num">${p.n}</span><span class="tit">${p.titolo}</span></h2>${p.html}</section>`).join("")
       + (cap.sintesi ? `<section class="paragrafo sintesi" id="sintesi"><h2><span class="num">✦</span>Teoria in sintesi</h2><div class="sint-griglia">${cap.sintesi}</div></section>` : "");
   }
   function testata(cap, es, stampa) {
@@ -773,7 +773,7 @@
     const E = cap.esercizi, FIN = cap.finali || [];
     const sezPar = p => segmenti(E[p.id]).map(sg => (sg.id = "punto-" + p.id + (sg.n ? "-" + sg.n : ""), sg)).map(sg => sg.punto
       ? (() => { let k = 0; return `<section class="paragrafo ex punto" id="${sg.id}"><div class="punto-testa"><span>CONTROLLA COSA SAI</span><h2>${sg.punto}</h2></div>${htmlGruppi(sg.gruppi, () => ++k, sg.id, stampa)}</section>`; })()
-      : `<section class="paragrafo ex${sg.k ? " seguito" : ""}" id="${sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id}">${sg.k ? "" : `<h2><span class="num">${p.n}</span>${p.titolo}</h2>${stampa ? "" : `<a class="torna-teoria" href="#${cap.id}" data-salta="${p.id}">← Teoria del paragrafo ${p.n}</a>`}`}${htmlGruppi(sg.gruppi, cont, (sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id), stampa)}</section>`).join("");
+      : `<section class="paragrafo ex${sg.k ? " seguito" : ""}" id="${sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id}">${sg.k ? "" : `<h2><span class="num">${p.n}</span><span class="tit">${p.titolo}</span></h2>${stampa ? "" : `<a class="torna-teoria" href="#${cap.id}" data-salta="${p.id}">← Teoria del paragrafo ${p.n}</a>`}`}${htmlGruppi(sg.gruppi, cont, (sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id), stampa)}</section>`).join("");
     const sezFin = f => { let k = 0; return `<section class="paragrafo ex finale ${f.id}" id="fin-${f.id}"><div class="finale-testa"><h2>${f.titolo}</h2>${f.durata ? `<span class="durata">⏱ ${f.durata}</span>` : ""}</div>${htmlGruppi(f.gruppi, () => ++k, "fin-" + f.id, stampa)}${f.id === "verifica" ? '<p class="totale">Il tuo punteggio …… / 100</p>' : ""}</section>`; };
     return cap.paragrafi.map(sezPar).join("") + FIN.map(sezFin).join("");
   }

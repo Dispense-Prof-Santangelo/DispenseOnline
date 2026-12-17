@@ -690,7 +690,7 @@ a.bottone-tema:hover .sfondo-tema{color:#fff}
 /* complementare di un insieme e negazione di una proposizione: segno sopra */
 .compl{text-decoration:overline;text-decoration-thickness:1.3px;text-decoration-skip-ink:none}
 .seg{display:inline-block;border-top:1.2px solid currentColor;line-height:1.05;padding-top:1px;text-indent:0}   /* distanza fra due punti con il segmento sopra (docente, 17/12/2026) */
-.regola.osservazione{background:#eef0f6;border-top-color:#5b5f97} .regola.osservazione>b:first-child{color:#5b5f97}   /* riquadro Osservazione */
+.regola.osservazione{background:#eef0f6;border-top-color:#5b5f97} .regola.osservazione>b:first-child{color:#fff;background:#5b5f97}   /* riquadro Osservazione */
 @media print{.regola.osservazione{background:#fff;border-color:#d4d6ea}}
 /* tavole di verità */
 table.tav{width:auto;margin:10px auto;border-collapse:collapse}
@@ -2484,3 +2484,10 @@ table.tab.c26-tabo td{text-align:center;white-space:nowrap}
 table.tab.c26-tabo th{white-space:nowrap}
 table.tab.c26-tab td{white-space:normal}
 /* ==== FINE CAPITOLO 26 ==== */
+/* cap. 21 (17/12/2026): le tre posizioni retta-parabola sempre in fila, figure piccole; tabella delle sostituzioni dello sdoppiamento */
+.fig-riga.c21-tre{flex-wrap:nowrap;gap:8px}
+.fig-riga.c21-tre figure{flex:1 1 0;min-width:0;max-width:160px;padding:4px}
+.fig-riga.c21-tre figcaption{font-size:.74rem}
+table.c21-sdopp{width:auto;margin:10px auto}
+table.c21-sdopp td{text-align:center;padding:6px 18px;white-space:nowrap;font-family:var(--serif);font-size:1.08rem}
+@media print{.fig-riga.c21-tre figure{flex:1 1 0;max-width:40mm}}

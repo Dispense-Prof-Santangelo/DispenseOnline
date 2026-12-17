@@ -1809,11 +1809,18 @@
   const P21 = (x0, y0, k, da, a, n) => { let d = ""; n = n || 40; for (let i = 0; i <= n; i++) { const x = da + (a - da) * i / n; d += (i ? " L" : "M") + x.toFixed(1) + " " + (y0 + k * (x - x0) * (x - x0)).toFixed(1); } return d; };
   const T21 = (x, y, t, sz, col, an, w) => `<text x="${x}" y="${y}" font-size="${sz || 9}" font-family="serif" fill="${col || K}" text-anchor="${an || "middle"}" font-weight="${w || 400}">${t}</text>`;
   /* lo specchio che accende il fuoco */
-  I.fuoco21 = s(`<rect width="160" height="120" fill="${C}"/><circle cx="140" cy="18" r="11" fill="${G}"/>
-    <path d="M28 22 Q4 70 28 118" fill="none" stroke="${K}" stroke-width="3"/>
-    ${[34, 50, 70, 90, 106].map(y => { const x = 28 - 24 * (1 - Math.pow((y - 70) / 48, 2)) + 0; return `<line x1="150" y1="${y}" x2="${(x + 4).toFixed(1)}" y2="${y}" stroke="${G}" stroke-width="1.2"/><line x1="${(x + 4).toFixed(1)}" y1="${y}" x2="52" y2="70" stroke="${A}" stroke-width="1.2"/>`; }).join("")}
-    <path d="M47 70 q5 -16 5 -22 q4 8 6 4 q3 10 -2 18 z" fill="${R}"/><circle cx="52" cy="70" r="2.5" fill="${K}"/>
-    ${T21(64, 98, "focus", 11, R, "start", 700)}`);
+  I.fuoco21 = (() => {
+    /* specchio = parabola vera x = xv + (y − 70)²/(4f), con il fuoco in (xv + f; 70): i raggi arrivano paralleli all'asse,
+       toccano lo specchio e vanno tutti nel fuoco (revisione 17/12/2026: prima lo specchio era una curva di Bézier e i raggi
+       lo oltrepassavano) */
+    const xv = 14, f = 28.8, yc = 70, xm = y => xv + (y - yc) * (y - yc) / (4 * f), xf = xv + f;
+    let d = ""; for (let i = 0; i <= 40; i++) { const y = 22 + 96 * i / 40; d += (i ? " L" : "M") + xm(y).toFixed(1) + " " + y.toFixed(1); }
+    const raggi = [32, 46, 58, 82, 94, 108].map(y => `<line x1="150" y1="${y}" x2="${xm(y).toFixed(1)}" y2="${y}" stroke="${G}" stroke-width="1.2"/><line x1="${xm(y).toFixed(1)}" y1="${y}" x2="${xf.toFixed(1)}" y2="${yc}" stroke="${A}" stroke-width="1.2"/>`).join("");
+    return s(`<rect width="160" height="120" fill="${C}"/><circle cx="140" cy="18" r="11" fill="${G}"/>
+    ${raggi}<path d="${d}" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M${(xf - 5).toFixed(1)} ${yc} q5 -16 5 -22 q4 8 6 4 q3 10 -2 18 z" fill="${R}"/><circle cx="${xf.toFixed(1)}" cy="${yc}" r="2.5" fill="${K}"/>
+    ${T21(56, 100, "focus", 11, R, "start", 700)}`);
+  })();
   /* la catena e il ponte sospeso */
   I.catena21 = s(`<rect width="160" height="120" fill="${C}"/><rect x="0" y="96" width="160" height="24" fill="#9ec5e8"/>
     <rect x="22" y="16" width="6" height="84" fill="${K}"/><rect x="132" y="16" width="6" height="84" fill="${K}"/>
