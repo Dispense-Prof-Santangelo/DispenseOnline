@@ -1981,15 +1981,16 @@
     ${T23(96, 30, "disco", 8, B, "start")}${T23(100, 117, "ombra", 8, K)}`);
   /* ovale a quattro centri (archi di circonferenza) ed ellisse a confronto */
   I.ovale23 = s(`<rect width="160" height="120" fill="${C}"/>${(() => {
-    const cx = 80, cy = 58, u = 1.6, X_ = x => cx + x * u, Y_ = y => cy - y * u;
+    const cx = 80, cy = 56, u = 2.3, X_ = x => cx + x * u, Y_ = y => cy - y * u;
     const p = (x, y) => `${X_(x).toFixed(1)} ${Y_(y).toFixed(1)}`;
-    const ov = `M${p(-28, 6)} A${35 * u} ${35 * u} 0 0 1 ${p(28, 6)} A${10 * u} ${10 * u} 0 0 1 ${p(28, -6)} A${35 * u} ${35 * u} 0 0 1 ${p(-28, -6)} A${10 * u} ${10 * u} 0 0 1 ${p(-28, 6)} Z`;
-    return `<path d="${ov}" fill="#e0cfae" fill-opacity=".6" stroke="#8a6a3c" stroke-width="2"/>
-      <ellipse cx="${cx}" cy="${cy}" rx="${30 * u}" ry="${20 * u}" fill="none" stroke="${B}" stroke-width="1.4" stroke-dasharray="4 3"/>
-      ${[[-20, 0], [20, 0], [0, 15], [0, -15]].map(c => `<circle cx="${X_(c[0])}" cy="${Y_(c[1])}" r="2" fill="${R}"/>`).join("")}
-      <line x1="${X_(0)}" y1="${Y_(-15)}" x2="${X_(28)}" y2="${Y_(6)}" stroke="${R}" stroke-width="0.7" stroke-dasharray="2 2"/>
-      <line x1="${X_(0)}" y1="${Y_(-15)}" x2="${X_(-28)}" y2="${Y_(6)}" stroke="${R}" stroke-width="0.7" stroke-dasharray="2 2"/>`;
-  })()}${T23(80, 112, "ovale (bruno) ed ellisse (blu)", 8.5, K)}`);
+    const R0 = 33.571, r0 = 6, jx = 29.223, jy = 2.953;   /* archi grandi di centro (0; ±13,571), piccoli di centro (±24; 0) */
+    const ov = `M${p(-jx, jy)} A${R0 * u} ${R0 * u} 0 0 1 ${p(jx, jy)} A${r0 * u} ${r0 * u} 0 0 1 ${p(jx, -jy)} A${R0 * u} ${R0 * u} 0 0 1 ${p(-jx, -jy)} A${r0 * u} ${r0 * u} 0 0 1 ${p(-jx, jy)} Z`;
+    return `<path d="${ov}" fill="#e0cfae" fill-opacity=".45" stroke="#8a6a3c" stroke-width="2.4"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${30 * u}" ry="${20 * u}" fill="none" stroke="${B}" stroke-width="1.6"/>
+      ${[[-24, 0], [24, 0], [0, 13.571], [0, -13.571]].map(c => `<circle cx="${X_(c[0])}" cy="${Y_(c[1])}" r="2" fill="${R}"/>`).join("")}
+      <line x1="${X_(0)}" y1="${Y_(-13.571)}" x2="${X_(jx)}" y2="${Y_(jy)}" stroke="${R}" stroke-width="0.7" stroke-dasharray="2 2"/>
+      <line x1="${X_(0)}" y1="${Y_(-13.571)}" x2="${X_(-jx)}" y2="${Y_(jy)}" stroke="${R}" stroke-width="0.7" stroke-dasharray="2 2"/>`;
+  })()}${T23(80, 116, "ovale (bruno) ed ellisse (blu)", 8.5, K)}`);
   /* il litotritore: mezzo ellissoide che riflette le onde da un fuoco all'altro */
   I.litotritore23 = s(`<rect width="160" height="120" fill="${C}"/>${(() => {
     const cx = 80, cy = 60, a = 70, b = 40, c = Math.sqrt(a * a - b * b), F1 = [cx - c, cy], F2 = [cx + c, cy];
