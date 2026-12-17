@@ -6310,7 +6310,7 @@
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
     const P = C24piano(box, -9, 9, -8, 8, 24, "anim-luogo24", 2);
     const a = 3, c = 5;
-    let r = 4, ramo = 1, curva = !!stampa;
+    let r = 4, ramo = 1;
     const segnati = stampa ? [2, 3, 4, 5, 6, 8, 10].flatMap(v => [[v, 1], [v, -1]]) : [];
     function punti(rr, rm) {
       /* ramo destro: PF₂ = rr, PF₁ = rr + 6; x = (3rr + 9)/5; sinistro per simmetria */
@@ -6319,10 +6319,10 @@
     }
     function disegna() {
       P.g.innerHTML = ""; P.sopra.innerHTML = "";
-      if (curva) C24iperb(P, P.g, a, 4, 1, C.blu, 1.6, true);
+      C24iperb(P, P.g, a, 4, 1, C.blu, 3.2);
       const Fv = ramo > 0 ? [5, -5] : [-5, 5];   /* fuoco vicino, fuoco lontano */
-      S("circle", { cx: P.X(Fv[0]), cy: P.Y(0), r: r * P.u, fill: "none", stroke: C.verde, "stroke-width": 1.8 }, P.g);
-      S("circle", { cx: P.X(Fv[1]), cy: P.Y(0), r: (r + 6) * P.u, fill: "none", stroke: C.arancio, "stroke-width": 1.8 }, P.g);
+      S("circle", { cx: P.X(Fv[0]), cy: P.Y(0), r: r * P.u, fill: "none", stroke: C.verde, "stroke-width": 1 }, P.g);
+      S("circle", { cx: P.X(Fv[1]), cy: P.Y(0), r: (r + 6) * P.u, fill: "none", stroke: C.arancio, "stroke-width": 1 }, P.g);
       for (const [v, rm] of segnati) for (const p of punti(v, rm)) C24punto(P, P.g, p[0], p[1], C.blu, null);
       const pp = punti(r, ramo);
       for (const p of pp) {
@@ -6342,8 +6342,74 @@
       const cur = C24range(com, "raggio <i>r</i> =", 2, 10, 0.25, r, v => { r = v; disegna(); });
       bottone(com, "Segna i punti", () => { segnati.push([r, ramo]); disegna(); });
       bottone(com, "Cambia ramo", () => { ramo = -ramo; disegna(); }, true);
-      bottone(com, "Mostra la curva", () => { curva = !curva; disegna(); }, true);
       bottone(com, "Cancella", () => { segnati.length = 0; disegna(); }, true);
+    }
+    disegna();
+  };
+
+  /* 24-1b ─ Gli asintoti: per x ≥ a la differenza d fra l'ordinata dell'asintoto y = (b/a)x e quella dell'iperbole diminuisce ma resta positiva (x²/9 − y²/16 = 1) */
+  ANIM.asintoti24 = function (el, stampa) {
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const P = C24piano(box, -1, 16, -1, 22, 20, "anim-asintoti24", 2);
+    const a = 3, b = 4;
+    let x = stampa ? 6 : 4, lontano = 0;
+    const yI = t => b / a * Math.sqrt(Math.max(0, t * t - a * a)), yA = t => b / a * t;
+    function disegna() {
+      P.g.innerHTML = ""; P.sopra.innerHTML = "";
+      C24retta(P, P.g, b / a, 0, C.arancio, 1.8, true);
+      const pts = []; for (let k = 0; k <= 300; k++) { const t = a + (16 - a) * k / 300; pts.push([t, yI(t)]); }
+      C24linea(P, P.g, pts, C.blu, 3);
+      S("line", { x1: P.X(x), y1: P.Y(yI(x)), x2: P.X(x), y2: P.Y(yA(x)), stroke: C.rosso, "stroke-width": 3 }, P.sopra);
+      C24punto(P, P.sopra, x, yI(x), C.blu, "P", 8, 14);
+      C24punto(P, P.sopra, x, yA(x), C.arancio, "Q", -18, -6);
+      const d = a * b / (x + Math.sqrt(x * x - a * a));
+      let t = `Con <i>x</i> = ${C24n(x)} il punto P dell'iperbole ha ordinata ${C24n(yI(x))}, il punto Q dell'asintoto <i>y</i> = ${C24fr(4, 3)}<i>x</i> ha ordinata ${C24n(yA(x))}; ` +
+        `la differenza è <i>d</i> = ${C24fr(12, "<i>x</i> + √(<i>x</i><sup>2</sup> − 9)")} ≈ ${C24n(d, 3)}, positiva ma sempre più piccola.`;
+      if (lontano) {
+        const dl = a * b / (lontano + Math.sqrt(lontano * lontano - a * a));
+        t += ` Fuori dalla figura, con <i>x</i> = ${String(lontano).replace(/\B(?=(\d{3})+(?!\d))/g, " ")}, si ha <i>d</i> ≈ ${dl.toExponential(2).replace(".", ",").replace("e-", " · 10<sup>−").replace(/$/, "</sup>")}: ancora maggiore di zero.`;
+      }
+      lett.innerHTML = t;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C24range(com, "<i>x</i> =", 3, 15.5, 0.1, x, v => { x = v; lontano = 0; disegna(); }, v => C24n(v, 1));
+      bottone(com, "x = 100", () => { lontano = 100; disegna(); }, true);
+      bottone(com, "x = 10 000", () => { lontano = 10000; disegna(); }, true);
+      bottone(com, "x = 1 000 000", () => { lontano = 1000000; disegna(); }, true);
+    }
+    disegna();
+  };
+
+  /* 24-6b ─ Iperbole equilatera riferita agli asintoti: x² − y² = 8 ruotata di θ intorno a O; con θ = 45° diventa xy = 4 */
+  ANIM.rotazione24 = function (el, stampa) {
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const P = C24piano(box, -7, 7, -7, 7, 24, "anim-rotazione24", 2);
+    const a = Math.sqrt(8);
+    let th = stampa ? 45 : 0;
+    const ruota = (p, r) => [p[0] * Math.cos(r) - p[1] * Math.sin(r), p[0] * Math.sin(r) + p[1] * Math.cos(r)];
+    function disegna() {
+      P.g.innerHTML = ""; P.sopra.innerHTML = "";
+      const r = th * Math.PI / 180;
+      if (th > 0) {   /* curva di partenza, grigia */
+        for (const s of [1, -1]) { const pts = []; for (let k = 0; k <= 200; k++) { const t = -2.6 + 5.2 * k / 200; pts.push([s * a * Math.cosh(t), a * Math.sinh(t)]); } C24linea(P, P.g, pts, "#b9b2a3", 1.4, true); }
+      }
+      for (const m of [1, -1]) { const p1 = ruota([-10, -10 * m], r), p2 = ruota([10, 10 * m], r); S("line", { x1: P.X(p1[0]), y1: P.Y(p1[1]), x2: P.X(p2[0]), y2: P.Y(p2[1]), stroke: C.arancio, "stroke-width": 1.8, "stroke-dasharray": "7 5" }, P.g); }
+      for (const s of [1, -1]) { const pts = []; for (let k = 0; k <= 200; k++) { const t = -2.6 + 5.2 * k / 200; pts.push(ruota([s * a * Math.cosh(t), a * Math.sinh(t)], r)); } C24linea(P, P.g, pts, C.blu, 3); }
+      const V2 = ruota([a, 0], r), V1 = ruota([-a, 0], r);
+      C24punto(P, P.sopra, V2[0], V2[1], C.rosso, "A₂", 8, -8); C24punto(P, P.sopra, V1[0], V1[1], C.rosso, "A₁", -24, 16);
+      const fine = Math.abs(th - 45) < 0.01;
+      lett.innerHTML = `Rotazione di ${C24n(th, 0)}° in verso antiorario intorno all'origine dell'iperbole equilatera <i>x</i><sup>2</sup> − <i>y</i><sup>2</sup> = 8 (grigia tratteggiata), con gli asintoti arancioni. ` +
+        `Il vertice A<sub>2</sub> si trova in (${C24n(V2[0])}; ${C24n(V2[1])}), sempre a distanza √8 ≈ 2,83 dall'origine. ` +
+        (fine ? `Con 45° gli asintoti coincidono con gli assi cartesiani, A<sub>2</sub> = (2; 2) e la curva ruotata ha equazione <i>xy</i> = 4, cioè ${C24fr("<i>a</i><sup>2</sup>", 2)} con <i>a</i><sup>2</sup> = 8.` : `Gli asintoti formano con l'asse <i>x</i> gli angoli di ${C24n(45 + th, 0)}° e ${C24n(th - 45, 0)}°; con 45° coincideranno con gli assi.`);
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      const cur = C24range(com, "angolo θ =", 0, 45, 1, th, v => { th = v; disegna(); }, v => C24n(v, 0) + "°");
+      bottone(com, "Ruota fino a 45°", () => {
+        let v = th >= 45 ? 0 : th; const passo = () => { v = Math.min(45, v + 1); th = v; cur.value = v; cur.dispatchEvent(new Event("input")); if (v < 45) setTimeout(passo, 40); };
+        passo();
+      });
     }
     disegna();
   };
