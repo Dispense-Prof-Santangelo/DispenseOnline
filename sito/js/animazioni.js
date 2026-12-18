@@ -9095,7 +9095,7 @@
     try { ANIM.g7_passi(el, stampa); } finally { window.G7_PASSI = salva; }
   };
 
-  /* G10-2 ─ Solidi che ruotano: si sceglie il solido e lo si gira trascinandolo (o con le frecce) */
+  /* G10-2 ─ Solidi che ruotano: si sceglie il solido e lo si gira nel visualizzatore 3D (sul computer anche trascinandolo con il mouse o con le frecce) */
   ANIM.g10_solidi = function (el, stampa) {
     const stato = { az: 25, el: 22, nome: "cubo" };
     const NOMI = { cubo: "cubo", prisma: "prisma esagonale", piramide: "piramide quadrangolare", tetraedro: "tetraedro", ottaedro: "ottaedro", cilindro: "cilindro", cono: "cono", tronco: "tronco di cono", sfera: "sfera" };
@@ -9125,7 +9125,7 @@
         const [V, F, gr] = G10mesh(stato.nome === "tronco" ? "tronco" : stato.nome);
         G10solido(s, v, V, F, sc, cx, cy, COL[stato.nome], gr);
       }
-      lett.innerHTML = `Solido → <b>${NOMI[stato.nome]}</b>. Trascina la figura (o usa le frecce della tastiera dopo averla selezionata) per girarla. Gli spigoli nascosti sono tratteggiati.`;
+      lett.innerHTML = `Solido → <b>${NOMI[stato.nome]}</b>. Per girarlo usa il pulsante «Ruota in 3D» in alto a destra della figura (sul computer anche trascinandola con il mouse o con le frecce della tastiera). Gli spigoli nascosti sono tratteggiati.`;
     }
     if (!stampa) {
       const com = H("div", { class: "comandi" }, el);
@@ -9208,7 +9208,7 @@
     const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
     const l = 2, Vn = { A: [l, 0, 0], B: [l, l, 0], C: [0, l, 0], D: [0, 0, 0], E: [l, 0, l], F: [l, l, l], G: [0, l, l], H: [0, 0, l] };
     const Fc = [["A", "D", "C", "B"], ["E", "F", "G", "H"], ["A", "B", "F", "E"], ["B", "C", "G", "F"], ["C", "D", "H", "G"], ["D", "A", "E", "H"]];
-    const SP = ["AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "AE", "BF", "CG", "DH"], sc0 = 72;
+    const SP = ["AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "AE", "BF", "CG", "DH"], sc0 = 72, etS = {};
     function disegna() {
       while (s.firstChild) s.removeChild(s.firstChild);
       const v = G10vista(stato.az, stato.el), sc = 72, cx = W / 2, cy = Hh / 2 + 10, c0 = [1, 1, 1];
@@ -9244,9 +9244,8 @@
       } else if (un.length) nome = "un solo vertice del cubo";
       /* nomi dei vertici: lontano dal centro, senza coprire spigoli o altri nomi (come nelle figure ruotabili) */
       const Pv = V.map(p => G10pt(v, p, sc, cx, cy)), ost = SP.map(e => [Pv[idx[e[0]]], Pv[idx[e[1]]]]);
-      const lab = Object.keys(Vn).map((k, i) => ({ q: Pv[i], sz: 15, ang: Math.atan2(-(Pv[i][1] - cy), Pv[i][0] - cx) * 180 / Math.PI, tw: k, pt: true, dist: 0, anc: "middle" }));
-      const pl = G10etichette(lab, ost, Pv.map(q => [q[0] - 1.5, q[1] - 1.5, q[0] + 1.5, q[1] + 1.5]));
-      lab.forEach((L, i) => G10tx(s, pl[i][0], pl[i][1], L.tw, G10c.k, pl[i][2], 15));
+      const lab = Object.keys(Vn).map((k, i) => ({ k, q: Pv[i], sz: 15, ang: Math.atan2(-(Pv[i][1] - cy), Pv[i][0] - cx) * 180 / Math.PI, tw: k, col: G10c.k, pt: true, dist: 0, anc: "middle" }));
+      G10etAnimazione(s, etS, lab, ost, Pv.map(q => [q[0] - 1.5, q[1] - 1.5, q[0] + 1.5, q[1] + 1.5]));   /* isteresi e movimento morbido */
       lett.innerHTML = `Cubo di spigolo 6 cm. ${modo === "diag" ? "Piano perpendicolare alla diagonale DF" : modo === "obliquo" ? "Piano inclinato rispetto a tutte le facce" : "Piano parallelo alla base ABCD"} → la sezione è <b>${nome}</b>.`;
     }
     if (!stampa) {
@@ -9259,14 +9258,6 @@
     disegna();
   };
 
-  /* rotazione nelle animazioni del capitolo: trascinamento, tasti, riga con «Vista iniziale» e «Isometrica»;
-     iso() restituisce [punti, spigoli, pixel per unità] per la regola della vista quasi isometrica */
-  function G10animRuota(s, stato, disegna, ini, iso, opz) {
-    const iniziale = () => { stato.az = ini.az; stato.el = ini.el; disegna(); };
-    const isometrica = () => { const [P, Sp, sc] = iso ? iso() : [[], [], 1]; const r = G10vistaIso(P, Sp, sc); stato.az = r.az; stato.el = r.el; disegna(); return r; };
-    G10trascina(s, stato, disegna, Object.assign({ iniziale }, opz || {}));
-    G10rigaRuota(s, null, iniziale, isometrica);
-  }
   /* visibilità di un punto della circonferenza di base di un solido di rotazione convesso con l'asse verticale: si vede se
      la superficie laterale o la base, in quel punto, è rivolta verso chi guarda (nl = normale laterale, nb = normale della base) */
   const G10vedi = (v, nl, nb) => G10dot(nl, v.oc) > 1e-9 || G10dot(nb, v.oc) > 1e-9;
@@ -9295,7 +9286,7 @@
      spazio (si possono ruotare); un piano orizzontale le taglia alla stessa altezza */
   ANIM.g10_cavalieri = function (el, stampa) {
     let sp = stampa ? 60 : 0, nf = 8;
-    const stato = { az: 25, el: 18 }, ini = { az: 25, el: 18 }, R = 2, Hp = 8, yA = -3.6, yB = 2.6, SP = 3;
+    const stato = { az: 25, el: 18 }, ini = { az: 25, el: 18 }, R = 2, Hp = 8, yA = -3.6, yB = 2.6, SP = 3, etC = {};
     const box = H("div", {}, el); const W = 460, Hh = 300;
     const s = svg(box, W, Hh); s.style.maxWidth = "480px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-cavalieri");
     s.dataset.chiave = "g10cavalieri"; /* chiave fissa: il disegno cambia ruotando, la descrizione resta (js/descrizioni-figure.js) */
@@ -9328,8 +9319,7 @@
       [[yA, 0], [yB, sp / 100]].forEach(([y0, f]) => S("polygon", { points: G10poly(G10ellisse(P, G10add3(centro(y0, kz, f), [0, 0, zk]), R)), fill: G10l.c1, "fill-opacity": .55, stroke: G10c.c1, "stroke-width": 2.4 }, s));
       /* nomi sopra le pile, senza sovrapporsi */
       const nomi = [[yA, 0, "pila diritta", G10c.c2], [yB, sp / 100, "pila spostata", G10c.c3]].map(([y0, f, t, c]) => { const q = P(G10add3(centro(y0, nf - 1, f), [0, 0, Hp])); return { q, t, c }; });
-      const pos = G10etichette(nomi.map(n => ({ q: n.q, sz: 15, ang: 90, tw: n.t, pt: false, dist: R * sc * Math.max(0.35, Math.abs(Math.sin(stato.el * Math.PI / 180))) + 10, anc: "middle" })), [], []);
-      nomi.forEach((n, i) => G10tx(s, pos[i][0], pos[i][1], n.t, n.c, pos[i][2], 15));
+      G10etAnimazione(s, etC, nomi.map(n => ({ k: n.t, q: n.q, sz: 15, ang: 90, tw: n.t, col: n.c, pt: false, dist: R * sc * Math.max(0.35, Math.abs(Math.sin(stato.el * Math.PI / 180))) + 10, anc: "middle" })), [], []);
       lett.innerHTML = `Ogni pila, alta 8 cm, è formata da ${nf} fette uguali, cilindri con il raggio 2 cm e l'altezza ${Number.isInteger(800 / nf) ? "" : "circa "}${G10n(8 / nf, 2)} cm. ` +
         `Alla stessa altezza le due pile hanno fette con la stessa area, 4π cm<sup>2</sup> (le sezioni rosse del piano tratteggiato), quindi hanno lo stesso volume, 4π · 8 = 32π cm<sup>3</sup>, comunque si spostino le fette.`;
     }
@@ -9346,7 +9336,7 @@
      da un piano orizzontale a distanza d dalla base superiore; sotto, le due sezioni viste dall'alto */
   ANIM.g10_scodella = function (el, stampa) {
     let d = 3;
-    const R = 5, stato = { az: 25, el: 22 }, ini = { az: 25, el: 22 }, yS = -6.6, yC = 6.6;
+    const R = 5, stato = { az: 25, el: 22 }, ini = { az: 25, el: 22 }, yS = -6.6, yC = 6.6, etO = {};
     const box = H("div", {}, el); const W = 480, Hh = 330, Halto = 262;
     const s = svg(box, W, Hh); s.style.maxWidth = "500px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-scodella");
     s.dataset.chiave = "g10scodella"; /* chiave fissa: il disegno cambia ruotando, la descrizione resta */
@@ -9388,8 +9378,7 @@
       const nomi = [{ q: P([0, yS, 0]), t: "scodella", ang: -90, dist: R * sc * Math.abs(Math.sin(stato.el * Math.PI / 180)) + 14 }, { q: P([0, yC, 0]), t: "cono", ang: -90, dist: R * sc * Math.abs(Math.sin(stato.el * Math.PI / 180)) + 14 },
         { q: P(B1), t: "O", ang: 90, dist: 0 }, { q: P(C1), t: "V", ang: 90, dist: 0 }];
       const ost = [];
-      const pos = G10etichette(nomi.map(n => ({ q: n.q, sz: n.t.length > 1 ? 14 : 15, ang: n.ang, tw: n.t, pt: n.t.length === 1, dist: n.dist, anc: "middle" })), ost, []);
-      nomi.forEach((n, i) => G10tx(s, pos[i][0], pos[i][1], n.t, G10c.k, pos[i][2], n.t.length > 1 ? 14 : 15));
+      G10etAnimazione(s, etO, nomi.map(n => ({ k: n.t, q: n.q, sz: n.t.length > 1 ? 14 : 15, ang: n.ang, tw: n.t, col: G10c.k, pt: n.t.length === 1, dist: n.dist, anc: "middle" })), ost, []);
       /* le due sezioni viste dall'alto, in piccolo (non ruotano) */
       const ysz = Halto + 34, us = 5.4;
       S("line", { x1: 20, y1: Halto, x2: W - 20, y2: Halto, stroke: G10c.g, "stroke-width": .8 }, s);
@@ -9412,8 +9401,9 @@
 
   /* ======== G10 ─ Solidi ruotabili (richiesta del docente del 18/12/2026) ========
      Ogni figura 3D disegnata da geoG10.Fig3 porta nella radice il suo modello (attributo data-g10m: vista iniziale, scala,
-     oggetti opachi, comandi con le coordinate 3D). Questo codice trova le figure con il modello e le rende ruotabili:
-     trascinandole (mouse o dito) o, quando hanno il focus, con i tasti freccia. A ogni nuova vista la figura si ridisegna
+     oggetti opachi, comandi con le coordinate 3D). Questo codice trova le figure con il modello e le rende ruotabili
+     (come, più sotto, «Figure ruotabili: immagine normale nella pagina, visualizzatore 3D a parte»: pulsante «Ruota in 3D»,
+     visualizzatore; sul computer anche il mouse e i tasti freccia nella pagina). A ogni nuova vista la figura si ridisegna
      in assonometria ortogonale (stessa proiezione di geoG10.Vista) ricalcolando le parti nascoste (campioni lungo le linee
      contro facce, piani e sfere opachi, come Fig3.svg), le generatrici di contorno di cilindri, coni e tronchi, il contorno
      apparente delle sfere, la sagoma colorata dei solidi di rotazione, e risistemando le etichette (come Fig.svg) in modo che
@@ -9504,11 +9494,15 @@
   }
   /* sistemazione delle etichette (come Fig.svg): ognuna prova le direzioni intorno a quella preferita, a distanze crescenti,
      finché non tocca linee, punti o etichette già messe. Durante la rotazione libera due etichette non si coprono mai:
-     se non c'è un posto libero da tutto, si accetta di toccare una linea ma non un'altra etichetta. */
+     se non c'è un posto libero da tutto, si accetta di toccare una linea ma non un'altra etichetta.
+     Isteresi (docente, 18/12/2026, sera): d.prec = posto scelto nel disegno precedente ({j, mi}: scarto di 22,5° · j dalla
+     direzione preferita, distanza numero mi). Il posto di prima si tiene finché è libero; si passa a un posto «migliore»
+     (più vicino alla direzione preferita) solo se è libero con un margine di 5 px; se il posto di prima si occupa, si prova
+     prima il posto più vicino a esso. Così, ruotando, un'etichetta non salta avanti e indietro fra due lati di una retta. */
   function G10etichette(lista, ost, punti) {
     const etich = [], out = [];
-    const libero = (R, liv) => {
-      const m = 1.5, Rm = [R[0] - m, R[1] - m, R[2] + m, R[3] + m];
+    const libero = (R, liv, m) => {
+      const Rm = [R[0] - m, R[1] - m, R[2] + m, R[3] + m];
       if (liv < 1) for (const [p, q] of ost) if (G10segRett(p, q, Rm)) return false;
       if (liv < 2) for (const P of punti) if (G10rr(Rm, P)) return false;
       for (const E of etich) if (G10rr(Rm, E, 1)) return false;
@@ -9529,19 +9523,108 @@
         return [tx, ty, anc];
       };
       const cand = [];
-      if (d.ang === null) cand.push([null, 1]);
+      if (d.ang === null) cand.push({ ang: null, molt: 1, j: 0, mi: -1 });
       const a0 = d.ang === null ? 90 : d.ang;
-      [1, 1.4, 1.9, 2.5, 3.2].forEach(molt => { for (const j of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8]) cand.push([a0 + 22.5 * j, molt]); });
+      [1, 1.4, 1.9, 2.5, 3.2].forEach((molt, mi) => { for (const j of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8]) cand.push({ ang: a0 + 22.5 * j, molt, j, mi }); });
+      const prova = (c, liv, m) => {
+        const [tx, ty, anc] = posto(c.ang, c.molt), R = G10rettTesto(tx, ty, sz, d.tw, anc);
+        return libero(R, liv, m) ? [tx, ty, anc, R, c.j, c.mi] : null;
+      };
+      const p = d.prec, ip = p ? cand.findIndex(c => c.j === p.j && c.mi === p.mi) : -1;
       let scelto = null;
-      for (let liv = 0; liv < 3 && !scelto; liv++)
-        for (const [ang, molt] of cand) {
-          const [tx, ty, anc] = posto(ang, molt), R = G10rettTesto(tx, ty, sz, d.tw, anc);
-          if (libero(R, liv)) { scelto = [tx, ty, anc, R]; break; }
-        }
-      if (!scelto) { const [tx, ty, anc] = posto(cand[0][0], cand[0][1]); scelto = [tx, ty, anc, G10rettTesto(tx, ty, sz, d.tw, anc)]; }
+      for (let liv = 0; liv < 3 && !scelto; liv++) {
+        if (ip >= 0) {
+          for (let i = 0; i < ip && !scelto; i++) scelto = prova(cand[i], liv, 5);
+          if (!scelto) scelto = prova(cand[ip], liv, 1.5);
+          if (!scelto) {
+            const vic = cand.map((c, i) => [c, i]).filter(x => x[1] !== ip)
+              .sort((a, b) => (Math.abs(a[0].j - p.j) + 2 * Math.abs(a[0].mi - p.mi)) - (Math.abs(b[0].j - p.j) + 2 * Math.abs(b[0].mi - p.mi)) || a[1] - b[1]);
+            for (const [c] of vic) { scelto = prova(c, liv, 1.5); if (scelto) break; }
+          }
+        } else for (const c of cand) { scelto = prova(c, liv, 1.5); if (scelto) break; }
+      }
+      if (!scelto) { const [tx, ty, anc] = posto(cand[0].ang, cand[0].molt); scelto = [tx, ty, anc, G10rettTesto(tx, ty, sz, d.tw, anc), cand[0].j, cand[0].mi]; }
       etich.push(scelto[3]); out.push(scelto);
     });
     return out;
+  }
+  /* movimento morbido delle etichette (docente, 18/12/2026, sera): ogni etichetta segue subito il suo punto e i piccoli
+     cambiamenti continui della sua direzione; quando invece il suo posto cambia di colpo (passa dall'altra parte di una retta,
+     a un'altra distanza, o il nome di un piano passa a un altro vertice), non salta: parte da dove si trovava e raggiunge il
+     nuovo posto in 320 ms (andamento morbido all'inizio e alla fine). Con prefers-reduced-motion va subito al nuovo posto.
+     Le etichette hanno text-anchor="middle" e data-g10et = chiave; st = memoria della figura; lab = [{k, q, c}] con q il punto
+     e c il centro della base del testo (unità dell'svg). A figura ferma ogni etichetta è nel posto calcolato, senza sovrapporsi. */
+  const G10ridotto = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const G10DUR = 320, G10morbido = x => x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
+  function G10animaEtichette(s, st, lab) {
+    st.L = st.L || {};
+    const ora = performance.now(), rid = G10ridotto(), vivi = {};
+    const resto = (L, t) => { const f = 1 - G10morbido(Math.min(1, (t - L.t0) / G10DUR)); return [L.E0[0] * f, L.E0[1] * f]; };
+    lab.forEach(N => {
+      const k = N.k; vivi[k] = 1;
+      const L = st.L[k];
+      if (!L) { st.L[k] = { A: N.c.slice(), q: N.q.slice(), E0: [0, 0], t0: 0 }; return; }
+      const mA = [N.c[0] - L.A[0], N.c[1] - L.A[1]], mq = [N.q[0] - L.q[0], N.q[1] - L.q[1]];
+      if (!rid && (Math.hypot(mA[0] - mq[0], mA[1] - mq[1]) > 6 || Math.hypot(mq[0], mq[1]) > 15)) {
+        const e = resto(L, ora); L.E0 = [e[0] - mA[0], e[1] - mA[1]]; L.t0 = ora;      /* il posto è cambiato di colpo */
+      } else if (rid) L.E0 = [0, 0];
+      L.A = N.c.slice(); L.q = N.q.slice();
+    });
+    Object.keys(st.L).forEach(k => { if (!vivi[k]) delete st.L[k]; });
+    const applica = t => {
+      let fermo = true;
+      s.querySelectorAll("text[data-g10et]").forEach(el => {
+        const L = st.L[el.dataset.g10et]; if (!L) return;
+        const e = resto(L, t); if (Math.hypot(e[0], e[1]) > 0.05) fermo = false;
+        el.setAttribute("x", G10f(L.A[0] + e[0])); el.setAttribute("y", G10f(L.A[1] + e[1]));
+      });
+      return fermo;
+    };
+    if (applica(ora) || st.raf) return;
+    const passo = t => { st.raf = applica(t) ? 0 : requestAnimationFrame(passo); };
+    st.raf = requestAnimationFrame(passo);
+  }
+  /* etichette delle animazioni (sezioni, Cavalieri, scodella): stesso posto con l'isteresi e lo stesso movimento morbido;
+     lab = elementi per G10etichette con la chiave k, col, sz; st = memoria dell'animazione */
+  function G10etAnimazione(s, st, lab, ost, punti) {
+    st.prec = st.prec || {};
+    lab.forEach(L => { L.prec = st.prec[L.k]; });
+    const pos = G10etichette(lab, ost, punti), out = [];
+    lab.forEach((L, i) => {
+      const [, ty, , R, j, mi] = pos[i], cx = (R[0] + R[2]) / 2;
+      st.prec[L.k] = { j, mi };
+      const t = G10tx(s, cx, ty, L.tw, L.col, "middle", L.sz); t.setAttribute("data-g10et", L.k);
+      out.push({ k: L.k, q: L.q, c: [cx, ty] });
+    });
+    G10animaEtichette(s, st, out);
+  }
+  /* direzioni preferite delle etichette nello spazio (docente, 18/12/2026, sera): per ogni etichetta del disegno iniziale
+     (scritto da geoG10, con le posizioni scelte a mano o sistemate) si prende la direzione dal punto all'etichetta e la si
+     esprime nello spazio, come combinazione dei versori «destra» e «su» della vista iniziale; ruotando la figura la direzione
+     ruota con essa. Si salvano anche gli scarti iniziali, da cui parte il movimento morbido. */
+  function G10direzioni(M, testi, mem) {
+    const v0 = G10vista(M.az, M.el), ord = testi.filter(d => d.k === "pt").concat(testi.filter(d => d.k === "txt"));
+    const usati = new Set(), tmp = document.createElement("span");
+    const piano = t => { tmp.innerHTML = t; return tmp.textContent.trim(); };
+    mem.dir = []; mem.prec = []; mem.disp = {};
+    ord.forEach((d, i) => {
+      if (!(d.k === "pt" || d.auto) || !d.P3) return;
+      const q0 = [M.ox0 + M.sc0 * G10dot(d.P3, v0.dx), M.oy0 - M.sc0 * G10dot(d.P3, v0.su)];
+      const tt = piano(d.t), c0 = G10CO[d.col] || d.col;
+      let best = -1, bd = 80;
+      mem.orig.forEach((o, j) => {
+        if (usati.has(j) || o.t !== tt || (o.col && c0 && o.col !== c0)) return;
+        const dd = Math.hypot(o.cx - q0[0], o.cy - q0[1]); if (dd < bd) { bd = dd; best = j; }
+      });
+      if (best < 0) return;
+      usati.add(best);
+      const o = mem.orig[best], ox = o.cx - q0[0], oy = o.cy - q0[1], L = Math.hypot(ox, oy);
+      if (L < 1e-6) return;
+      const c = ox / L, sn = -oy / L;
+      mem.dir[i] = [0, 1, 2].map(k => c * v0.dx[k] + sn * v0.su[k]);
+      mem.prec[i] = { j: 0, mi: 0 };
+      mem.disp[String(i)] = { A: [o.cx, o.y], q: q0 };       /* posto nel disegno iniziale: da qui parte il movimento */
+    });
   }
 
   /* lettura del modello e oggetti opachi (i solidi di rotazione diventano facce, come in Fig3._solido_rot) */
@@ -9574,7 +9657,8 @@
   }
 
   /* disegno del modello vista da (az, el): restituisce il contenuto dell'svg; vb = viewBox fisso della figura */
-  function G10disegnaModello(M, az, el, vb) {
+  /* kmax (visualizzatore 3D): il disegno può essere fino a kmax volte più grande di quello iniziale ed è centrato nel viewBox */
+  function G10disegnaModello(M, az, el, vb, mem, kmax) {
     const v = G10vista(az, el), pp = P => [G10dot(P, v.dx), G10dot(P, v.su)], sc = Math.max(1e-9, M.scala);
     /* oggetti opachi proiettati */
     const occ = M.OCC.map(o => {
@@ -9665,12 +9749,12 @@
         for (let j = 0; j < Math.max(1, n); j++) E.push({ k: "pl", pts: arco(r * (1 + 0.18 * j)).map(pp), col, w: 1.6, tr: false, p, h });
         if (tt) {
           const bis = G10add3(V0, G10add3(G10mul3(u, r * 1.75 * Math.cos(th / 2)), G10mul3(wv, r * 1.75 * Math.sin(th / 2))));
-          testi.push({ k: "txt", xy: pp(bis), t: tt, col, size: M.fs - 2, it: 0, w: "700", auto: false, p, h });
+          testi.push({ k: "txt", xy: pp(bis), t: tt, col, size: M.fs - 2, it: 0, w: "700", auto: false, p, h, P3: bis });
         }
       }
       else if (t === "P") {
         if (c[7]) E.push({ k: "dot", xy: pp(c[5]), col: c[6], p, h });
-        testi.push({ k: "pt", xy: pp(c[5]), t: c[4], col: c[6], d: c[8], p, h });
+        testi.push({ k: "pt", xy: pp(c[5]), t: c[4], col: c[6], d: c[8], p, h, P3: c[5] });
       }
       else if (t === "x") {
         let q = pp(c[3]), ang = null;
@@ -9683,7 +9767,7 @@
           q = poly[k0];
           const dd = [cg[0] - q[0], cg[1] - q[1]]; q = [q[0] + dd[0] * 0.1, q[1] + dd[1] * 0.1]; ang = Math.atan2(dd[1], dd[0]) * 180 / Math.PI;
         }
-        testi.push({ k: "txt", xy: q, t: c[4], col: c[5], size: c[9] || null, it: c[6], w: c[8] || null, auto: !!c[7] && ang === null, ang, p, h });
+        testi.push({ k: "txt", xy: q, t: c[4], col: c[5], size: c[9] || null, it: c[6], w: c[8] || null, auto: !!c[7] && ang === null, ang, p, h, P3: c[10] ? null : c[3] });
       }
     });
     /* ingombro (come Fig._bbox) */
@@ -9695,22 +9779,26 @@
       if (d.pts) d.pts.forEach(allarga);
     });
     const [vx, vy, vw, vh] = vb, mg = 22;
-    let s = Math.min(M.sc0, (vw - 2 * mg) / Math.max(1e-9, bx1 - bx0), (vh - 2 * mg) / Math.max(1e-9, by1 - by0));
+    let s = Math.min(M.sc0 * (kmax || 1), (vw - 2 * mg) / Math.max(1e-9, bx1 - bx0), (vh - 2 * mg) / Math.max(1e-9, by1 - by0));
+    const centro = kmax ? [vx + vw / 2, vy + vh / 2] : [M.W0 / 2, M.H0 / 2];
     let ris = null;
-    for (let prova = 0; prova < 6; prova++) {
-      /* centro del disegno dove era nella vista iniziale, spostato solo se serve a farlo entrare */
+    if (mem && mem.orig && !mem.dir) G10direzioni(M, testi, mem);
+    for (let prova = 0; prova < 14; prova++) {
+      /* centro del disegno dove era nella vista iniziale, spostato solo se serve a farlo entrare; se un'etichetta esce dal
+         riquadro il disegno si rimpicciolisce a piccoli passi (5 %), così la figura non cambia misura di colpo */
       const lim = (c, mezzo, a, L) => { const lo = a + mg + mezzo, hi = a + L - mg - mezzo; return lo > hi ? a + L / 2 : Math.max(lo, Math.min(hi, c)); };
-      const cx = lim(M.W0 / 2, s * (bx1 - bx0) / 2, vx, vw), cy = lim(M.H0 / 2, s * (by1 - by0) / 2, vy, vh);
+      const cx = lim(centro[0], s * (bx1 - bx0) / 2, vx, vw), cy = lim(centro[1], s * (by1 - by0) / 2, vy, vh);
       const ox = cx - s * (bx0 + bx1) / 2, oy = cy + s * (by0 + by1) / 2;
-      ris = G10scriviFig(E, testi, s, ox, oy, M.fs);
+      ris = G10scriviFig(E, testi, s, ox, oy, M.fs, { v, mem, vb });
       const fuori = ris.etich.some(R => R[0] < vx - 1 || R[1] < vy - 1 || R[2] > vx + vw + 1 || R[3] > vy + vh + 1);
       if (!fuori) break;
-      s *= 0.9;
+      s *= 0.95;
     }
-    return ris.svg;
+    if (mem) mem.prec = ris.prec;
+    return ris;
   }
   /* scrittura dell'svg (come Fig.svg): strati, ostacoli per le etichette, etichette */
-  function G10scriviFig(E, testi, s, ox, oy, fs) {
+  function G10scriviFig(E, testi, s, ox, oy, fs, ctx) {
     const X = q => [ox + s * q[0], oy - s * q[1]], f = G10f, out = [];
     const att = d => (d.p ? ` data-p="${d.p}"` : "") + (d.h ? ` data-h="${d.h.join(" ")}"` : "");
     const col = c => G10CO[c] || c, luce = c => G10LU[c] || c;
@@ -9736,23 +9824,41 @@
     });
     const pts = testi.filter(d => d.k === "pt");
     pts.forEach(d => { const q = X(d.xy); punti.push([q[0] - 1.5, q[1] - 1.5, q[0] + 1.5, q[1] + 1.5]); });
-    /* direzione preferita: lontano dal centro dei punti (le posizioni scelte a mano valgono solo per la vista iniziale) */
+    if (ctx && ctx.vb) {     /* i bordi del riquadro: un'etichetta che uscirebbe dalla figura cerca un altro posto */
+      const [a, b, w, h] = ctx.vb, c = [[a + 1, b + 1], [a + w - 1, b + 1], [a + w - 1, b + h - 1], [a + 1, b + h - 1]];
+      for (let i = 0; i < 4; i++) ost.push([c[i], c[(i + 1) % 4]]);
+    }
+    /* direzione preferita (docente, 18/12/2026, sera): è una direzione dello spazio, quella in cui l'etichetta stava nel
+       disegno iniziale (ctx.mem.dir, ricavata dalle etichette scritte da geoG10), proiettata sulla vista corrente; quando
+       la si guarda quasi di punta si mescola con la direzione «lontano dal centro dei punti». Senza disegno iniziale si usa
+       solo quest'ultima. */
     const cx = pts.length ? pts.reduce((a, d) => a + X(d.xy)[0], 0) / pts.length : 0, cy = pts.length ? pts.reduce((a, d) => a + X(d.xy)[1], 0) / pts.length : 0;
-    const lista = pts.concat(testi.filter(d => d.k === "txt")).map(d => {
-      const q = X(d.xy), sz = d.size || fs, v = [q[0] - cx, q[1] - cy];
+    const mem = ctx && ctx.mem, v = ctx && ctx.v;
+    const lista = pts.concat(testi.filter(d => d.k === "txt")).map((d, i) => {
+      const q = X(d.xy), sz = d.size || fs, w = [q[0] - cx, q[1] - cy];
       let ang = null;
-      if (d.k === "pt" || d.auto) ang = Math.hypot(v[0], v[1]) > 1e-6 ? Math.atan2(-v[1], v[0]) * 180 / Math.PI : 90;
+      if (d.k === "pt" || d.auto) {
+        const lw = Math.hypot(w[0], w[1]), cdir = lw > 1e-6 ? [w[0] / lw, -w[1] / lw] : [0, 1];
+        let a = cdir;
+        const d3 = mem && mem.dir && mem.dir[i];
+        if (d3 && v) {
+          const p2 = [G10dot(d3, v.dx), G10dot(d3, v.su)], L = Math.hypot(p2[0], p2[1]), k = Math.min(1, L / 0.4);
+          a = L > 1e-9 ? [p2[0] / L * k + cdir[0] * (1 - k), p2[1] / L * k + cdir[1] * (1 - k)] : cdir;
+        }
+        ang = Math.hypot(a[0], a[1]) > 1e-9 ? Math.atan2(a[1], a[0]) * 180 / Math.PI : 90;
+      }
       else if (d.ang !== undefined && d.ang !== null) ang = d.ang;
       const t = d.t, tw = d.k === "txt" || t.includes("<tspan") ? t : G10esc(t);
-      return { d, q, sz, ang, tw, pt: d.k === "pt", dist: d.d || 0, anc: "middle" };
+      return { d, q, sz, ang, tw, pt: d.k === "pt", dist: d.d || 0, anc: "middle", prec: mem && mem.prec ? mem.prec[i] : undefined };
     });
-    const pos = G10etichette(lista, ost, punti), etich = [];
+    const pos = G10etichette(lista, ost, punti), etich = [], lab = [], prec = [];
     lista.forEach((L, i) => {
-      const [tx, ty, anc, R] = pos[i], d = L.d; etich.push(R);
-      out.push([6, `<text x="${f(tx)}" y="${f(ty)}" font-size="${L.sz}" text-anchor="${anc}" fill="${col(d.col)}" font-family="serif"${d.it ? ' font-style="italic"' : ""}${d.w ? ` font-weight="${d.w}"` : ""}${att(d)}>${L.tw}</text>`]);
+      const [, ty, , R, j, mi] = pos[i], d = L.d, tx = (R[0] + R[2]) / 2; etich.push(R); prec[i] = { j, mi };
+      lab.push({ k: String(i), q: L.q, c: [tx, ty] });
+      out.push([6, `<text x="${f(tx)}" y="${f(ty)}" font-size="${L.sz}" text-anchor="middle" fill="${col(d.col)}" font-family="serif"${d.it ? ' font-style="italic"' : ""}${d.w ? ` font-weight="${d.w}"` : ""} data-g10et="${i}"${att(d)}>${L.tw}</text>`]);
     });
     out.sort((a, b) => a[0] - b[0]);
-    return { svg: out.map(z => z[1]).join(""), etich };
+    return { svg: out.map(z => z[1]).join(""), etich, lab, prec, lista };
   }
 
   /* vista isometrica «pulita»: in az = 45°, el ≈ 35,26° il vertice nascosto del cubo cade sul vertice davanti e gli spigoli
@@ -9788,56 +9894,158 @@
   }
   const G10gradi = x => G10n(x, 1) + "°";
 
-  /* rotazione con il trascinamento (mouse, dito) e con i tasti; ridisegna al massimo una volta per fotogramma */
-  function G10trascina(s, stato, ridisegna, opz) {
-    opz = opz || {};
+  /* ======== G10 ─ Figure ruotabili: immagine normale nella pagina, visualizzatore 3D a parte (docente, 18/12/2026, sera) ========
+     Nella pagina la figura è un'immagine normale: con il dito la pagina scorre sopra di essa come sopra ogni altra figura
+     (nessun touch-action: none, il tocco non ruota mai la figura nella pagina). In alto a destra della figura un piccolo
+     pulsante con l'icona di un cubo («Ruota in 3D») apre il visualizzatore: la stessa figura, più grande, in un riquadro
+     sovrapposto alla pagina, dove trascinare (dito, mouse, penna) la ruota davvero, con i pulsanti «Vista iniziale»,
+     «Isometrica» e «Chiudi» (anche il tasto Esc). La figura non si copia: si sposta nel visualizzatore e alla chiusura torna
+     al suo posto (al suo posto resta, intanto, uno spazio vuoto della stessa misura), così vale anche per le animazioni con
+     i loro comandi e per le dimostrazioni passo passo.
+     Sul computer (scelta dichiarata nel resoconto) nella pagina resta anche la rotazione con il mouse, trascinando la figura
+     (il mouse non fa scorrere la pagina, quindi non ci sono rotazioni accidentali), e con i tasti freccia quando la figura
+     ha il focus (tasto Inizio = vista iniziale); se la vista è cambiata, accanto al pulsante 3D compare il pulsante ↺ «Vista
+     iniziale». Nella pagina per la stampa (body.pagina-stampa) non si aggiunge nulla. */
+  const G10ICONA = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2Z" fill="#fff" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 7.2 12 11.6 20 7.2M12 11.6v9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.6 1.7a7 7 0 0 1 5.6 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m21.6 3.4-.3 2.9-2.8-.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let G10nr = 0;
+  /* rotazione con il trascinamento e con i tasti; ridisegna al massimo una volta per fotogramma.
+     Nella pagina: solo il mouse. Nel visualizzatore (classe g10-nel-visore): mouse, dito e penna. */
+  function G10trascina(R) {
+    const s = R.s, stato = R.stato;
     let attivo = false, x0 = 0, y0 = 0, chiesto = false;
-    const elMin = opz.elMin === undefined ? -85 : opz.elMin, elMax = opz.elMax === undefined ? 85 : opz.elMax;
-    const pronto = () => { if (chiesto) return; chiesto = true; requestAnimationFrame(() => { chiesto = false; ridisegna(); }); };
-    s.setAttribute("tabindex", "0"); s.style.touchAction = "none"; s.style.cursor = "grab"; s.classList.add("g10-ruotabile");
+    const pronto = () => { if (chiesto) return; chiesto = true; requestAnimationFrame(() => { chiesto = false; R.ruotata(); }); };
+    s.setAttribute("tabindex", "0"); s.classList.add("g10-ruotabile");
     s.addEventListener("pointerdown", e => {
       if (e.button > 0) return;
+      const visore = s.classList.contains("g10-nel-visore");
+      if (e.pointerType !== "mouse" && !visore) return;          /* il dito nella pagina fa scorrere la pagina */
       attivo = true; x0 = e.clientX; y0 = e.clientY; try { s.setPointerCapture(e.pointerId); } catch (er) { /* niente */ }
-      s.style.cursor = "grabbing"; e.preventDefault();
+      s.classList.add("g10-presa"); e.preventDefault();
     });
     s.addEventListener("pointermove", e => {
       if (!attivo) return;
-      stato.az -= (e.clientX - x0) * 0.5; stato.el = Math.max(elMin, Math.min(elMax, stato.el + (e.clientY - y0) * 0.5));
+      stato.az -= (e.clientX - x0) * 0.5; stato.el = Math.max(R.elMin, Math.min(R.elMax, stato.el + (e.clientY - y0) * 0.5));
       x0 = e.clientX; y0 = e.clientY; pronto();
     });
-    const fine = () => { attivo = false; s.style.cursor = "grab"; };
+    const fine = () => { attivo = false; s.classList.remove("g10-presa"); };
     s.addEventListener("pointerup", fine); s.addEventListener("pointercancel", fine); s.addEventListener("lostpointercapture", fine);
     s.addEventListener("keydown", e => {
-      if (e.key === "Home" && opz.iniziale) { e.preventDefault(); opz.iniziale(); return; }
+      if (e.key === "Home") { e.preventDefault(); R.iniziale(); return; }
       const d = { ArrowLeft: [5, 0], ArrowRight: [-5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
-      if (!d) return; e.preventDefault(); stato.az += d[0]; stato.el = Math.max(elMin, Math.min(elMax, stato.el + d[1])); ridisegna();
+      if (!d) return; e.preventDefault(); stato.az += d[0]; stato.el = Math.max(R.elMin, Math.min(R.elMax, stato.el + d[1])); R.ruotata();
     });
   }
-  /* riga sotto la figura: icona, «trascina per ruotare», pulsanti «Vista iniziale» e «Isometrica», descrizione per i lettori
-     di schermo (collegata alla figura con aria-describedby: la descrizione scritta a mano resta quella della figura) */
-  let G10nr = 0;
-  function G10rigaRuota(s, dopo, iniziale, isometrica) {
-    const id = "g10r-" + (++G10nr);
-    const riga = document.createElement("div"); riga.className = "g10-ruota";
-    riga.innerHTML = `<span class="g10-ruota-ic" aria-hidden="true">↻</span><span class="g10-ruota-t">trascina per ruotare</span>` +
-      `<button type="button" class="g10-ruota-b">Vista iniziale</button><button type="button" class="g10-ruota-b">Isometrica</button>` +
-      `<span class="sr-only" id="${id}">Figura ruotabile: si può girare trascinandola con il mouse o con il dito oppure, dopo averla selezionata con il tasto Tab, con i tasti freccia; il tasto Inizio riporta alla vista iniziale.</span>` +
-      `<span class="g10-ruota-v" aria-live="polite"></span>`;
-    (dopo || s).insertAdjacentElement("afterend", riga);
-    const prec = s.getAttribute("aria-describedby");
-    s.setAttribute("aria-describedby", (prec ? prec + " " : "") + id);
-    const [b1, b2] = riga.querySelectorAll("button"), avviso = riga.querySelector(".g10-ruota-v");
-    b1.addEventListener("click", () => { avviso.textContent = ""; iniziale(); });
-    b2.addEventListener("click", () => {
-      const r = isometrica();
-      avviso.textContent = r && r.spostata ? `vista quasi isometrica (az ${G10gradi(r.az)}, el ${G10gradi(r.el)}): in quella isometrica due punti si sovrapporrebbero` : "vista isometrica";
+  /* pulsanti nell'angolo in alto a destra della figura (posizione misurata sulla figura, aggiornata se cambia misura) */
+  function G10angolo(R) {
+    const s = R.s, id = "g10r-" + (++G10nr);
+    const box = document.createElement("span"); box.className = "g10-angolo";
+    box.innerHTML = `<button type="button" class="g10-ang-b g10-reset" aria-label="Vista iniziale" title="Vista iniziale" hidden><span aria-hidden="true">↺</span></button>` +
+      `<button type="button" class="g10-ang-b g10-apri" aria-label="Ruota in 3D" title="Ruota in 3D">${G10ICONA}</button>`;
+    const aiuto = document.createElement("span"); aiuto.className = "sr-only"; aiuto.id = id;
+    aiuto.textContent = "Figura dello spazio. Il pulsante «Ruota in 3D» la apre ingrandita in un riquadro, dove si gira trascinandola con il dito o con il mouse; sul computer si gira anche qui, trascinandola con il mouse o, dopo averla selezionata con il tasto Tab, con i tasti freccia; il tasto Inizio riporta alla vista iniziale.";
+    box.appendChild(aiuto);
+    const prec = s.getAttribute("aria-describedby"); s.setAttribute("aria-describedby", (prec ? prec + " " : "") + id);
+    s.insertAdjacentElement("afterend", box);
+    s.classList.add("g10-con-barra");      /* i pulsanti stanno sopra la figura, in una piccola striscia: non coprono il disegno */
+    const [bR, bA] = box.querySelectorAll("button");
+    bA.addEventListener("click", () => G10apriVisore(R, bA));
+    bR.addEventListener("click", () => { R.iniziale(); s.focus({ preventScroll: true }); });
+    R.box = box; R.bReset = bR;
+    const posiziona = () => {
+      const par = box.parentNode; if (!par || !s.isConnected || s.parentNode !== par) return;
+      if (getComputedStyle(par).position === "static") par.style.position = "relative";
+      const rs = s.getBoundingClientRect(), rp = par.getBoundingClientRect(), cs = getComputedStyle(par);
+      if (!rs.width) return;
+      box.style.top = Math.round(rs.top - rp.top - parseFloat(cs.borderTopWidth || 0) - box.offsetHeight - 3) + "px";
+      box.style.right = Math.round(rp.right - rs.right - parseFloat(cs.borderRightWidth || 0)) + "px";
+    };
+    R.posiziona = posiziona;
+    if (window.ResizeObserver) { const ro = new ResizeObserver(posiziona); ro.observe(s); if (s.parentNode) ro.observe(s.parentNode); }
+    window.addEventListener("resize", posiziona);
+    requestAnimationFrame(posiziona); setTimeout(posiziona, 400);
+  }
+  /* tasti del visualizzatore aperto (Esc, Tab): l'ascoltatore si registra quando si carica questo file, prima di quello di
+     app.js (che con Esc sale di un livello nel percorso), così Esc chiude soltanto il visualizzatore */
+  let G10tastiVisore = null;
+  window.addEventListener("keydown", e => { if (G10tastiVisore) G10tastiVisore(e); }, true);
+  /* il visualizzatore 3D: riquadro sovrapposto alla pagina con la figura ingrandita */
+  function G10apriVisore(R, apri) {
+    if (document.querySelector(".g10-visore")) return;
+    const s = R.s, rs = s.getBoundingClientRect(), id = "g10v-" + (++G10nr);
+    const posto = document.createElement("div"); posto.className = "g10-posto"; posto.style.height = Math.round(rs.height) + "px";
+    posto.style.marginTop = getComputedStyle(s).marginTop;
+    posto.setAttribute("aria-hidden", "true");
+    const ov = document.createElement("div"); ov.className = "g10-visore";
+    ov.innerHTML = `<div class="g10-vis-box" role="dialog" aria-modal="true" aria-labelledby="${id}">` +
+      `<div class="g10-vis-testa"><span class="g10-vis-tit" id="${id}">${G10ICONA}<span>Ruota in 3D</span></span><button type="button" class="g10-vis-chiudi">Chiudi <span aria-hidden="true">✕</span></button></div>` +
+      `<div class="g10-vis-fig"></div>` +
+      `<div class="g10-vis-com"><button type="button" class="g10-vis-b">Vista iniziale</button><button type="button" class="g10-vis-b">Isometrica</button></div>` +
+      `<p class="g10-vis-v" aria-live="polite"></p>` +
+      `<p class="g10-vis-aiuto">Trascina la figura con il dito o con il mouse per ruotarla; con la tastiera usa le frecce (Inizio = vista iniziale). Esc o «Chiudi» per tornare alla pagina.</p></div>`;
+    const fig = ov.querySelector(".g10-vis-fig"), avviso = ov.querySelector(".g10-vis-v");
+    const stile = { mw: s.style.maxWidth, w: s.style.width, m: s.style.margin };
+    s.replaceWith(posto); fig.appendChild(s);
+    s.classList.remove("g10-con-barra"); s.classList.add("g10-nel-visore"); s.style.maxWidth = "none"; s.style.width = "100%"; s.style.margin = "0";
+    const radice = document.documentElement, ovf = radice.style.overflow; radice.style.overflow = "hidden";
+    document.body.appendChild(ov);
+    const [bI, bS] = ov.querySelectorAll(".g10-vis-b"), bC = ov.querySelector(".g10-vis-chiudi");
+    bI.addEventListener("click", () => { avviso.textContent = ""; R.iniziale(); });
+    bS.addEventListener("click", () => {
+      const r = R.isometrica();
+      avviso.textContent = r && r.spostata ? `Vista quasi isometrica (az ${G10gradi(r.az)}, el ${G10gradi(r.el)}): in quella isometrica due punti si sovrapporrebbero.` : "Vista isometrica.";
     });
-    return riga;
+    const tasti = e => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); chiudi(); return; }   /* solo il visualizzatore si chiude */
+      if (e.key !== "Tab") return;
+      const f = [s, bC, bI, bS], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+    };
+    function chiudi() {
+      G10tastiVisore = null;
+      s.classList.remove("g10-nel-visore", "g10-presa"); s.classList.add("g10-con-barra"); s.style.maxWidth = stile.mw; s.style.width = stile.w; s.style.margin = stile.m;
+      posto.replaceWith(s); ov.remove(); radice.style.overflow = ovf;
+      if (R.adatta) R.adatta(false);
+      R.aggiorna(); if (R.posiziona) R.posiziona();
+      if (apri && apri.isConnected) apri.focus({ preventScroll: true });
+    }
+    bC.addEventListener("click", chiudi);
+    ov.addEventListener("click", e => { if (e.target === ov) chiudi(); });
+    G10tastiVisore = tasti;
+    if (R.adatta) {      /* figure con il modello: il riquadro della figura prende lo spazio libero */
+      const box = ov.querySelector(".g10-vis-box"), cs = getComputedStyle(fig);
+      const pw = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2, w = fig.clientWidth - pw + 2;
+      const altro = box.getBoundingClientRect().height - fig.getBoundingClientRect().height;
+      const h = Math.max(220, Math.min(window.innerHeight - altro - (window.innerWidth <= 600 ? 24 : 56), w * 1.25, 620));
+      R.adatta(true, w, h);
+    }
+    R.ruotata(true);
+    bC.focus({ preventScroll: true });
+  }
+  /* registrazione comune: R = { s, stato, elMin, elMax, disegna(), iniziale(), isometrica() } */
+  function G10registra(R) {
+    R.elMin = R.elMin === undefined ? -85 : R.elMin; R.elMax = R.elMax === undefined ? 85 : R.elMax;
+    const ini = { az: R.stato.az, el: R.stato.el };
+    R.aggiorna = () => { if (R.bReset) R.bReset.hidden = R.s.classList.contains("g10-nel-visore") || (Math.abs(R.stato.az - ini.az) < 1e-9 && Math.abs(R.stato.el - ini.el) < 1e-9); };
+    R.ruotata = solo => { if (!solo) R.disegna(); R.aggiorna(); };
+    const iniz = R.iniziale; R.iniziale = () => { iniz(); R.aggiorna(); };
+    G10trascina(R); G10angolo(R); R.aggiorna();
+    R.s._g10 = R;
+    return R;
+  }
+  /* rotazione nelle animazioni del capitolo; iso() restituisce [punti, spigoli, pixel per unità] per la vista quasi isometrica */
+  function G10animRuota(s, stato, disegna, ini, iso, opz) {
+    opz = opz || {};
+    G10registra({ s, stato, elMin: opz.elMin, elMax: opz.elMax, disegna,
+      iniziale: () => { stato.az = ini.az; stato.el = ini.el; disegna(); },
+      isometrica: () => { const [P, Sp, sc] = iso ? iso() : [[], [], 1]; const r = G10vistaIso(P, Sp, sc); stato.az = r.az; stato.el = r.el; disegna(); return r; } });
   }
 
-  /* dimostrazioni passo passo (motore di g7_passi): dopo ogni nuovo disegno si rimette lo stato del passo corrente */
-  function G10statoPassi(s) {
-    const rad = s.closest(".g7-dimanim, .anim"), cont = rad && rad.querySelector(".g7-conta");
+  /* dimostrazioni passo passo (motore di g7_passi): dopo ogni nuovo disegno si rimette lo stato del passo corrente;
+     rad = radice dell'animazione (la figura può essere, intanto, nel visualizzatore) */
+  function G10statoPassi(s, rad) {
+    rad = rad || s.closest(".g7-dimanim, .anim");
+    const cont = rad && rad.querySelector(".g7-conta");
     if (!cont) return;
     const m = cont.textContent.match(/(\d+)/), i = m ? +m[1] : 0;
     s.querySelectorAll("[data-p], [data-h]").forEach(e => {
@@ -9854,34 +10062,65 @@
     if (s.dataset.g10r) return;
     s.dataset.g10r = "1";
     const M = G10leggiModello(s); if (!M) return;
-    const vb = (s.getAttribute("viewBox") || "0 0 300 200").split(/[\s,]+/).map(Number);
+    const vb0 = (s.getAttribute("viewBox") || "0 0 300 200").split(/[\s,]+/).map(Number);
+    let vb = vb0.slice(), kmax = 0;
     const stato = { az: M.az, el: M.el };
-    let originale = null;
-    const passi = !!s.closest(".g7-pbox");
+    const rad = s.closest(".g7-dimanim, .anim"), passi = !!s.closest(".g7-pbox");
+    let originale = null, mem = null;
+    const et = {};          /* memoria del movimento delle etichette */
     function salva() {
       if (originale !== null) return;
       if (!s.dataset.chiave && window.chiaveFig) s.dataset.chiave = window.chiaveFig(s);   /* la descrizione resta collegata */
       originale = s.innerHTML;
+      /* etichette del disegno iniziale (scritte da geoG10): da esse le direzioni preferite nello spazio */
+      mem = { orig: [...s.querySelectorAll("text")].map(t => {
+        const sz = +t.getAttribute("font-size") || M.fs, x = +t.getAttribute("x"), y = +t.getAttribute("y"), an = t.getAttribute("text-anchor") || "start";
+        const tt = t.textContent.trim(), w = Math.max(1, tt.length) * sz * 0.62 + 2;
+        return { t: tt, col: t.getAttribute("fill"), cx: an === "middle" ? x : an === "end" ? x - w / 2 : x + w / 2, cy: y - sz * 0.33, y };
+      }) };
     }
+    let suOriginale = true;
     function disegna() {
       salva();
-      if (Math.abs(stato.az - M.az) < 1e-9 && Math.abs(stato.el - M.el) < 1e-9) s.innerHTML = originale;
-      else s.innerHTML = G10disegnaModello(M, stato.az, stato.el, vb);
+      const ris = G10disegnaModello(M, stato.az, stato.el, vb, mem, kmax);
+      if (suOriginale) {      /* primo disegno dopo quello iniziale: le etichette partono dal posto che avevano in esso */
+        et.L = {}; Object.keys(mem.disp || {}).forEach(k => { et.L[k] = { A: mem.disp[k].A.slice(), q: mem.disp[k].q.slice(), E0: [0, 0], t0: 0 }; });
+        suOriginale = false;
+      }
+      s.innerHTML = ris.svg;
+      G10animaEtichette(s, et, ris.lab);
       s.dataset.g10ruotata = "1";
-      if (passi) G10statoPassi(s);
+      if (passi) G10statoPassi(s, rad);
     }
-    function iniziale() { stato.az = M.az; stato.el = M.el; if (originale !== null) disegna(); }
+    function iniziale() {
+      stato.az = M.az; stato.el = M.el;
+      if (originale === null) return;
+      if (kmax) { disegna(); return; }
+      if (et.raf) { cancelAnimationFrame(et.raf); et.raf = 0; }
+      s.innerHTML = originale; suOriginale = true; et.L = {};
+      if (mem) { mem.dir = null; mem.prec = null; }
+      if (passi) G10statoPassi(s, rad);
+    }
     function isometrica() {
       const pt = [], sp = [];
       M.cmd.forEach(c => { if (c[0] === "P") pt.push(c[5]); if (c[0] === "s") { pt.push(c[3], c[4]); sp.push([c[3], c[4]]); } });
       const r = G10vistaIso(pt, sp, M.sc0);
       stato.az = r.az; stato.el = r.el; disegna(); return r;
     }
-    G10trascina(s, stato, disegna, { iniziale });
-    G10rigaRuota(s, null, iniziale, isometrica);
-    if (passi) {
-      const rad = s.closest(".g7-dimanim, .anim"), com = rad && rad.querySelector(".g7-comandi");
-      if (com) com.addEventListener("click", () => { if (s.dataset.g10ruotata) G10statoPassi(s); });
+    /* nel visualizzatore il viewBox è la misura in pixel del riquadro (il testo resta della sua misura) e il disegno si
+       ingrandisce fino a 2,4 volte; alla chiusura torna il viewBox della figura (e il disegno iniziale, se la vista è quella) */
+    function adatta(dentro, w, h) {
+      if (dentro) { salva(); vb = [0, 0, Math.round(w), Math.round(h)]; kmax = 2.4; }
+      else { vb = vb0.slice(); kmax = 0; }
+      s.setAttribute("viewBox", vb.join(" ")); et.L = {};          /* nuova misura: le etichette vanno subito al loro posto */
+      if (!dentro && Math.abs(stato.az - M.az) < 1e-9 && Math.abs(stato.el - M.el) < 1e-9) iniziale();
+      else disegna();
+    }
+    const R = G10registra({ s, stato, disegna, iniziale, isometrica });
+    R.adatta = adatta;
+    if (passi && rad) {
+      const com = rad.querySelector(".g7-comandi");
+      if (com) com.addEventListener("click", () => { if (s.dataset.g10ruotata) G10statoPassi(s, rad); });
     }
   }
   function G10cercaRuotabili() {
@@ -9895,15 +10134,14 @@
     const IL = window.G10ILL, nome = s.dataset.g10ill;
     if (!IL || !IL.scene[nome]) return;
     const sc = IL.scene[nome], stato = { az: sc.az, el: sc.el };
-    let originale = null;
+    let originale = null, nuovo = false;
     const disegna = () => {
       if (originale === null) { if (!s.dataset.chiave && window.chiaveFig) s.dataset.chiave = window.chiaveFig(s); originale = s.innerHTML; }
-      s.innerHTML = Math.abs(stato.az - sc.az) < 1e-9 && Math.abs(stato.el - sc.el) < 1e-9 ? originale : IL.disegna(nome, stato.az, stato.el);
+      nuovo = true; s.innerHTML = IL.disegna(nome, stato.az, stato.el);
     };
-    const iniziale = () => { stato.az = sc.az; stato.el = sc.el; if (originale !== null) disegna(); };
+    const iniziale = () => { stato.az = sc.az; stato.el = sc.el; if (originale !== null && nuovo) { s.innerHTML = originale; nuovo = false; } };
     const isometrica = () => { const r = IL.iso(nome); stato.az = r.az; stato.el = r.el; disegna(); return r; };
-    G10trascina(s, stato, disegna, { iniziale, elMin: sc.elMin, elMax: sc.elMax });
-    G10rigaRuota(s, null, iniziale, isometrica);
+    G10registra({ s, stato, disegna, iniziale, isometrica, elMin: sc.elMin, elMax: sc.elMax });
   }
   window.G10vistaIso = G10vistaIso;
   (function () {

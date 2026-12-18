@@ -2943,7 +2943,7 @@ window.DESCR_FIG = {
   "g10cavalieri": "Animazione con due pile di fette cilindriche uguali appoggiate su un piano, a sinistra diritta e a destra spostata di lato, disegnate nello spazio. Un cursore sposta la seconda pila, un altro cambia il numero di fette; un piano orizzontale rosso tratteggiato taglia le due pile alla stessa altezza e le due sezioni sono cerchi rossi uguali. Sotto si legge che le fette hanno la stessa area e le due pile lo stesso volume.",  // g10
   "g10scodella": "Animazione con due solidi disegnati nello spazio, a sinistra la scodella, un cilindro da cui è tolta la semisfera con il centro O nel centro della base superiore (il contorno della semisfera è tratteggiato in viola), e a destra il cono verde con il vertice V nel centro della base superiore di un cilindro grigio uguale. Un cursore sposta un piano orizzontale rosso a distanza d dalla base superiore; il piano taglia la scodella in una corona circolare rossa e il cono in un cerchio rosso, disegnati sotto anche visti dall'alto. La lettura dice che le due aree sono sempre uguali a π d al quadrato.",  // g10
   "g10sezioni": "Animazione con un cubo trasparente di vertici A, B, C, D, E, F, G, H e un poligono rosso, la sua sezione con un piano. Un cursore sposta il piano; con il piano perpendicolare alla diagonale DF la sezione passa da un triangolo equilatero a un esagono e di nuovo a un triangolo, con il piano inclinato rispetto a tutte le facce passa da un triangolo a un quadrilatero, a un pentagono, a un esagono e di nuovo indietro, con il piano parallelo alla base è un quadrato. Sotto si leggono il tipo di poligono e, nei casi regolari, la misura dei lati.",  // g10
-  "g10solidi": "Animazione con un solido al centro, disegnato con le facce colorate e gli spigoli nascosti tratteggiati. Una fila di pulsanti sceglie il solido fra cubo, prisma esagonale, piramide quadrangolare, tetraedro, ottaedro, cilindro, cono, tronco di cono e sfera; trascinando la figura, o con le frecce della tastiera, il solido ruota e si vede da tutte le parti.",  // g10
+  "g10solidi": "Animazione con un solido al centro, disegnato con le facce colorate e gli spigoli nascosti tratteggiati. Una fila di pulsanti sceglie il solido fra cubo, prisma esagonale, piramide quadrangolare, tetraedro, ottaedro, cilindro, cono, tronco di cono e sfera; con il pulsante «Ruota in 3D», in alto a destra della figura, il solido si apre ingrandito e si gira trascinandolo con il dito o con il mouse (sul computer anche direttamente nella pagina, con il mouse o con le frecce della tastiera), e si vede da tutte le parti.",  // g10
   "g10sviluppo": "Animazione con un cubo, oppure una piramide quadrangolare, appoggiato sulla base. Un cursore apre le facce laterali, che ruotano attorno agli spigoli della base fino a stendersi tutte nel piano, e per il cubo si ottiene una croce di sei quadrati, per la piramide un quadrato con quattro triangoli.",  // g10
   "12151e8b": "Due piani incidenti α e β, che hanno in comune la retta r.",  // g10
   "f8916af4": "Tre piani, α orizzontale, β e γ verticali e perpendicolari fra loro, che si incontrano a due a due in tre rette passanti per il punto P.",  // g10
@@ -2953,113 +2953,113 @@ window.DESCR_FIG = {
   "c2e38aca": "Un triangolo rettangolo azzurro con i cateti di 6 e 8 e l'ipotenusa orizzontale; l'asse di rotazione rosso tratteggiato è la retta dell'ipotenusa.",  // g10
   "a0f659d5": "Lo sviluppo di un cilindro; un rettangolo con la base lunga 2πr, quanto la circonferenza di base, e l'altezza h, con due cerchi attaccati, uno sopra e uno sotto.",  // g10
   "7564ae5f": "Il piano α orizzontale e il triangolo ABC con il lato BC sul piano e il vertice A in alto; M e N sono i punti medi di AB e AC, segnati con le tacche, e il segmento verde MN li unisce.",  // g10
+  "cb17cacb": "Un tronco di cono con l'asse verticale grigio, generato dal trapezio rettangolo rosa; sono indicati i raggi R e r delle basi e l'apotema g.",  // g10
   "9c77bf44": "Una sfera grigia con due semicerchi blu che hanno in comune il diametro verticale, la parte di sfera compresa fra i due semipiani è uno spicchio sferico, la parte di superficie sferica è un fuso.",  // g10
   "2db8192e": "Un cubo tagliato da un piano per il centro, perpendicolare a una diagonale, la sezione rossa è un esagono regolare.",  // g10
   "feb4df24": "La piramide PABCD con la base rettangolare ABCD e lo spigolo PA perpendicolare alla base.",  // g10
+  "f5b6e54a": "Una retta r e un punto P che non le appartiene, nel piano inclinato α che li contiene. Per P passa la retta rossa s, parallela a r, che appartiene anch'essa ad α.",  // g10
+  "65429021": "Un piano orizzontale α disegnato come un parallelogramma azzurro, con tre punti A, B, C che gli appartengono, e un punto rosso P più in alto, che non appartiene al piano.",  // g10
+  "60036f1f": "Un angoloide di vertice V con quattro spigoli che partono da V e quattro facce colorate, ognuna delimitata da due spigoli vicini; una delle facce ha l'angolo in V segnato in rosso.",  // g10
+  "fb841d1d": "Due piani orizzontali paralleli α e β. Dai punti P e Q di β scendono i segmenti rossi PP′ e QQ′, perpendicolari ad α, segnati con la stessa tacca perché congruenti.",  // g10
   "fd5b0762": "La piramide BCDF, verde, con la base BCF, metà della faccia laterale BCFE, e il vertice D.",  // g10
   "66dba9af": "Lo sviluppo di una piramide regolare quadrangolare; un quadrato al centro e quattro triangoli isosceli uguali, uno su ogni lato, come una stella a quattro punte.",  // g10
-  "fec5a24a": "Una piramide quadrangolare di vertice V tagliata da un piano parallelo alla base, la parte in basso, colorata, è un tronco di piramide con la base maggiore ABCD e la base minore A′B′C′D′; la piramidina in alto è disegnata con spigoli grigi. L'altezza VH incontra la sezione in H′.",  // g10
-  "c4cc79c5": "Il punto P sopra il piano α, il segmento rosso PH perpendicolare al piano e un segmento viola obliquo PQ, con Q nel piano. Il triangolo PHQ è rettangolo in H.",  // g10
+  "f5c5cd6b": "Il piano α con due rette rosse verticali r e s, perpendicolari al piano nei punti A e B. Nel piano la retta verde t passa per B ed è perpendicolare ad AB; il segmento viola PB unisce B a un punto P di r.",  // g10
+  "a913140a": "Il piano α orizzontale, la retta rossa r che lo attraversa nel punto P e la retta blu s del piano, che non passa per P.",  // g10
+  "0533371d": "Un diedro con lo spigolo s, nero, e le due facce α, azzurra e orizzontale, e β, verde e inclinata. Nel punto O dello spigolo partono i segmenti rossi OA, nella faccia α, e OB, nella faccia β, entrambi perpendicolari allo spigolo, l'angolo AOB è la sezione normale.",  // g10
   "84471073": "La retta r appartiene al piano α.",  // g10
   "24731e70": "Tre esagoni regolari colorati con un vertice in comune, i tre angoli di 120° riempiono tutto l'angolo giro intorno al vertice, e gli esagoni restano in un piano.",  // g10
-  "152bec13": "Un angoloide di vertice V con quattro spigoli che partono da V e quattro facce colorate, ognuna delimitata da due spigoli vicini; una delle facce ha l'angolo in V segnato in rosso.",  // g10
   "04f3888f": "Il piano α e due rette rosse parallele r e s che lo incontrano in A e in B. Da P su r e da Q su s scendono le perpendicolari grigie PH e QK; gli angoli verdi in A e in B sono gli angoli delle rette con il piano.",  // g10
-  "e1ef9285": "Un cubo tagliato a metà da un piano verde parallelo a due facce, un piano di simmetria.",  // g10
-  "af4d842a": "Il cubo ABCDEFGH con lo spigolo AB rosso e lo spigolo CG verde, sghembi; lo spigolo blu BC è perpendicolare a entrambi, con i quadratini in B e in C.",  // g10
-  "587aa2df": "Il piano α con due rette r e s che si incontrano in un punto.",  // g10
+  "e3df2ee5": "Il punto P sopra il piano α, il segmento rosso PH perpendicolare al piano e un segmento viola obliquo PQ, con Q nel piano. Il triangolo PHQ è rettangolo in H.",  // g10
   "de6d0b4d": "Lo sviluppo di un cono; un settore circolare con il raggio uguale all'apotema g e un cerchio, la base, che tocca l'arco del settore.",  // g10
-  "89ef660c": "Un piano orizzontale α azzurro e un piano verticale β verde che lo attraversa. I due piani hanno in comune la retta rossa r, che passa per il punto P; le parti dei bordi nascoste dall'altro piano sono tratteggiate.",  // g10
-  "36811cdb": "Un solido formato da un cilindro con sopra un cono che ha la stessa base, con l'asse verticale grigio.",  // g10
-  "cadcab9b": "Lo stesso diedro con due sezioni normali, AOB e A′O′B′, nei punti O e O′ dello spigolo. I segmenti OA, OB, O′A′, O′B′ hanno la stessa tacca; i segmenti grigi AA′ e BB′ sono paralleli allo spigolo e i segmenti viola AB e A′B′ chiudono i due triangoli.",  // g10
-  "467cf418": "Due piani orizzontali α e β, uno sopra l'altro, e la retta rossa r verticale, perpendicolare a entrambi, che li incontra nei punti A e B.",  // g10
+  "20dd8318": "Una sfera viola dentro un cilindro grigio che la contiene esattamente; il cilindro ha il raggio della sfera e l'altezza uguale al diametro.",  // g10
+  "3828807a": "Il piano α con due rette r e s che si incontrano in un punto.",  // g10
+  "db8dd0d8": "Una sfera di centro O tagliata da un piano orizzontale, la sezione è il cerchio blu di centro H. Il segmento rosso OH è perpendicolare al piano, il raggio OP della sfera va da O a un punto P della circonferenza della sezione e il triangolo OHP è rettangolo in H.",  // g10
   "7d2479e4": "La piramide PABCD con la base rettangolare ABCD e lo spigolo PA perpendicolare alla base; i quadratini segnano gli angoli retti in A fra PA e i lati AB e AD, e in B fra PB e BC.",  // g10
-  "bd451453": "Il piano α orizzontale. Il punto P si trova sopra il piano, il punto Q sotto, il segmento rosso PQ attraversa il piano nel punto O, e la parte sotto il piano è tratteggiata. Il punto R si trova sopra il piano, come P, e il segmento verde PR non incontra il piano.",  // g10
-  "c409fcc9": "Una retta r e un punto P che non le appartiene, nel piano inclinato α che li contiene. Per P passa la retta rossa s, parallela a r, che appartiene anch'essa ad α.",  // g10
+  "ecd8d578": "Il piano α orizzontale e la retta r verticale che lo incontra in H. Su r i punti P sopra il piano e P′ sotto, con HP congruente a HP′. Nel piano passano per H le rette grigie a e b, perpendicolari a r, e la retta verde c. Il segmento AB, con A su a e B su b, incontra c nel punto C. Sono disegnati i segmenti PA, P′A, PB, P′B, con tacche uguali a due a due, e i segmenti PC e P′C; in H il quadratino fra r e c.",  // g10
+  "c477bd7d": "Un cilindro con l'asse verticale grigio. Il rettangolo rosa, con un lato sull'asse, è il rettangolo che ruotando genera il cilindro; sono indicati il raggio r e l'altezza h.",  // g10
   "aaecf235": "Una piramide regolare quadrangolare VABCD con l'altezza rossa VH e l'apotema verde VK, perpendicolare al lato AB nel suo punto medio K.",  // g10
   "c0e7683e": "Quattro punti A, B, C, D non complanari, vertici di un tetraedro; sono evidenziati il segmento rosso AB e il segmento verde CD.",  // g10
-  "4f132784": "Il piano orizzontale α contiene la retta blu s. Più in alto la retta rossa r è parallela a s; la striscia verde fra le due rette è una parte del piano β che le contiene.",  // g10
-  "0604649d": "L'ottaedro regolare, con otto facce triangolari equilatere, come due piramidi quadrangolari unite per la base.",  // g10
+  "ec7adde2": "Un parallelepipedo rettangolo ABCDEFGH con gli spigoli a, b, c. Sono evidenziate la diagonale rossa AG del parallelepipedo e la diagonale blu AC della base; il triangolo ACG è rettangolo in C.",  // g10
   "9d753416": "Due piani α e β che si incontrano nella retta rossa t, che contiene i punti A e B.",  // g10
   "6f03994d": "Un prisma triangolare con la base ABC in basso e la base DEF in alto, D sopra A, E sopra B, F sopra C. I segmenti rossi BD, BF e CD sono i tagli che lo dividono in tre piramidi.",  // g10
-  "9a291f6d": "Due piani orizzontali paralleli, α in basso e β in alto. Nel piano β le rette r rossa e s viola si incontrano nel punto O; nel piano α ci sono le rette r′ e s′, parallele rispettivamente a r e a s.",  // g10
+  "96a24282": "Una piramide retta a base triangolare ABC con il vertice V. La base è circoscritta alla circonferenza grigia di centro H, piede dell'altezza rossa VH. I segmenti verdi VK, VL, VM, perpendicolari ai lati della base nei punti di contatto, hanno la stessa tacca.",  // g10
   "8fdf3218": "La piramide BDEF, blu, con la base DEF del prisma e il vertice B.",  // g10
   "a616e2a1": "Un prisma obliquo a base triangolare, con gli spigoli laterali inclinati e paralleli fra loro.",  // g10
   "66ecb84c": "La retta r si trova sopra il piano α e non ha punti in comune con esso.",  // g10
-  "23257d3c": "Il cubo ABCDEFGH, con la base ABCD e la faccia superiore EFGH, E sopra A. Sono evidenziati lo spigolo AB in rosso, lo spigolo BF in blu, lo spigolo EF in verde e lo spigolo CG in viola.",  // g10
   "724d9d15": "Un'antenna rossa PH verticale su un terreno orizzontale e tre cavi viola da P ai punti A, B, C del terreno, che distano tutti lo stesso tratto da H (tacche uguali).",  // g10
+  "58c604b7": "Una piramide regolare quadrangolare VABCD. Dal vertice V scende l'altezza rossa h fino al centro H della base; il segmento verde VK, con K punto medio del lato AB, è l'apotema a ed è perpendicolare ad AB.",  // g10
   "1ba83903": "Il segmento AB orizzontale con il punto medio M e il piano verde π perpendicolare ad AB in M; un punto P di π è unito ad A e a B con due segmenti blu congruenti e a M con un segmento rosso perpendicolare ad AB.",  // g10
-  "adb7ae3f": "Due piani orizzontali paralleli α e β tagliati da un piano inclinato γ, verde. Le rette rosse a e b, in cui γ taglia α e β, sono parallele.",  // g10
-  "1e17a94f": "Due piani orizzontali paralleli α e β. Dai punti P e Q di β scendono i segmenti rossi PP′ e QQ′, perpendicolari ad α, segnati con la stessa tacca perché congruenti.",  // g10
   "dc2e0339": "Il cubo ABCDEFGH con la base ABCD in basso e la faccia EFGH in alto, E sopra A, F sopra B, G sopra C, H sopra D.",  // g10
   "343560b3": "Il piano α, il segmento rosso PH perpendicolare al piano e il segmento blu HK perpendicolare alla retta t del piano nel punto K; il segmento viola PK unisce P a K.",  // g10
-  "0cb43504": "L'icosaedro regolare, con venti facce triangolari equilatere.",  // g10
-  "ecd57921": "Il piano α con due rette rosse verticali r e s, perpendicolari al piano nei punti A e B. Nel piano la retta verde t passa per B ed è perpendicolare ad AB; il segmento viola PB unisce B a un punto P di r.",  // g10
   "5efeacae": "Un tetraedro regolare VABC con l'altezza blu VH e i segmenti grigi HA, HB, HC.",  // g10
+  "43fe300f": "Un cubo con due assi di simmetria, la retta blu verticale per i centri delle facce superiore e inferiore e la retta viola per i centri di due facce laterali opposte.",  // g10
   "127c1d1b": "Un cubo con il centro O, rosso, punto medio delle diagonali AG e BH, disegnate in rosso, il centro di simmetria.",  // g10
-  "58d80df8": "Un parallelepipedo rettangolo con le quattro diagonali rosse AG, BH, CE, DF, che si incontrano nel punto O, centro del parallelepipedo.",  // g10
-  "a7f2d163": "La retta r attraversa il piano α nel solo punto P; la parte sotto il piano è tratteggiata.",  // g10
+  "7e3bc4d5": "Due piani orizzontali α e β, uno sopra l'altro, e la retta rossa r verticale, perpendicolare a entrambi, che li incontra nei punti A e B.",  // g10
   "17ed7cb4": "Due piani orizzontali paralleli, α in basso e β in alto, e la retta rossa r che li attraversa, incontrando α nel punto A e β nel punto B.",  // g10
   "aebf7b94": "Il cubo, con sei facce quadrate.",  // g10
-  "b0630e52": "Un piano orizzontale α disegnato come un parallelogramma azzurro, con tre punti A, B, C che gli appartengono, e un punto rosso P più in alto, che non appartiene al piano.",  // g10
-  "64705212": "Una sfera viola dentro un cilindro grigio che la contiene esattamente; il cilindro ha il raggio della sfera e l'altezza uguale al diametro.",  // g10
+  "d8390f83": "Un solido formato da un cilindro con sopra un cono che ha la stessa base, con l'asse verticale grigio.",  // g10
+  "c25addcf": "Un parallelepipedo rettangolo con le quattro diagonali rosse AG, BH, CE, DF, che si incontrano nel punto O, centro del parallelepipedo.",  // g10
+  "2798c76e": "Il triangolo ABC rettangolo in C nel piano α, il segmento rosso PC perpendicolare al piano, l'altezza blu CK relativa ad AB e il segmento viola PK, perpendicolare ad AB.",  // g10
   "af3b076d": "Un cubo, con tutte le facce quadrate.",  // g10
-  "4dd55b6d": "Il piano α con due rette parallele r e s.",  // g10
   "334e9201": "Un cubo tagliato da un piano parallelo alla base, la sezione è un quadrato.",  // g10
+  "789cfcd3": "Il dodecaedro regolare, con dodici facce pentagonali regolari.",  // g10
   "1628898a": "Il tetraedro ABCD con lo spigolo AD verticale, perpendicolare alla base ABC; i quadratini segnano gli angoli retti in A, fra AD e AB e fra AD e AC, e in B, fra BA e BC e fra BD e BC.",  // g10
-  "043afc5c": "Una piramide regolare quadrangolare VABCD. Dal vertice V scende l'altezza rossa h fino al centro H della base; il segmento verde VK, con K punto medio del lato AB, è l'apotema a ed è perpendicolare ad AB.",  // g10
+  "f0e459f9": "L'ottaedro regolare, con otto facce triangolari equilatere, come due piramidi quadrangolari unite per la base.",  // g10
   "8d7573e5": "Il piano α orizzontale con la retta t. Dal punto P, sopra il piano, scende il segmento rosso PH perpendicolare al piano; da H il segmento blu HK è perpendicolare a t nel punto K. Su t i punti A e B sono alla stessa distanza da K. Sono disegnati i segmenti verdi HA e HB, congruenti, i segmenti viola PA e PB, congruenti, e il segmento rosso PK, perpendicolare a t.",  // g10
-  "b8dcb800": "Il piano α orizzontale, la retta rossa r che lo attraversa nel punto P e la retta blu s del piano, che non passa per P.",  // g10
-  "05f2b4e3": "Tre rette verticali a, b, c, parallele, che non appartengono a uno stesso piano; passano per i vertici di due triangoli grigi uguali, uno in basso e uno in alto, come gli spigoli laterali di un prisma.",  // g10
-  "fb429823": "Un parallelepipedo rettangolo ABCDEFGH con gli spigoli a, b, c. Sono evidenziate la diagonale rossa AG del parallelepipedo e la diagonale blu AC della base; il triangolo ACG è rettangolo in C.",  // g10
   "88268117": "Una sfera grigia tagliata da un piano orizzontale, la parte in alto, sopra il cerchio rosso, è un segmento sferico a una base; la sua superficie curva, con il bordo rosso, è una calotta.",  // g10
   "f379920f": "Il cubo ABCDEFGH con la diagonale rossa BD della base e il segmento blu EO, con O centro della base.",  // g10
-  "cd62aa74": "Un tronco di cono con l'asse verticale grigio, generato dal trapezio rettangolo rosa; sono indicati i raggi R e r delle basi e l'apotema g.",  // g10
   "ea926f4e": "Tre rette a, b, c, rossa, blu e verde, che partono da uno stesso punto O in tre direzioni non complanari, come gli spigoli di un cubo in un vertice.",  // g10
+  "781cb0f3": "Tre piani orizzontali paralleli α, β, γ, uno sopra l'altro, tagliati da due rette sghembe. La retta rossa r li incontra nei punti A, B, C, la retta verde s nei punti A′, B′, C′. Il segmento viola AC′ incontra β nel punto M; sono disegnati anche i segmenti BM, CC′, AA′ e MB′.",  // g10
+  "a0478236": "Due piani orizzontali paralleli, α in basso e β in alto, e la retta rossa r verticale che li incontra in A e in B, perpendicolare a entrambi.",  // g10
   "386d25d6": "Il piano orizzontale α con la retta blu s; più in alto la retta rossa r, parallela a s; la striscia verde fra le due rette è una parte del piano β che le contiene.",  // g10
   "3c27bef2": "Una sfera di centro O tagliata da un piano, il segmento rosso OH, perpendicolare al piano, misura la distanza d; HP è il raggio della sezione e OP il raggio della sfera.",  // g10
-  "c8de1e21": "Il piano α orizzontale e la retta r verticale che lo incontra in H. Su r i punti P sopra il piano e P′ sotto, con HP congruente a HP′. Nel piano passano per H le rette grigie a e b, perpendicolari a r, e la retta verde c. Il segmento AB, con A su a e B su b, incontra c nel punto C. Sono disegnati i segmenti PA, P′A, PB, P′B, con tacche uguali a due a due, e i segmenti PC e P′C; in H il quadratino fra r e c.",  // g10
+  "9237ff7f": "Due piani α e β che si incontrano nella retta rossa t e una retta viola r, fuori dai due piani, parallela a t.",  // g10
+  "c1f98792": "Lo stesso diedro con due sezioni normali, AOB e A′O′B′, nei punti O e O′ dello spigolo. I segmenti OA, OB, O′A′, O′B′ hanno la stessa tacca; i segmenti grigi AA′ e BB′ sono paralleli allo spigolo e i segmenti viola AB e A′B′ chiudono i due triangoli.",  // g10
   "282bc1a8": "La piramide ABCD, rossa, con la base ABC del prisma e il vertice D.",  // g10
-  "ce2377c9": "Il piano α orizzontale e, sopra, il segmento rosso AB. Dai punti A e B scendono due segmenti grigi perpendicolari al piano, con i piedi A′ e B′; il segmento blu A′B′ nel piano è la proiezione di AB.",  // g10
+  "7b2a2f2a": "Il piano α orizzontale. Il punto P si trova sopra il piano, il punto Q sotto, il segmento rosso PQ attraversa il piano nel punto O, e la parte sotto il piano è tratteggiata. Il punto R si trova sopra il piano, come P, e il segmento verde PR non incontra il piano.",  // g10
   "b9e425a0": "Lo sviluppo del cubo a forma di croce; sei quadrati, quattro in fila orizzontale e uno sopra e uno sotto il secondo quadrato della fila.",  // g10
   "ce6118d7": "Lo sviluppo di un prisma retto a base triangolare; tre rettangoli affiancati, con le basi 3, 4 e 5 e la stessa altezza h, e due triangoli rettangoli, uno sopra e uno sotto il primo rettangolo.",  // g10
+  "bb106a72": "Il cubo ABCDEFGH con lo spigolo AB rosso e lo spigolo CG verde, sghembi; lo spigolo blu BC è perpendicolare a entrambi, con i quadratini in B e in C.",  // g10
   "5c85445e": "Il piano α in basso con due rette incidenti a e b; nel piano β, in alto, passano per il punto P le rette a′ e b′, parallele ad a e a b.",  // g10
   "46a0123c": "Il cubo ABCDEFGH con il tetraedro ACFH evidenziato dalle diagonali rosse AC, AF, AH, CF, CH, FH delle facce.",  // g10
+  "2f7c1f08": "Il piano α orizzontale e la retta rossa r che lo incontra in O. Da un punto P di r scende il segmento grigio PH perpendicolare al piano; la retta blu r′ per O e H è la proiezione di r. L'angolo verde θ fra OP e OH è l'angolo fra la retta e il piano.",  // g10
   "7777b555": "Il piano α, il segmento rosso PH perpendicolare al piano e il segmento blu HK perpendicolare alla retta t del piano nel punto K; il segmento viola PK unisce P a K. Su t i punti A e B, alla stessa distanza da K, sono uniti a P con due segmenti verdi.",  // g10
   "1503a13c": "A sinistra la scodella, un cilindro da cui è tolta la semisfera viola, con il centro O nel centro della base superiore. A destra, in un cilindro uguale grigio, il cono verde con il vertice V nel centro della base superiore e la base sulla base inferiore. Alla stessa altezza un piano taglia la scodella in una corona circolare rossa e il cono in un cerchio rosso.",  // g10
   "d00c5703": "Un cubo con il triangolo rosso ACF, che ha i lati sulle diagonali di tre facce.",  // g10
-  "d67cb80e": "Tre piani orizzontali paralleli α, β, γ, uno sopra l'altro, tagliati da due rette sghembe. La retta rossa r li incontra nei punti A, B, C, la retta verde s nei punti A′, B′, C′. Il segmento viola AC′ incontra β nel punto M; sono disegnati anche i segmenti BM, CC′, AA′ e MB′.",  // g10
-  "d565c108": "Un cubo con due assi di simmetria, la retta blu verticale per i centri delle facce superiore e inferiore e la retta viola per i centri di due facce laterali opposte.",  // g10
-  "61a3cd02": "Una sfera di centro O tagliata da un piano orizzontale, la sezione è il cerchio blu di centro H. Il segmento rosso OH è perpendicolare al piano, il raggio OP della sfera va da O a un punto P della circonferenza della sezione e il triangolo OHP è rettangolo in H.",  // g10
   "0bb3e8e9": "Un tronco di cono con l'asse verticale.",  // g10
-  "fc0b37af": "Il triangolo ABC rettangolo in C nel piano α, il segmento rosso PC perpendicolare al piano, l'altezza blu CK relativa ad AB e il segmento viola PK, perpendicolare ad AB.",  // g10
-  "8d3ae38f": "Un cilindro con l'asse verticale grigio. Il rettangolo rosa, con un lato sull'asse, è il rettangolo che ruotando genera il cilindro; sono indicati il raggio r e l'altezza h.",  // g10
+  "6ed925f1": "Un cono con l'asse verticale grigio. Il triangolo rettangolo rosa, con un cateto sull'asse, genera il cono ruotando; sono indicati il raggio r, l'altezza h e l'apotema g.",  // g10
+  "ff4579d8": "L'icosaedro regolare, con venti facce triangolari equilatere.",  // g10
   "0edffca5": "Una sfera grigia tagliata da due piani orizzontali paralleli, la parte compresa fra i due cerchi verdi è un segmento sferico a due basi, e la sua superficie curva è una zona sferica.",  // g10
+  "0e420f5f": "Due prismi con basi equivalenti appoggiati sullo stesso piano, uno retto e uno obliquo, con la stessa altezza. Un piano orizzontale grigio li taglia entrambi in due quadrilateri rossi congruenti alle basi.",  // g10
   "daf0686a": "Due piani orizzontali paralleli α e β, uno sopra l'altro.",  // g10
   "eb0b3fa9": "Un parallelepipedo rettangolo ABCDEFGH con la diagonale rossa AG.",  // g10
-  "cb994178": "Tre piani orizzontali paralleli α, β, γ tagliati da due rette, la rossa r nei punti A, B, C e la verde s nei punti A′, B′, C′.",  // g10
-  "11ffb0ef": "Il dodecaedro regolare, con dodici facce pentagonali regolari.",  // g10
+  "140833c7": "Tre rette verticali a, b, c, parallele, che non appartengono a uno stesso piano; passano per i vertici di due triangoli grigi uguali, uno in basso e uno in alto, come gli spigoli laterali di un prisma.",  // g10
   "1ea8596c": "Un parallelepipedo rettangolo ABCDEFGH.",  // g10
-  "f8d94b44": "Il piano α con una retta r e un punto P che non appartiene a r.",  // g10
-  "66ac9c9d": "Una piramide retta a base triangolare ABC con il vertice V. La base è circoscritta alla circonferenza grigia di centro H, piede dell'altezza rossa VH. I segmenti verdi VK, VL, VM, perpendicolari ai lati della base nei punti di contatto, hanno la stessa tacca.",  // g10
-  "e6eeb247": "Il piano α orizzontale e la retta rossa r verticale che lo incontra nel punto H. Tre rette del piano che passano per H, blu, verde e viola, formano ciascuna un angolo retto con r, segnato con il quadratino.",  // g10
+  "a6b8bb7a": "Il piano α con due rette parallele r e s.",  // g10
+  "c8326ebe": "Il cubo ABCDEFGH, con la base ABCD e la faccia superiore EFGH, E sopra A. Sono evidenziati lo spigolo AB in rosso, lo spigolo BF in blu, lo spigolo EF in verde e lo spigolo CG in viola.",  // g10
   "21df227b": "Il piano α, il segmento rosso PH perpendicolare al piano, il segmento viola obliquo PQ con Q nel piano e la sua proiezione blu HQ; l'angolo verde in Q è l'angolo fra la retta PQ e il piano.",  // g10
   "70ad9622": "Il piano α, il segmento rosso PH perpendicolare al piano e due segmenti obliqui, viola PQ e verde PR, con le loro proiezioni HQ e HR.",  // g10
+  "d983b778": "Il piano α orizzontale e la retta rossa r verticale che lo incontra nel punto H. Tre rette del piano che passano per H, blu, verde e viola, formano ciascuna un angolo retto con r, segnato con il quadratino.",  // g10
   "dd1affb4": "Un cubo tagliato da un piano vicino al vertice F, perpendicolare alla diagonale DF, la sezione è un triangolo equilatero.",  // g10
-  "52c90fdc": "Due piani orizzontali paralleli, α in basso e β in alto, e la retta rossa r verticale che li incontra in A e in B, perpendicolare a entrambi.",  // g10
+  "5b404858": "Il piano α con una retta r e un punto P che non appartiene a r.",  // g10
+  "56767063": "Un piano orizzontale α azzurro e un piano verticale β verde che lo attraversa. I due piani hanno in comune la retta rossa r, che passa per il punto P; le parti dei bordi nascoste dall'altro piano sono tratteggiate.",  // g10
   "3bfceb50": "Il tetraedro regolare, con quattro facce triangolari equilatere.",  // g10
   "eb7fee1d": "Un parallelepipedo rettangolo, con tutte le facce rettangolari.",  // g10
-  "b3d21cea": "Un diedro con lo spigolo s, nero, e le due facce α, azzurra e orizzontale, e β, verde e inclinata. Nel punto O dello spigolo partono i segmenti rossi OA, nella faccia α, e OB, nella faccia β, entrambi perpendicolari allo spigolo, l'angolo AOB è la sezione normale.",  // g10
+  "e1952894": "Il piano α orizzontale e, sopra, il segmento rosso AB. Dai punti A e B scendono due segmenti grigi perpendicolari al piano, con i piedi A′ e B′; il segmento blu A′B′ nel piano è la proiezione di AB.",  // g10
   "0d935060": "La piramide PABCD con la base quadrata ABCD e lo spigolo PA perpendicolare alla base; i quadratini segnano gli angoli retti in A e in B.",  // g10
   "fb3b9aa2": "Un cono con l'altezza grigia h sull'asse, il raggio rosso r della base e l'apotema g lungo il contorno.",  // g10
+  "6ccaa4c2": "Un cubo tagliato a metà da un piano verde parallelo a due facce, un piano di simmetria.",  // g10
   "f30d10cf": "Il trapezio rettangolo ABCD azzurro con la base maggiore AB orizzontale, che è anche l'asse di rotazione rosso tratteggiato.",  // g10
   "a2993b8d": "Una piramide regolare quadrangolare VABCD con l'altezza rossa VH.",  // g10
+  "b61670a8": "Il piano orizzontale α contiene la retta blu s. Più in alto la retta rossa r è parallela a s; la striscia verde fra le due rette è una parte del piano β che le contiene.",  // g10
   "3b32c9b7": "Un prisma retto a base pentagonale, con gli spigoli laterali verticali.",  // g10
-  "b483b5e7": "Due prismi con basi equivalenti appoggiati sullo stesso piano, uno retto e uno obliquo, con la stessa altezza. Un piano orizzontale grigio li taglia entrambi in due quadrilateri rossi congruenti alle basi.",  // g10
-  "1d655d58": "Il piano α orizzontale e la retta rossa r che lo incontra in O. Da un punto P di r scende il segmento grigio PH perpendicolare al piano; la retta blu r′ per O e H è la proiezione di r. L'angolo verde θ fra OP e OH è l'angolo fra la retta e il piano.",  // g10
+  "4d8ddd42": "Una piramide quadrangolare di vertice V tagliata da un piano parallelo alla base, la parte in basso, colorata, è un tronco di piramide con la base maggiore ABCD e la base minore A′B′C′D′; la piramidina in alto è disegnata con spigoli grigi. L'altezza VH incontra la sezione in H′.",  // g10
   "839c56d7": "Il piano α, la retta rossa r perpendicolare al piano in A e la retta viola s parallela a r, che incontra il piano in B; la retta verde t del piano passa per B ed è perpendicolare ad AB; il segmento blu unisce B a un punto P di r.",  // g10
-  "fb22f0b6": "Due piani α e β che si incontrano nella retta rossa t e una retta viola r, fuori dai due piani, parallela a t.",  // g10
-  "e89ec243": "Un cono con l'asse verticale grigio. Il triangolo rettangolo rosa, con un cateto sull'asse, genera il cono ruotando; sono indicati il raggio r, l'altezza h e l'apotema g.",  // g10
+  "1442d22a": "Tre piani orizzontali paralleli α, β, γ tagliati da due rette, la rossa r nei punti A, B, C e la verde s nei punti A′, B′, C′.",  // g10
+  "9d04f7da": "La retta r attraversa il piano α nel solo punto P; la parte sotto il piano è tratteggiata.",  // g10
+  "363ac2dc": "Due piani orizzontali paralleli α e β tagliati da un piano inclinato γ, verde. Le rette rosse a e b, in cui γ taglia α e β, sono parallele.",  // g10
   "3469a3ae": "Un cubo tagliato da un piano che passa per il centro ed è perpendicolare alla diagonale DF, la sezione è un esagono regolare.",  // g10
+  "33c08d2e": "Due piani orizzontali paralleli, α in basso e β in alto. Nel piano β le rette r rossa e s viola si incontrano nel punto O; nel piano α ci sono le rette r′ e s′, parallele rispettivamente a r e a s.",  // g10
   "ill-g10_carta": "A sinistra una sfera dentro un cilindro, con tre segmenti rossi orizzontali che proiettano punti della sfera sulla superficie del cilindro; a destra un planisfero rettangolare equivalente.",  // g10
   "ill-g10_cavalcavia": "Un cavalcavia; una strada grigia passa sopra un'altra strada su due piloni, in una direzione diversa; due automobili percorrono le due strade, che non si incontrano.",  // g10
   "ill-g10_lattina": "Una lattina rossa con l'etichetta 330 mL e le sue misure, l'altezza h e il diametro 2r.",  // g10

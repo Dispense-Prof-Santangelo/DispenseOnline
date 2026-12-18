@@ -2657,20 +2657,56 @@ p.formula.s5-scorre{overflow-x:auto;overflow-y:hidden;max-width:100%}
 /* ==== FINE CAPITOLO S5 ==== */
 /* ==== CAPITOLO G10 ==== */
 /* geometria dello spazio: righe di figure (fig-riga) più strette, così tre o quattro solidi stanno in fila; il capitolo usa
-   per il resto le classi del G7 (g7-teo, g7-it, g7-dimfig, g7-figr, g7-figc) come il cap. 31 */
+   per il resto le classi del G7 (g7-teo, g7-it, g7-dimfig, g7-figc) come il cap. 31 */
 .g10-riga figure{flex:0 1 160px}
 .g10-riga figure svg{max-height:200px}
 @media screen and (max-width:600px){ .g10-riga figure{flex:1 1 130px;max-width:180px} }
-/* solidi ruotabili (docente, 18/12/2026): la figura si gira trascinandola (touch-action: none solo sulla figura, la pagina
-   altrove scorre normalmente) o con i tasti freccia; sotto, una riga discreta con i pulsanti Vista iniziale e Isometrica */
-svg.g10-ruotabile{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+/* figure del testo (docente, 18/12/2026, sera): non più nella colonna laterale ma nella pagina, sotto la definizione, il
+   teorema o l'esempio a cui si riferiscono, centrate, larghe quanto il disegno (--g10w, scritta da teoria_capG10.FIG, di
+   solito 360–400 px) e al massimo 420 px sul computer, a tutta larghezza sul cellulare.
+   Le figure delle dimostrazioni restano a destra della dimostrazione (g7-dimfig, mai g7-breve) e sotto sul cellulare. */
+figure.g10-figt{margin:14px auto 16px;padding:8px 10px;background:#fff;border:1px solid var(--bordo);width:100%;max-width:min(var(--g10w,400px),420px);box-sizing:border-box;clear:both;text-align:center}
+figure.g10-figt svg{display:block;width:100%;height:auto;margin:0 auto}
+figure.g10-figt figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
+@media screen and (max-width:600px){ figure.g10-figt{max-width:none} }
+/* figure ruotabili (docente, 18/12/2026, sera): nella pagina la figura è un'immagine normale (il dito fa scorrere la pagina
+   anche sopra di essa: niente touch-action: none); in alto a destra il pulsante «Ruota in 3D» (icona di un cubo) apre il
+   visualizzatore, dove il trascinamento ruota la figura. Sul computer la si gira anche con il mouse e con le frecce. */
+svg.g10-ruotabile,.anim svg.g7-svg.g10-ruotabile{touch-action:auto;-webkit-user-select:none;user-select:none}
+@media (hover:hover) and (pointer:fine){ svg.g10-ruotabile{cursor:grab} }
+svg.g10-ruotabile.g10-presa{cursor:grabbing}
 svg.g10-ruotabile:focus{outline:none}
 svg.g10-ruotabile:focus-visible{outline:2px solid #1f4fa3;outline-offset:2px;border-radius:3px}
-.g10-ruota{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;margin:3px auto 2px;font-family:var(--sans);font-size:.7rem;line-height:1.3;color:var(--testo-2);font-style:normal;text-align:center;clear:none}
-.g10-ruota-ic{font-size:.95rem;line-height:1}
-.g10-ruota .g10-ruota-b{font:inherit;font-size:.68rem;padding:1px 6px;border:1px solid var(--bordo);border-radius:10px;background:#fff;color:var(--testo-2);cursor:pointer;min-height:0;box-shadow:none}
-.g10-ruota .g10-ruota-b:hover,.g10-ruota .g10-ruota-b:focus-visible{border-color:#1f4fa3;color:#1f4fa3}
-.g10-ruota-v{flex-basis:100%;font-size:.7rem}
-.g10-ruota-v:empty{display:none}
-@media print{ .g10-ruota{display:none!important} }
+.g10-angolo{position:absolute;z-index:2;display:flex;gap:4px;line-height:0;top:3px;right:3px}
+svg.g10-con-barra{margin-top:32px!important}
+@media (pointer:coarse){ svg.g10-con-barra{margin-top:38px!important} }
+.g10-angolo .g10-ang-b{width:28px;height:28px;min-width:0;min-height:0;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c9c2b2;border-radius:7px;background:rgba(255,255,255,.92);color:#1f4fa3;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12);font:700 17px/1 var(--sans)}
+.g10-angolo .g10-ang-b:hover,.g10-angolo .g10-ang-b:focus-visible{border-color:#1f4fa3;background:#fff;outline:none;box-shadow:0 0 0 2px rgba(31,79,163,.35)}
+.g10-angolo .g10-ang-b[hidden]{display:none}
+@media (pointer:coarse){ .g10-angolo .g10-ang-b{width:34px;height:34px} }
+.g10-posto{display:block;width:100%}
+.g10-visore{-webkit-user-select:none;user-select:none;position:fixed;inset:0;z-index:1000;background:rgba(28,35,51,.6);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.g10-vis-box{background:#fff;border-radius:10px;width:100%;max-width:760px;max-height:100%;overflow:auto;padding:10px 14px 12px;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.g10-vis-testa{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-family:var(--sans)}
+.g10-vis-tit{display:inline-flex;gap:7px;align-items:center;font-weight:700;color:#1f4fa3;font-size:1rem}
+.g10-vis-chiudi{font-family:var(--sans);font-size:1rem;font-weight:700;padding:9px 16px;min-height:44px;border-radius:8px;border:0;background:#1f4fa3;color:#fff;cursor:pointer}
+.g10-vis-chiudi:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.g10-vis-fig{border:1px solid var(--bordo);border-radius:6px;background:#fff;padding:6px}
+.g10-vis-fig svg.g10-nel-visore{display:block;width:100%!important;max-width:none!important;height:auto;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px);margin:0 auto!important;touch-action:none;cursor:grab}
+.g10-vis-fig svg.g10-nel-visore.g10-presa{cursor:grabbing}
+.g10-vis-fig svg.g10-nel-visore[data-g10m]{max-height:none}            /* viewBox = misura del riquadro in pixel */
+.g10-vis-fig svg.g10-nel-visore:not([data-g10m]){max-width:600px!important}   /* animazioni: disegno ingrandito, testo non enorme */
+.g10-vis-fig svg.g10-nel-visore[data-g10ill]{max-width:480px!important}
+.g10-vis-com{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.g10-vis-b{font-family:var(--sans);font-size:.92rem;font-weight:600;padding:8px 16px;min-height:40px;border:1px solid #1f4fa3;border-radius:20px;background:#fff;color:#1f4fa3;cursor:pointer}
+.g10-vis-b:hover,.g10-vis-b:focus-visible{background:#e8eef8}
+.g10-vis-v{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);text-align:center;margin:6px 0 0}
+.g10-vis-v:empty{display:none}
+.g10-vis-aiuto{font-family:var(--sans);font-size:.78rem;color:var(--testo-2);text-align:center;margin:6px 0 0;line-height:1.35}
+@media screen and (max-width:600px){
+  .g10-visore{padding:0}
+  .g10-vis-box{border-radius:0;max-width:none;height:100%;padding:8px 10px 10px}
+  .g10-vis-fig{flex:1 1 auto;display:flex;align-items:center}
+}
+@media print{ .g10-angolo,.g10-visore{display:none!important} svg.g10-con-barra{margin-top:0!important} }
 /* ==== FINE CAPITOLO G10 ==== */
