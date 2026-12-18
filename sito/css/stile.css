@@ -2572,3 +2572,93 @@ figure.c30-fig figcaption{font-family:var(--sans);font-size:.8rem;color:var(--te
 @media screen and (min-width:1180px){ .teoria-pagina .paragrafo > .g7-dimfig.g7-breve.c31-dimfig .g7-dim{clear:none} }
 .c31-riga figure{flex:0 1 210px}
 /* ==== FINE CAPITOLO 31 ==== */
+/* ==== CAPITOLO 32 ==== */
+.c32-con{display:inline-block;border-top:1.1px solid currentColor;line-height:1.05;padding-top:1px;text-indent:0}   /* coniugato: barra sopra (non la classe seg delle misure) */
+sup .c32-con{line-height:1}
+.c32-nm{text-transform:none}                                   /* formule nelle etichette dei riquadri: niente maiuscole */
+.anim .c32-lett b{font-weight:700}
+.c32-anim-com{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+ol.c32-passi li{transition:opacity .2s}
+/* ==== FINE CAPITOLO 32 ==== */
+/* ==== CAPITOLO S4 ==== */
+/* coefficiente binomiale: n sopra k fra parentesi tonde alte (le parentesi sono disegnate come in .gt) */
+.s4-bin{display:inline-block;position:relative;vertical-align:middle;text-align:center;line-height:1.12;font-size:.9em;margin:0 .12em;padding:.06em .46em;white-space:nowrap}
+.s4-bin>span{display:block;padding:0 .06em}
+.s4-bin::before,.s4-bin::after{content:"";position:absolute;top:0;bottom:0;width:.38em;background-repeat:no-repeat;background-size:100% 100%;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2010%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8.5%201%20C1.5%2022%201.5%2078%208.5%2099%22%20fill%3D%22none%22%20stroke%3D%22%232a2620%22%20stroke-width%3D%221.3%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")}
+.s4-bin::before{left:0}
+.s4-bin::after{right:0;transform:scaleX(-1)}
+.fr .s4-bin{font-size:.95em}
+p:has(.s4-bin),li:has(.s4-bin),td:has(.s4-bin),.box-corpo:has(.s4-bin) p,.sol-finale:has(.s4-bin){line-height:2.5}
+.esercizio ol.voci li:has(.s4-bin){line-height:2.5}
+/* permutazioni con ripetizione: indici (a, b, …) sopra e n sotto, uno sopra l'altro (niente <sup> in un contenitore flex) */
+.s4-ix{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.66em;line-height:1.05;margin-left:.06em;text-align:left}
+.s4-ix>span:first-child{margin-bottom:.25em}
+/* tabelle della teoria */
+table.tab.s4-tab{margin:10px auto 14px}
+table.tab.s4-tab td,table.tab.s4-tab th{padding:5px 10px;vertical-align:middle;text-align:center}
+table.tab.s4-lista{margin:8px 0 10px;border-collapse:collapse}
+table.tab.s4-lista td{padding:3px 10px;border:1px solid var(--bordo,#d8cfbb);font-style:italic;text-align:center;background:#fff}
+table.s4-fatt td{min-width:2.4em}
+table.s4-modelli td,table.s4-modelli th{font-size:.9rem;padding:4px 7px}
+table.tab.s4-modelli{display:block;overflow-x:auto;max-width:100%;width:max-content}
+.s4-nw{white-space:nowrap}
+/* formule lunghe dei teoremi (binomio di Newton, inclusione-esclusione): mai giustificate, altrimenti gli spazi si allargano (revisione 18/12/2026) */
+p.formula.s4-fl{text-align:start}
+/* tabella dei modelli: sullo schermo largo sta nella colonna e le celle vanno a capo (revisione 18/12/2026) */
+@media (min-width:641px){table.tab.s4-modelli{display:table;width:100%;table-layout:fixed}table.tab.s4-modelli td,table.tab.s4-modelli th{white-space:normal;overflow-wrap:break-word}table.s4-modelli tr>:nth-child(1){width:23%}table.s4-modelli tr>:nth-child(2){width:14%}table.s4-modelli tr>:nth-child(3){width:18%}table.s4-modelli tr>:nth-child(4){width:16%}table.s4-modelli tr>:nth-child(5){width:29%}}
+.s4-nb{white-space:nowrap}
+@media (max-width:640px){.s4-nw{white-space:normal}}
+@media (max-width:640px){ table.tab.s4-tab{display:block;overflow-x:auto;max-width:100%;font-size:.88em} table.tab.s4-lista{display:block;overflow-x:auto;max-width:100%} }
+/* figure larghe centrate */
+figure.s4-fig{margin:12px auto 18px;max-width:440px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+figure.s4-fig svg{display:block;width:100%;height:auto}
+figure.s4-fig figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+@media print{figure.s4-fig{max-width:95mm;break-inside:avoid}}
+/* animazioni */
+.s4-scelta{display:inline-flex;gap:6px;flex-wrap:wrap;margin:2px 10px 2px 0}
+.s4-scelta button{font-size:.85rem;padding:4px 10px;background:#fff;color:var(--blu,#1f4fa3);border:1.5px solid var(--blu,#1f4fa3);font-weight:700}
+.s4-scelta button.attivo{background:var(--blu,#1f4fa3);color:#fff}
+.s4-anim .comandi button:disabled,.s4-anim .s4-scelta button:disabled{opacity:.4;cursor:default}
+.s4-parola{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.s4-domanda{font-family:var(--sans);font-size:.95rem;margin:6px 0}
+.s4-problema{font-size:1.02rem;margin:6px 0 10px;padding:8px 10px;background:#fff;border:1px solid var(--bordo,#d8cfbb)}
+/* ==== FINE CAPITOLO S4 ==== */
+/* ==== CAPITOLO S5 ==== */
+/* barra della probabilità condizionata P(A|B): un po' di spazio attorno, mai a capo */
+.s5-bar{margin:0 .12em;font-style:normal}
+/* coefficiente binomiale: due numeri uno sopra l'altro senza linea, fra le parentesi tonde alte .gp.gt */
+.s5-bin{display:inline-block;vertical-align:middle;text-align:center;line-height:1.12;font-size:.9em;white-space:nowrap}
+.s5-bin>span{display:block;padding:0 .12em}
+.gp.s5-binp{margin:0 .08em}
+/* tabelle a doppia entrata: spazio campionario ridotto (riga evidenziata, il resto spento) */
+table.s5-tab{margin:10px auto}
+table.s5-tab tr.s5-rid th,table.s5-tab tr.s5-rid td{background:#fff3d6;font-weight:600}
+table.s5-tab tr.s5-spento th,table.s5-tab tr.s5-spento td{color:#a59d8e;background:#f3f0ea}
+table.s5-tab td.s5-cas{background:#e6ddf6;color:#2a2620;font-weight:700;outline:2px solid #6b47b8;outline-offset:-2px}
+/* figure larghe al centro (alberi, griglia delle 10 000 persone) */
+figure.s5-figl{clear:both;margin:14px auto;max-width:560px;text-align:center;background:#fff;border:1px solid var(--bordo);padding:8px}
+figure.s5-figl svg{display:block;width:100%;height:auto;margin:0 auto}
+figure.s5-figl figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.esempio figure.s5-figl{max-width:520px}
+.teoria-pagina .paragrafo > figure.s5-figl{display:block}
+/* formule larghe (teorema di Bayes): sul cellulare scorrono nel loro riquadro */
+p.formula.s5-scorre{overflow-x:auto;overflow-y:hidden;max-width:100%}
+/* animazioni */
+.s5-anim{max-width:100%;min-width:0}
+.s5-anim table.tab-freq{margin:6px auto}
+.s5-anim .s5-scorre{overflow-x:auto;max-width:100%}
+.s5-anim svg{display:block;margin:6px auto;max-width:100%;height:auto}
+.s5-anim .s5-cifre{font-variant-numeric:tabular-nums}
+.s5-porta{cursor:pointer}
+.s5-porta:focus{outline:none}
+.s5-porta:focus rect{stroke-width:3.5}
+@media print{ figure.s5-figl{break-inside:avoid;max-width:120mm} }
+/* ==== FINE CAPITOLO S5 ==== */
+/* ==== CAPITOLO G10 ==== */
+/* geometria dello spazio: righe di figure (fig-riga) più strette, così tre o quattro solidi stanno in fila; il capitolo usa
+   per il resto le classi del G7 (g7-teo, g7-it, g7-dimfig, g7-figr, g7-figc) come il cap. 31 */
+.g10-riga figure{flex:0 1 160px}
+.g10-riga figure svg{max-height:200px}
+@media screen and (max-width:600px){ .g10-riga figure{flex:1 1 130px;max-width:180px} }
+/* ==== FINE CAPITOLO G10 ==== */

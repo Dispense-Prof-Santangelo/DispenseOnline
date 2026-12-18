@@ -96,7 +96,11 @@ window.SCUOLA = {
     cap28: "in revisione",
     cap29: "in revisione",
     cap30: "in revisione",
-    cap31: "in revisione"
+    cap31: "in revisione",
+    cap32: "in revisione",
+    s4: "in revisione",
+    s5: "in revisione",
+    g10: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -157,12 +161,12 @@ window.SCUOLA = {
             "cap29",
             "cap30",
             "cap31",
-            { n: 32, titolo: "I numeri complessi" }] },
+            "cap32"] },
           { titolo: "Dati e previsioni", capitoli: [
-            { n: "S4", titolo: "Il calcolo combinatorio" },
-            { n: "S5", titolo: "La probabilità condizionata e il teorema di Bayes" }] },
+            "s4",
+            "s5"] },
           { titolo: "Geometria", capitoli: [
-            { n: "G10", titolo: "La geometria euclidea dello spazio" },
+            "g10",
             { n: "G11", titolo: "Le trasformazioni geometriche nel piano cartesiano" }] }
         ] },
       "scienze-applicate-4": { usa: "scientifico-4" },

@@ -938,7 +938,7 @@
       if (x.matches(".riquadro")) alt.push([x.dataset.k !== undefined ? +x.dataset.k : j, Math.round(x.getBoundingClientRect().height)]);
     }
     /* G5 (revisione 12/12/2026): le dimostrazioni e costruzioni passo passo hanno testo e figura piccoli già al 100%, sotto l'85% non si leggono */
-    const minimo = e.matches('.anim[data-anim="g5_passi"], .anim[data-anim="g7_passi"], .anim[data-anim="g8_passi"]') ? 0.85 : e.matches(".fig-testo, .anim, .sint-blocco, .box-es") || e.querySelector(".sint-blocco, .box-es") ? 0.6 : 0.68;
+    const minimo = e.matches('.anim[data-anim="g5_passi"], .anim[data-anim="g7_passi"], .anim[data-anim="g8_passi"], .anim[data-anim="g10_passi"]') ? 0.85 : e.matches(".fig-testo, .anim, .sint-blocco, .box-es") || e.querySelector(".sint-blocco, .box-es") ? 0.6 : 0.68;
     return [id, Math.round(e.getBoundingClientRect().height), minimo, e.matches(".fig-testo"), alt];
   };
   window.applicaZoom = function (lista, figure, sposta) {

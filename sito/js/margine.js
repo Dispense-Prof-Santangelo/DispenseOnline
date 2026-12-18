@@ -4430,6 +4430,263 @@
    }
   ]
  },
+ "cap32": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Un'equazione di secondo grado con Δ &lt; 0 non ha soluzioni reali.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>unità immaginaria</dt><dd>imaginary unit</dd><dt>numero immaginario</dt><dd>imaginary number</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le potenze di",
+    "html": "<p>Le proprietà delle potenze e la divisione con resto.</p>",
+    "vai": "cap1:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le potenze di",
+    "html": "<dl><dt>potenza</dt><dd>power</dd><dt>resto</dt><dd>remainder</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"pot\"><i>i</i><sup>10</sup></span>?</p><details><summary>Risposta</summary><p>−1, perché 10 = 4 · 2 + 2 e <span class=\"pot\"><i>i</i><sup>2</sup></span> = −1.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Sottoinsiemi e inclusione fra insiemi.</p>",
+    "vai": "cap4:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>numero complesso</dt><dd>complex number</dd><dt>parte reale</dt><dd>real part</dd><dt>parte immaginaria</dt><dd>imaginary part</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'opposto e il coniugato",
+    "html": "<dl><dt>coniugato</dt><dd>complex conjugate</dd><dt>opposto</dt><dd>opposite</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la parte immaginaria di 5 − 2<i>i</i>?</p><details><summary>Risposta</summary><p>−2 (un numero reale, non −2<i>i</i>).</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I prodotti notevoli: quadrato e cubo di un binomio, somma per differenza.</p>",
+    "vai": "cap7:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il reciproco e la divisione",
+    "html": "<p>La razionalizzazione del denominatore.</p>",
+    "vai": "cap13:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il reciproco e la divisione",
+    "html": "<dl><dt>reciproco</dt><dd>reciprocal</dd><dt>quoziente</dt><dd>quotient</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale (1 + <i>i</i>)(1 − <i>i</i>)?</p><details><summary>Risposta</summary><p>2, perché è 1 − <span class=\"pot\"><i>i</i><sup>2</sup></span> = 1 + 1.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La distanza fra due punti nel piano cartesiano.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Coniugato, opposto",
+    "html": "<p>Simmetrie, traslazioni e somma di vettori.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>piano di Gauss</dt><dd>complex plane, Argand diagram</dd><dt>modulo</dt><dd>modulus, absolute value</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Luoghi geometrici",
+    "html": "<p>L'equazione della circonferenza.</p>",
+    "vai": "cap22:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Luoghi geometrici",
+    "html": "<dl><dt>luogo geometrico</dt><dd>locus</dd><dt>disuguaglianza triangolare</dt><dd>triangle inequality</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale |6 − 8<i>i</i>|?</p><details><summary>Risposta</summary><p>10, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">36 + 64</span></span> = 10.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Seno e coseno di un angolo definiti sulla circonferenza goniometrica.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'argomento principale con l",
+    "html": "<p>La funzione arcotangente e la calcolatrice in radianti.</p>",
+    "vai": "cap28:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>coordinate polari</dt><dd>polar coordinates</dd><dt>argomento</dt><dd>argument</dd><dt>forma trigonometrica</dt><dd>polar form</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'argomento principale di −2<i>i</i>?</p><details><summary>Risposta</summary><p>3π/2: l'immagine si trova sul semiasse immaginario negativo.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le formule di addizione del seno e del coseno.</p>",
+    "vai": "cap29:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La potenza e la formula di De Moivre",
+    "html": "<p>Il principio di induzione.</p>",
+    "vai": "cap20:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Moltiplicare vuol dire ruotare",
+    "html": "<p>Le rotazioni intorno a un punto.</p>",
+    "vai": "g8:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La potenza e la formula di De Moivre",
+    "html": "<dl><dt>formula di De Moivre</dt><dd>De Moivre's formula</dd><dt>rotazione</dt><dd>rotation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che cosa succede a <i>z</i> se lo moltiplichi per <i>i</i>?</p><details><summary>Risposta</summary><p>Ruota di π/2 intorno all'origine, senza cambiare modulo.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni binomie in ℝ e la radice aritmetica.</p>",
+    "vai": "cap16:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le radici quadrate in forma algebrica",
+    "html": "<p>Le equazioni biquadratiche con l'incognita ausiliaria.</p>",
+    "vai": "cap16:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>radice <i>n</i>-esima</dt><dd><i>n</i>-th root</dd><dt>radici dell'unità</dt><dd>roots of unity</dd><dt>poligono regolare</dt><dd>regular polygon</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante sono le radici quinte di 1?</p><details><summary>Risposta</summary><p>Cinque: i vertici di un pentagono regolare con un vertice in 1.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La formula risolutiva delle equazioni di secondo grado.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni binomie, trinomie",
+    "html": "<p>La regola di Ruffini e il teorema del resto.</p>",
+    "vai": "cap8:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema fondamentale",
+    "html": "<dl><dt>teorema fondamentale dell'algebra</dt><dd>fundamental theorem of algebra</dd><dt>molteplicità</dt><dd>multiplicity</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se 3 − <i>i</i> è soluzione di un'equazione con i coefficienti reali, quale altro numero lo è sicuramente?</p><details><summary>Risposta</summary><p>3 + <i>i</i>, il coniugato.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il numero di Nepero e le proprietà delle potenze.</p>",
+    "vai": "cap26:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>forma esponenziale</dt><dd>exponential form</dd><dt>formula di Eulero</dt><dd>Euler's formula</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"pot\"><i>e</i><sup><i>i</i>π/2</sup></span>?</p><details><summary>Risposta</summary><p><i>i</i>, perché cos π/2 + <i>i</i> sin π/2 = <i>i</i>.</p></details>"
+   }
+  ],
+  "p10": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le trasformazioni geometriche e le loro equazioni.</p>",
+    "vai": "g8:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le correnti alternate",
+    "html": "<p>Le funzioni sinusoidali e la frequenza in hertz.</p>",
+    "vai": "cap28:p10"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le correnti alternate",
+    "html": "<dl><dt>impedenza</dt><dd>impedance</dd><dt>corrente alternata</dt><dd>alternating current</dd><dt>sfasamento</dt><dd>phase shift</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quale funzione descrive la simmetria rispetto all'asse reale?</p><details><summary>Risposta</summary><p><i>z</i> ↦ <span class=\"c32-con\"><i>z</i></span>, il coniugato.</p></details>"
+   }
+  ]
+ },
  "cap15": {
   "p1": [
    {
@@ -5313,6 +5570,253 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>In un triangolo, il segmento che unisce i punti medi di due lati come è rispetto al terzo lato?</p><details><summary>Risposta</summary><p>Parallelo al terzo lato e congruente alla sua metà.</p></details>"
+   }
+  ]
+ },
+ "g10": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I postulati di appartenenza A1–A4 e i postulati d'ordine.</p>",
+    "vai": "g1:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>spazio</dt><dd>space</dd><dt>piano</dt><dd>plane</dd><dt>complanare</dt><dd>coplanar</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le posizioni reciproche di due rette",
+    "html": "<dl><dt>rette sghembe</dt><dd>skew lines</dd><dt>rette incidenti</dt><dd>intersecting lines</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le posizioni reciproche di due rette",
+    "html": "<p>Due rette di un piano sono parallele se non hanno punti in comune o se coincidono.</p>",
+    "vai": "g3:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Due rette che non si incontrano sono sempre parallele?</p><details><summary>Risposta</summary><p>No, possono essere sghembe, cioè non complanari.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il postulato delle parallele (quinto postulato di Euclide).</p>",
+    "vai": "g3:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>retta parallela a un piano</dt><dd>line parallel to a plane</dd><dt>piani paralleli</dt><dd>parallel planes</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il teorema di Talete nello spazio",
+    "html": "<p>Il teorema di Talete per un fascio di rette parallele.</p>",
+    "vai": "g7:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Tre piani paralleli tagliano una retta in segmenti di 4 cm e 6 cm e un'altra retta in segmenti di 6 cm e … cm.</p><details><summary>Risposta</summary><p>9 cm, perché 4 : 6 = 6 : 9.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Rette perpendicolari e unicità della perpendicolare per un punto.</p>",
+    "vai": "g3:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>retta perpendicolare a un piano</dt><dd>line perpendicular to a plane</dd><dt>piede</dt><dd>foot</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il teorema delle tre perpendicolari",
+    "html": "<p>In un triangolo isoscele la mediana relativa alla base è anche altezza.</p>",
+    "vai": "g2:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema delle tre perpendicolari",
+    "html": "<dl><dt>teorema delle tre perpendicolari</dt><dd>three perpendiculars theorem</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>PH ⊥ α, HK ⊥ <i>t</i> in K, PH = 5 cm, HK = 12 cm. Quanto dista P dalla retta <i>t</i>?</p><details><summary>Risposta</summary><p>13 cm, perché PK ⊥ <i>t</i> e <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25 + 144</span></span> = 13.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Seno, coseno e tangente nel triangolo rettangolo.</p>",
+    "vai": "cap31:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>proiezione ortogonale</dt><dd>orthogonal projection</dd><dt>distanza</dt><dd>distance</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I diedri",
+    "html": "<dl><dt>diedro</dt><dd>dihedral angle</dd><dt>spigolo</dt><dd>edge</dd><dt>triedro</dt><dd>trihedral angle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un segmento PQ lungo 10 cm forma con un piano un angolo di 30°. Quanto dista P dal piano, se Q gli appartiene?</p><details><summary>Risposta</summary><p>5 cm, perché 10 · sin 30° = 5.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il parallelogramma e le sue diagonali.</p>",
+    "vai": "g4:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>poliedro</dt><dd>polyhedron</dd><dt>faccia, spigolo, vertice</dt><dd>face, edge, vertex</dd><dt>prisma, piramide</dt><dd>prism, pyramid</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le piramidi",
+    "html": "<p>La tangente a una circonferenza è perpendicolare al raggio nel punto di contatto.</p>",
+    "vai": "g5:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I poliedri regolari",
+    "html": "<p>Gli angoli dei poligoni regolari.</p>",
+    "vai": "g5:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I poliedri regolari",
+    "html": "<dl><dt>poliedro regolare</dt><dd>regular polyhedron</dd><dt>sviluppo</dt><dd>net</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un poliedro convesso ha 6 vertici e 9 spigoli. Quante facce ha?</p><details><summary>Risposta</summary><p>5, perché 6 − 9 + F = 2.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La circonferenza come luogo geometrico, il cerchio e le sue parti.</p>",
+    "vai": "g5:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>solido di rotazione</dt><dd>solid of revolution</dd><dt>cilindro, cono, sfera</dt><dd>cylinder, cone, sphere</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il cono",
+    "html": "<dl><dt>apotema</dt><dd>slant height</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le parti della sfera",
+    "html": "<dl><dt>calotta</dt><dd>spherical cap</dd><dt>fuso</dt><dd>lune</dd><dt>cerchio massimo</dt><dd>great circle</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Una sfera di raggio 5 cm è tagliata da un piano a 3 cm dal centro. Qual è il raggio della sezione?</p><details><summary>Risposta</summary><p>4 cm, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25 − 9</span></span> = 4.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le aree dei poligoni.</p>",
+    "vai": "g6:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il cilindro, il cono e il tronco di cono",
+    "html": "<p>La lunghezza della circonferenza, l'area del cerchio e del settore circolare.</p>",
+    "vai": "g7:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>area laterale</dt><dd>lateral surface area</dd><dt>area totale</dt><dd>total surface area</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'area totale di un cono con il raggio 3 cm e l'apotema 5 cm?</p><details><summary>Risposta</summary><p>24π <span class=\"pot\">cm<sup>2</sup></span>, perché π · 3 · 5 + π · 9 = 24π.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'equivalenza delle superfici.</p>",
+    "vai": "g6:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>volume</dt><dd>volume</dd><dt>principio di Cavalieri</dt><dd>Cavalieri's principle</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Solidi simili",
+    "html": "<p>Il rapporto delle aree di poligoni simili è il quadrato del rapporto di similitudine.</p>",
+    "vai": "g7:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Solidi simili",
+    "html": "<dl><dt>solidi simili</dt><dd>similar solids</dd><dt>densità</dt><dd>density</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il volume di una sfera di raggio 3 cm?</p><details><summary>Risposta</summary><p>36π <span class=\"pot\">cm<sup>3</sup></span>, perché 4π · 27 : 3 = 36π.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le simmetrie del piano e le isometrie.</p>",
+    "vai": "g8:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>piano di simmetria</dt><dd>plane of symmetry</dd><dt>asse di simmetria</dt><dd>axis of symmetry</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Massimi e minimi",
+    "html": "<p>Il vertice della parabola e il massimo o il minimo della funzione quadratica.</p>",
+    "vai": "cap15:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanti piani di simmetria ha un parallelepipedo rettangolo con le tre dimensioni diverse?</p><details><summary>Risposta</summary><p>3, quelli per il centro paralleli alle facce.</p></details>"
    }
   ]
  },
@@ -6370,6 +6874,417 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Le <i>x</i> sono da A2 ad A11 e le <i>y</i> da B2 a B11. Che formula dà la pendenza della retta di regressione?</p><details><summary>Risposta</summary><p>=PENDENZA(da B2 a B11; da A2 a A11), con prima le <i>y</i>.</p></details>"
+   }
+  ]
+ },
+ "s4": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il prodotto cartesiano di due insiemi e il numero dei suoi elementi.</p>",
+    "vai": "cap4:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>calcolo combinatorio</dt><dd>combinatorics</dd><dt>principio moltiplicativo</dt><dd>multiplication principle</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il principio additivo",
+    "html": "<dl><dt>principio additivo</dt><dd>addition principle</dd><dt>insiemi disgiunti</dt><dd>disjoint sets</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il principio additivo",
+    "html": "<p>Il numero degli elementi dell'unione di due insiemi.</p>",
+    "vai": "cap4:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Diagrammi ad albero",
+    "html": "<dl><dt>diagramma ad albero</dt><dd>tree diagram</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Contare il complementare",
+    "html": "<p>Il complementare di un insieme.</p>",
+    "vai": "cap4:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante sono le sequenze di 2 lettere scelte fra A, B, C, anche uguali?</p><details><summary>Risposta</summary><p>9, perché 3 · 3 = 9.</p></details><p>Quanti numeri di due cifre hanno almeno una cifra 0?</p><details><summary>Risposta</summary><p>9, perché 90 − 9 · 9 = 9.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il principio moltiplicativo.</p>",
+    "vai": "p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disposizione semplice</dt><dd>arrangement without repetition</dd><dt>classe</dt><dd>size of the arrangement</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le disposizioni con ripetizione",
+    "html": "<dl><dt>disposizione con ripetizione</dt><dd>arrangement with repetition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale D<sub>6,2</sub>?</p><details><summary>Risposta</summary><p>30, perché 6 · 5 = 30.</p></details><p>Quanti PIN di 3 cifre esistono?</p><details><summary>Risposta</summary><p>1000, perché <span class=\"pot\">10<sup>3</sup></span> = 1000.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le disposizioni semplici D<sub><i>n</i>,<i>k</i></sub>.</p>",
+    "vai": "p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>permutazione</dt><dd>permutation</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il fattoriale",
+    "html": "<dl><dt>fattoriale</dt><dd>factorial</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni con i fattoriali",
+    "html": "<p>La formula risolutiva delle equazioni di secondo grado.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le permutazioni con ripetizione",
+    "html": "<dl><dt>anagramma</dt><dd>anagram</dd><dt>permutazione con ripetizione</dt><dd>permutation with repetition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale 7! : 5!?</p><details><summary>Risposta</summary><p>42, perché 7 · 6 = 42.</p></details><p>Quanti sono gli anagrammi di OSSO?</p><details><summary>Risposta</summary><p>6, perché 4! : (2! · 2!) = 6.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Sottoinsiemi e insieme delle parti.</p>",
+    "vai": "cap4:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>combinazione</dt><dd>combination</dd><dt>coefficiente binomiale</dt><dd>binomial coefficient</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le proprietà",
+    "html": "<dl><dt>formula di Stifel</dt><dd>Pascal's rule</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il triangolo di Tartaglia",
+    "html": "<p>Il triangolo di Tartaglia e le potenze di un binomio.</p>",
+    "vai": "cap7:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il triangolo di Tartaglia",
+    "html": "<dl><dt>triangolo di Tartaglia</dt><dd>Pascal's triangle</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le combinazioni con ripetizione",
+    "html": "<dl><dt>combinazione con ripetizione</dt><dd>combination with repetition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"s4-bin\"><span>7</span><span>5</span></span>?</p><details><summary>Risposta</summary><p>21, perché <span class=\"s4-bin\"><span>7</span><span>5</span></span> = <span class=\"s4-bin\"><span>7</span><span>2</span></span> = <span class=\"s4-nw\">7 · 6 : 2 = 21</span>.</p></details><p>Quante strette di mano ci sono fra 6 persone?</p><details><summary>Risposta</summary><p>15, perché <span class=\"s4-bin\"><span>6</span><span>2</span></span> = 15.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La potenza di un binomio con il triangolo di Tartaglia.</p>",
+    "vai": "cap7:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>binomio di Newton</dt><dd>binomial theorem</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il termine generale",
+    "html": "<dl><dt>termine generale</dt><dd>general term</dd><dt>termine noto</dt><dd>constant term</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La somma dei coefficienti",
+    "html": "<p>L'insieme delle parti di un insieme di <i>n</i> elementi ha <span class=\"pot\">2<sup><i>n</i></sup></span> elementi.</p>",
+    "vai": "cap4:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "fine",
+    "html": "<p>Il principio di induzione.</p>",
+    "vai": "cap20:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanti termini ha lo sviluppo di <span class=\"pot\">(<i>a</i> + <i>b</i>)<sup>8</sup></span>?</p><details><summary>Risposta</summary><p>9, cioè 8 + 1.</p></details><p>Qual è la somma dei coefficienti di <span class=\"pot\">(<i>x</i> + 1)<sup>5</sup></span>?</p><details><summary>Risposta</summary><p>32, perché <span class=\"pot\">2<sup>5</sup></span> = 32.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Disposizioni, permutazioni e combinazioni.</p>",
+    "vai": "p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Come scegliere il modello",
+    "html": "<dl><dt>modello</dt><dd>model</dd><dt>conta l'ordine</dt><dd>order matters</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il principio di inclusione-esclusione",
+    "html": "<p>Contare con i diagrammi di Venn.</p>",
+    "vai": "cap4:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il principio di inclusione-esclusione",
+    "html": "<dl><dt>principio di inclusione-esclusione</dt><dd>inclusion-exclusion principle</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I cammini sul reticolo",
+    "html": "<dl><dt>cammino sul reticolo</dt><dd>lattice path</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Problemi classici",
+    "html": "<dl><dt>diagonale</dt><dd>diagonal</dd><dt>stretta di mano</dt><dd>handshake</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quante diagonali ha un esagono convesso?</p><details><summary>Risposta</summary><p>9, perché <span class=\"s4-nw\">6 · 3 : 2 = 9</span>.</p></details><p>Quanti cammini ci sono su un reticolo 2 × 2?</p><details><summary>Risposta</summary><p>6, perché <span class=\"s4-bin\"><span>4</span><span>2</span></span> = 6.</p></details>"
+   }
+  ]
+ },
+ "s5": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La probabilità classica, casi favorevoli diviso casi possibili, con esiti equiprobabili.</p>",
+    "vai": "s2:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le disposizioni semplici e con ripetizione.</p>",
+    "vai": "s4:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le permutazioni e il fattoriale.</p>",
+    "vai": "s4:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le combinazioni e i coefficienti binomiali.</p>",
+    "vai": "s4:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>casi favorevoli</dt><dd>favourable outcomes</dd><dt>casi possibili</dt><dd>possible outcomes</dd><dt>con reimmissione</dt><dd>with replacement</dd><dt>senza reimmissione</dt><dd>without replacement</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'evento contrario e «almeno uno»",
+    "html": "<p>La probabilità dell'evento contrario, P(<span class=\"compl\"><i>E</i></span>) = 1 − P(<i>E</i>).</p>",
+    "vai": "s2:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'evento contrario e «almeno uno»",
+    "html": "<dl><dt>problema dei compleanni</dt><dd>birthday problem</dd><dt>almeno uno</dt><dd>at least one</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Da un'urna con 3 palline rosse e 2 blu se ne estraggono 2 senza reimmissione. Qual è la probabilità che siano tutte e due rosse?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>3</span><span>10</span></span>, perché C<sub>3,2</sub> : C<sub>5,2</sub> = 3 : 10.</p></details><p>Lanciando 3 volte una moneta, qual è la probabilità di almeno una testa?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>7</span><span>8</span></span>, cioè 1 − <span class=\"fr\"><span>1</span><span>8</span></span>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il «sapendo che» calcolato restringendo i casi possibili.</p>",
+    "vai": "s2:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Tabelle a doppia entrata e distribuzioni condizionate.</p>",
+    "vai": "s3:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>probabilità condizionata</dt><dd>conditional probability</dd><dt>evento condizionante</dt><dd>conditioning event</dd><dt>spazio campionario ridotto</dt><dd>reduced sample space</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Eventi dipendenti e indipendenti",
+    "html": "<p>Intersezione di insiemi e insiemi disgiunti.</p>",
+    "vai": "cap4:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Eventi dipendenti e indipendenti",
+    "html": "<dl><dt>eventi indipendenti</dt><dd>independent events</dd><dt>eventi dipendenti</dt><dd>dependent events</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Eventi indipendenti ed eventi incompatibili",
+    "html": "<dl><dt>eventi incompatibili</dt><dd>mutually exclusive events</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Si lancia un dado. Quanto vale P(«esce 2»<span class=\"s5-bar\">&#124;</span>«pari»)?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>3</span></span>, perché lo spazio ridotto è {2, 4, 6}.</p></details><p>P(<i>A</i> ∩ <i>B</i>) = 0,1 e P(<i>B</i>) = 0,4. Quanto vale P(<i>A</i><span class=\"s5-bar\">&#124;</span><i>B</i>)?</p><details><summary>Risposta</summary><p>0,25, perché 0,1 : 0,4 = 0,25.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il prodotto logico di eventi indipendenti e dipendenti sul diagramma ad albero.</p>",
+    "vai": "s2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema del prodotto</dt><dd>multiplication rule</dd><dt>probabilità composta</dt><dd>joint probability</dd><dt>diagramma ad albero</dt><dd>tree diagram</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Un'applicazione",
+    "html": "<p>Le combinazioni C<sub>n,k</sub> e la simmetria dei coefficienti binomiali.</p>",
+    "vai": "s4:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Un'applicazione",
+    "html": "<dl><dt>prove ripetute</dt><dd>repeated trials (Bernoulli trials)</dd><dt>successo</dt><dd>success</dd><dt>insuccesso</dt><dd>failure</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un'urna ha 4 palline bianche e 6 nere. Senza reimmissione, qual è la probabilità di due bianche?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>2</span><span>15</span></span>, perché <span class=\"fr\"><span>4</span><span>10</span></span> · <span class=\"fr\"><span>3</span><span>9</span></span> = <span class=\"fr\"><span>2</span><span>15</span></span>.</p></details><p>Lanciando 3 volte una moneta, qual è la probabilità di esattamente 2 teste?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>3</span><span>8</span></span>, perché 3 · <span class=\"fr\"><span>1</span><span>8</span></span> = <span class=\"fr\"><span>3</span><span>8</span></span>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Partizioni di un insieme.</p>",
+    "vai": "cap4:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Somma di eventi incompatibili.</p>",
+    "vai": "s2:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>partizione</dt><dd>partition</dd><dt>probabilità totale</dt><dd>total probability</dd><dt>disintegrazione</dt><dd>decomposition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il 60% dei pezzi viene da A e il 40% da B; i difettosi sono il 2% e il 5%. Qual è la probabilità che un pezzo sia difettoso?</p><details><summary>Risposta</summary><p>0,032, perché 0,6 · 0,02 + 0,4 · 0,05 = 0,012 + 0,02.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema del prodotto e il teorema della probabilità totale.</p>",
+    "vai": "p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema di Bayes</dt><dd>Bayes' theorem</dd><dt>probabilità a priori</dt><dd>prior probability</dd><dt>probabilità a posteriori</dt><dd>posterior probability</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I test diagnostici",
+    "html": "<dl><dt>prevalenza</dt><dd>prevalence</dd><dt>sensibilità</dt><dd>sensitivity</dd><dt>specificità</dt><dd>specificity</dd><dt>falso positivo</dt><dd>false positive</dd><dt>valore predittivo positivo</dt><dd>positive predictive value</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Su 10 000 persone i malati positivi sono 95 e i sani positivi 990. Qual è la probabilità che un positivo sia malato?</p><details><summary>Risposta</summary><p>Circa 8,8%, perché 95 : 1085 ≈ 0,088.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il gioco delle tre porte, nella curiosità del capitolo S2.</p>",
+    "vai": "s2:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il problema del cavaliere de Méré",
+    "html": "<p>Le due scommesse del cavaliere de Méré.</p>",
+    "vai": "s2:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>problema delle tre porte</dt><dd>Monty Hall problem</dd><dt>filtro antispam</dt><dd>spam filter</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Due errori di ragionamento",
+    "html": "<dl><dt>fallacia del giocatore</dt><dd>gambler's fallacy</dd><dt>fallacia del procuratore</dt><dd>prosecutor's fallacy</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Problemi misti",
+    "html": "<dl><dt>in serie</dt><dd>in series</dd><dt>in parallelo</dt><dd>in parallel</dd><dt>affidabilità</dt><dd>reliability</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nel gioco delle tre porte, con che probabilità vince chi cambia porta?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>2</span><span>3</span></span>, perché vince ogni volta che la prima scelta era sbagliata.</p></details><p>Due componenti in parallelo funzionano ognuno con probabilità 0,9. Con che probabilità funziona l'impianto?</p><details><summary>Risposta</summary><p>0,99, perché 1 − 0,1 · 0,1 = 0,99.</p></details>"
    }
   ]
  }

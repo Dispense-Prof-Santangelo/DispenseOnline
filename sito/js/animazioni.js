@@ -8349,6 +8349,988 @@
     disegna();
   };
   /* ==== FINE CAPITOLO 31 ==== */
+  /* ==== CAPITOLO 32 ==== */
+  /* strumenti comuni delle animazioni del cap. 32 (numeri complessi): z rosso, coniugato blu, somma e prodotto verdi, radici viola */
+  const C32n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C32i = "<i>i</i>";
+  /* a + bi in html, con i numeri arrotondati */
+  const C32z = (a, b, d) => {
+    const ra = Math.round(a * 100) / 100, rb = Math.round(b * 100) / 100;
+    if (Math.abs(rb) < 1e-9) return C32n(ra, d);
+    const cb = Math.abs(Math.abs(rb) - 1) < 1e-9 ? "" : C32n(Math.abs(rb), d);
+    if (Math.abs(ra) < 1e-9) return (rb < 0 ? "−" : "") + cb + C32i;
+    return C32n(ra, d) + (rb < 0 ? " − " : " + ") + cb + C32i;
+  };
+  const C32fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  /* angolo in gradi (multiplo di 15) → multiplo di π scritto con la frazione */
+  const C32pi = g => {
+    const mcd_ = (a, b) => (b ? mcd_(b, a % b) : a);
+    const k = Math.round(g / 15); if (k === 0) return "0";
+    const m = mcd_(Math.abs(k), 12), num = k / m, den = 12 / m;
+    const nn = (num < 0 ? "−" : "") + (Math.abs(num) === 1 ? "" : Math.abs(num)) + "π";
+    return den === 1 ? nn : (num < 0 ? "−" : "") + C32fr((Math.abs(num) === 1 ? "" : Math.abs(num)) + "π", den);
+  };
+  const C32tx = (s, x, y, t, col, an, sz, it) => S("text", { x, y, "font-size": sz || 14, "font-weight": 700, "font-style": it ? "italic" : "normal", "text-anchor": an || "middle", fill: col || C.testo, "font-family": "serif", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s, t);
+  function C32range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(+val) : C32n(+val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C32n(+r.value); cb(+r.value); });
+    return r;
+  }
+  /* piano di Gauss: quadrettatura, assi Re e Im, numeri; restituisce X(), Y() */
+  function C32piano(s, W, Hh, u, opz) {
+    opz = opz || {}; const cx = opz.cx === undefined ? W / 2 : opz.cx, cy = opz.cy === undefined ? Hh / 2 : opz.cy;
+    const X = x => cx + x * u, Y = y => cy - y * u;
+    if (opz.griglia !== false) {
+      for (let k = Math.ceil(-cx / u); k <= (W - cx) / u; k++) S("line", { x1: X(k), y1: 0, x2: X(k), y2: Hh, stroke: "#ece6d8" }, s);
+      for (let k = Math.ceil(-(Hh - cy) / u); k <= cy / u; k++) S("line", { x1: 0, y1: Y(k), x2: W, y2: Y(k), stroke: "#ece6d8" }, s);
+    }
+    S("line", { x1: 0, y1: cy, x2: W, y2: cy, stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("line", { x1: cx, y1: 0, x2: cx, y2: Hh, stroke: C.testo, "stroke-width": 1.2 }, s);
+    S("text", { x: W - 6, y: cy - 6, "font-size": 13, "text-anchor": "end", fill: C.testo, "font-family": "serif" }, s, "Re");
+    S("text", { x: cx + 6, y: 13, "font-size": 13, fill: C.testo, "font-family": "serif" }, s, "Im");
+    if (opz.numeri !== false) {
+      for (let k = Math.ceil(-cx / u) + 1; k < (W - cx) / u; k++) if (k) S("text", { x: X(k), y: cy + 13, "font-size": 10, "text-anchor": "middle", fill: C.grigio, "font-family": "serif" }, s, String(k).replace("-", "−"));
+      for (let k = Math.ceil(-(Hh - cy) / u) + 1; k < cy / u; k++) if (k) {
+        const t = S("text", { x: cx - 5, y: Y(k) + 4, "font-size": 10, "text-anchor": "end", fill: C.grigio, "font-family": "serif" }, s);
+        t.textContent = (k < 0 ? "−" : "") + (Math.abs(k) === 1 ? "" : Math.abs(k)); S("tspan", { "font-style": "italic" }, t, "i");
+      }
+    }
+    return { X, Y, cx, cy };
+  }
+  /* vettore con la punta */
+  function C32vet(s, x1, y1, x2, y2, col, sw) {
+    const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, bx = x2 - 9 * ux, by = y2 - 9 * uy;
+    S("line", { x1, y1, x2: bx, y2: by, stroke: col, "stroke-width": sw || 2.2 }, s);
+    S("polygon", { points: `${x2},${y2} ${bx - 4.2 * uy},${by + 4.2 * ux} ${bx + 4.2 * uy},${by - 4.2 * ux}`, fill: col }, s);
+  }
+  function C32arco(s, cx, cy, r, a0, a1, col, sw) {
+    const n = Math.max(6, Math.ceil(Math.abs(a1 - a0) * 16)); let d = "";
+    for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; d += (i ? " L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy - r * Math.sin(a)).toFixed(1); }
+    return S("path", { d, fill: "none", stroke: col || C.testo, "stroke-width": sw || 1.5 }, s);
+  }
+  /* etichetta con l'indice: z₁ → z<tspan>1</tspan> */
+  function C32nome(s, x, y, base, ind, col, an, bar) {
+    const t = S("text", { x, y, "font-size": 15, "font-weight": 700, "font-style": "italic", "text-anchor": an || "start", fill: col, "font-family": "serif", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s);
+    t.textContent = base; if (ind) S("tspan", { "font-size": "70%", dy: 4 }, t, ind);
+    if (bar) { const w = 7.5, x0 = an === "end" ? x - (ind ? 14 : 8) : x + (base.startsWith("−") ? 8 : 0); S("line", { x1: x0, y1: y - 12, x2: x0 + w, y2: y - 12, stroke: col, "stroke-width": 1.2 }, s); }
+    return t;
+  }
+
+  /* 1 ─ Il piano di Gauss: si trascina z; modulo, coniugato, opposto */
+  ANIM.gauss32 = function (el, stampa) {
+    let a = 3, b = 2; const vis = { con: true, opp: !!stampa };
+    const com = H("div", { class: "comandi c32-anim-com" }, el);
+    const box = H("div", {}, el), lett = H("div", { class: "lettura c32-lett", "aria-live": "polite" }, el);
+    const cb1 = H("label", {}, com); const k1 = H("input", { type: "checkbox", checked: "" }, cb1); cb1.append(" coniugato");
+    const cb2 = H("label", {}, com); const k2 = H("input", { type: "checkbox" }, cb2); if (vis.opp) k2.checked = true; cb2.append(" opposto");
+    k1.addEventListener("change", () => { vis.con = k1.checked; disegna(); }); k2.addEventListener("change", () => { vis.opp = k2.checked; disegna(); });
+    const ra = C32range(com, "Re(<i>z</i>)", -4, 4, 0.5, a, v => { a = v; disegna(); });
+    const rb = C32range(com, "Im(<i>z</i>)", -3, 3, 0.5, b, v => { b = v; disegna(); });
+    function disegna() {
+      box.innerHTML = ""; const W = 460, Hh = 340, u = 46, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.display = "block"; s.style.touchAction = "none";
+      const P = C32piano(s, W, Hh, u);
+      S("line", { x1: P.X(a), y1: P.Y(b), x2: P.X(a), y2: P.Y(0), stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
+      S("line", { x1: P.X(a), y1: P.Y(b), x2: P.X(0), y2: P.Y(b), stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
+      if (vis.con) { C32vet(s, P.cx, P.cy, P.X(a), P.Y(-b), C.blu); S("circle", { cx: P.X(a), cy: P.Y(-b), r: 5, fill: C.blu, stroke: "#fff" }, s); C32nome(s, P.X(a) + 9, P.Y(-b) + (b > 0 ? 16 : -8), "z", "", C.blu, "start", true); }
+      if (vis.opp) { C32vet(s, P.cx, P.cy, P.X(-a), P.Y(-b), C.verde); S("circle", { cx: P.X(-a), cy: P.Y(-b), r: 5, fill: C.verde, stroke: "#fff" }, s); C32nome(s, P.X(-a) - 9, P.Y(-b) + (b > 0 ? 16 : -8), "−z", "", C.verde, "end"); }
+      C32vet(s, P.cx, P.cy, P.X(a), P.Y(b), C.rosso, 2.6);
+      const m = S("circle", { cx: P.X(a), cy: P.Y(b), r: 8, fill: C.rosso, stroke: "#fff", "stroke-width": 2, style: "cursor:grab", tabindex: 0, "aria-label": "punto z: trascinalo" }, s);
+      C32nome(s, P.X(a) + 11, P.Y(b) - 9, "z", "", C.rosso);
+      const mod = Math.hypot(a, b);
+      if (mod > 0.6) C32tx(s, P.X(a / 2) + (b >= 0 ? -14 : 14) * (a >= 0 ? 1 : -1), P.Y(b / 2) - 8, "|z| = " + C32n(mod), C.rosso, "middle", 12);
+      let drag = false;
+      const muovi = ev => {
+        const r = s.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * Hh / r.height;
+        a = Math.max(-4, Math.min(4, Math.round((x - P.cx) / u * 2) / 2)); b = Math.max(-3, Math.min(3, Math.round((P.cy - y) / u * 2) / 2));
+        ra.value = a; rb.value = b; ra.dispatchEvent(new Event("input")); rb.dispatchEvent(new Event("input"));
+      };
+      m.addEventListener("pointerdown", ev => { drag = true; s.setPointerCapture(ev.pointerId); });
+      s.addEventListener("pointermove", ev => { if (drag) muovi(ev); });
+      s.addEventListener("pointerup", () => { drag = false; });
+      const q2 = a * a + b * b, rq = Math.sqrt(q2), esatto = Math.abs(rq * 100 - Math.round(rq * 100)) < 1e-9;   // (revisione) radice classica, = se il modulo è esatto
+      lett.innerHTML = `<i>z</i> = ${C32z(a, b)} &emsp; |<i>z</i>| = ` + (Number.isInteger(rq) ? C32n(rq) : `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${C32n(q2)}</span></span> ${esatto ? "=" : "≈"} ${C32n(mod)}`) +
+        (vis.con ? ` &emsp; <span style="color:${C.blu}"><span class="c32-con"><i>z</i></span> = ${C32z(a, -b)}</span>` : "") +
+        (vis.opp ? ` &emsp; <span style="color:${C.verde}">−<i>z</i> = ${C32z(-a, -b)}</span>` : "");
+    }
+    disegna();
+  };
+
+  /* 2 ─ Il prodotto: i moduli si moltiplicano, gli argomenti si sommano */
+  ANIM.prodotto32 = function (el, stampa) {
+    let r1 = 1.5, g1 = 30, r2 = 1.25, g2 = 60;
+    const com = H("div", { class: "comandi c32-anim-com" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura c32-lett", "aria-live": "polite" }, el);
+    C32range(com, "<i>r</i><sub>1</sub>", 0.5, 2, 0.25, r1, v => { r1 = v; disegna(); });
+    C32range(com, "θ<sub>1</sub>", 0, 345, 15, g1, v => { g1 = v; disegna(); }, v => C32pi(v));
+    C32range(com, "<i>r</i><sub>2</sub>", 0.5, 2, 0.25, r2, v => { r2 = v; disegna(); });
+    C32range(com, "θ<sub>2</sub>", 0, 345, 15, g2, v => { g2 = v; disegna(); }, v => C32pi(v));
+    function disegna() {
+      box.innerHTML = ""; const W = 460, Hh = 380, u = 44, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.display = "block";
+      const P = C32piano(s, W, Hh, u, { numeri: true });
+      const t1 = g1 * Math.PI / 180, t2 = g2 * Math.PI / 180, r = r1 * r2, t = t1 + t2;
+      C32arco(s, P.cx, P.cy, 30, 0, t1, C.rosso, 1.6); C32arco(s, P.cx, P.cy, 46, t1, t, C.blu, 1.6); C32arco(s, P.cx, P.cy, 20, 0, t2, C.blu, 1.2);
+      C32vet(s, P.cx, P.cy, P.X(r1 * Math.cos(t1)), P.Y(r1 * Math.sin(t1)), C.rosso);
+      C32vet(s, P.cx, P.cy, P.X(r2 * Math.cos(t2)), P.Y(r2 * Math.sin(t2)), C.blu);
+      C32vet(s, P.cx, P.cy, P.X(r * Math.cos(t)), P.Y(r * Math.sin(t)), C.verde, 2.8);
+      const lab = (rr, tt, base, ind, col) => { const x = P.X(rr * Math.cos(tt)) + 12 * Math.cos(tt), y = P.Y(rr * Math.sin(tt)) - 12 * Math.sin(tt) + 5; C32nome(s, x, y, base, ind, col, Math.cos(tt) < -0.2 ? "end" : "start"); };
+      lab(r1, t1, "z", "1", C.rosso); lab(r2, t2, "z", "2", C.blu); lab(r, t, "z₁z₂", "", C.verde);
+      const gt = ((g1 + g2) % 360);
+      lett.innerHTML = `|<i>z</i><sub>1</sub><i>z</i><sub>2</sub>| = ${C32n(r1)} · ${C32n(r2)} ${Math.abs(r * 100 - Math.round(r * 100)) < 1e-9 ? "=" : "≈"} ${C32n(r)} &emsp; argomento θ<sub>1</sub> + θ<sub>2</sub> = ${C32pi(g1)} + ${C32pi(g2)} = ${C32pi(g1 + g2)}` + (g1 + g2 >= 360 ? ` → ${C32pi(gt)}` : "") +
+        ` &emsp; <i>z</i><sub>1</sub><i>z</i><sub>2</sub> ≈ ${C32z(r * Math.cos(t), r * Math.sin(t))}`;
+    }
+    disegna();
+  };
+
+  /* 3 ─ Le potenze z, z², …, zⁿ: spirale se |z| ≠ 1, circonferenza se |z| = 1 */
+  ANIM.potenze32 = function (el, stampa) {
+    let r = 1.1, g = 30, n = stampa ? 12 : 6;
+    const com = H("div", { class: "comandi c32-anim-com" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura c32-lett", "aria-live": "polite" }, el);
+    C32range(com, "|<i>z</i>|", 0.8, 1.2, 0.02, r, v => { r = v; disegna(); });
+    C32range(com, "θ", 15, 180, 15, g, v => { g = v; disegna(); }, v => C32pi(v));
+    const rn = C32range(com, "<i>n</i>", 1, 16, 1, n, v => { n = v; disegna(); }, v => String(v));
+    let gira = null;
+    bottone(com, "Aggiungi le potenze una alla volta", () => {
+      if (gira) { clearInterval(gira); gira = null; return; }
+      n = 1; rn.value = 1; rn.dispatchEvent(new Event("input"));
+      gira = setInterval(() => { if (n >= 16) { clearInterval(gira); gira = null; return; } n++; rn.value = n; rn.dispatchEvent(new Event("input")); }, 600);
+    }, true);
+    function disegna() {
+      box.innerHTML = ""; const W = 460, Hh = 400, u = 60, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.display = "block";
+      const P = C32piano(s, W, Hh, u, { numeri: true });
+      S("circle", { cx: P.cx, cy: P.cy, r: u, fill: "none", stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
+      const t = g * Math.PI / 180; let d = `M${P.cx} ${P.cy}`; const pts = [];
+      for (let k = 1; k <= n; k++) { const rk = Math.pow(r, k), tk = k * t; pts.push([P.X(rk * Math.cos(tk)), P.Y(rk * Math.sin(tk)), k]); }
+      let dd = ""; pts.forEach((p, j) => { dd += (j ? " L" : `M${P.X(1)} ${P.Y(0)} L`) + p[0].toFixed(1) + " " + p[1].toFixed(1); });
+      S("path", { d: dd, fill: "none", stroke: C.rosso, "stroke-width": 1.2, opacity: 0.55 }, s);
+      pts.forEach(([x, y, k]) => { if (x > -10 && x < W + 10 && y > -10 && y < Hh + 10) { S("circle", { cx: x, cy: y, r: k === 1 ? 6 : 4.5, fill: k === 1 ? C.rosso : C.viola, stroke: "#fff" }, s); if (k <= 4 || k === n) C32nome(s, x + 7, y - 7, "z", k > 1 ? String(k) : "", k === 1 ? C.rosso : C.viola); } });
+      C32vet(s, P.cx, P.cy, P.X(Math.pow(r, n) * Math.cos(n * t)), P.Y(Math.pow(r, n) * Math.sin(n * t)), C.verde, 1.8);
+      const rnv = Math.pow(r, n);
+      lett.innerHTML = `|<i>z</i><sup>${n}</sup>| = ${C32n(r)}<sup>${n}</sup> ≈ ${C32n(rnv)} &emsp; argomento ${n} · ${C32pi(g)} = ${C32pi(n * g)} &emsp; ` +
+        (Math.abs(r - 1) < 1e-9 ? "|<i>z</i>| = 1: le potenze restano sulla circonferenza goniometrica" : (r > 1 ? "|<i>z</i>| &gt; 1: la spirale si allontana da O" : "|<i>z</i>| &lt; 1: la spirale si avvicina a O"));
+    }
+    disegna();
+  };
+
+  /* 4 ─ Le radici n-esime ai vertici di un poligono regolare */
+  ANIM.radici32 = function (el, stampa) {
+    let n = 3, m = 8, g = 90;
+    const com = H("div", { class: "comandi c32-anim-com" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura c32-lett", "aria-live": "polite" }, el);
+    C32range(com, "<i>n</i>", 2, 10, 1, n, v => { n = v; disegna(); }, v => String(v));
+    C32range(com, "|<i>w</i>|", 1, 16, 1, m, v => { m = v; disegna(); }, v => String(v));
+    C32range(com, "argomento di <i>w</i>", 0, 345, 15, g, v => { g = v; disegna(); }, v => C32pi(v));
+    function disegna() {
+      box.innerHTML = ""; const W = 460, Hh = 380, u = 70, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.display = "block";
+      const P = C32piano(s, W, Hh, u, { numeri: true });
+      const rho = Math.pow(m, 1 / n), t = g * Math.PI / 180;
+      S("circle", { cx: P.cx, cy: P.cy, r: rho * u, fill: "none", stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
+      const pts = []; for (let k = 0; k < n; k++) { const a = (t + 2 * k * Math.PI) / n; pts.push([P.X(rho * Math.cos(a)), P.Y(rho * Math.sin(a)), a]); }
+      S("polygon", { points: pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "), fill: C.violac, "fill-opacity": 0.55, stroke: C.viola, "stroke-width": 1.6 }, s);
+      pts.forEach(([x, y, a], k) => { S("circle", { cx: x, cy: y, r: 5.5, fill: C.viola, stroke: "#fff" }, s); C32nome(s, x + 10 * Math.cos(a), y - 10 * Math.sin(a) + 5, "w", String(k), C.viola, Math.cos(a) < -0.2 ? "end" : "start"); });
+      const wx = P.X(m * Math.cos(t)), wy = P.Y(m * Math.sin(t));
+      if (wx > 0 && wx < W && wy > 0 && wy < Hh) { S("circle", { cx: wx, cy: wy, r: 5, fill: C.rosso, stroke: "#fff" }, s); C32nome(s, wx + 8, wy - 8, "w", "", C.rosso); }
+      const rhoTxt = Math.abs(rho - Math.round(rho)) < 1e-9 ? String(Math.round(rho)) : "≈ " + C32n(rho);
+      lett.innerHTML = `${n} radici di <i>w</i> = ${m}<span class="gp gt"><span class="gpL"></span><span class="gpC">cos ${C32pi(g)} + ${C32i} sin ${C32pi(g)}</span><span class="gpR"></span></span> &emsp; modulo <span class="c13-rq c13-n"><span class="c13-ri">${n}</span><span class="c13-rs"></span><span class="c13-rv">${m}</span></span> ${rhoTxt.startsWith("≈") ? rhoTxt : "= " + rhoTxt} &emsp; gli argomenti differiscono di ${C32fr("2π", n)}: vertici di un poligono regolare di ${n} lati`;
+    }
+    disegna();
+  };
+
+  /* 5 ─ e^(iθ) percorre la circonferenza goniometrica */
+  ANIM.eulero32 = function (el, stampa) {
+    let g = stampa ? 60 : 45, gira = null;
+    const com = H("div", { class: "comandi c32-anim-com" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura c32-lett", "aria-live": "polite" }, el);
+    const rg = C32range(com, "θ", 0, 360, 15, g, v => { g = v; disegna(); }, v => C32pi(v));
+    const vai = v => { g = v; rg.value = v; rg.dispatchEvent(new Event("input")); };
+    bottone(com, "θ = π", () => vai(180), true);
+    bottone(com, "Fai girare", () => { if (gira) { clearInterval(gira); gira = null; return; } gira = setInterval(() => vai((g + 15) % 375 > 360 ? 0 : (g + 15) % 375), 400); }, true);
+    function disegna() {
+      box.innerHTML = ""; const W = 420, Hh = 330, u = 120, s = svg(box, W, Hh); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.style.display = "block";
+      const P = C32piano(s, W, Hh, u, { numeri: false, griglia: false });
+      S("circle", { cx: P.cx, cy: P.cy, r: u, fill: "none", stroke: C.testo, "stroke-width": 1.3 }, s);
+      [[1, 0, "1"], [-1, 0, "−1"]].forEach(([x, y, t]) => S("text", { x: P.X(x) + (x > 0 ? 5 : -5), y: P.Y(y) + 14, "font-size": 11, "text-anchor": x > 0 ? "start" : "end", fill: C.grigio, "font-family": "serif" }, s, t));
+      const t = g * Math.PI / 180, x = Math.cos(t), y = Math.sin(t);
+      C32arco(s, P.cx, P.cy, 26, 0, t, C.arancio, 1.6);
+      S("line", { x1: P.cx, y1: P.cy, x2: P.X(x), y2: P.cy, stroke: C.blu, "stroke-width": 4 }, s);
+      S("line", { x1: P.X(x), y1: P.cy, x2: P.X(x), y2: P.Y(y), stroke: C.rosso, "stroke-width": 4 }, s);
+      C32vet(s, P.cx, P.cy, P.X(x), P.Y(y), C.verde, 2);
+      S("circle", { cx: P.X(x), cy: P.Y(y), r: 7, fill: C.verde, stroke: "#fff", "stroke-width": 2 }, s);
+      const lab = S("text", { x: P.X(x) + 12 * Math.cos(t) + (x >= 0 ? 0 : -4), y: P.Y(y) - 12 * Math.sin(t) + 5, "font-size": 16, "font-weight": 700, "text-anchor": x < -0.2 ? "end" : "start", fill: C.verde, "font-family": "serif", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s);
+      S("tspan", { "font-style": "italic" }, lab, "e"); S("tspan", { dy: -7, "font-size": "70%", "font-style": "italic" }, lab, "i"); S("tspan", { "font-size": "70%" }, lab, "θ");
+      lett.innerHTML = `<i>e</i><sup><i>i</i>θ</sup> = cos θ + ${C32i} sin θ = <span style="color:${C.blu}">${C32n(x, 3)}</span> ${y < -5e-4 ? "−" : "+"} <span style="color:${C.rosso}">${C32n(Math.abs(y), 3)}</span>${C32i}` +   // (revisione) niente «+ i · −0,966»
+        (g === 180 ? ` &emsp; <b><i>e</i><sup><i>i</i>π</sup> = −1, cioè <i>e</i><sup><i>i</i>π</sup> + 1 = 0</b>` : "") + ` &emsp; modulo 1 per ogni θ`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 32 ==== */
+  /* ==== CAPITOLO S4 ==== */
+  /* strumenti comuni delle animazioni del cap. S4 (calcolo combinatorio). File generato da blocchiS4/aggiorna.py a partire da
+     animS4_src.js: i dati dei problemi di «Quale modello?» sono calcolati e controllati in Python (combinatoria.py). */
+  const S4n = v => { const t = String(Math.round(v)); return t.length > 4 ? t.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") : t; };
+  const S4fatt = n => { let p = 1; for (let j = 2; j <= n; j++) p *= j; return p; };
+  const S4bin = (n, k) => (k < 0 || k > n) ? 0 : Math.round(S4fatt(n) / (S4fatt(k) * S4fatt(n - k)));
+  const S4B = (n, k) => `<span class="s4-bin"><span>${n}</span><span>${k}</span></span>`;
+  const S4fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+  const S4tx = (s, x, y, t, o) => { o = o || {}; return S("text", { x, y, "font-size": o.sz || 15, "font-weight": o.w || 700, "font-style": o.it ? "italic" : "normal", "text-anchor": o.an || "middle",
+    fill: o.col || C.testo, "font-family": "serif", stroke: o.alone === false ? "none" : "#fff", "stroke-width": o.alone === false ? 0 : 3, "paint-order": "stroke" }, s, t); };
+  const S4fermo = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function S4range(com, et, min, max, val, cb) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step: 1, value: val }, l);
+    const o = H("output", {}, l, String(val));
+    r.addEventListener("input", () => { o.textContent = r.value; cb(+r.value); });
+    return { set: v => { r.value = v; o.textContent = String(v); }, el: r };
+  }
+
+  /* S4-1 ─ L'albero delle scelte: si sceglie quanti passi e quante scelte per passo, l'albero cresce un livello alla volta */
+  ANIM.alberoS4 = function (el, stampa) {
+    el.classList.add("s4-anim");
+    const NOMI = [["A", "B", "C", "D"], ["1", "2", "3", "4"], ["a", "b", "c", "d"]];
+    let n = [3, 2, 2], passi = 3, vis = stampa ? 3 : 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sc = H("div", { class: "s4-scelta", role: "group", "aria-label": "numero dei passi" }, com);
+    const bp = [2, 3].map(p => { const b = H("button", { type: "button" }, sc, p + " passi"); b.addEventListener("click", () => { passi = p; vis = Math.min(vis, passi); disegna(); }); return b; });
+    const cur = [0, 1, 2].map(j => S4range(com, `scelte al passo ${j + 1}`, 1, j === 2 ? 3 : 4, n[j], v => { n[j] = v; disegna(); }));
+    const b1 = bottone(com, "fai crescere un livello", () => { if (vis < passi) { vis++; disegna(true); } });
+    bottone(com, "ricomincia", () => { vis = 1; disegna(); }, true);
+    function disegna(anima) {
+      bp.forEach((b, i) => b.classList.toggle("attivo", passi === i + 2));
+      cur[2].el.closest("label").style.display = passi === 3 ? "" : "none";
+      b1.disabled = vis >= passi;
+      const nn = n.slice(0, passi), foglie = nn.reduce((a, b) => a * b, 1);
+      const W = 520, Hh = Math.max(200, Math.min(520, foglie * 22 + 30)), dy = (Hh - 30) / foglie, dx = 130;
+      box.innerHTML = ""; const s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-alberoS4");
+      const titoli = ["passo 1", "passo 2", "passo 3"];
+      for (let j = 0; j < passi; j++) S4tx(s, 30 + (j + 1) * dx, 16, titoli[j], { sz: 12, w: 400, col: j < vis ? C.testo : C.grigio, it: true });
+      /* posa: ogni foglia (al livello passi) ha una riga; i nodi interni stanno a metà dei figli */
+      const y0 = 24;
+      function nodo(liv, idx, y1, y2, x0, yp, eti) {
+        const y = (y1 + y2) / 2, x = 30 + liv * dx;
+        if (liv > 0) {
+          const visto = liv <= vis;
+          const l = S("line", { x1: x0 + (liv === 1 ? 4 : 12), y1: yp, x2: x - 12, y2: y, stroke: visto ? C.blu : "#dfe3ea", "stroke-width": 1.4 }, s);
+          if (anima && liv === vis && !S4fermo()) { const L = Math.hypot(x - 12 - x0, y - yp); l.style.strokeDasharray = L; l.style.strokeDashoffset = L; l.style.transition = "stroke-dashoffset .6s ease"; requestAnimationFrame(() => requestAnimationFrame(() => { l.style.strokeDashoffset = 0; })); }
+          if (visto) { S("circle", { cx: x, cy: y, r: Math.min(11, dy * 0.45 + 3), fill: "#fff", stroke: C.blu, "stroke-width": 1.2 }, s);
+            S4tx(s, x, y + 4.5, eti, { sz: Math.min(14, dy * 0.6 + 4), alone: false }); }
+        } else S("circle", { cx: x, cy: y, r: 4.5, fill: C.testo }, s);
+        if (liv === passi) { if (vis === passi && dy >= 9) S4tx(s, x + 18, y + 4, path(idx), { sz: Math.min(13, dy * 0.7 + 3), w: 400, an: "start", alone: false }); return; }
+        const k = nn[liv], h = (y2 - y1) / k;
+        for (let i = 0; i < k; i++) nodo(liv + 1, idx.concat(i), y1 + i * h, y1 + (i + 1) * h, x, y, NOMI[liv][i]);
+      }
+      const path = idx => idx.map((i, j) => NOMI[j][i]).join(" ");
+      nodo(0, [], y0, Hh - 6, 0, 0, "");
+      const parz = nn.slice(0, vis), prod = parz.reduce((a, b) => a * b, 1);
+      lett.innerHTML = vis < passi ? `Dopo ${vis === 1 ? "il primo passo" : "i primi " + vis + " passi"} i percorsi sono ${parz.length > 1 ? parz.join(" · ") + " = " : ""}<b>${prod}</b>. ` +
+        "Fai crescere l'albero, ogni percorso si divide in tanti rami quante sono le scelte del passo successivo." :
+        `Le scelte complete sono le foglie dell'albero, ${nn.join(" · ")} = <b>${foglie}</b> (principio moltiplicativo).`;
+    }
+    disegna();
+  };
+
+  /* S4-2 ─ Gli anagrammi: le lettere uguali, numerate, si scambiano senza cambiare la parola */
+  ANIM.anagrammiS4 = function (el, stampa) {
+    el.classList.add("s4-anim");
+    const PAROLE = ["ANNA", "ROMA", "NONNA", "MAMMA", "TETTO"];
+    let parola = "ANNA", scelta = 0, variante = 0, inCorso = false;
+    const box = H("div", {}, el), lista = H("div", { class: "s4-parola" }, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sel = H("select", { "aria-label": "parola" }, com, PAROLE.map(p => `<option>${p}</option>`).join(""));
+    sel.addEventListener("change", () => { parola = sel.value; scelta = 0; variante = 0; prepara(); });
+    const bs = bottone(com, "scambia due lettere uguali", () => scambia());
+    /* anagrammi distinti e, per ognuno, le sequenze con le lettere numerate */
+    let anag = [], numerate = [];
+    function permuta(a) { if (a.length <= 1) return [a]; const out = []; a.forEach((x, i) => permuta(a.slice(0, i).concat(a.slice(i + 1))).forEach(p => out.push([x].concat(p)))); return out; }
+    function prepara() {
+      const conta = {}; const lettere = parola.split("").map(c => { conta[c] = (conta[c] || 0) + 1; return [c, conta[c]]; });
+      const tutte = permuta(lettere), gruppi = new Map();
+      tutte.forEach(p => { const k = p.map(x => x[0]).join(""); if (!gruppi.has(k)) gruppi.set(k, []); gruppi.get(k).push(p); });
+      anag = [...gruppi.keys()].sort(); numerate = anag.map(k => gruppi.get(k));
+      scelta = Math.max(0, anag.indexOf(parola)); variante = 0; disegna();
+    }
+    function scambia() {
+      const g = numerate[scelta]; if (g.length < 2 || inCorso) return;
+      const prima = g[variante]; variante = (variante + 1) % g.length; const dopo = g[variante];
+      if (stampa || S4fermo()) { disegna(); return; }
+      /* le lettere che cambiano posto si muovono con una transizione */
+      inCorso = true; disegna(prima, dopo);
+      setTimeout(() => { inCorso = false; disegna(); }, 700);
+    }
+    function disegna(prima, dopo) {
+      const g = numerate[scelta], att = prima || g[variante], L = att.length, lato = 56, W = Math.max(360, L * (lato + 10) + 40), Hh = 104;
+      box.innerHTML = ""; const s = svg(box, W, Hh); s.style.maxWidth = W + "px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-anagrammiS4");
+      const x0 = (W - L * (lato + 10) + 10) / 2;
+      const ripetute = new Set(parola.split("").filter((c, i, a) => a.indexOf(c) !== a.lastIndexOf(c)));
+      att.forEach(([c, k], i) => {
+        let xi = x0 + i * (lato + 10);
+        const gg = S("g", {}, s);
+        const col = ripetute.has(c) ? ["#fbe3cf", "#dbe6f7", "#d5efe1", "#e8e0f7"][[...ripetute].sort().indexOf(c)] : "#fff";
+        S("rect", { x: 0, y: 0, width: lato, height: lato, fill: col, stroke: C.testo, "stroke-width": 1.4 }, gg);
+        S4tx(gg, lato / 2 - 4, 38, c, { sz: 30, alone: false });
+        if (ripetute.has(c)) S4tx(gg, lato / 2 + 13, 47, String(k), { sz: 14, alone: false, col: C.rosso });
+        gg.setAttribute("transform", `translate(${xi} 24)`);
+        if (dopo) { const j = dopo.findIndex(x => x[0] === c && x[1] === k); if (j !== i) { gg.style.transition = "transform .6s ease"; requestAnimationFrame(() => requestAnimationFrame(() => gg.setAttribute("transform", `translate(${x0 + j * (lato + 10)} ${24})`))); } }
+      });
+      S4tx(s, W / 2, 16, `variante ${variante + 1} di ${g.length} con le lettere numerate`, { sz: 12, w: 400, it: true });
+      lista.innerHTML = "";
+      anag.forEach((a, i) => { const b = H("button", { type: "button", class: i === scelta ? "attivo" : "" }, lista, a); b.style.fontFamily = "serif"; b.style.letterSpacing = ".08em";
+        b.addEventListener("click", () => { scelta = i; variante = 0; disegna(); }); });
+      lista.classList.add("s4-scelta");
+      const cnt = {}; parola.split("").forEach(c => { cnt[c] = (cnt[c] || 0) + 1; });
+      const rip = Object.entries(cnt).filter(([c, v]) => v > 1);
+      const den = rip.map(([c, v]) => v + "!").join(" · ") || "1";
+      const nn = parola.length;
+      bs.disabled = g.length < 2;
+      lett.innerHTML = `La parola ${parola} ha ${nn} lettere` + (rip.length ? ", " + rip.map(([c, v]) => `${c} ripetuta ${v} volte`).join(", ") : ", tutte diverse") +
+        `. Con le lettere numerate le permutazioni sono ${nn}! = ${S4n(S4fatt(nn))}; ogni anagramma ne raccoglie ${den === "1" ? "1" : den + " = " + rip.reduce((p, [c, v]) => p * S4fatt(v), 1)}. ` +
+        `Anagrammi ${S4fr(nn + "!", den)} = <b>${anag.length}</b>.` + (g.length > 1 && !stampa ? " Scambiando le lettere uguali la parola non cambia." : "");
+    }
+    prepara();
+  };
+
+  /* S4-3 ─ Il triangolo di Tartaglia: un numero è la somma dei due sopra (Stifel); la riga ha somma 2^n */
+  ANIM.tartagliaS4 = function (el, stampa) {
+    el.classList.add("s4-anim");
+    let righe = 7, sn = 5, sk = 2, somma = false;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const cr = S4range(com, "righe da 0 a", 4, 10, righe, v => { righe = v; if (sn > righe) sn = righe; if (sk > sn) sk = sn; cn.set(sn); ck.set(sk); disegna(); });
+    const cn = S4range(com, "n", 1, 10, sn, v => { sn = Math.min(v, righe); if (sk > sn) sk = sn; cn.set(sn); ck.set(sk); disegna(); });
+    const ck = S4range(com, "k", 0, 10, sk, v => { sk = Math.min(v, sn); ck.set(sk); disegna(); });
+    const bsum = bottone(com, "somma della riga", () => { somma = !somma; bsum.textContent = somma ? "formula di Stifel" : "somma della riga"; disegna(); }, true);
+    function disegna() {
+      const dx = 46, dy = 34, W = dx * (righe + 1) + 40, Hh = (righe + 1) * dy + 14, cx = W / 2 + 10;
+      box.innerHTML = ""; const s = svg(box, W, Hh); s.style.maxWidth = Math.min(560, W) + "px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-tartagliaS4");
+      for (let r = 0; r <= righe; r++) {
+        S4tx(s, 12, 8 + r * dy + 21, String(r), { sz: 11, w: 400, col: C.grigio, alone: false });
+        for (let k = 0; k <= r; k++) {
+          const x = cx + (k - r / 2) * dx, y = 8 + r * dy;
+          let fill = "#fff";
+          if (somma && r === sn) fill = C.violac;
+          if (!somma && r === sn && k === sk) fill = C.verdec;
+          if (!somma && r === sn - 1 && (k === sk - 1 || k === sk) && sk >= 1 && sk <= sn - 1) fill = C.bluc;
+          const g = S("g", { tabindex: stampa ? -1 : 0, role: "button", "aria-label": `riga ${r}, posto ${k}, numero ${S4bin(r, k)}` }, s);
+          S("rect", { x: x - dx / 2 + 2, y, width: dx - 4, height: dy - 6, fill, stroke: C.blu, "stroke-width": 1.1 }, g);
+          S4tx(g, x, y + dy / 2 + 2, S4n(S4bin(r, k)), { sz: S4bin(r, k) > 99 ? 12 : 15, w: 400, alone: false });
+          g.style.cursor = "pointer";
+          const sceglie = () => { sn = r; sk = k; cn.set(sn); ck.set(sk); disegna(); };
+          g.addEventListener("click", sceglie); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sceglie(); } });
+        }
+      }
+      if (somma) {
+        const v = []; for (let k = 0; k <= sn; k++) v.push(S4bin(sn, k));
+        lett.innerHTML = `Riga ${sn} → ${v.join(" + ")} = <b>${S4n(2 ** sn)}</b> = 2<sup>${sn}</sup>. Un insieme di ${sn} elementi ha ${S4n(2 ** sn)} sottoinsiemi.`;
+      } else if (sk === 0 || sk === sn) {
+        lett.innerHTML = `${S4B(sn, sk)} = 1. Il primo e l'ultimo numero di ogni riga valgono 1. Tocca un numero interno per vedere la formula di Stifel.`;
+      } else {
+        lett.innerHTML = `${S4B(sn, sk)} = ${S4B(sn - 1, sk - 1)} + ${S4B(sn - 1, sk)} &ensp; → &ensp; <b>${S4bin(sn, sk)}</b> = ${S4bin(sn - 1, sk - 1)} + ${S4bin(sn - 1, sk)}` +
+          `. Con ${sn} elementi si formano ${S4bin(sn, sk)} sottoinsiemi di ${sk} elementi.`;
+      }
+    }
+    disegna();
+  };
+
+  /* S4-4 ─ I cammini sul reticolo: si costruisce un cammino con i passi D e S e si contano tutti i cammini */
+  ANIM.reticoloS4 = function (el, stampa) {
+    el.classList.add("s4-anim");
+    let m = 5, n = 3, cam = stampa ? "DDSDDSSD" : "", numeri = false;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    S4range(com, "quadretti in orizzontale", 1, 7, m, v => { m = v; cam = ""; disegna(); });
+    S4range(com, "in verticale", 1, 5, n, v => { n = v; cam = ""; disegna(); });
+    const bD = bottone(com, "passo a destra (D)", () => { if (cam.split("D").length - 1 < m) { cam += "D"; disegna(); } });
+    const bS = bottone(com, "passo in su (S)", () => { if (cam.split("S").length - 1 < n) { cam += "S"; disegna(); } });
+    bottone(com, "cammino a caso", () => { const a = Array(m).fill("D").concat(Array(n).fill("S")); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } cam = a.join(""); disegna(); }, true);
+    bottone(com, "cancella", () => { cam = ""; disegna(); }, true);
+    const bn = bottone(com, "numeri nei nodi", () => { numeri = !numeri; bn.textContent = numeri ? "nascondi i numeri" : "numeri nei nodi"; disegna(); }, true);
+    function disegna() {
+      const lato = 50, mar = 30, W = m * lato + 2 * mar + 10, Hh = n * lato + 2 * mar;
+      const px = i => mar + i * lato, py = j => Hh - mar - j * lato;
+      box.innerHTML = ""; const s = svg(box, W, Hh); s.style.maxWidth = Math.min(480, W) + "px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-reticoloS4");
+      for (let i = 0; i <= m; i++) S("line", { x1: px(i), y1: py(0), x2: px(i), y2: py(n), stroke: C.grigio, "stroke-width": 1.2 }, s);
+      for (let j = 0; j <= n; j++) S("line", { x1: px(0), y1: py(j), x2: px(m), y2: py(j), stroke: C.grigio, "stroke-width": 1.2 }, s);
+      let i = 0, j = 0; const pts = [[0, 0]];
+      for (const c of cam) { if (c === "D") i++; else j++; pts.push([i, j]); }
+      if (cam.length) S("polyline", { points: pts.map(([a, b]) => px(a) + "," + py(b)).join(" "), fill: "none", stroke: C.rosso, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }, s);
+      if (numeri) for (let a = 0; a <= m; a++) for (let b = 0; b <= n; b++) { const v = S4bin(a + b, a);
+        S("circle", { cx: px(a), cy: py(b), r: v > 99 ? 13 : 11, fill: "#fff", stroke: C.blu, "stroke-width": 1 }, s); S4tx(s, px(a), py(b) + 4, String(v), { sz: v > 99 ? 10 : 12, col: C.blu, alone: false }); }
+      if (numeri) S("circle", { cx: px(i), cy: py(j), r: 15, fill: "none", stroke: C.rosso, "stroke-width": 2.5 }, s);
+      else S("circle", { cx: px(i), cy: py(j), r: 6, fill: C.rosso }, s);
+      S4tx(s, px(0) - 14, py(0) + 20, "A", { sz: 16 }); S4tx(s, px(m) + 14, py(n) - 8, "B", { sz: 16 });
+      bD.disabled = cam.split("D").length - 1 >= m; bS.disabled = cam.split("S").length - 1 >= n;
+      const tot = S4bin(m + n, n), finito = cam.length === m + n;
+      lett.innerHTML = (cam.length ? `Cammino ${cam.split("").join(" ")}` + (finito ? " (arrivato in B)" : ` (${cam.length} passi su ${m + n})`) + ". " : "Costruisci un cammino da A a B con i pulsanti D e S. ") +
+        `Ogni cammino ha ${m} passi D e ${n} passi S, quindi i cammini sono ${S4B(m + n, n)} = ${S4fr((m + n) + "!", m + "! · " + n + "!")} = <b>${S4n(tot)}</b>.`;
+    }
+    disegna();
+  };
+
+  /* S4-5 ─ Quale modello? Tre domande per scegliere il raggruppamento giusto, con lo schema a albero delle domande */
+  ANIM.modelloS4 = function (el, stampa) {
+    el.classList.add("s4-anim");
+    const PROBL = [{"t": "In quanti modi 5 amici possono sedersi su 5 sedie messe in fila?", "m": "P", "f": "P<sub>5</sub> = 5! = 5 · 4 · 3 · 2 · 1 = 120", "v": "120", "perche": "Si usano tutti gli amici, tutti diversi, e conta l'ordine."}, {"t": "Quanti sono gli anagrammi della parola PAPPA?", "m": "Pr", "f": "P<span class=\"s4-ix\"><span>(3, 2)</span><span>5</span></span> = <span class=\"fr\"><span>5!</span><span>3! · 2!</span></span> = <span class=\"fr\"><span>120</span><span>12</span></span> = 10", "v": "10", "perche": "Si usano tutte le lettere, ma la P compare 3 volte e la A 2 volte."}, {"t": "Quante sigle di 3 lettere diverse si possono formare con un alfabeto di 21 lettere?", "m": "D", "f": "D<sub>21,3</sub> = 21 · 20 · 19 = 7980", "v": "7980", "perche": "Conta l'ordine (ABC e CBA sono sigle diverse) e le lettere non si ripetono."}, {"t": "Quanti codici di 5 cifre si possono formare con le cifre da 0 a 9?", "m": "Dr", "f": "D′<sub>10,5</sub> = <span class=\"pot\">10<sup>5</sup></span> = 100 000", "v": "100 000", "perche": "Conta l'ordine e le cifre si possono ripetere."}, {"t": "In quanti modi si possono scegliere 4 libri da leggere fra 10?", "m": "C", "f": "C<sub>10,4</sub> = <span class=\"s4-bin\"><span>10</span><span>4</span></span> = <span class=\"fr\"><span>10 · 9 · 8 · 7</span><span>4!</span></span> = 210", "v": "210", "perche": "Non conta l'ordine in cui si scelgono i libri e un libro non si sceglie due volte."}, {"t": "Quante confezioni diverse di 6 lattine si possono preparare con 4 gusti di bibita?", "m": "Cr", "f": "C′<sub>4,6</sub> = <span class=\"s4-bin\"><span>9</span><span>6</span></span> = <span class=\"s4-bin\"><span>9</span><span>3</span></span> = <span class=\"fr\"><span>9 · 8 · 7</span><span>3!</span></span> = 84", "v": "84", "perche": "In una confezione non conta l'ordine delle lattine e un gusto si può ripetere."}, {"t": "In quanti modi 8 atleti possono occupare i primi 3 posti di una gara?", "m": "D", "f": "D<sub>8,3</sub> = 8 · 7 · 6 = 336", "v": "336", "perche": "Conta l'ordine (oro, argento, bronzo) e un atleta occupa un solo posto."}, {"t": "Si lancia 4 volte un dado e si scrive la sequenza dei risultati. Quante sequenze sono possibili?", "m": "Dr", "f": "D′<sub>6,4</sub> = <span class=\"pot\">6<sup>4</sup></span> = 1296", "v": "1296", "perche": "Conta l'ordine dei lanci e un numero può uscire più volte."}, {"t": "Quante mani di 5 carte si possono ricevere da un mazzo di 40 carte?", "m": "C", "f": "C<sub>40,5</sub> = <span class=\"s4-bin\"><span>40</span><span>5</span></span> = <span class=\"fr\"><span>40 · 39 · 38 · 37 · 36</span><span>5!</span></span> = 658 008", "v": "658 008", "perche": "Non conta l'ordine in cui arrivano le carte e una carta non può arrivare due volte."}, {"t": "In quanti modi si possono distribuire 5 caramelle uguali fra 3 bambini?", "m": "Cr", "f": "C′<sub>3,5</sub> = <span class=\"s4-bin\"><span>7</span><span>5</span></span> = <span class=\"s4-bin\"><span>7</span><span>2</span></span> = <span class=\"fr\"><span>7 · 6</span><span>2!</span></span> = 21", "v": "21", "perche": "Conta solo quante caramelle riceve ogni bambino, è un gruppo di 5 nomi di bambini, anche ripetuti, senza ordine."}];
+    let idx = 0, risp = [];
+    const testo = H("div", { class: "s4-problema" }, el), box = H("div", {}, el), dom = H("div", { class: "s4-domanda" }, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sc = H("div", { class: "s4-scelta" }, com);
+    const bSi = H("button", { type: "button" }, sc, "sì"), bNo = H("button", { type: "button" }, sc, "no");
+    bSi.addEventListener("click", () => rispondi(true)); bNo.addEventListener("click", () => rispondi(false));
+    bottone(com, "problema successivo", () => { idx = (idx + 1) % PROBL.length; risp = []; disegna(); }, true);
+    bottone(com, "rispondi di nuovo", () => { risp = []; disegna(); }, true);
+    const DOM = q => q.length === 0 ? "Si usano tutti gli elementi a disposizione, ognuno una volta?" : q[0] ? "Alcuni elementi sono uguali fra loro?" : q.length === 1 ? "Conta l'ordine?" : "Ci possono essere ripetizioni?";
+    const finale = q => q[0] ? (q[1] ? "Pr" : "P") : (q[1] ? (q[2] ? "Dr" : "D") : (q[2] ? "Cr" : "C"));
+    const lungo = q => q[0] ? 2 : 3;
+    const NOMI = { P: "permutazioni semplici", Pr: "permutazioni con ripetizione", D: "disposizioni semplici", Dr: "disposizioni con ripetizione", C: "combinazioni semplici", Cr: "combinazioni con ripetizione" };
+    function rispondi(v) { if (risp.length >= lungo(risp.length ? risp : [v])) return; risp.push(v); disegna(); }
+    function disegna() {
+      const p = PROBL[idx]; testo.innerHTML = `<b>Problema ${idx + 1} di ${PROBL.length}.</b> ${p.t}`;
+      const W = 560, Hh = 230; box.innerHTML = ""; const s = svg(box, W, Hh); s.style.maxWidth = "560px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-modelloS4");
+      /* schema delle domande: nodo radice, due rami, foglie con i sei modelli */
+      const N = { r: [280, 26, "tutti gli elementi?"], u: [120, 96, "elementi uguali?"], o: [400, 96, "conta l'ordine?"], rd: [320, 164, "ripetizioni?"], rc: [480, 164, "ripetizioni?"],
+        P: [60, 214, "P"], Pr: [180, 214, "P con ripet."], D: [270, 214, "D"], Dr: [360, 214, "D′"], C: [445, 214, "C"], Cr: [525, 214, "C′"] };
+      const A = [["r", "u", "sì"], ["r", "o", "no"], ["u", "P", "no"], ["u", "Pr", "sì"], ["o", "rd", "sì"], ["o", "rc", "no"], ["rd", "D", "no"], ["rd", "Dr", "sì"], ["rc", "C", "no"], ["rc", "Cr", "sì"]];
+      const cammino = ["r"]; let cur = "r";
+      risp.forEach(v => { const a = A.find(x => x[0] === cur && x[2] === (v ? "sì" : "no")); if (a) { cur = a[1]; cammino.push(cur); } });
+      A.forEach(([a, b, t]) => { const on = cammino.includes(a) && cammino.includes(b);
+        S("line", { x1: N[a][0], y1: N[a][1] + 10, x2: N[b][0], y2: N[b][1] - 14, stroke: on ? C.rosso : C.grigio, "stroke-width": on ? 3 : 1.2 }, s);
+        S4tx(s, (N[a][0] + N[b][0]) / 2 + (N[b][0] < N[a][0] ? -10 : 10), (N[a][1] + N[b][1]) / 2 + 2, t, { sz: 12, w: 400, col: on ? C.rosso : C.grigio }); });
+      Object.entries(N).forEach(([k, [x, y, t]]) => { const on = cammino.includes(k);
+        const foglia = ["P", "Pr", "D", "Dr", "C", "Cr"].includes(k);
+        S4tx(s, x, y, t, { sz: foglia ? 15 : 13, w: on ? 700 : 400, col: on ? (foglia ? C.verde : C.rosso) : C.testo }); });
+      const fatto = risp.length && risp.length >= lungo(risp);
+      bSi.disabled = bNo.disabled = !!fatto;
+      dom.innerHTML = fatto ? "" : `<b>Domanda ${risp.length + 1}.</b> ${DOM(risp)}`;
+      if (!fatto) { lett.innerHTML = "Rispondi alle domande con i pulsanti sì e no."; return; }
+      const m = finale(risp), giusto = m === p.m;
+      lett.innerHTML = (giusto ? "<b>Giusto.</b> " : `<b>Non è il modello giusto.</b> Hai scelto ${NOMI[m]}, ma qui servono le ${NOMI[p.m]}. `) +
+        `${p.perche} ${p.f} &ensp; → &ensp; <b>${p.v}</b>.`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO S4 ==== */
+  /* ==== CAPITOLO S5 ==== */
+  const S5n = (v, d) => { if (!isFinite(v)) return "—"; const k = Math.pow(10, d === undefined ? 2 : d), r = Math.round(v * k) / k; return String(r).replace("-", "−").replace(".", ","); };
+  const S5pc = (v, d) => S5n(100 * v, d === undefined ? 1 : d) + "%";
+  const S5mig = n => { const s = String(Math.round(n)); return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") : s; };
+  const S5bar = '<span class="s5-bar">&#124;</span>';
+  const S5ev = (t, neg) => neg ? `<span class="compl"><i>${t}</i></span>` : `<i>${t}</i>`;
+  function S5cur(com, etichetta, min, max, step, val, fmt, cb) {
+    const l = H("label", {}, com, etichetta + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt(val));
+    r.addEventListener("input", () => { o.textContent = fmt(+r.value); cb(+r.value); });
+    return { set: v => { r.value = v; o.textContent = fmt(v); } };
+  }
+  /* etichetta di un evento in un svg, con il segno sopra per il contrario */
+  function S5etich(s, x, y, t, neg, sz, col) {
+    const tx = S("text", { x, y, "font-size": sz || 15, "text-anchor": "middle", "font-style": "italic", "font-weight": 700, fill: col || C.testo }, s, t);
+    if (neg) { const w = 0.6 * (sz || 15) * t.length; S("line", { x1: x - w / 2, y1: y - 0.82 * (sz || 15), x2: x + w / 2, y2: y - 0.82 * (sz || 15), stroke: col || C.testo, "stroke-width": 1.2 }, s); }
+    return tx;
+  }
+
+  /* S5-1 ─ Tabella a doppia entrata: lo spazio campionario si restringe all'evento condizionante */
+  ANIM.tabellaS5 = function (el, stampa) {
+    const TAB = { dip: [[60, 40], [75, 75]], ind: [[54, 46], [81, 69]] };
+    const R_ = ["biennio", "triennio"], C_ = ["sport sì", "sport no"];
+    let chiave = "dip", cond = "r0", ev = "c0";
+    el.classList.add("s5-anim");
+    const box = H("div", { class: "s5-scorre" }, el), fig = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const sc = H("select", { "aria-label": "evento condizionante" }, H("label", {}, com, "sapendo che "),
+      '<option value="no">(nessuna informazione)</option><option value="r0">biennio</option><option value="r1">triennio</option><option value="c0">sport sì</option><option value="c1">sport no</option>');
+    const se = H("select", { "aria-label": "evento" }, H("label", {}, com, "probabilità di "), "");
+    sc.value = cond;
+    function opzioni() {
+      const altri = cond === "no" ? ["c0", "c1", "r0", "r1"] : cond[0] === "r" ? ["c0", "c1"] : ["r0", "r1"];
+      if (!altri.includes(ev)) ev = altri[0];
+      se.innerHTML = altri.map(v => `<option value="${v}">${v[0] === "r" ? R_[+v[1]] : C_[+v[1]]}</option>`).join(""); se.value = ev;
+    }
+    sc.addEventListener("change", () => { cond = sc.value; opzioni(); disegna(); });
+    se.addEventListener("change", () => { ev = se.value; disegna(); });
+    const b = bottone(com, "caratteri indipendenti", () => { chiave = chiave === "dip" ? "ind" : "dip"; b.textContent = chiave === "dip" ? "caratteri indipendenti" : "dati della scuola"; disegna(); }, true);
+    const nome = v => v[0] === "r" ? R_[+v[1]] : C_[+v[1]];
+    function disegna() {
+      const f = TAB[chiave], n = f[0][0] + f[0][1] + f[1][0] + f[1][1];
+      const tr = [f[0][0] + f[0][1], f[1][0] + f[1][1]], tc = [f[0][0] + f[1][0], f[0][1] + f[1][1]];
+      const inB = (i, j) => cond === "no" || (cond[0] === "r" ? i === +cond[1] : j === +cond[1]);
+      const inA = (i, j) => ev[0] === "r" ? i === +ev[1] : j === +ev[1];
+      let h = '<table class="tab tab-freq s5-tab"><tr><th>classe ↓ sport →</th>' + C_.map(c => `<th>${c}</th>`).join("") + "<th>totale</th></tr>";
+      for (let i = 0; i < 2; i++) {
+        h += `<tr><th>${R_[i]}</th>` + [0, 1].map(j => { const st = !inB(i, j) ? ' style="color:#a59d8e;background:#f3f0ea"' : inA(i, j) ? ' class="s5-cas"' : ' style="background:#fff3d6"'; return `<td${st}>${f[i][j]}</td>`; }).join("") + `<td>${tr[i]}</td></tr>`;
+      }
+      h += '<tr class="tot"><td>totale</td>' + tc.map(v => `<td>${v}</td>`).join("") + `<td>${n}</td></tr></table>`;
+      box.innerHTML = h;
+      let nB = 0, nAB = 0, nA = 0;
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { if (inB(i, j)) { nB += f[i][j]; if (inA(i, j)) nAB += f[i][j]; } if (inA(i, j)) nA += f[i][j]; }
+      /* barra dello spazio campionario: Ω lungo tutto, B evidenziato, A ∩ B in viola */
+      fig.innerHTML = ""; const W = 520, H_ = 92, x0 = 20, x1 = W - 20, L = x1 - x0;
+      const s = svg(fig, W, H_); s.setAttribute("data-d", "anim-tabellaS5"); s.style.maxWidth = "520px";
+      S("rect", { x: x0, y: 22, width: L, height: 26, fill: "#eeeae1", stroke: C.testo, "stroke-width": 1 }, s);
+      S("text", { x: x0, y: 16, "font-size": 12, fill: C.testo }, s, `Ω, ${n} studenti`);
+      const wB = L * nB / n, wAB = L * nAB / n;
+      S("rect", { x: x0, y: 22, width: wB, height: 26, fill: "#fff3d6", stroke: C.arancio, "stroke-width": 2 }, s);
+      S("rect", { x: x0, y: 22, width: wAB, height: 26, fill: C.violac, stroke: C.viola, "stroke-width": 1.5 }, s);
+      S("text", { x: x0 + wAB / 2, y: 40, "font-size": 12, "text-anchor": "middle", fill: C.testo, "font-weight": 700 }, s, String(nAB));
+      if (wB - wAB > 30) S("text", { x: x0 + wAB + (wB - wAB) / 2, y: 40, "font-size": 12, "text-anchor": "middle", fill: C.testo }, s, String(nB - nAB));
+      S("text", { x: x0, y: 70, "font-size": 13, fill: C.arancio, "font-weight": 700 }, s, cond === "no" ? "nessuna informazione, lo spazio campionario è tutto Ω" : `spazio campionario ridotto, ${nome(cond)}, ${nB} studenti`);
+      S("text", { x: x0, y: 86, "font-size": 13, fill: C.viola, "font-weight": 700 }, s, `di cui ${nome(ev)}, ${nAB}`);
+      const pA = nA / n, pAB = nAB / nB;
+      let t = cond === "no" ? `P(«${nome(ev)}») = ${nA} : ${n} = <b>${S5pc(pA)}</b>.` :
+        `P(«${nome(ev)}»${S5bar}«${nome(cond)}») = ${nAB} : ${nB} = <b>${S5pc(pAB)}</b>; senza informazioni P(«${nome(ev)}») = ${nA} : ${n} = ${S5pc(pA)}. ` +
+        (Math.abs(pA - pAB) < 1e-9 ? "Le due probabilità sono uguali, quindi gli eventi sono <b>indipendenti</b>." : `L'informazione ${pAB > pA ? "aumenta" : "diminuisce"} la probabilità, quindi gli eventi sono <b>dipendenti</b>.`);
+      lett.innerHTML = t;
+    }
+    opzioni(); disegna();
+  };
+
+  /* S5-2 ─ Albero a due livelli: prodotti lungo i percorsi, probabilità totale e Bayes */
+  ANIM.alberoS5 = function (el, stampa) {
+    let pA = 0.4, pBA = 1 / 3, pBnA = 4 / 9;
+    el.classList.add("s5-anim");
+    const fig = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const PRE = { urna: [0.4, 3 / 9, 4 / 9, "A = «la 1ª pallina è bianca», B = «la 2ª pallina è bianca» (urna con 4 bianche e 6 nere, senza reimmissione)"],
+      test: [0.01, 0.95, 0.10, "A = «la persona è malata», B = «il test è positivo» (prevalenza 1%, sensibilità 95%, specificità 90%)"],
+      macchine: [0.6, 0.02, 0.05, "A = «il pezzo è della macchina 1», B = «il pezzo è difettoso»"] };
+    let nota = PRE.urna[3];
+    const sel = H("select", { "aria-label": "esempio" }, com, '<option value="urna">urna senza reimmissione</option><option value="test">test diagnostico</option><option value="macchine">due macchine</option>');
+    const c1 = S5cur(com, "P(A)", 0, 1, 0.01, pA, v => S5n(v), v => { pA = v; nota = ""; disegna(); });
+    const c2 = S5cur(com, "P(B | A)", 0, 1, 0.01, pBA, v => S5n(v), v => { pBA = v; nota = ""; disegna(); });
+    const c3 = S5cur(com, "P(B | non A)", 0, 1, 0.01, pBnA, v => S5n(v), v => { pBnA = v; nota = ""; disegna(); });
+    sel.addEventListener("change", () => { const p = PRE[sel.value]; pA = p[0]; pBA = p[1]; pBnA = p[2]; nota = p[3]; c1.set(pA); c2.set(pBA); c3.set(pBnA); disegna(); });
+    bottone(com, "rendi A e B indipendenti", () => { pBnA = pBA; c3.set(pBnA); nota = ""; disegna(); }, true);
+    function disegna() {
+      fig.innerHTML = ""; const W = 560, H_ = 250;
+      const s = svg(fig, W, H_); s.setAttribute("data-d", "anim-alberoS5"); s.style.maxWidth = "560px";
+      const rx = 20, ry = 125, x1 = 170, x2 = 320, ys = [62, 188], yy = [[30, 94], [156, 220]];
+      const pr = [[pA * pBA, pA * (1 - pBA)], [(1 - pA) * pBnA, (1 - pA) * (1 - pBnA)]];
+      const pb = [[pBA, 1 - pBA], [pBnA, 1 - pBnA]];
+      S("circle", { cx: rx, cy: ry, r: 4.5, fill: C.testo }, s);
+      [0, 1].forEach(i => {
+        S("line", { x1: rx + 6, y1: ry, x2: x1 - 15, y2: ys[i], stroke: C.blu, "stroke-width": 1.6 }, s);
+        S("rect", { x: (rx + x1) / 2 - 20, y: (ry + ys[i]) / 2 - 12, width: 40, height: 18, fill: "#fff" }, s);
+        S("text", { x: (rx + x1) / 2, y: (ry + ys[i]) / 2 + 2, "font-size": 13, "text-anchor": "middle", fill: C.verde, "font-weight": 700 }, s, S5n(i ? 1 - pA : pA));
+        S("circle", { cx: x1, cy: ys[i], r: 14, fill: "#fff", stroke: C.blu }, s); S5etich(s, x1, ys[i] + 5, "A", i === 1);
+        [0, 1].forEach(j => {
+          const y = yy[i][j], rosso = j === 0;
+          S("line", { x1: x1 + 15, y1: ys[i], x2: x2 - 15, y2: y, stroke: rosso ? C.rosso : C.blu, "stroke-width": rosso ? 2.2 : 1.4 }, s);
+          S("rect", { x: (x1 + x2) / 2 - 20, y: (ys[i] + y) / 2 - 13, width: 40, height: 18, fill: "#fff" }, s);
+          S("text", { x: (x1 + x2) / 2, y: (ys[i] + y) / 2 + 1, "font-size": 13, "text-anchor": "middle", fill: C.verde, "font-weight": 700 }, s, S5n(pb[i][j]));
+          S("circle", { cx: x2, cy: y, r: 14, fill: "#fff", stroke: rosso ? C.rosso : C.blu }, s); S5etich(s, x2, y + 5, "B", j === 1);
+          S("rect", { x: 350, y: y - 9, width: Math.max(0.5, 190 * pr[i][j]), height: 14, fill: rosso ? "#f3c3c3" : C.bluc, stroke: rosso ? C.rosso : C.blu, "stroke-width": 0.8 }, s);
+          S("text", { x: 352, y: y + 3, "font-size": 12, fill: C.testo, "font-weight": 700 }, s, S5n(pr[i][j], 4));
+        });
+      });
+      S("text", { x: 350, y: 14, "font-size": 11, fill: C.grigio, "font-style": "italic" }, s, "prodotti lungo i percorsi");
+      const pB = pr[0][0] + pr[1][0], pAB = pB > 0 ? pr[0][0] / pB : NaN;
+      lett.innerHTML = (nota ? nota + ". " : "") + `P(<i>B</i>) = ${S5n(pA)} · ${S5n(pBA)} + ${S5n(1 - pA)} · ${S5n(pBnA)} ≈ <b>${S5n(pB, 4)}</b> (probabilità totale, percorsi rossi). ` +
+        (pB > 0 ? `P(<i>A</i>${S5bar}<i>B</i>) ≈ ${S5n(pr[0][0], 4)} : ${S5n(pB, 4)} ≈ <b>${S5n(pAB, 4)}</b> (teorema di Bayes), contro P(<i>A</i>) = ${S5n(pA)}. ` : "P(B) = 0, quindi P(A | B) non è definita. ") +
+        (Math.abs(pBA - pBnA) < 1e-9 ? "Con P(B | A) = P(B | non A) gli eventi sono indipendenti e P(A | B) = P(A)." : "");
+    }
+    disegna();
+  };
+
+  /* S5-3 ─ Diecimila persone e un test diagnostico */
+  ANIM.testS5 = function (el, stampa) {
+    const PREV = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 30, 50];
+    let ip = 3, sens = 95, spec = 90;
+    el.classList.add("s5-anim");
+    const fig = H("div", {}, el), box = H("div", { class: "s5-scorre" }, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    S5cur(com, "prevalenza", 0, PREV.length - 1, 1, ip, v => S5n(PREV[v], 1) + "%", v => { ip = v; disegna(); });
+    S5cur(com, "sensibilità", 50, 99.9, 0.1, sens, v => S5n(v, 1) + "%", v => { sens = v; disegna(); });
+    S5cur(com, "specificità", 50, 99.9, 0.1, spec, v => S5n(v, 1) + "%", v => { spec = v; disegna(); });
+    const COL = [C.rosso, "#f2b48a", "#6e9be0", "#dfe8f5"];
+    function disegna() {
+      const N = 10000, M = Math.round(N * PREV[ip] / 100), VP = Math.round(M * sens / 100), FN = M - VP, S_ = N - M, VN = Math.round(S_ * spec / 100), FP = S_ - VN;
+      fig.innerHTML = ""; const NC = 200, NR = 50, lato = 2.5, GW = NC * lato, GH = NR * lato, W = GW + 8, H_ = GH + 56;
+      const s = svg(fig, W, H_); s.setAttribute("data-d", "anim-testS5"); s.style.maxWidth = "520px";
+      const g = S("g", { "shape-rendering": "crispEdges" }, s);
+      const seq = [[VP, 0], [FN, 1], [FP, 2], [VN, 3]];
+      const colore = i => { let a = 0; for (const [n, c] of seq) { if (i < a + n) return c; a += n; } return 3; };
+      for (let r = 0; r < NR; r++) { let j = 0;
+        while (j < NC) { const c = colore(r * NC + j); let q = j; while (q < NC && colore(r * NC + q) === c) q++;
+          S("rect", { x: 4 + j * lato, y: 4 + r * lato, width: (q - j) * lato, height: lato, fill: COL[c] }, g); j = q; } }
+      for (let t = 10; t < NR; t += 10) S("line", { x1: 4, y1: 4 + t * lato, x2: 4 + GW, y2: 4 + t * lato, stroke: "#fff", "stroke-width": 0.7 }, g);
+      for (let t = 10; t < NC; t += 10) S("line", { x1: 4 + t * lato, y1: 4, x2: 4 + t * lato, y2: 4 + GH, stroke: "#fff", "stroke-width": 0.7 }, g);
+      S("rect", { x: 4, y: 4, width: GW, height: GH, fill: "none", stroke: C.testo, "stroke-width": 0.8 }, s);
+      [["malati, test +", 0], ["malati, test −", 1], ["sani, test +", 2], ["sani, test −", 3]].forEach(([t, c], i) => {
+        const x = 6 + (i % 2) * (W / 2), y = GH + 24 + Math.floor(i / 2) * 20;
+        S("rect", { x, y: y - 11, width: 13, height: 13, fill: COL[c], stroke: C.testo, "stroke-width": 0.6 }, s); S("text", { x: x + 18, y, "font-size": 12, fill: C.testo }, s, t); });
+      box.innerHTML = `<table class="tab tab-freq s5-tab s5-cifre"><tr><th></th><th>test +</th><th>test −</th><th>totale</th></tr>` +
+        `<tr><th>malati</th><td style="color:${C.rosso};font-weight:700">${S5mig(VP)}</td><td>${S5mig(FN)}</td><td>${S5mig(M)}</td></tr>` +
+        `<tr><th>sani</th><td style="color:${C.blu};font-weight:700">${S5mig(FP)}</td><td>${S5mig(VN)}</td><td>${S5mig(S_)}</td></tr>` +
+        `<tr class="tot"><td>totale</td><td>${S5mig(VP + FP)}</td><td>${S5mig(FN + VN)}</td><td>10\u00a0000</td></tr></table>`;
+      const vpp = VP + FP > 0 ? VP / (VP + FP) : NaN, vpn = FN + VN > 0 ? VN / (FN + VN) : NaN;
+      lett.innerHTML = `Fra i ${S5mig(VP + FP)} positivi i malati sono ${S5mig(VP)}, quindi P(<i>M</i>${S5bar}+) ≈ <b>${S5pc(vpp)}</b>. ` +
+        `Fra i negativi i sani sono ${S5mig(VN)} su ${S5mig(FN + VN)}, quindi P(${S5ev("M", true)}${S5bar}−) ≈ ${S5pc(vpn, 2)}. ` +
+        (FP > VP ? "I falsi positivi sono più dei malati positivi, quindi un test positivo è poco affidabile." : "I malati positivi sono più dei falsi positivi.") +
+        (Math.abs(M * sens / 100 - VP) > 1e-9 || Math.abs(S_ * spec / 100 - VN) > 1e-9 || Math.abs(N * PREV[ip] / 100 - M) > 1e-9 ? " I numeri della tabella sono arrotondati all'unità." : "");
+    }
+    disegna();
+  };
+
+  /* S5-4 ─ Il gioco delle tre porte: una partita alla volta o molte partite simulate */
+  ANIM.montyS5 = function (el, stampa) {
+    let auto = 1, scelta = -1, aperta = -1, fase = 0, esito = "";
+    const vinte = { resta: 0, cambia: 0 }, giocate = { resta: 0, cambia: 0 };
+    let sim = null;
+    el.classList.add("s5-anim");
+    const fig = H("div", {}, el), graf = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
+    const bR = bottone(com, "resta", () => decidi(false)), bC = bottone(com, "cambia", () => decidi(true));
+    bottone(com, "nuova partita", () => { nuova(); disegna(); }, true);
+    bottone(com, "simula 100 partite", () => simula(100), true);
+    bottone(com, "simula 1000 partite", () => simula(1000), true);
+    let seme = 20261218;   /* nella stampa i numeri casuali sono sempre gli stessi */
+    const rnd = stampa ? () => (seme = (seme * 1103515245 + 12345) % 2147483648) / 2147483648 : Math.random;
+    const caso = n => Math.floor(rnd() * n);
+    function nuova() { auto = caso(3); scelta = -1; aperta = -1; fase = 0; esito = ""; }
+    function scegli(k) { if (fase !== 0) return; scelta = k; const capre = [0, 1, 2].filter(d => d !== scelta && d !== auto); aperta = capre[caso(capre.length)]; fase = 1; disegna(); }
+    function decidi(cambia) { if (fase !== 1) return; const fin = cambia ? [0, 1, 2].find(d => d !== scelta && d !== aperta) : scelta;
+      const v = fin === auto, k = cambia ? "cambia" : "resta"; giocate[k]++; if (v) vinte[k]++; scelta = fin; fase = 2;
+      esito = v ? "Hai vinto l'auto!" : "Hai trovato una capra."; disegna(); }
+    function simula(n) { let r = 0, c = 0; for (let i = 0; i < n; i++) { const a = caso(3), s0 = caso(3); if (a === s0) r++; else c++; }
+      sim = { n, r, c }; disegna(); }
+    function disegna() {
+      fig.innerHTML = ""; const W = 360, H_ = 160; const s = svg(fig, W, H_); s.setAttribute("data-d", "anim-montyS5"); s.style.maxWidth = "380px";
+      for (let k = 0; k < 3; k++) {
+        const x = 20 + k * 114, g = S("g", { class: "s5-porta", tabindex: fase === 0 ? 0 : -1, role: "button", "aria-label": `porta ${k + 1}` }, s);
+        const aperto = k === aperta || fase === 2;
+        S("rect", { x, y: 26, width: 94, height: 118, fill: aperto ? "#f3ead8" : "#c98d52", stroke: k === scelta ? C.rosso : C.testo, "stroke-width": k === scelta ? 3 : 1.6 }, g);
+        if (aperto) S("text", { x: x + 47, y: 98, "font-size": 15, "text-anchor": "middle", fill: k === auto ? C.verde : C.testo, "font-weight": 700 }, g, k === auto ? "AUTO" : "capra");
+        else S("text", { x: x + 47, y: 92, "font-size": 30, "text-anchor": "middle", fill: "#fff", "font-weight": 700 }, g, String(k + 1));
+        if (k === scelta) S("path", { d: `M${x + 39} 4 h16 l-8 14 z`, fill: C.rosso }, s);
+        g.addEventListener("click", () => scegli(k)); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scegli(k); } });
+      }
+      bR.disabled = bC.disabled = fase !== 1;
+      graf.innerHTML = "";
+      if (sim) { const g = svg(graf, 360, 70); g.style.maxWidth = "380px";
+        [["resta", sim.r], ["cambia", sim.c]].forEach(([t, v], i) => { const y = 12 + i * 28;
+          S("text", { x: 60, y: y + 12, "font-size": 12, "text-anchor": "end", fill: C.testo }, g, t);
+          S("rect", { x: 66, y, width: 260 * v / sim.n, height: 16, fill: i ? C.verdec : C.aranc, stroke: i ? C.verde : C.arancio }, g);
+          S("text", { x: 70 + 260 * v / sim.n, y: y + 12, "font-size": 12, fill: C.testo, "font-weight": 700 }, g, S5n(v / sim.n, 3)); }); }
+      const st = k => giocate[k] ? `${vinte[k]} su ${giocate[k]}` : "nessuna partita";
+      lett.innerHTML = (fase === 0 ? "Scegli una porta cliccandola. " : fase === 1 ? `Hai scelto la porta ${scelta + 1}; il conduttore apre la porta ${aperta + 1}, con la capra. Resti o cambi? ` : esito + " ") +
+        `Vittorie di chi resta ${st("resta")}, di chi cambia ${st("cambia")}.` +
+        (sim ? ` Simulazione di ${sim.n} partite. Chi resta vince ${sim.r} volte (frequenza ${S5n(sim.r / sim.n, 3)}), chi cambia ${sim.c} volte (frequenza ${S5n(sim.c / sim.n, 3)}). Le probabilità sono 1/3 e 2/3.` : "");
+    }
+    if (stampa) { auto = 1; scelta = 0; aperta = 2; fase = 1; simula(1000); }
+    else { nuova(); disegna(); }
+  };
+  /* ==== FINE CAPITOLO S5 ==== */
+  /* ==== CAPITOLO G10 ==== */
+  /* strumenti comuni del capitolo G10 (geometria dello spazio): proiezione ortogonale con la vista ruotabile */
+  const G10c = { k: "#2a2620", c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", o: "#b4501a", g: "#8a8577" };
+  const G10l = { k: "#ece6d8", c1: "#f6d5d5", c2: "#dbe6f7", c3: "#d6ede0", c4: "#e6ddf6", o: "#fbe3cf", g: "#eeeae0" };
+  const G10n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); const r = Math.round(v * k) / k; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  /* vista: az (gradi, dall'asse x verso l'asse y), el (gradi sopra l'orizzonte); restituisce dx, su, occhio */
+  function G10vista(az, el) {
+    const a = az * Math.PI / 180, e = el * Math.PI / 180;
+    return { dx: [-Math.sin(a), Math.cos(a), 0], su: [-Math.sin(e) * Math.cos(a), -Math.sin(e) * Math.sin(a), Math.cos(e)], oc: [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)] };
+  }
+  const G10dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const G10sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const G10cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  function G10pt(v, P, sc, cx, cy) { return [cx + sc * G10dot(P, v.dx), cy - sc * G10dot(P, v.su)]; }
+  const G10poly = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const G10tx = (s, x, y, t, col, an, sz, it) => S("text", { x, y, "font-size": sz || 15, "text-anchor": an || "middle", fill: col || G10c.k, "font-family": "serif", "font-style": it ? "italic" : "normal", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s, t);
+  /* rotazione della vista con il trascinamento (mouse, dito) e con le frecce della tastiera */
+  function G10trascina(s, stato, ridisegna) {
+    let attivo = false, x0 = 0, y0 = 0;
+    s.setAttribute("tabindex", "0"); s.style.touchAction = "none"; s.style.cursor = "grab";
+    s.addEventListener("pointerdown", e => { attivo = true; x0 = e.clientX; y0 = e.clientY; s.setPointerCapture(e.pointerId); s.style.cursor = "grabbing"; });
+    s.addEventListener("pointermove", e => {
+      if (!attivo) return;
+      stato.az -= (e.clientX - x0) * 0.6; stato.el = Math.max(-80, Math.min(80, stato.el + (e.clientY - y0) * 0.6));
+      x0 = e.clientX; y0 = e.clientY; ridisegna();
+    });
+    const fine = () => { attivo = false; s.style.cursor = "grab"; };
+    s.addEventListener("pointerup", fine); s.addEventListener("pointercancel", fine);
+    s.addEventListener("keydown", e => {
+      const d = { ArrowLeft: [6, 0], ArrowRight: [-6, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key];
+      if (!d) return; e.preventDefault(); stato.az += d[0]; stato.el = Math.max(-80, Math.min(80, stato.el + d[1])); ridisegna();
+    });
+  }
+  /* disegno di un poliedro convesso (vertici V, facce F con i vertici in senso antiorario visto da fuori):
+     facce davanti colorate, spigoli visibili pieni, spigoli nascosti tratteggiati; liscio = facce di un solido di rotazione
+     (si disegnano solo i bordi fra gruppi diversi e il contorno) */
+  function G10solido(s, v, V, F, sc, cx, cy, col, gruppi, dentro) {
+    const P = V.map(p => G10pt(v, p, sc, cx, cy));
+    const nor = F.map(f => G10cr(G10sub(V[f[1]], V[f[0]]), G10sub(V[f[2]], V[f[0]])));
+    const davanti = nor.map(n => G10dot(n, v.oc) > 1e-9);
+    F.forEach((f, i) => { if (davanti[i]) S("polygon", { points: G10poly(f.map(k => P[k])), fill: G10l[col], "fill-opacity": .75, stroke: "none" }, s); });
+    const sp = {};
+    F.forEach((f, i) => f.forEach((a, j) => { const b = f[(j + 1) % f.length], k = a < b ? a + "-" + b : b + "-" + a; (sp[k] = sp[k] || []).push(i); }));
+    const linee = [[], []];
+    Object.keys(sp).forEach(k => {
+      const [i1, i2] = sp[k]; const [a, b] = k.split("-").map(Number);
+      if (gruppi && gruppi[i1] === gruppi[i2] && davanti[i1] === davanti[i2]) return;   /* spigolo interno di una superficie liscia */
+      const vis = davanti[i1] || davanti[i2];
+      if (gruppi && gruppi[i1] === gruppi[i2] && gruppi[i1] === 0) { linee[1].push([a, b]); return; }       /* contorno */
+      linee[vis ? 1 : 0].push([a, b]);
+    });
+    linee[0].forEach(([a, b]) => S("line", { x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1], stroke: G10c.k, "stroke-width": 1.3, "stroke-dasharray": "5 4", opacity: .8 }, s));
+    if (dentro) dentro();   /* figure interne (sezioni): sopra gli spigoli nascosti, sotto quelli visibili */
+    linee[1].forEach(([a, b]) => S("line", { x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1], stroke: G10c.k, "stroke-width": 2.2, "stroke-linecap": "round" }, s));
+    return P;
+  }
+  /* mesh dei solidi: [vertici, facce, gruppi (0 = superficie laterale liscia, 1, 2 = basi)] */
+  function G10mesh(nome) {
+    const V = [], F = [], g = [], N = 40;
+    const reg = (n, r, z, rot) => [...Array(n)].map((_, k) => { const t = (rot || 0) + 2 * Math.PI * k / n; return [r * Math.cos(t), r * Math.sin(t), z]; });
+    if (nome === "cubo" || nome === "prisma") {
+      const n = nome === "cubo" ? 4 : 6, r = nome === "cubo" ? Math.SQRT2 : 1.2, h = nome === "cubo" ? 2 : 2.4, rot = nome === "cubo" ? Math.PI / 4 : 0;
+      V.push(...reg(n, r, -h / 2, rot), ...reg(n, r, h / 2, rot));
+      F.push([...Array(n)].map((_, k) => n - 1 - k), [...Array(n)].map((_, k) => n + k));
+      for (let k = 0; k < n; k++) F.push([k, (k + 1) % n, n + (k + 1) % n, n + k]);
+      return [V, F, null];
+    }
+    if (nome === "piramide") {
+      V.push(...reg(4, 1.5, -1.1, Math.PI / 4), [0, 0, 1.7]);
+      F.push([3, 2, 1, 0]); for (let k = 0; k < 4; k++) F.push([k, (k + 1) % 4, 4]);
+      return [V, F, null];
+    }
+    if (nome === "ottaedro") {
+      V.push([1.5, 0, 0], [0, 1.5, 0], [-1.5, 0, 0], [0, -1.5, 0], [0, 0, 1.5], [0, 0, -1.5]);
+      for (let k = 0; k < 4; k++) { F.push([k, (k + 1) % 4, 4]); F.push([(k + 1) % 4, k, 5]); }
+      return [V, F, null];
+    }
+    if (nome === "tetraedro") {
+      V.push([1.6, 0, -0.65], [-0.8, 1.386, -0.65], [-0.8, -1.386, -0.65], [0, 0, 1.6]);
+      F.push([2, 1, 0], [0, 1, 3], [1, 2, 3], [2, 0, 3]);
+      return [V, F, null];
+    }
+    /* cilindro, cono, tronco di cono */
+    const r0 = 1.4, r1 = nome === "cilindro" ? 1.4 : nome === "cono" ? 0 : 0.7, h = 2.6;
+    V.push(...reg(N, r0, -h / 2));
+    if (r1 > 0) V.push(...reg(N, r1, h / 2)); else V.push([0, 0, h / 2]);
+    F.push([...Array(N)].map((_, k) => N - 1 - k)); g.push(1);
+    if (r1 > 0) { F.push([...Array(N)].map((_, k) => N + k)); g.push(2); }
+    for (let k = 0; k < N; k++) {
+      if (r1 > 0) F.push([k, (k + 1) % N, N + (k + 1) % N, N + k]); else F.push([k, (k + 1) % N, N]);
+      g.push(0);
+    }
+    return [V, F, g];
+  }
+
+  /* G10-1 ─ Dimostrazioni passo passo: stesso motore di ANIM.g7_passi, con le figure e i passaggi di window.G10_PASSI */
+  ANIM.g10_passi = function (el, stampa) {
+    const salva = window.G7_PASSI;
+    window.G7_PASSI = window.G10_PASSI || {};
+    try { ANIM.g7_passi(el, stampa); } finally { window.G7_PASSI = salva; }
+  };
+
+  /* G10-2 ─ Solidi che ruotano: si sceglie il solido e lo si gira trascinandolo (o con le frecce) */
+  ANIM.g10_solidi = function (el, stampa) {
+    const stato = { az: 25, el: 22, nome: "cubo" };
+    const NOMI = { cubo: "cubo", prisma: "prisma esagonale", piramide: "piramide quadrangolare", tetraedro: "tetraedro", ottaedro: "ottaedro", cilindro: "cilindro", cono: "cono", tronco: "tronco di cono", sfera: "sfera" };
+    const COL = { cubo: "o", prisma: "c2", piramide: "c3", tetraedro: "c1", ottaedro: "c2", cilindro: "c2", cono: "c3", tronco: "o", sfera: "c4" };
+    const box = H("div", {}, el); const W = 420, Hh = 300;
+    const s = svg(box, W, Hh); s.style.maxWidth = "440px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-solidi");
+    s.dataset.chiave = "g10solidi"; /* chiave fissa: il disegno cambia mentre il solido ruota, la descrizione resta (js/descrizioni-figure.js) */
+    const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      const v = G10vista(stato.az, stato.el), sc = 70, cx = W / 2, cy = Hh / 2;
+      if (stato.nome === "sfera") {
+        const r = 1.6 * sc;
+        S("circle", { cx, cy, r, fill: G10l.c4, "fill-opacity": .75, stroke: G10c.k, "stroke-width": 2.2 }, s);
+        /* equatore e meridiano: parte davanti piena, parte dietro tratteggiata */
+        [[[1, 0, 0], [0, 1, 0]], [[1, 0, 0], [0, 0, 1]]].forEach(([e1, e2]) => {
+          for (let k = 0; k < 72; k++) {
+            const t0 = 2 * Math.PI * k / 72, t1 = 2 * Math.PI * (k + 1) / 72;
+            const p0 = [0, 1, 2].map(i => 1.6 * (Math.cos(t0) * e1[i] + Math.sin(t0) * e2[i])), p1 = [0, 1, 2].map(i => 1.6 * (Math.cos(t1) * e1[i] + Math.sin(t1) * e2[i]));
+            const m = [0, 1, 2].map(i => (p0[i] + p1[i]) / 2), dav = G10dot(m, v.oc) >= 0;
+            const a = G10pt(v, p0, sc, cx, cy), b = G10pt(v, p1, sc, cx, cy);
+            S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: G10c.k, "stroke-width": dav ? 1.6 : 1.1, "stroke-dasharray": dav ? "" : "4 4" }, s);
+          }
+        });
+        S("circle", { cx, cy, r: 3, fill: G10c.k }, s);
+      } else {
+        const [V, F, gr] = G10mesh(stato.nome === "tronco" ? "tronco" : stato.nome);
+        G10solido(s, v, V, F, sc, cx, cy, COL[stato.nome], gr);
+      }
+      lett.innerHTML = `Solido → <b>${NOMI[stato.nome]}</b>. Trascina la figura (o usa le frecce della tastiera dopo averla selezionata) per girarla. Gli spigoli nascosti sono tratteggiati.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      const bs = Object.keys(NOMI).map(k => [k, bottone(com, NOMI[k], () => { stato.nome = k; bs.forEach(([k2, b]) => b.classList.toggle("secondario", k2 !== k)); disegna(); }, k !== "cubo")]);
+      G10trascina(s, stato, disegna);
+    }
+    disegna();
+  };
+
+  /* G10-3 ─ Lo sviluppo del cubo e della piramide: le facce ruotano attorno agli spigoli della base */
+  ANIM.g10_sviluppo = function (el, stampa) {
+    let t = stampa ? 0.55 : 0, tipo = "cubo";
+    const box = H("div", {}, el); const W = 440, Hh = 300;
+    const s = svg(box, W, Hh); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-sviluppo");
+    const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function facce() {
+      const out = [], l = 2, ap = tipo === "cubo" ? 2 : Math.hypot(1, 2), g0 = tipo === "cubo" ? Math.PI / 2 : Math.atan2(2, 1);
+      const g = g0 + t * (Math.PI - g0);
+      out.push({ p: [[0, 0, 0], [l, 0, 0], [l, l, 0], [0, l, 0]], c: "c2" });
+      /* cerniere: punto di partenza, direzione lungo lo spigolo, direzione verso l'interno della base */
+      const cern = [[[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[l, 0, 0], [0, 1, 0], [-1, 0, 0]], [[l, l, 0], [-1, 0, 0], [0, -1, 0]], [[0, l, 0], [0, -1, 0], [1, 0, 0]]];
+      cern.forEach(([A, u, w], i) => {
+        const dir = [0, 1, 2].map(k => Math.cos(g) * w[k] + (k === 2 ? Math.sin(g) : 0));
+        const P = (x, y) => [0, 1, 2].map(k => A[k] + x * u[k] + y * dir[k]);
+        if (tipo === "cubo") {
+          out.push({ p: [P(0, 0), P(l, 0), P(l, l), P(0, l)], c: i % 2 ? "c3" : "o" });
+          if (i === 2) {   /* la faccia superiore è attaccata alla faccia di fondo */
+            const B = P(0, l);
+            const ang = 2 * g - Math.PI;   /* angolo della faccia superiore: 0 a cubo chiuso, 180° a cubo aperto */
+            const d2 = [0, 1, 2].map(k => Math.cos(ang) * w[k] + (k === 2 ? Math.sin(ang) : 0));
+            const Q = (x, y) => [0, 1, 2].map(k => B[k] + x * u[k] + y * d2[k]);
+            out.push({ p: [Q(0, 0), Q(l, 0), Q(l, l), Q(0, l)], c: "c1" });
+          }
+        } else out.push({ p: [P(0, 0), P(l, 0), P(l / 2, ap)], c: "c3" });
+      });
+      return out;
+    }
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      const v = G10vista(30, 30), c0 = [1, 1, 0];
+      /* scala e centro scelti sulle due posizioni estreme (chiuso e aperto), così la figura non esce mai dal riquadro */
+      const t0 = t, est = [];
+      [0, 1].forEach(x => { t = x; facce().forEach(f => f.p.forEach(q => est.push(G10pt(v, G10sub(q, c0), 1, 0, 0)))); });
+      t = t0;
+      const xs = est.map(q => q[0]), ys = est.map(q => q[1]);
+      const sc = Math.min((W - 30) / (Math.max(...xs) - Math.min(...xs)), (Hh - 30) / (Math.max(...ys) - Math.min(...ys)));
+      const cx = W / 2 - sc * (Math.max(...xs) + Math.min(...xs)) / 2, cy = Hh / 2 - sc * (Math.max(...ys) + Math.min(...ys)) / 2;
+      const F = facce().map(f => ({ ...f, z: f.p.reduce((a, q) => a + G10dot(q, v.oc), 0) / f.p.length }));
+      F.sort((a, b) => a.z - b.z);
+      F.forEach(f => S("polygon", { points: G10poly(f.p.map(q => G10pt(v, G10sub(q, c0), sc, cx, cy))), fill: G10l[f.c], "fill-opacity": .85, stroke: G10c.k, "stroke-width": 1.8, "stroke-linejoin": "round" }, s));
+      const perc = Math.round(t * 100);
+      lett.innerHTML = t === 0 ? (tipo === "cubo" ? "Il cubo è chiuso. Sposta il cursore per aprirlo." : "La piramide è chiusa. Sposta il cursore per aprirla.") :
+        t === 1 ? `Lo sviluppo è completo, ${tipo === "cubo" ? "sei quadrati a forma di croce" : "un quadrato e quattro triangoli isosceli congruenti"}. L'area dello sviluppo è l'area totale del solido.` :
+        `Apertura ${perc}%. Ogni faccia laterale ruota attorno a uno spigolo della base.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Apertura (%)", 0, 100, 0, x => { t = x / 100; disegna(); });
+      const b1 = bottone(com, "Cubo", () => { tipo = "cubo"; b1.classList.remove("secondario"); b2.classList.add("secondario"); disegna(); });
+      const b2 = bottone(com, "Piramide", () => { tipo = "piramide"; b2.classList.remove("secondario"); b1.classList.add("secondario"); disegna(); }, true);
+    }
+    disegna();
+  };
+
+  /* G10-4 ─ Le sezioni del cubo: un piano perpendicolare alla diagonale DF (o parallelo alla base) che si sposta */
+  ANIM.g10_sezioni = function (el, stampa) {
+    let pos = 50, modo = "diag";
+    const box = H("div", {}, el); const W = 420, Hh = 300;
+    const s = svg(box, W, Hh); s.style.maxWidth = "440px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-sezioni");
+    const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    const l = 2, Vn = { A: [l, 0, 0], B: [l, l, 0], C: [0, l, 0], D: [0, 0, 0], E: [l, 0, l], F: [l, l, l], G: [0, l, l], H: [0, 0, l] };
+    const Fc = [["A", "D", "C", "B"], ["E", "F", "G", "H"], ["A", "B", "F", "E"], ["B", "C", "G", "F"], ["C", "D", "H", "G"], ["D", "A", "E", "H"]];
+    const SP = ["AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "AE", "BF", "CG", "DH"];
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      const v = G10vista(25, 22), sc = 72, cx = W / 2, cy = Hh / 2 + 10, c0 = [1, 1, 1];
+      const V = Object.keys(Vn).map(k => G10sub(Vn[k], c0)), idx = Object.fromEntries(Object.keys(Vn).map((k, i) => [k, i]));
+      const n = modo === "diag" ? [1, 1, 1] : modo === "obliquo" ? [2, 3, 4] : [0, 0, 1];
+      const lim = modo === "diag" ? Math.sqrt(3) : modo === "obliquo" ? 9 / Math.sqrt(29) : 1, d = -lim + 2 * lim * pos / 100;   /* il piano è n · P = d·|n| */
+      const nn = Math.hypot(...n), u = n.map(x => x / nn);
+      const pts = [];
+      SP.forEach(e => {
+        const P = V[idx[e[0]]], Q = V[idx[e[1]]], a = G10dot(P, u) - d, b = G10dot(Q, u) - d;
+        if (Math.abs(a) < 1e-9) pts.push(P); if (Math.abs(b) < 1e-9) pts.push(Q);
+        if (a * b < -1e-12) pts.push(P.map((x, k) => x + (Q[k] - x) * a / (a - b)));
+      });
+      const un = []; pts.forEach(p => { if (!un.some(q => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < 1e-7)) un.push(p); });
+      let nome = "nessuna sezione (il piano non taglia il cubo)";
+      if (un.length >= 3) {
+        const c = [0, 1, 2].map(k => un.reduce((a, p) => a + p[k], 0) / un.length);
+        const e1 = G10sub(un[0], c), e2 = G10cr(u, e1);
+        un.sort((p, q) => Math.atan2(G10dot(G10sub(p, c), e2), G10dot(G10sub(p, c), e1)) - Math.atan2(G10dot(G10sub(q, c), e2), G10dot(G10sub(q, c), e1)));
+      }
+      /* la sezione è dentro il cubo: si disegna dopo gli spigoli nascosti e prima di quelli visibili */
+      G10solido(s, v, V, Fc.map(f => f.map(k => idx[k])), sc, cx, cy, "k", null, () => {
+        if (un.length >= 3) S("polygon", { points: G10poly(un.map(p => G10pt(v, p, sc, cx, cy))), fill: G10l.c1, "fill-opacity": .8, stroke: G10c.c1, "stroke-width": 2.6, "stroke-linejoin": "round" }, s);
+      });
+      if (un.length >= 3) {
+        const lati = un.map((p, i) => Math.hypot(...G10sub(un[(i + 1) % un.length], p)));
+        const reg = Math.max(...lati) - Math.min(...lati) < 1e-6;
+        nome = { 3: "un triangolo", 4: "un quadrilatero", 5: "un pentagono", 6: "un esagono" }[un.length] || "un punto";
+        if (modo === "diag") nome = (un.length === 3 ? "un triangolo equilatero" : reg ? "un esagono regolare" : "un esagono con i lati alternativamente uguali");
+        else if (modo === "base") nome = "un quadrato congruente alla base";
+        if (modo === "diag") nome += ` con il lato ${reg ? "di " + G10n(lati[0] * 3, 2) + " cm" : "di " + G10n(Math.min(...lati) * 3, 2) + " cm e di " + G10n(Math.max(...lati) * 3, 2) + " cm"}`;
+        else if (modo === "base") nome += ` con il lato di ${G10n(lati[0] * 3, 2)} cm`;
+      } else if (un.length) nome = "un solo vertice del cubo";
+      Object.keys(Vn).forEach((k, i) => { const q = G10pt(v, V[i], sc, cx, cy), dd = G10sub(V[i], [0, 0, 0]); G10tx(s, q[0] + 14 * Math.sign(G10dot(dd, v.dx) || 1), q[1] - 10 * Math.sign(G10dot(dd, v.su) || 1) + 5, k, G10c.k, "middle", 15); });
+      lett.innerHTML = `Cubo di spigolo 6 cm. ${modo === "diag" ? "Piano perpendicolare alla diagonale DF" : modo === "obliquo" ? "Piano inclinato rispetto a tutte le facce" : "Piano parallelo alla base ABCD"} → la sezione è <b>${nome}</b>.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Posizione del piano", 0, 100, 50, x => { pos = x; disegna(); });
+      const bm = [["diag", "Perpendicolare a DF"], ["obliquo", "Piano inclinato"], ["base", "Parallelo alla base"]].map(([m, t]) =>
+        [m, bottone(com, t, () => { modo = m; bm.forEach(([m2, b]) => b.classList.toggle("secondario", m2 !== modo)); disegna(); }, m !== "diag")]);
+    }
+    disegna();
+  };
+
+  /* G10-5 ─ Il principio di Cavalieri: due pile di fette uguali, una diritta e una spostata */
+  ANIM.g10_cavalieri = function (el, stampa) {
+    let sp = stampa ? 60 : 0, nf = 8;
+    const box = H("div", {}, el); const W = 460, Hh = 280;
+    const s = svg(box, W, Hh); s.style.maxWidth = "480px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-cavalieri");
+    const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      const base = 250, alt = 200, rx = 50, ry = 13, hf = alt / nf;
+      S("line", { x1: 20, y1: base + ry, x2: W - 20, y2: base + ry, stroke: G10c.g, "stroke-width": 1.4 }, s);
+      [[110, 0, "c2"], [280, sp * 1.1, "c3"]].forEach(([x0, dx, col]) => {
+        for (let k = 0; k < nf; k++) {   /* dal basso: ogni fetta copre la parte nascosta di quella sotto */
+          const x = x0 + dx * Math.sin(Math.PI / 2 * k / Math.max(1, nf - 1));
+          const y = base - k * hf;
+          S("path", { d: `M${x - rx},${y} L${x - rx},${y - hf + 1} A${rx},${ry} 0 0 1 ${x + rx},${y - hf + 1} L${x + rx},${y} A${rx},${ry} 0 0 1 ${x - rx},${y} Z`, fill: G10l[col], stroke: G10c[col], "stroke-width": 1.4 }, s);
+          S("ellipse", { cx: x, cy: y - hf + 1, rx, ry, fill: G10l[col], stroke: G10c[col], "stroke-width": 1.4 }, s);
+        }
+      });
+      G10tx(s, 110, 30, "pila diritta", G10c.c2, "middle", 15); G10tx(s, 330, 30, "pila spostata", G10c.c3, "middle", 15);
+      const yk = base - Math.floor(nf / 2) * hf - hf / 2;
+      S("line", { x1: 20, y1: yk, x2: W - 20, y2: yk, stroke: G10c.c1, "stroke-width": 1.6, "stroke-dasharray": "6 4" }, s);
+      lett.innerHTML = `Ogni pila, alta 8 cm, è formata da ${nf} fette uguali, cilindri con il raggio 2 cm e l'altezza ${Number.isInteger(800 / nf) ? "" : "circa "}${G10n(8 / nf, 2)} cm. ` +
+        `Alla stessa altezza le due pile hanno fette con la stessa area, 4π cm<sup>2</sup> (linea rossa), quindi hanno lo stesso volume, 4π · 8 = 32π cm<sup>3</sup>, comunque si spostino le fette.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Spostamento della pila", 0, 100, 0, x => { sp = x; disegna(); });
+      cursore(com, "Numero di fette", 2, 40, 8, x => { nf = x; disegna(); });
+    }
+    disegna();
+  };
+
+  /* G10-6 ─ La scodella di Galileo: corona circolare della scodella e cerchio del cono alla stessa altezza */
+  ANIM.g10_scodella = function (el, stampa) {
+    let d = 3;
+    const R = 5;
+    const box = H("div", {}, el); const W = 480, Hh = 280;
+    const s = svg(box, W, Hh); s.style.maxWidth = "500px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-scodella");
+    const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
+    function disegna() {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      const u = 20, top = 26, x1 = 120, x2 = 350;    /* sezioni assiali (scala 16 px per cm) */
+      /* scodella: rettangolo meno semicerchio con il centro al centro del lato superiore */
+      S("path", { d: `M${x1 - R * u},${top} L${x1 - R * u},${top + R * u} L${x1 + R * u},${top + R * u} L${x1 + R * u},${top} A${R * u},${R * u} 0 0 1 ${x1 - R * u},${top} Z`, fill: G10l.c4, stroke: G10c.k, "stroke-width": 2 }, s);
+      /* cono: triangolo con il vertice al centro del lato superiore, dentro il rettangolo grigio */
+      S("rect", { x: x2 - R * u, y: top, width: 2 * R * u, height: R * u, fill: "none", stroke: G10c.g, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+      S("path", { d: `M${x2},${top} L${x2 + R * u},${top + R * u} L${x2 - R * u},${top + R * u} Z`, fill: G10l.c3, stroke: G10c.k, "stroke-width": 2 }, s);
+      const y = top + d * u, ri = Math.sqrt(R * R - d * d);
+      S("line", { x1: 10, y1: y, x2: W - 10, y2: y, stroke: G10c.c1, "stroke-width": 1.4, "stroke-dasharray": "6 4" }, s);
+      /* parti della sezione: nella scodella da ri a R, nel cono da 0 a d */
+      [[x1 - R * u, x1 - ri * u], [x1 + ri * u, x1 + R * u], [x2 - d * u, x2 + d * u]].forEach(([a, b]) => { if (b - a > 0.5) S("line", { x1: a, y1: y, x2: b, y2: y, stroke: G10c.c1, "stroke-width": 5 }, s); });
+      G10tx(s, x1, top + R * u + 22, "scodella", G10c.k, "middle", 14); G10tx(s, x2, top + R * u + 22, "cono", G10c.k, "middle", 14);
+      G10tx(s, 14, y - 6, "d", G10c.c1, "start", 15, true);
+      /* sezioni viste dall'alto, in piccolo */
+      const ys = 225, us = 5;
+      S("circle", { cx: x1 + 60, cy: ys, r: R * us, fill: G10l.c1, stroke: G10c.c1, "stroke-width": 1.5 }, s);
+      S("circle", { cx: x1 + 60, cy: ys, r: ri * us, fill: "#fff", stroke: G10c.c1, "stroke-width": 1.5 }, s);
+      S("circle", { cx: x2 + 60, cy: ys, r: Math.max(d * us, 0.8), fill: G10l.c1, stroke: G10c.c1, "stroke-width": 1.5 }, s);
+      const a = Math.PI * d * d;
+      lett.innerHTML = d === 0 ? "Con <i>d</i> = 0 il piano tocca l'orlo. La sezione della scodella è soltanto una circonferenza, quella del cono è un punto. È il paradosso discusso da Galileo." :
+        `Raggio <i>r</i> = 5 cm, distanza dalla base superiore <i>d</i> = ${d} cm. Corona circolare della scodella → π(5<sup>2</sup> − ${G10n(ri * ri, 2)}) = ${G10n(d * d, 2)}π cm<sup>2</sup>; ` +
+        `cerchio del cono → π · ${d}<sup>2</sup> = ${G10n(d * d, 2)}π cm<sup>2</sup> ≈ ${G10n(a, 2)} cm<sup>2</sup>. Le due sezioni hanno sempre la stessa area.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Distanza d dalla base superiore (cm)", 0, 5, 3, x => { d = x; disegna(); });
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G10 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();
