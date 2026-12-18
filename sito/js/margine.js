@@ -7147,7 +7147,7 @@
    {
     "tipo": "ricorda",
     "dove": "inizio",
-    "html": "<p>Tabelle a doppia entrata e distribuzioni condizionate.</p>",
+    "html": "<p>Tabelle a doppia entrata e frequenze relative calcolate su una sola riga o colonna.</p>",
     "vai": "s3:p1"
    },
    {
@@ -7265,6 +7265,18 @@
     "dove": "Il problema del cavaliere de Méré",
     "html": "<p>Le due scommesse del cavaliere de Méré.</p>",
     "vai": "s2:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "fine",
+    "html": "<p>Due eventi <i>A</i> e <i>B</i>, con P(<i>B</i>) ≠ 0, sono indipendenti se <span style=\"white-space:nowrap\">P(<i>A</i><span class=\"s5-bar\">&#124;</span><i>B</i>) = P(<i>A</i>)</span>, cioè se <span style=\"white-space:nowrap\">P(<i>A</i> ∩ <i>B</i>)</span> <span style=\"white-space:nowrap\">= P(<i>A</i>) · P(<i>B</i>)</span>.</p>",
+    "vai": "p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "fine",
+    "html": "<p>Il teorema del prodotto, <span style=\"white-space:nowrap\">P(<i>A</i> ∩ <i>B</i>)</span> <span style=\"white-space:nowrap\">= P(<i>B</i>) · P(<i>A</i><span class=\"s5-bar\">&#124;</span><i>B</i>)</span>. Nelle prove ripetute le probabilità si moltiplicano senza condizionare perché le prove sono indipendenti.</p>",
+    "vai": "p3"
    },
    {
     "tipo": "parole",

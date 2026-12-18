@@ -2661,4 +2661,16 @@ p.formula.s5-scorre{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .g10-riga figure{flex:0 1 160px}
 .g10-riga figure svg{max-height:200px}
 @media screen and (max-width:600px){ .g10-riga figure{flex:1 1 130px;max-width:180px} }
+/* solidi ruotabili (docente, 18/12/2026): la figura si gira trascinandola (touch-action: none solo sulla figura, la pagina
+   altrove scorre normalmente) o con i tasti freccia; sotto, una riga discreta con i pulsanti Vista iniziale e Isometrica */
+svg.g10-ruotabile{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+svg.g10-ruotabile:focus{outline:none}
+svg.g10-ruotabile:focus-visible{outline:2px solid #1f4fa3;outline-offset:2px;border-radius:3px}
+.g10-ruota{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;margin:3px auto 2px;font-family:var(--sans);font-size:.7rem;line-height:1.3;color:var(--testo-2);font-style:normal;text-align:center;clear:none}
+.g10-ruota-ic{font-size:.95rem;line-height:1}
+.g10-ruota .g10-ruota-b{font:inherit;font-size:.68rem;padding:1px 6px;border:1px solid var(--bordo);border-radius:10px;background:#fff;color:var(--testo-2);cursor:pointer;min-height:0;box-shadow:none}
+.g10-ruota .g10-ruota-b:hover,.g10-ruota .g10-ruota-b:focus-visible{border-color:#1f4fa3;color:#1f4fa3}
+.g10-ruota-v{flex-basis:100%;font-size:.7rem}
+.g10-ruota-v:empty{display:none}
+@media print{ .g10-ruota{display:none!important} }
 /* ==== FINE CAPITOLO G10 ==== */
