@@ -2661,6 +2661,25 @@ p.formula.s5-scorre{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .g10-riga figure{flex:0 1 160px}
 .g10-riga figure svg{max-height:200px}
 @media screen and (max-width:600px){ .g10-riga figure{flex:1 1 130px;max-width:180px} }
+/* figure più grandi (docente, 19/12/2026): sullo schermo le figure 3D affiancate restano sulla stessa riga (2 o 3) e insieme
+   occupano tutta la larghezza della colonna del testo, in parti uguali (4 figure: 2 + 2; 5 o più: righe da 3); sotto 600 px una per riga; l'altezza la sceglie animazioni.js (G10altezza).
+   Le curiosità con un solido: l'illustrazione a tutta larghezza del riquadro, sopra il testo. La stampa non cambia. */
+@media screen{
+  .g10-riga:has(svg[data-g10m]),.teoria-pagina .paragrafo > .g10-riga:has(svg[data-g10m]){display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:stretch}
+  .g10-riga:has(svg[data-g10m]) figure{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0;box-sizing:border-box}
+  /* 4 figure: due righe da 2; 5 o più: righe da 3 (le ultime si allargano a riempire la riga) */
+  .g10-riga:has(svg[data-g10m]):has(> figure:nth-child(4)) figure{flex:1 1 calc(50% - 16px)}
+  .g10-riga:has(svg[data-g10m]):has(> figure:nth-child(5)) figure{flex:1 1 calc(33.33% - 16px)}
+  .g10-riga:has(svg[data-g10m]) figure svg{max-height:none}
+  .illustrazione:has(svg[data-g10ill]){float:none;width:100%;margin:6px 0 14px;position:relative}
+  svg.g10-ruotabile[data-g10m],svg.g10-ruotabile[data-g10ill]{width:100%;max-width:100%;height:auto;overflow:hidden}
+}
+@media screen and (max-width:600px){
+  .g10-riga:has(svg[data-g10m]),.teoria-pagina .paragrafo > .g10-riga:has(svg[data-g10m]){flex-wrap:wrap}
+  .g10-riga:has(svg[data-g10m]) figure,.g10-riga:has(svg[data-g10m]):has(> figure:nth-child(4)) figure,
+  .g10-riga:has(svg[data-g10m]):has(> figure:nth-child(5)) figure{flex:1 1 100%}
+  .esercizio .fig.media:has(svg.g10-ruotabile){position:relative}
+}
 /* figure del testo (docente, 18/12/2026, sera): non più nella colonna laterale ma nella pagina, sotto la definizione, il
    teorema o l'esempio a cui si riferiscono, centrate, larghe quanto il disegno (--g10w, scritta da teoria_capG10.FIG, di
    solito 360–400 px) e al massimo 420 px sul computer, a tutta larghezza sul cellulare.
@@ -2708,5 +2727,18 @@ svg.g10-con-barra{margin-top:32px!important}
   .g10-vis-box{border-radius:0;max-width:none;height:100%;padding:8px 10px 10px}
   .g10-vis-fig{flex:1 1 auto;display:flex;align-items:center}
 }
-@media print{ .g10-angolo,.g10-visore{display:none!important} svg.g10-con-barra{margin-top:0!important} }
+/* riga sotto ogni figura 3D (docente, 19/12/2026): «Vista iniziale», «Isometrica», cursore «Zoom» (1×–4×) */
+.g10-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:6px 0 2px;font-family:var(--sans);font-size:.78rem;color:var(--testo-2);line-height:1.2;clear:both}
+.g10-barra .g10-bb{font-family:var(--sans);font-size:.78rem;font-weight:600;padding:3px 10px;min-height:28px;border:1px solid #c9c2b2;border-radius:14px;background:#fff;color:#1f4fa3;cursor:pointer;margin:0}
+.g10-barra .g10-bb:hover,.g10-barra .g10-bb:focus-visible{border-color:#1f4fa3;background:#eef3fb;outline:none}
+.g10-zoom,.g10-vis-zoom{display:inline-flex;align-items:center;gap:6px;margin:0;font-family:var(--sans);white-space:nowrap}
+.g10-zoom span,.g10-vis-zoom span{font-weight:600;color:#1f4fa3}
+.g10-zoom input[type=range]{width:110px;margin:0;accent-color:#1f4fa3}
+.g10-vis-zoom input[type=range]{width:150px;margin:0;accent-color:#1f4fa3}
+.g10-zoom output,.g10-vis-zoom output{min-width:2.6em;font-variant-numeric:tabular-nums;text-align:left}
+.g10-bnota{font-size:.74rem;color:var(--testo-2)}
+.g10-bnota:empty{display:none}
+.g10-vis-com .g10-vis-zoom{font-size:.92rem}
+@media (pointer:coarse){ .g10-barra .g10-bb{min-height:34px;padding:4px 12px} .g10-zoom input[type=range]{width:120px;height:28px} }
+@media print{ .g10-angolo,.g10-visore,.g10-barra{display:none!important} svg.g10-con-barra{margin-top:0!important} }
 /* ==== FINE CAPITOLO G10 ==== */

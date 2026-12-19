@@ -3061,7 +3061,7 @@ window.DESCR_FIG = {
   "3469a3ae": "Un cubo tagliato da un piano che passa per il centro ed è perpendicolare alla diagonale DF, la sezione è un esagono regolare.",  // g10
   "33c08d2e": "Due piani orizzontali paralleli, α in basso e β in alto. Nel piano β le rette r rossa e s viola si incontrano nel punto O; nel piano α ci sono le rette r′ e s′, parallele rispettivamente a r e a s.",  // g10
   "ill-g10_carta": "A sinistra una sfera dentro un cilindro, con tre segmenti rossi orizzontali che proiettano punti della sfera sulla superficie del cilindro; a destra un planisfero rettangolare equivalente.",  // g10
-  "ill-g10_cavalcavia": "Un cavalcavia; una strada grigia passa sopra un'altra strada su due piloni, in una direzione diversa; due automobili percorrono le due strade, che non si incontrano.",  // g10
+  "ill-g10_cavalcavia": "Un cavalcavia; una strada grigia passa su due piloni sopra un'altra strada, in una direzione diversa. Su ogni strada c'è un'automobile, rossa su quella in basso e blu su quella in alto, con la carrozzeria, l'abitacolo con i finestrini, i fari e quattro ruote; ciascuna sta nella corsia di destra ed è rivolta nel verso di marcia della sua strada. Le due strade non si incontrano.",  // g10
   "ill-g10_lattina": "Una lattina rossa con l'etichetta 330 mL e le sue misure, l'altezza h e il diametro 2r.",  // g10
   "ill-g10_monete": "Due pile di nove monete uguali; quella a sinistra è diritta, quella a destra è spinta di lato e si incurva, ma è fatta delle stesse monete.",  // g10
   "ill-g10_pallone": "Un pallone da calcio disegnato come un poliedro, l'icosaedro troncato; pentagoni neri, ciascuno circondato da esagoni bianchi, con la scritta V − S + F = 60 − 90 + 32 = 2.",  // g10

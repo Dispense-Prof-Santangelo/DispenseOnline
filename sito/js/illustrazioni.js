@@ -2422,108 +2422,157 @@
     <path d="M30 120 L80 48 M130 120 L80 48" stroke="${K}" stroke-width="2.2"/>
     ${[0, 1, 2, 3, 4, 5, 6].map(k => { const t = 1 - Math.pow(0.72, k + 0.4); const y = 120 - 72 * t, xl = 30 + 50 * t, xr = 130 - 50 * t; return `<line x1="${xl.toFixed(1)}" y1="${y.toFixed(1)}" x2="${xr.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#7a5c3a" stroke-width="${(3 * (1 - t) + 0.5).toFixed(1)}"/>`; }).join("")}
     <circle cx="80" cy="48" r="2.6" fill="${R}"/>${T10(80, 40, "punto di fuga", 9, R, "middle", 700)}`);
-  /* ---- curiosità con solidi, disegnate nello spazio e ruotabili (docente, 18/12/2026) ----
-     Ogni scena è fatta di oggetti 3D (poliedri, cilindri, superfici di rotazione, linee) proiettati in assonometria ortogonale
-     (come geoG10.Vista) e disegnati dal più lontano al più vicino; le facce dei solidi convessi rivolte all'indietro non si
-     disegnano. La vista iniziale è scritta qui sotto (anche nei PDF); animazioni.js (blocco CAPITOLO G10) rende le figure con
-     data-g10ill ruotabili e le ridisegna con window.G10ILL.disegna(nome, az, el). */
+  /* ---- curiosità con solidi: modelli 3D disegnati con il motore unico del capitolo (docente, 19/12/2026) ----
+     Ogni scena è un modello 3D nello stesso formato delle animazioni e delle figure: corpi (poliedri convessi, cilindri e
+     tronchi di cono con l'asse verticale, poligoni piani) e linee, costruiti da costruisci(M, v) con i comandi di G10mod e
+     disegnati da G10disegnaModello (animazioni.js, blocco CAPITOLO G10) con le parti nascoste e l'ordine dei riempimenti
+     calcolati nello spazio. Le strisce delle strade sono poligoni che appartengono al piano della strada (appoggi: il
+     controllo automatico verifica che restino sul loro piano in ogni vista). Il disegno statico (pagina e PDF, vista
+     iniziale) è prodotto dallo stesso motore quando la pagina lo chiede (window.G10ILLsvg); sullo schermo animazioni.js
+     rende le figure con data-g10ill ruotabili, con lo zoom. Le scene: vista iniziale (az, el), limiti di el, sfondo, titolo
+     o piede (testi fissi), extra (disegno piano fisso), reg (riquadro del disegno 3D), voci (in più, per la cornice),
+     iso (punti per la vista quasi isometrica). */
   const G3 = (() => {
     const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
     const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
     const nor = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-    const vista = (az, el) => { const a = az * Math.PI / 180, e = el * Math.PI / 180; return { dx: [-Math.sin(a), Math.cos(a), 0], su: [-Math.sin(e) * Math.cos(a), -Math.sin(e) * Math.sin(a), Math.cos(e)], oc: [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)] }; };
-    const f1 = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, "");
-    const pts = P => P.map(q => f1(q[0]) + "," + f1(q[1])).join(" ");
     const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
     const tinta = (c, k) => "#" + hex(c).map(x => Math.max(0, Math.min(255, Math.round(x * k)))).map(x => x.toString(16).padStart(2, "0")).join("");
     const luce = nor([0.35, -0.45, 0.82]);
+    /* colore di una faccia con la normale n (luce fissa nello spazio: ruotando la figura le facce non cambiano colore) */
     const ombra = (c, n) => tinta(c, 0.84 + 0.22 * Math.max(0, dot(nor(n), luce)));
-    /* oggetti: poliedro {f: [{p, f, s, w}], conv}, cilindro, superficie di rotazione, linea, punto con testo */
-    const cil = (C, r, h, opz) => ({ t: "cil", C, r, h, ...opz });
-    const box = (c, a, b, h, col, opz) => {   /* parallelepipedo con il centro della base in c, lati a (lungo u) e b, altezza h */
-      const u = (opz && opz.u) || [1, 0, 0], w = [-u[1], u[0], 0];
-      const V = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => add(c, add(mul(u, i * a / 2), mul(w, j * b / 2))));
-      const T = V.map(q => add(q, [0, 0, h]));
-      const F = [[V[3], V[2], V[1], V[0]], T, [V[0], V[1], T[1], T[0]], [V[1], V[2], T[2], T[1]], [V[2], V[3], T[3], T[2]], [V[3], V[0], T[0], T[3]]];
-      return { t: "poli", conv: true, f: F.map(p => ({ p, f: col, s: (opz && opz.s) || tinta(col, 0.6), w: 0.7, ombra: true })), ...(opz || {}) };
-    };
-    function scena(def, az, el) {
-      const v = vista(az, el), pr = P => [dot(P, v.dx), dot(P, v.su)];
-      /* scala e centro: tutti i punti di ingombro dentro l'area, non più grandi della vista iniziale */
-      const xs = def.bb.map(q => pr(q)[0]), ys = def.bb.map(q => pr(q)[1]), [ax0, ay0, ax1, ay1] = def.area;
-      const sc = Math.min(def.sc0 || 1e9, (ax1 - ax0) / (Math.max(...xs) - Math.min(...xs)), (ay1 - ay0) / (Math.max(...ys) - Math.min(...ys)));
-      const cx = (ax0 + ax1) / 2 - sc * (Math.max(...xs) + Math.min(...xs)) / 2, cy = (ay0 + ay1) / 2 + sc * (Math.max(...ys) + Math.min(...ys)) / 2;
-      const P = q => [cx + sc * dot(q, v.dx), cy - sc * dot(q, v.su)];
-      const strati = [];
-      def.ogg.forEach((o, i) => {
-        let out = "";
-        if (o.t === "poli") {
-          const fc = o.f.map(fa => ({ fa, n: cr(sub(fa.p[1], fa.p[0]), sub(fa.p[2], fa.p[0])), z: fa.p.reduce((a, q) => a + dot(q, v.oc), 0) / fa.p.length }));
-          fc.filter(x => !o.conv || dot(x.n, v.oc) > 1e-9).sort((a, b) => a.z - b.z).forEach(({ fa, n }) => {
-            const col = fa.ombra ? ombra(fa.f, dot(n, v.oc) < 0 ? mul(n, -1) : n) : fa.f;
-            out += `<polygon points="${pts(fa.p.map(P))}" fill="${fa.f === "none" ? "none" : col}" stroke="${fa.s || "none"}" stroke-width="${fa.w || 0.8}" stroke-linejoin="round"${fa.op ? ` fill-opacity="${fa.op}"` : ""}${fa.tr ? ' stroke-dasharray="3 2"' : ""}/>`;
-          });
-        } else if (o.t === "cil") {
-          /* cilindro con l'asse verticale: superficie laterale a strisce (fasce di colore), base visibile, contorno */
-          const N = o.N || 40, top = add(o.C, [0, 0, o.h]), cer = (C) => [...Array(N)].map((_, k) => { const t = 2 * Math.PI * k / N; return add(C, [o.r * Math.cos(t), o.r * Math.sin(t), 0]); });
-          const B0 = cer(o.C), B1 = cer(top), fasce = o.fasce || [[0, 1, o.f]];
-          const lat = [];
-          for (let k = 0; k < N; k++) {
-            const n = [Math.cos(2 * Math.PI * (k + 0.5) / N), Math.sin(2 * Math.PI * (k + 0.5) / N), 0];
-            if (dot(n, v.oc) <= 0) continue;
-            fasce.forEach(([z0, z1, col]) => {
-              const qq = [add(B0[k], [0, 0, z0 * o.h]), add(B0[(k + 1) % N], [0, 0, z0 * o.h]), add(B0[(k + 1) % N], [0, 0, z1 * o.h]), add(B0[k], [0, 0, z1 * o.h])];
-              const c = ombra(col, n); lat.push(`<polygon points="${pts(qq.map(P))}" fill="${c}" stroke="${c}" stroke-width="0.5"/>`);
-            });
-          }
-          const sopra = v.oc[2] >= 0, cap = sopra ? B1 : B0;
-          out += lat.join("") + `<polygon points="${pts(cap.map(P))}" fill="${sopra ? (o.ft || o.f) : (o.fb || o.f)}" stroke="${o.s || K}" stroke-width="${o.w || 0.8}"/>`;
-          if (o.contorno !== false) {
-            const H2 = B0.concat(B1).map(P), hull = invil(H2);
-            out += `<polygon points="${pts(hull)}" fill="none" stroke="${o.s || K}" stroke-width="${o.w || 0.8}" stroke-linejoin="round"/>`;
-          }
-        } else if (o.t === "rot") {
-          /* superficie di rotazione (vaso): profilo [[r, z]…], esterno e interno ombreggiati, dal più lontano al più vicino */
-          const N = 32, M = o.prof.length, Q = [];
-          for (let j = 0; j < M - 1; j++) for (let k = 0; k < N; k++) {
-            const [r0, z0] = o.prof[j], [r1, z1] = o.prof[j + 1], t0 = 2 * Math.PI * k / N, t1 = 2 * Math.PI * (k + 1) / N;
-            const q = [[r0, t0, z0], [r0, t1, z0], [r1, t1, z1], [r1, t0, z1]].map(([r, t, z]) => add(o.C, [r * Math.cos(t), r * Math.sin(t), z]));
-            const tm = (t0 + t1) / 2, n = nor([(z1 - z0) * Math.cos(tm), (z1 - z0) * Math.sin(tm), r0 - r1]);
-            const fuori = dot(n, v.oc) > 0;
-            Q.push({ q, z: q.reduce((a, p) => a + dot(p, v.oc), 0) / 4, c: fuori ? ombra(o.f, n) : tinta(o.fi, 0.75 + 0.25 * Math.max(0, -dot(n, luce))) });
-          }
-          Q.sort((a, b) => a.z - b.z).forEach(x => { out += `<polygon points="${pts(x.q.map(P))}" fill="${x.c}" stroke="${x.c}" stroke-width="0.5"/>`; });
-          const bocca = [...Array(N)].map((_, k) => { const t = 2 * Math.PI * k / N, [r, z] = o.prof[M - 1]; return add(o.C, [r * Math.cos(t), r * Math.sin(t), z]); });
-          out += `<polygon points="${pts(bocca.map(P))}" fill="none" stroke="${o.s}" stroke-width="1"/>`;
-        } else if (o.t === "sfera") {
-          const c = P(o.C); out += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(o.r * sc)}" fill="${o.f}" stroke="${o.s}" stroke-width="${o.w || 1.6}"/>`;
-        } else if (o.t === "linee") {
-          o.l.forEach(([a, b]) => { const A = P(a), B2 = P(b); out += `<line x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B2[0])}" y2="${f1(B2[1])}" stroke="${o.s}" stroke-width="${o.w || 1}"${o.tr ? ` stroke-dasharray="${o.tr}"` : ""} stroke-linecap="round"/>`; });
-        } else if (o.t === "cerchio3") {
-          /* circonferenza orizzontale: parte davanti piena, parte dietro tratteggiata secondo dietro(t) */
-          const N = 60;
-          const lista = []; for (let k = 0; k <= N; k++) { const t = 2 * Math.PI * k / N; lista.push([P(add(o.C, [o.r * Math.cos(t), o.r * Math.sin(t), 0])), o.dietro ? o.dietro(t, v) : false]); }
-          let run = [], st = null; const fine2 = () => { if (run.length > 1) out += `<polyline points="${pts(run)}" fill="none" stroke="${o.s}" stroke-width="${o.w || 1}"${st ? ' stroke-dasharray="3 2"' : ""}/>`; };
-          lista.forEach(([q, d]) => { if (st === null) st = d; if (d !== st) { run.push(q); fine2(); run = [q]; st = d; } else run.push(q); }); fine2();
-        } else if (o.t === "testo") {
-          const q = P(o.P); out += `<text x="${f1(q[0] + (o.dx || 0))}" y="${f1(q[1] + (o.dy || 0))}" font-size="${o.sz || 9}" font-family="serif" fill="${o.col || K}" text-anchor="${o.an || "middle"}" font-weight="${o.w || 400}"${o.it ? ' font-style="italic"' : ""}>${o.txt}</text>`;
-        } else if (o.t === "fun") out += o.fn(P, v, sc);
-        const z = o.livello !== undefined ? o.livello * 1000 : dot(o.centro || o.C || [0, 0, 0], v.oc);
-        strati.push([z, i, out]);
+    /* parallelepipedo: centro della base c, lati a (lungo u, orizzontale) e b, altezza h → vertici, facce, colori delle facce */
+    function box(c, a, b, h, col, u) {
+      u = u || [1, 0, 0]; const w = [-u[1], u[0], 0];
+      const V0 = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => add(c, add(mul(u, i * a / 2), mul(w, j * b / 2))));
+      const V = V0.concat(V0.map(q => add(q, [0, 0, h])));
+      const F = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+      const N = [[0, 0, -1], [0, 0, 1], mul(w, -1), u, w, mul(u, -1)];
+      return { V, F, col: N.map(n => ombra(col, n)), top: [4, 5, 6, 7].map(i => V[i]) };
+    }
+    /* un poliedro come corpo del modello, con i suoi spigoli (le parti nascoste non si disegnano) */
+    function corpoPoli(M, P, bordo, w) {
+      const id = M.corpo({ t: "poli", V: P.V, F: P.F, col: P.col, op: 1 });
+      const visti = new Set();
+      P.F.forEach(f => f.forEach((a, j) => { const b = f[(j + 1) % f.length], k = Math.min(a, b) + "-" + Math.max(a, b); if (!visti.has(k)) { visti.add(k); M.seg(P.V[a], P.V[b], bordo, w); } }));
+      return id;
+    }
+    /* testo con tutte le opzioni del comando "x" del modello (corsivo, grassetto, direzione e distanza dal punto) */
+    const testo = (M, P, t, col, ang, dist, it, peso, size, fisso) => M.cmd.push(["x", 0, 0, P, t, col || K, it ? 1 : 0, 0, peso || 0, size || 0, 0, ang === undefined ? null : ang, dist || 0, fisso ? 1 : 0]);
+    /* un poligono piano appoggiato su una faccia (finestrini, fari, coprimozzi): Q = i quattro vertici della faccia (un
+       trapezio o un rettangolo), [s0, s1] × [t0, t1] = parte della faccia in coordinate bilineari (0–1 lungo Q0Q1 e Q0Q3);
+       sta sempre dentro la faccia; trasparente per le linee */
+    function sullaFaccia(M, Q, s0, s1, t0, t1, col, su) {
+      const pq = (a, b) => { const x = add(Q[0], mul(sub(Q[1], Q[0]), a)), y = add(Q[3], mul(sub(Q[2], Q[3]), a)); return add(x, mul(sub(y, x), b)); };
+      const id = M.corpo({ t: "piatto", P: [pq(s0, t0), pq(s1, t0), pq(s1, t1), pq(s0, t1)], col, op: 1, opaco: false });
+      if (su && M.appoggi) M.appoggi.push([id, su]);     /* su = corpo della faccia: il controllo verifica che ci resti sopra */
+      return id;
+    }
+    /* ruota: prisma con n lati (16: un cilindro a facce), asse orizzontale a, centro C, apotema r (una faccia appoggia sulla
+       strada), larghezza l. Spigoli: le due basi e, nella vista v, solo le generatrici di contorno (le facce laterali formano
+       una superficie liscia: b.liscio, usato dai controlli automatici) */
+    function ruota(M, C, a, r, l, col, bordo, w, v, n) {
+      n = n || 16;
+      const q = [0, 0, 1], p = cr(q, a), rc = r / Math.cos(Math.PI / n);
+      const ang = k => Math.PI / n + 2 * Math.PI * k / n + Math.PI / 2;     /* una faccia ha la normale verso il basso */
+      const giro = s => [...Array(n)].map((_, k) => add(C, add(mul(a, s * l / 2), add(mul(p, rc * Math.cos(ang(k))), mul(q, rc * Math.sin(ang(k)))))));
+      const V = giro(-1).concat(giro(1)), F = [[...Array(n)].map((_, k) => n - 1 - k), [...Array(n)].map((_, k) => n + k)];
+      for (let k = 0; k < n; k++) F.push([k, (k + 1) % n, n + (k + 1) % n, n + k]);
+      const nl = F.map((f, i) => i < 2 ? mul(a, i ? 1 : -1) : nor(sub(mul(add(V[f[0]], V[f[1]]), 0.5), add(C, mul(a, dot(sub(mul(add(V[f[0]], V[f[1]]), 0.5), C), a))))));
+      const id = M.corpo({ t: "poli", V, F, col: nl.map(x => ombra(col, x)), op: 1, liscio: F.map((_, i) => i < 2 ? null : 1) });
+      for (let k = 0; k < n; k++) { M.seg(V[k], V[(k + 1) % n], bordo, w); M.seg(V[n + k], V[n + (k + 1) % n], bordo, w); }
+      for (let k = 0; k < n; k++) {      /* generatrici di contorno: fra una faccia laterale rivolta verso chi guarda e una no */
+        const s1 = dot(nl[2 + (k + n - 1) % n], v.oc), s2 = dot(nl[2 + k], v.oc);
+        if ((s1 > 0) !== (s2 > 0)) M.seg(V[k], V[n + k], bordo, w);
+      }
+      return { id, V, n, esterna: s => giro(s) };
+    }
+    /* automobile (docente, 19/12/2026, pomeriggio): carrozzeria (parallelepipedo), abitacolo (tronco di piramide con il
+       parabrezza inclinato), finestrini, quattro ruote, fari davanti e luci dietro. P = punto della strada sotto il centro,
+       u = verso di marcia (orizzontale), col = colore, S = scala (misure di base in unità della scena). */
+    function auto(M, P, u, col, v, k, S) {
+      u = nor(u); const w = [-u[1], u[0], 0], z = [0, 0, 1];
+      const Lc = 0.62, Wc = 0.27, rr = 0.07, lr = 0.045, zb = 0.045, zt = 0.165, hc = 0.11;
+      const bordo = tinta(col, 0.55), wl = 0.8 * k, pt = (x, y, h) => add(P, mul(add(mul(u, x), add(mul(w, y), mul(z, h))), S || 1));
+      /* carrozzeria */
+      const V0 = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => pt(i * Lc / 2, j * Wc / 2, zb)), V1 = V0.map(q => add(q, [0, 0, (zt - zb) * (S || 1)]));   /* altezza scalata come il resto (prima non lo era: abitacolo staccato) */
+      const Vc = V0.concat(V1), Fc = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+      const Nc = [mul(z, -1), z, mul(w, -1), u, w, mul(u, -1)];
+      const idC = corpoPoli(M, { V: Vc, F: Fc, col: Nc.map(n => ombra(col, n)) }, bordo, wl);
+      /* abitacolo: base da −0,23 a 0,11 lungo u, tetto da −0,17 a 0,02 (parabrezza davanti più inclinato) */
+      const wb = Wc * 0.46, wt = Wc * 0.38;
+      const A = [pt(-0.23, -wb, zt), pt(0.11, -wb, zt), pt(0.11, wb, zt), pt(-0.23, wb, zt)], T = [pt(-0.17, -wt, zt + hc), pt(0.02, -wt, zt + hc), pt(0.02, wt, zt + hc), pt(-0.17, wt, zt + hc)];
+      const Va = A.concat(T), Fa = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+      const fn = f => { const Q = f.map(i => Va[i]); return nor(cr(sub(Q[1], Q[0]), sub(Q[2], Q[0]))); };
+      const colA = tinta(col, 0.92);
+      const idA = corpoPoli(M, { V: Va, F: Fa, col: Fa.map(f => ombra(colA, fn(f))) }, bordo, wl);
+      /* finestrini sulle facce dell'abitacolo */
+      const vetro = "#cfe2f0", vetro2 = "#a9c8de";
+      [[1, 2, 6, 5], [3, 0, 4, 7]].forEach((f, i) => sullaFaccia(M, f.map(j => Va[j]), 0.1, 0.9, 0.14, 0.86, i ? vetro2 : vetro, idA));   /* parabrezza, lunotto */
+      [[0, 1, 5, 4], [2, 3, 7, 6]].forEach(f => {                                                                                 /* finestrini laterali */
+        const Q = f.map(j => Va[j]);
+        sullaFaccia(M, Q, 0.12, 0.47, 0.16, 0.84, vetro, idA); sullaFaccia(M, Q, 0.53, 0.88, 0.16, 0.84, vetro, idA);
       });
-      strati.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-      return (def.sfondo || "") + strati.map(x => x[2]).join("") + (def.fissi || "");
+      /* fari e luci (sulla faccia davanti e dietro della carrozzeria) */
+      const davanti = [1, 2, 6, 5].map(j => Vc[j]), dietro = [3, 0, 4, 7].map(j => Vc[j]);
+      [[0.08, 0.3], [0.7, 0.92]].forEach(([a, b]) => { sullaFaccia(M, davanti, a, b, 0.5, 0.82, "#fff4c2", idC); sullaFaccia(M, dietro, a, b, 0.5, 0.78, "#a3121b", idC); });
+      /* ruote, fuori dalla carrozzeria (toccano i fianchi), con il coprimozzo sulla faccia esterna */
+      const ruote = [];
+      [-0.19, 0.19].forEach(x => [-1, 1].forEach(sg => {
+        const C = pt(x, sg * (Wc / 2 + lr / 2), rr), R = ruota(M, C, w, rr * (S || 1), lr * (S || 1), "#3a3631", "#1f1c18", wl, v);
+        const E = R.esterna(sg).filter((_, j) => j % 2 === 0), Ce = mul(E.reduce((x, q) => add(x, q), [0, 0, 0]), 1 / E.length);
+        const idm = M.corpo({ t: "piatto", P: E.map(q => add(Ce, mul(sub(q, Ce), 0.55))), col: "#b9b4aa", op: 1, opaco: false });   /* coprimozzo */
+        if (M.appoggi) M.appoggi.push([idm, R.id]);
+        ruote.push(R);
+      }));
+      /* per i controlli automatici: abitacolo appoggiato sulla carrozzeria, ruote sulla strada e contro i fianchi */
+      (M.auto = M.auto || []).push({ C: idC, A: idA, R: ruote.map(r => r.id), z0: P[2] });
+      return ruote;
     }
-    function invil(P) {
-      const Q = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), c = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], hi = [];
-      for (const q of Q) { while (lo.length >= 2 && c(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
-      for (let i = Q.length - 1; i >= 0; i--) { const q = Q[i]; while (hi.length >= 2 && c(hi[hi.length - 2], hi[hi.length - 1], q) <= 0) hi.pop(); hi.push(q); }
-      return lo.slice(0, -1).concat(hi.slice(0, -1));
-    }
-    return { dot, add, mul, sub, cr, nor, vista, scena, cil, box, tinta, f1, pts };
+    return { dot, add, mul, sub, cr, nor, tinta, ombra, box, corpoPoli, testo, auto };
   })();
-  /* le scene: oggetti, ingombro (bb), area del riquadro, vista iniziale, limiti dell'altezza della vista */
+  /* le scene */
   const SC10 = {};
+  /* il cavalcavia: due strade a livelli diversi, in direzioni diverse; le loro linee di mezzeria sono rette sghembe.
+     Strade, piloni e impalcato sono parallelepipedi; le strisce bianche sono rettangoli del piano della strada. Le due
+     automobili (docente, 19/12/2026, pomeriggio) sono modelli semplici (G3.auto: carrozzeria, abitacolo, finestrini, fari,
+     quattro ruote), ciascuna nella corsia di destra della sua strada e rivolta nel verso di marcia. */
+  SC10.cavalcavia = (() => {
+    const u2 = [Math.cos(Math.PI / 3), Math.sin(Math.PI / 3), 0], w2 = [-u2[1], u2[0], 0], L = 3.2, zq = 1.1, ls = 0.62, hs = 0.04, hi = 0.16, SA = 1.5, cor = 0.31;
+    const striscia = (o, u, w, t0, t1) => [G3.add(o, G3.add(G3.mul(u, t0), G3.mul(w, -0.03))), G3.add(o, G3.add(G3.mul(u, t1), G3.mul(w, -0.03))), G3.add(o, G3.add(G3.mul(u, t1), G3.mul(w, 0.03))), G3.add(o, G3.add(G3.mul(u, t0), G3.mul(w, 0.03)))];
+    const tratti = []; for (let t = -L + 0.25; t + 0.36 <= L - 0.1; t += 0.62) tratti.push([t, t + 0.36]);
+    return { az: 20, el: 24, elMin: 5, sfondo: "#e9f1f7", titolo: "le due strade sono sghembe", scala: 4,
+      iso: [[-L, -ls, 0], [L, -ls, 0], [L, ls, 0], [-L, ls, 0]],
+      costruisci(M, v) {
+        const k = M.fs / 14, ap = M.appoggi = [];
+        M.campMin = 3;          /* spigoli corti (ruote, abitacolo): bastano pochi campioni per le parti nascoste (scena leggera) */
+        G3.corpoPoli(M, G3.box([0, 0, -0.08], 2 * L, 2 * L, 0.08, "#cfe3c2"), "#a7c49a", 0.9 * k);                    /* prato */
+        const s1 = G3.box([0, 0, 0], 2 * L, 2 * ls, hs, "#8f8676"), id1 = G3.corpoPoli(M, s1, "#6e675b", 0.9 * k);      /* strada in basso */
+        tratti.forEach(([a, b]) => ap.push([M.corpo({ t: "piatto", P: striscia([0, 0, hs], [1, 0, 0], [0, 1, 0], a, b), col: "#ffffff", op: 1, opaco: false }), id1]));
+        G3.auto(M, [1.75, -cor, hs], [1, 0, 0], R, v, k, SA);                                                   /* automobile rossa */
+        [-1.2, 1.2].forEach(t => G3.corpoPoli(M, G3.box(G3.mul(u2, t), 0.22, 0.22, zq, "#b9b2a3", u2), "#8a8577", 0.8 * k)); /* piloni */
+        const s2 = G3.box([0, 0, zq], 2 * L, 2 * ls, hi, "#a39b8b", u2), id2 = G3.corpoPoli(M, s2, "#6e675b", 0.9 * k);       /* cavalcavia */
+        tratti.forEach(([a, b]) => ap.push([M.corpo({ t: "piatto", P: striscia([0, 0, zq + hi], u2, w2, a, b), col: "#ffffff", op: 1, opaco: false }), id2]));
+        G3.auto(M, G3.add(G3.mul(u2, 1.5), G3.add(G3.mul(w2, -cor), [0, 0, zq + hi])), u2, B, v, k, SA);       /* automobile blu */
+      } };
+  })();
+  /* il palo e le due squadre: il palo è perpendicolare al pavimento perché è perpendicolare a due rette del pavimento */
+  SC10.squadra = (() => {
+    const p = 0.12, A1 = [p, 0, 0], A2 = [0, -p, 0];
+    return { az: -40, el: 20, elMin: 5, sfondo: C, piede: "due controlli bastano", scala: 3,
+      iso: [[-p, -p, 0], [p, -p, 0], [p, p, 0], [-p, p, 0], [-p, -p, 2.9], [p, -p, 2.9], [p, p, 2.9], [-p, p, 2.9]],
+      costruisci(M) {
+        const k = M.fs / 14;
+        G3.corpoPoli(M, G3.box([0, 0, -0.06], 3.2, 3.8, 0.06, "#e3dccb"), "#a39b8b", 0.9 * k);              /* pavimento */
+        G3.corpoPoli(M, G3.box([0, 0, 0], 2 * p, 2 * p, 2.9, "#a8743f"), "#6e4a26", 0.9 * k);              /* palo */
+        [[A1, [p, 0, 1.4], [1.25, 0, 0], "c2", [1, 0, 0], [0.45, 0, 0.4]], [A2, [0, -p, 1.25], [0, -1.15, 0], "c3", [0, -1, 0], [0, -0.42, 0.38]]].forEach(([a, b, c, col, u, t]) => {
+          M.corpo({ t: "piatto", P: [a, b, c], col, op: 0.25, opaco: false });
+          M.seg(a, b, col, 2 * k); M.seg(b, c, col, 2 * k); M.seg(c, a, col, 2 * k);
+          M.cmd.push(["r", 0, 0, a, b, c, 0.18, "k"]);               /* angolo retto fra il palo e il pavimento, nel piano della squadra */
+          G3.testo(M, t, "90°", col, null, 0, 0, "700");
+        });
+      } };
+  })();
   /* il pallone: icosaedro troncato (12 pentagoni neri, 20 esagoni bianchi), dagli spigoli dell'icosaedro divisi in tre parti */
   SC10.pallone = (() => {
     const f = (1 + Math.sqrt(5)) / 2, I0 = [];
@@ -2531,134 +2580,128 @@
     const ed = []; for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (Math.abs(Math.hypot(...G3.sub(I0[i], I0[j])) - 2) < 1e-9) ed.push([i, j]);
     const tri = (a, b) => G3.add(I0[a], G3.mul(G3.sub(I0[b], I0[a]), 1 / 3));
     const facce = [];
-    const orienta = p => { const n = G3.cr(G3.sub(p[1], p[0]), G3.sub(p[2], p[0])), c = p.reduce((a, q) => G3.add(a, q), [0, 0, 0]); return G3.dot(n, c) < 0 ? p.slice().reverse() : p; };
     for (let i = 0; i < 12; i++) {   /* pentagono intorno al vertice i */
       const vic = ed.filter(e => e.includes(i)).map(e => e[0] === i ? e[1] : e[0]), c = I0[i], u = G3.nor(G3.cr(c, [0.3, 0.1, 1])), w = G3.cr(G3.nor(c), u);
-      const p = vic.map(j => tri(i, j)).sort((A, B) => Math.atan2(G3.dot(G3.sub(A, c), w), G3.dot(G3.sub(A, c), u)) - Math.atan2(G3.dot(G3.sub(B, c), w), G3.dot(G3.sub(B, c), u)));
-      facce.push({ p: orienta(p), f: K, s: K, w: 0.7 });
+      facce.push({ p: vic.map(j => tri(i, j)).sort((A, B2) => Math.atan2(G3.dot(G3.sub(A, c), w), G3.dot(G3.sub(A, c), u)) - Math.atan2(G3.dot(G3.sub(B2, c), w), G3.dot(G3.sub(B2, c), u))), nero: true });
     }
     for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) {
       const e = (a, b) => ed.some(x => (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a));
-      if (e(i, j) && e(j, k) && e(i, k)) facce.push({ p: orienta([tri(i, j), tri(j, i), tri(j, k), tri(k, j), tri(k, i), tri(i, k)]), f: "#ffffff", s: K, w: 0.8, ombra: true });
+      if (e(i, j) && e(j, k) && e(i, k)) facce.push({ p: [tri(i, j), tri(j, i), tri(j, k), tri(k, j), tri(k, i), tri(i, k)], nero: false });
     }
-    const V = []; facce.forEach(fa => fa.p.forEach(q => { if (!V.some(x => Math.hypot(...G3.sub(x, q)) < 1e-9)) V.push(q); }));
-    return { az: 25, el: 20, area: [30, 6, 130, 100], bb: V, sfondo: `<rect width="160" height="120" fill="#e9f1f7"/>`,
-      ogg: [{ t: "poli", conv: true, f: facce, C: [0, 0, 0] }], iso: V,
-      fissi: T10(80, 114, "V − S + F = 60 − 90 + 32 = 2", 9, R, "middle", 700) };
+    const V = [], F = [], col = [];
+    const idx = q => { let i = V.findIndex(x => Math.hypot(...G3.sub(x, q)) < 1e-9); if (i < 0) { V.push(q); i = V.length - 1; } return i; };
+    facce.forEach(fa => {
+      F.push(fa.p.map(idx));
+      const n = fa.p.reduce((a, q) => G3.add(a, q), [0, 0, 0]);
+      col.push(fa.nero ? G3.tinta("#3a352c", 0.9 + 0.2 * Math.max(0, G3.dot(G3.nor(n), G3.nor([0.35, -0.45, 0.82])))) : G3.ombra("#ffffff", n));
+    });
+    const P = { V, F, col };
+    return { az: 25, el: 20, sfondo: "#e9f1f7", piede: "V − S + F = 60 − 90 + 32 = 2", piedeCol: R, scala: 4, iso: V,
+      costruisci(M) { G3.corpoPoli(M, P, K, 0.9 * M.fs / 14); } };
   })();
-  /* la lattina: cilindro rosso con la fascia bianca dell'etichetta, misure h e 2r */
-  SC10.lattina = (() => {
-    const r = 0.62, h = 2.2, C = [0, 0, 0];
-    return { az: 25, el: 16, elMin: -60, area: [42, 18, 112, 100], bb: [[r, r, 0], [-r, -r, 0], [r, -r, 0], [-r, r, 0], [r, r, h], [-r, -r, h], [r, -r, h], [-r, r, h]],
-      sfondo: `<rect width="160" height="120" fill="#e9f1f7"/>`,
-      ogg: [G3.cil(C, r, h, { f: "#c8373b", fasce: [[0, 0.41, "#c8373b"], [0.41, 0.69, "#f4f1ec"], [0.69, 1, "#c8373b"]], ft: "#d9d4ca", fb: "#a52c2f", s: "#7d2224", w: 0.9 }),
-        { t: "fun", livello: 9, fn: (P, v, sc) => {
-          const fr = G3.nor([v.oc[0], v.oc[1], 0]), q = P(G3.add(C, [fr[0] * r, fr[1] * r, 0.55 * h]));
-          const dxh = [v.dx[0], v.dx[1], 0], a = P(G3.add(C, G3.mul(dxh, r))), b = P(G3.add(C, G3.mul(dxh, -r))), giu = r * sc * Math.abs(Math.sin(v.oc[2] ? Math.asin(v.oc[2]) : 0)) + 8;
-          const lx = P(G3.add(C, G3.mul(dxh, r + 0.32))), ly = P(G3.add(G3.add(C, G3.mul(dxh, r + 0.32)), [0, 0, h]));
-          return `${T10(G3.f1(q[0]), G3.f1(q[1] + 3), "330 mL", 9, R, "middle", 700)}` +
-            `<line x1="${G3.f1(lx[0])}" y1="${G3.f1(lx[1])}" x2="${G3.f1(ly[0])}" y2="${G3.f1(ly[1])}" stroke="${K}" stroke-width="1"/>${T10(G3.f1((lx[0] + ly[0]) / 2 + 5), G3.f1((lx[1] + ly[1]) / 2 + 4), "h", 11, K, "start", 400, 1)}` +
-            `<line x1="${G3.f1(b[0])}" y1="${G3.f1(Math.max(a[1], b[1]) + giu)}" x2="${G3.f1(a[0])}" y2="${G3.f1(Math.max(a[1], b[1]) + giu)}" stroke="${K}" stroke-width="1"/>${T10(G3.f1((a[0] + b[0]) / 2), G3.f1(Math.max(a[1], b[1]) + giu + 10), "2r", 10, K, "middle", 400, 1)}`;
-        } }] };
+  /* il tornio: vaso (superficie di rotazione, fatta di tronchi di cono) sul piatto rotondo, asse tratteggiato e freccia */
+  SC10.tornio = (() => {
+    const prof = [[0.82, 0], [1.08, 0.3], [1.24, 0.7], [1.27, 1.05], [1.15, 1.45], [0.9, 1.8], [0.66, 2.1], [0.55, 2.35], [0.6, 2.65], [0.72, 2.95]];
+    const z0 = -0.05, zf = 3.45, rf = 0.85, a0 = 40, a1 = 310;
+    const arco = [...Array(31)].map((_, k) => { const t = (a0 + (a1 - a0) * k / 30) * Math.PI / 180; return [rf * Math.cos(t), rf * Math.sin(t), zf]; });
+    return { az: 25, el: 15, elMin: -30, sfondo: C, scala: 3,
+      voci: [{ P: [0, 0, zf], r: rf + 0.3, n: [0, 0, 1], e: 60 }],
+      costruisci(M) {
+        const k = M.fs / 14, bordo = "#7a4a2a";
+        const piatto = M.corpo({ t: "rot", C0: [0, 0, -0.25], C1: [0, 0, z0], r0: 1.7, r1: 1.7, col: "#8f8676", cap1: { col: "#b9b2a3" }, N: 64 });
+        M.cerchio([0, 0, -0.25], 1.7, "#6e675b", 0.9 * k, -1, piatto, 96); M.cerchio([0, 0, z0], 1.7, "#6e675b", 0.9 * k, -1, piatto, 96);
+        M.cont([0, 0, -0.25], [0, 0, z0], 1.7, 1.7, "#6e675b", 0.9 * k, piatto);
+        const pezzi = [];
+        for (let j = 0; j + 1 < prof.length; j++) {
+          const [r0, h0] = prof[j], [r1, h1] = prof[j + 1], lun = Math.hypot(r1 - r0, h1 - h0);
+          const col = G3.tinta("#c98b5b", 0.9 + 0.16 * (r0 - r1) / lun + 0.04 * (1 - j / prof.length));
+          const b = { t: "rot", C0: [0, 0, z0 + h0], C1: [0, 0, z0 + h1], r0, r1, col, N: 64, cap0: { col: j ? col : "#a86e44" }, cap1: { col: j + 2 === prof.length ? "#6e4326" : col } };
+          M.corpo(b); pezzi.push(b);
+        }
+        /* bordi del vaso (M.bordiRot): contorni, base e, fra due tronchi, la giuntura dove è contorno apparente (docente,
+           19/12/2026, pomeriggio: vista dall'alto il vaso restava senza contorno nella parte più larga) */
+        const ul = pezzi[pezzi.length - 1];
+        M.bordiRot(pezzi, bordo, 1.1 * k, { n: 96, salta: z => Math.abs(z - ul.C1[2]) < 1e-9 });
+        M.cerchio(ul.C1, ul.r1, bordo, 1.3 * k, -1, ul.id, 96);       /* bocca */
+        M.seg([0, 0, -0.6], [0, 0, 3.75], "c2", 1.2 * k, 0);         /* asse di rotazione (tratteggiato) */
+        M.curva(arco, "c1", 1.8 * k, 1);
+        const E = arco[arco.length - 1], T = G3.nor(G3.sub(E, arco[arco.length - 2])), Nn = G3.nor([E[0], E[1], 0]);
+        M.corpo({ t: "piatto", P: [G3.add(E, G3.mul(T, 0.32)), G3.add(E, G3.mul(Nn, 0.15)), G3.add(E, G3.mul(Nn, -0.15))], col: "#c8373b", op: 1, opaco: false });
+        G3.testo(M, arco[0], "rotazione", "c1", null, 0, 0, "700");
+      } };
+  })();
+  /* la sfera nel cilindro e la proiezione orizzontale sul cilindro; a destra il planisfero (disegno piano, fisso) */
+  SC10.carta = (() => {
+    const zz = [-0.8, 0.45, 0.85], fi = 65 * Math.PI / 180;
+    return { az: 15, el: 12, elMin: -70, sfondo: "#e9f1f7", nasc: true, scala: 2,
+      reg: vb => [vb[0], vb[1], vb[2] * 0.56, vb[3]],
+      costruisci(M) {
+        const k = M.fs / 14;
+        const cil = M.corpo({ t: "rot", C0: [0, 0, -1], C1: [0, 0, 1], r0: 1, r1: 1, col: null, opaco: false, N: 64 });
+        M.cerchio([0, 0, -1], 1, "k", 1.2 * k, -1, cil, 96); M.cerchio([0, 0, 1], 1, "k", 1.2 * k, -1, cil, 96);
+        M.cont([0, 0, -1], [0, 0, 1], 1, 1, "k", 1.4 * k, cil);
+        M.sfera([0, 0, 0], 1, "c2", 1.8 * k, "#cfe0f5", 1);
+        /* proiezione orizzontale di tre punti della sfera sul cilindro (in un semipiano verticale che, nella vista iniziale,
+           sta davanti alla sfera) */
+        const u = [Math.cos(fi), Math.sin(fi), 0];
+        zz.forEach(z => M.seg(G3.mul(u, Math.sqrt(1 - z * z)).map((x, i) => i === 2 ? z : x), [u[0], u[1], z], "c1", 1.8 * k, -1));
+      },
+      extra(vb, fs) {
+        /* planisfero equivalente: il disegno di 160 × 120 (riquadro 56 × 60) portato nella parte destra del riquadro */
+        const rx = vb[0] + vb[2] * 0.6, rw = vb[2] * 0.36, ry = vb[1] + vb[3] * 0.2, rh = vb[3] * 0.56;
+        const q = Math.min(rw / 56, rh / 60), tx = rx + (rw - 56 * q) / 2 - 96 * q, ty = ry + (rh - 60 * q) / 2 - 30 * q;
+        const ne = ' vector-effect="non-scaling-stroke"';
+        return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${q.toFixed(4)})"><rect x="96" y="30" width="56" height="60" fill="#fff" stroke="${K}"${ne}/>${[0, 1, 2, 3].map(j => `<line x1="96" y1="${30 + 15 * j}" x2="152" y2="${30 + 15 * j}" stroke="#9aa4b8" stroke-width="0.6"${ne}/>`).join("")}` +
+          `<path d="M100 58 q10 -14 20 -4 q8 6 14 -2 q6 -8 14 2 l0 14 q-12 6 -20 0 q-14 -4 -28 2 z" fill="#cfe3c2" stroke="${V}" stroke-width="0.8"${ne}/></g>` +
+          `<text x="${(tx + 124 * q).toFixed(1)}" y="${(ty + 90 * q + fs * 1.3).toFixed(1)}" font-size="${Math.min(fs * 0.9, rw / 12).toFixed(1)}" font-family="serif" font-weight="700" text-anchor="middle" fill="${K}">planisfero equivalente</text>`;
+      } };
   })();
   /* le monete: due pile di nove monete uguali, una diritta e una spostata di lato */
   SC10.monete = (() => {
-    const r = 0.55, s = 0.2, ogg = [], bb = [];
-    for (let k = 0; k < 9; k++) {
-      [[0, -0.95], [0.6 * Math.sin(Math.PI / 2 * k / 8), 0.8]].forEach(([sp, y0]) => {
-        const C = [0, y0 + sp, k * s]; ogg.push(G3.cil(C, r, s, { f: G, ft: "#e9c55a", fb: "#b08510", s: "#8a6a10", w: 0.7, N: 24, centro: G3.add(C, [0, 0, s / 2]) }));
-        bb.push(G3.add(C, [r, r, 0]), G3.add(C, [-r, -r, s]), G3.add(C, [r, -r, s]), G3.add(C, [-r, r, 0]));
-      });
-    }
-    return { az: 25, el: 18, elMin: -60, area: [24, 24, 136, 112], bb, sfondo: `<rect width="160" height="120" fill="${C}"/>`, ogg,
-      fissi: T10(80, 14, "stesse monete, stesso volume", 9, K, "middle", 700) };
+    const r = 0.55, h = 0.2, pile = [[0, -0.95], [1, 0.8]];
+    const centro = (f, y0, k) => [0, y0 + f * 0.6 * Math.sin(Math.PI / 2 * k / 8), k * h];
+    return { az: 25, el: 18, elMin: -60, sfondo: C, titolo: "stesse monete, stesso volume", scala: 3,
+      costruisci(M) {
+        const kk = M.fs / 14, bordo = "#8a6a10";
+        pile.forEach(([f, y0]) => {
+          for (let k = 0; k < 9; k++) { const C0 = centro(f, y0, k); M.corpo({ t: "rot", C0, C1: G3.add(C0, [0, 0, h]), r0: r, r1: r, col: G, cap0: { col: "#b08510" }, cap1: { col: "#e9c55a" }, N: 48 }); }
+          /* bordi di ogni moneta (docente, 19/12/2026, pomeriggio): nella pila spostata ogni moneta ha anche la sua base sotto
+             (prima mancava: dell'ellisse fra due monete si vedeva solo la parte della moneta di sotto, da un lato) */
+          M.bordiRot(M.corpi.slice(-9), bordo, 0.9 * kk, { giunture: true, n: 72 });
+        });
+      } };
   })();
-  /* la sfera nel cilindro e la proiezione orizzontale sul cilindro; a destra il planisfero (fisso) */
-  SC10.carta = (() => {
-    const dietroB = (t, v) => !(Math.cos(t) * v.oc[0] + Math.sin(t) * v.oc[1] > 0 || -v.oc[2] > 0), dietroT = (t, v) => !(Math.cos(t) * v.oc[0] + Math.sin(t) * v.oc[1] > 0 || v.oc[2] > 0);
-    const contorno = (P, v) => {
-      const R2 = Math.hypot(v.oc[0], v.oc[1]); if (R2 < 1e-6) return "";
-      const ph = Math.atan2(v.oc[1], v.oc[0]); let o = "";
-      [1, -1].forEach(sg => { const t = ph + sg * Math.PI / 2, a = P([Math.cos(t), Math.sin(t), -1]), b = P([Math.cos(t), Math.sin(t), 1]); o += `<line x1="${G3.f1(a[0])}" y1="${G3.f1(a[1])}" x2="${G3.f1(b[0])}" y2="${G3.f1(b[1])}" stroke="${K}" stroke-width="1.3"/>`; });
-      return o;
-    };
-    const zz = [-0.67, 0, 0.6], segm = zz.map(z => [[0, Math.sqrt(1 - z * z), z], [0, 1, z]]);
-    const proiez = davanti => (P, v) => (v.oc[1] > 0) === davanti ? segm.map(([a, b]) => { const A = P(a), B2 = P(b); return `<line x1="${G3.f1(A[0])}" y1="${G3.f1(A[1])}" x2="${G3.f1(B2[0])}" y2="${G3.f1(B2[1])}" stroke="${R}" stroke-width="1.2"/><circle cx="${G3.f1(B2[0])}" cy="${G3.f1(B2[1])}" r="1.6" fill="${R}"/>`; }).join("") : "";
-    const bb = []; [-1, 1].forEach(z => [0, 1, 2, 3].forEach(k => bb.push([Math.cos(k * Math.PI / 2), Math.sin(k * Math.PI / 2), z])));
-    return { az: 15, el: 12, elMin: -70, area: [14, 12, 84, 110], bb, sfondo: `<rect width="160" height="120" fill="#e9f1f7"/>`,
-      ogg: [{ t: "cerchio3", C: [0, 0, -1], r: 1, s: K, w: 1, dietro: dietroB, livello: 0 }, { t: "cerchio3", C: [0, 0, 1], r: 1, s: K, w: 1, dietro: dietroT, livello: 0 },
-        { t: "fun", livello: 1, fn: proiez(false) }, { t: "sfera", C: [0, 0, 0], r: 1, f: "#cfe0f5", s: B, w: 1.6, livello: 2 },
-        { t: "fun", livello: 3, fn: proiez(true) }, { t: "fun", livello: 3, fn: contorno }],
-      fissi: `<rect x="96" y="30" width="56" height="60" fill="#fff" stroke="${K}"/>${[0, 1, 2, 3].map(k => `<line x1="96" y1="${30 + 15 * k}" x2="152" y2="${30 + 15 * k}" stroke="#9aa4b8" stroke-width="0.6"/>`).join("")}
-    <path d="M100 58 q10 -14 20 -4 q8 6 14 -2 q6 -8 14 2 l0 14 q-12 6 -20 0 q-14 -4 -28 2 z" fill="#cfe3c2" stroke="${V}" stroke-width="0.8"/>${T10(124, 104, "planisfero equivalente", 8, K, "middle", 700)}` };
+  /* la lattina: cilindro rosso con la fascia bianca dell'etichetta, misure h e 2r */
+  SC10.lattina = (() => {
+    const r = 0.62, h = 2.2, fasce = [[0, 0.41, "#c8373b"], [0.41, 0.69, "#f4f1ec"], [0.69, 1, "#c8373b"]];
+    return { az: 25, el: 16, elMin: -60, sfondo: "#e9f1f7", scala: 3,
+      voci: [{ P: [0, 0, 0], r: r + 0.4, n: [0, 0, 1], e: 30 }, { P: [0, 0, h], r: r + 0.4, n: [0, 0, 1], e: 30 }, { P: [0, 0, -(r + 0.2)], r: r + 0.1, n: [0, 0, 1], e: 30 }],
+      costruisci(M, v) {
+        const k = M.fs / 14, bordo = "#7d2224";
+        const pz = fasce.map(([a, b, col], i) => M.corpo({ t: "rot", C0: [0, 0, a * h], C1: [0, 0, b * h], r0: r, r1: r, col, N: 64,
+          cap0: { col: i === 0 ? "#a52c2f" : col }, cap1: { col: i === 2 ? "#d9d4ca" : col } }));
+        const b = M.corpi.slice(-3);
+        b.forEach((x, i) => { M.cont(x.C0, x.C1, r, r, bordo, 1 * k, x.id); });
+        M.cerchio([0, 0, 0], r, bordo, 1 * k, -1, b[0].id, 96); M.cerchio([0, 0, h], r, bordo, 1.2 * k, -1, b[2].id, 96);
+        /* «330 mL» sulla fascia bianca, dalla parte di chi guarda */
+        const fr = G3.nor([v.oc[0], v.oc[1], 0]);
+        if (Math.hypot(v.oc[0], v.oc[1]) > 0.2) G3.testo(M, [fr[0] * r, fr[1] * r, 0.55 * h], "330 mL", "c1", null, 0, 0, "700", M.fs < 12 ? 6.5 : 0, 1);
+        /* misure: h su una retta verticale accanto alla lattina, 2r sotto la base */
+        const dxh = G3.nor([v.dx[0], v.dx[1], 0]), xA = G3.mul(dxh, r + 0.32);
+        M.seg(xA, G3.add(xA, [0, 0, h]), "k", 1 * k, 1);
+        G3.testo(M, G3.add(xA, [0, 0, h / 2]), "h", "k", 0, 4, 1);
+        const zb = -(r * Math.abs(v.oc[2]) + 0.16), a = G3.add(G3.mul(dxh, -r), [0, 0, zb]), b2 = G3.add(G3.mul(dxh, r), [0, 0, zb]);
+        M.seg(a, b2, "k", 1 * k, 1);
+        G3.testo(M, [0, 0, zb], "2r", "k", -90, 6, 1);
+      } };
   })();
-  /* il tornio: vaso (superficie di rotazione) sul piatto rotondo, asse tratteggiato e freccia della rotazione */
-  SC10.tornio = (() => {
-    const prof = [[0.01, 0], [0.82, 0], [1.08, 0.3], [1.24, 0.7], [1.27, 1.05], [1.15, 1.45], [0.9, 1.8], [0.66, 2.1], [0.55, 2.35], [0.6, 2.65], [0.72, 2.95]];
-    const bb = []; [-0.25, 3.0].forEach(z => [0, 1, 2, 3].forEach(k => bb.push([1.7 * Math.cos(k * Math.PI / 2), 1.7 * Math.sin(k * Math.PI / 2), z]))); bb.push([0, 0, 3.7]);
-    const freccia = (P, v) => {
-      const z = 3.45, r = 0.85, Q = []; for (let k = 0; k <= 24; k++) { const t = (40 + 270 * k / 24) * Math.PI / 180; Q.push(P([r * Math.cos(t), r * Math.sin(t), z])); }
-      const a = Q[Q.length - 1], b = Q[Q.length - 3], d = [a[0] - b[0], a[1] - b[1]], L = Math.hypot(...d) || 1, u = [d[0] / L, d[1] / L], n = [-u[1], u[0]];
-      const tip = `${G3.f1(a[0] + u[0] * 4)},${G3.f1(a[1] + u[1] * 4)} ${G3.f1(a[0] + n[0] * 3)},${G3.f1(a[1] + n[1] * 3)} ${G3.f1(a[0] - n[0] * 3)},${G3.f1(a[1] - n[1] * 3)}`;
-      const sx = Math.max(...Q.map(q => q[0]));
-      return `<polyline points="${G3.pts(Q)}" fill="none" stroke="${R}" stroke-width="1.6"/><polygon points="${tip}" fill="${R}"/>${T10(G3.f1(Math.min(sx + 4, 156)), G3.f1(Q[0][1] - 4), "rotazione", 9, R, sx + 40 > 160 ? "end" : "start", 700)}`;
-    };
-    return { az: 25, el: 15, elMin: -30, area: [30, 8, 128, 114], bb, sfondo: `<rect width="160" height="120" fill="${C}"/>`,
-      ogg: [G3.cil([0, 0, -0.25], 1.7, 0.2, { f: "#8f8676", ft: "#b9b2a3", fb: "#7a7264", s: "#6e675b", w: 0.8, livello: 0 }),
-        { t: "rot", C: [0, 0, -0.05], prof, f: "#c98b5b", fi: "#a86e44", s: "#7a4a2a", livello: 1 },
-        { t: "linee", l: [[[0, 0, -0.6], [0, 0, 3.75]]], s: B, w: 1.2, tr: "4 3", livello: 2 }, { t: "fun", livello: 3, fn: freccia }] };
-  })();
-  /* il palo e le due squadre: il palo è perpendicolare al pavimento perché è perpendicolare a due rette del pavimento */
-  SC10.squadra = (() => {
-    const p = 0.12, bb = [[-1.6, -1.9, 0], [1.6, 1.9, 0], [-1.6, 1.9, 0], [1.6, -1.9, 0], [0, 0, 2.9]];
-    const sq = (A, Bv, Cv, col) => ({ t: "poli", conv: false, f: [{ p: [A, Bv, Cv], f: col, s: col, w: 1.8, op: 0.12 }], C: G3.mul(G3.add(G3.add(A, Bv), Cv), 1 / 3) });
-    const A1 = [p, 0, 0], A2 = [0, -p, 0];
-    const retti = (P, v) => {
-      const q = (a, b, c) => `<polyline points="${G3.pts([P(a), P(b), P(c)])}" fill="none" stroke="${K}" stroke-width="0.8"/>`;
-      const g1 = P([0.8, 0, 0.75]), g2 = P([0, -0.75, 0.7]);
-      return q(G3.add(A1, [0.18, 0, 0]), G3.add(A1, [0.18, 0, 0.18]), G3.add(A1, [0, 0, 0.18])) + q(G3.add(A2, [0, -0.18, 0]), G3.add(A2, [0, -0.18, 0.18]), G3.add(A2, [0, 0, 0.18])) +
-        T10(G3.f1(g1[0] + 6), G3.f1(g1[1]), "90°", 10, B, "start", 700) + T10(G3.f1(g2[0] - 6), G3.f1(g2[1]), "90°", 10, V, "end", 700);
-    };
-    return { az: -40, el: 20, elMin: 5, area: [12, 8, 148, 100], bb, sfondo: `<rect width="160" height="120" fill="${C}"/>`,
-      ogg: [{ t: "poli", conv: false, livello: 0, f: [{ p: [[-1.6, -1.9, 0], [1.6, -1.9, 0], [1.6, 1.9, 0], [-1.6, 1.9, 0]], f: "#e3dccb", s: "#a39b8b", w: 0.8 }] },
-        G3.box([0, 0, 0], 2 * p, 2 * p, 2.9, "#a8743f", { C: [0, 0, 1.4] }),
-        sq(A1, [p, 0, 1.4], [1.25, 0, 0], B), sq(A2, [0, -p, 1.25], [0, -1.15, 0], V), { t: "fun", livello: 9, fn: retti }],
-      iso: [[-p, -p, 0], [p, -p, 0], [p, p, 0], [-p, p, 0], [-p, -p, 2.9], [p, -p, 2.9], [p, p, 2.9], [-p, p, 2.9]],
-      fissi: T10(80, 114, "due controlli bastano", 9, K, "middle", 700) };
-  })();
-  /* il cavalcavia: due strade a livelli diversi, in direzioni diverse; le loro linee di mezzeria sono rette sghembe */
-  SC10.cavalcavia = (() => {
-    const u2 = [Math.cos(Math.PI / 3), Math.sin(Math.PI / 3), 0], w2 = [-u2[1], u2[0], 0], L = 3.2, zq = 1.1, ls = 0.45;
-    const strada1 = [[-L, -ls, 0.01], [L, -ls, 0.01], [L, ls, 0.01], [-L, ls, 0.01]];
-    const bb = [[-L, -L, 0], [L, L, 0], [-L, L, 0], [L, -L, 0], [0, 0, 1.6]];
-    const ogg = [{ t: "poli", conv: false, livello: 0, f: [{ p: [[-L, -L, 0], [L, -L, 0], [L, L, 0], [-L, L, 0]], f: "#cfe3c2", s: "#a7c49a", w: 0.6 }] },
-      { t: "poli", conv: false, livello: 1, f: [{ p: strada1, f: "#8f8676", s: "#6e675b", w: 0.6 }] },
-      { t: "linee", livello: 2, l: [[[-L, 0, 0.02], [L, 0, 0.02]]], s: "#fff", w: 1, tr: "4 3" },
-      G3.box([1.9, -0.18, 0.01], 0.5, 0.26, 0.2, R, { livello: 3 })];
-    [-1.2, 1.2].forEach(t => ogg.push(G3.box(G3.mul(u2, t), 0.22, 0.22, zq, "#b9b2a3", { u: u2, livello: 4 })));
-    ogg.push(G3.box([0, 0, zq], 2 * L, 0.9, 0.16, "#a39b8b", { u: u2, livello: 5 }));
-    ogg.push({ t: "linee", livello: 6, l: [[G3.add(G3.mul(u2, -L), [0, 0, zq + 0.17]), G3.add(G3.mul(u2, L), [0, 0, zq + 0.17])]], s: "#fff", w: 1, tr: "4 3" });
-    ogg.push(G3.box(G3.add(G3.mul(u2, 1.6), G3.add(G3.mul(w2, -0.2), [0, 0, zq + 0.16])), 0.5, 0.26, 0.2, B, { u: u2, livello: 7 }));
-    return { az: 20, el: 24, elMin: 5, area: [6, 20, 154, 116], bb, sfondo: `<rect width="160" height="120" fill="#e9f1f7"/>`, ogg,
-      iso: [[-L, -ls, 0], [L, -ls, 0], [L, ls, 0], [-L, ls, 0]],
-      fissi: T10(80, 12, "le due strade sono sghembe", 9, K, "middle", 700) };
-  })();
-  const G10ILLd = (nome, az, el) => G3.scena(SC10[nome], az, el);
-  /* scala della vista iniziale: ruotando, la figura non diventa più grande */
-  Object.keys(SC10).forEach(n => { const d = SC10[n], v = G3.vista(d.az, d.el), xs = d.bb.map(q => G3.dot(q, v.dx)), ys = d.bb.map(q => G3.dot(q, v.su)); d.sc0 = Math.min((d.area[2] - d.area[0]) / (Math.max(...xs) - Math.min(...xs)), (d.area[3] - d.area[1]) / (Math.max(...ys) - Math.min(...ys))); });
-  window.G10ILL = {
-    scene: SC10, disegna: G10ILLd,
-    /* vista (quasi) isometrica con la stessa regola delle figure del capitolo (G10vistaIso in animazioni.js) */
-    iso: nome => { const d = SC10[nome], P = d.iso || []; return window.G10vistaIso ? window.G10vistaIso(P, [], d.sc0) : { az: 45, el: 35.26, spostata: false }; }
-  };
-  const sG10r = (id) => `<svg data-d="ill-${id}" data-chiave="ill-${id}" data-g10ill="${id.replace("g10_", "")}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img">${G10ILLd(id.replace("g10_", ""), SC10[id.replace("g10_", "")].az, SC10[id.replace("g10_", "")].el)}</svg>`;
-  I.g10_cavalcavia = sG10r("g10_cavalcavia");
-  I.g10_squadra = sG10r("g10_squadra");
-  I.g10_pallone = sG10r("g10_pallone");
-  I.g10_tornio = sG10r("g10_tornio");
-  I.g10_carta = sG10r("g10_carta");
-  I.g10_monete = sG10r("g10_monete");
-  I.g10_lattina = sG10r("g10_lattina");
+  window.G10ILL = { scene: SC10 };
+  /* il disegno statico si fa quando la pagina lo chiede (dopo il caricamento di animazioni.js, che contiene il motore) */
+  const G10illCache = {};
+  Object.keys(SC10).forEach(n => Object.defineProperty(I, "g10_" + n, {
+    enumerable: true, configurable: true,
+    get: () => G10illCache[n] || (window.G10ILLsvg ? (G10illCache[n] = window.G10ILLsvg(n)) : "")
+  }));
   /* ==== FINE CAPITOLO G10 ==== */
   /* ==== NUOVE ILLUSTRAZIONI: un blocco per capitolo, sopra questa riga ==== */
   Object.entries(FOTO).forEach(([k, f]) => { I[k] = `<img class="foto" src="img/${k}.jpg" alt="${f[0]}" title="Foto: ${f[1]}, ${f[2]}, Wikimedia Commons">`; });
