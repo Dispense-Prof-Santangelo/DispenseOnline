@@ -9024,31 +9024,6 @@
   const G10sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const G10cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   function G10pt(v, P, sc, cx, cy) { return [cx + sc * G10dot(P, v.dx), cy - sc * G10dot(P, v.su)]; }
-  const G10poly = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
-  const G10tx = (s, x, y, t, col, an, sz, it) => S("text", { x, y, "font-size": sz || 15, "text-anchor": an || "middle", fill: col || G10c.k, "font-family": "serif", "font-style": it ? "italic" : "normal", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, s, t);
-  /* disegno di un poliedro convesso (vertici V, facce F con i vertici in senso antiorario visto da fuori):
-     facce davanti colorate, spigoli visibili pieni, spigoli nascosti tratteggiati; liscio = facce di un solido di rotazione
-     (si disegnano solo i bordi fra gruppi diversi e il contorno) */
-  function G10solido(s, v, V, F, sc, cx, cy, col, gruppi, dentro) {
-    const P = V.map(p => G10pt(v, p, sc, cx, cy));
-    const nor = F.map(f => G10cr(G10sub(V[f[1]], V[f[0]]), G10sub(V[f[2]], V[f[0]])));
-    const davanti = nor.map(n => G10dot(n, v.oc) > 1e-9);
-    F.forEach((f, i) => { if (davanti[i]) S("polygon", { points: G10poly(f.map(k => P[k])), fill: G10l[col], "fill-opacity": .75, stroke: "none" }, s); });
-    const sp = {};
-    F.forEach((f, i) => f.forEach((a, j) => { const b = f[(j + 1) % f.length], k = a < b ? a + "-" + b : b + "-" + a; (sp[k] = sp[k] || []).push(i); }));
-    const linee = [[], []];
-    Object.keys(sp).forEach(k => {
-      const [i1, i2] = sp[k]; const [a, b] = k.split("-").map(Number);
-      if (gruppi && gruppi[i1] === gruppi[i2] && davanti[i1] === davanti[i2]) return;   /* spigolo interno di una superficie liscia */
-      const vis = davanti[i1] || davanti[i2];
-      if (gruppi && gruppi[i1] === gruppi[i2] && gruppi[i1] === 0) { linee[1].push([a, b]); return; }       /* contorno */
-      linee[vis ? 1 : 0].push([a, b]);
-    });
-    linee[0].forEach(([a, b]) => S("line", { x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1], stroke: G10c.k, "stroke-width": 1.3, "stroke-dasharray": "5 4", opacity: .8 }, s));
-    if (dentro) dentro();   /* figure interne (sezioni): sopra gli spigoli nascosti, sotto quelli visibili */
-    linee[1].forEach(([a, b]) => S("line", { x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1], stroke: G10c.k, "stroke-width": 2.2, "stroke-linecap": "round" }, s));
-    return P;
-  }
   /* mesh dei solidi: [vertici, facce, gruppi (0 = superficie laterale liscia, 1, 2 = basi)] */
   function G10mesh(nome) {
     const V = [], F = [], g = [], N = 40;
@@ -9095,9 +9070,47 @@
     try { ANIM.g7_passi(el, stampa); } finally { window.G7_PASSI = salva; }
   };
 
+  /* ======== G10 ─ Animazioni con il motore delle figure (docente, 18/12/2026, notte) ========
+     A ogni cambiamento (cursore, pulsante o rotazione) l'animazione costruisce un modello 3D nello stesso formato delle
+     figure (G10mod: punti, spigoli, curve, sfere, contorni apparenti, etichette, più i corpi con il loro colore) e lo disegna
+     con G10disegnaModello: parti nascoste calcolate, ordine dei riempimenti calcolato nello spazio (G10ordinaCorpi),
+     etichette sistemate senza sovrapporsi, con l'isteresi e il movimento morbido delle figure. La scala e la posizione
+     restano quelle scelte da ogni animazione (mappa). Nelle sezioni (Cavalieri, scodella) la parte dei solidi dalla parte
+     di chi guarda rispetto al piano secante è disegnata trasparente («spaccato»), così la sezione colorata si vede davvero. */
+  function G10mod(az, el, opz) {
+    opz = opz || {};
+    const M = { az, el, sc0: 1, ox0: 0, oy0: 0, W0: 0, H0: 0, fs: opz.fs || 15, scala: opz.scala || 5, nasc: opz.nasc === false ? 0 : 1,
+      OCC: [], cmd: [], corpi: [], mappa: opz.mappa };
+    M.seg = (a, b, col, w, vis, dentro) => M.cmd.push(["s", 0, 0, a, b, col, w, vis === undefined ? -1 : vis, dentro || 0]);
+    M.curva = (pts, col, w, vis, dentro) => M.cmd.push(["c", 0, 0, pts, col, w, vis === undefined ? -1 : vis, dentro || 0]);
+    M.cerchio = (C, r, col, w, vis, dentro, n) => M.curva(G10cerchio3(C, [0, 0, 1], r, n || 72), col, w, vis, dentro);
+    M.cont = (C0, C1, r0, r1, col, w, salta, dentro) => M.cmd.push(["g", 0, 0, C0, C1, r0, r1, col, w, salta || 0, dentro || 0]);
+    M.csf = (C, r, zmin, zmax, col, w, vis) => M.cmd.push(["k", 0, 0, C, r, zmin, zmax, col, w, vis === undefined ? -1 : vis]);
+    M.sfera = (C, r, col, w, f, op) => { M.cmd.push(["S", 0, 0, C, r, col, w, f, op]); M.OCC.push({ t: 1, C, r, own: 0 }); };
+    M.punto = (nome, P, col, pal) => M.cmd.push(["P", 0, 0, nome, nome, P, col || "k", pal ? 1 : 0, 0]);
+    M.pallino = (P, col) => M.cmd.push(["d", 0, 0, P, col || "k"]);
+    M.testo = (P, t, col, ang, dist, size) => M.cmd.push(["x", 0, 0, P, t, col || "k", 0, 0, 0, size || 0, 0, ang, dist || 0]);
+    M.corpo = b => { b.id = ++G10idc; if (b.opaco === undefined) b.opaco = true; if (b.op === undefined) b.op = 1; M.corpi.push(b); return b.id; };
+    return M;
+  }
+  /* disegno di un modello di un'animazione nella sua svg; extra = disegno piano aggiunto (non ruota) */
+  function G10disegnaAnim(s, M, mem, et, extra) {
+    const vb = (s.getAttribute("viewBox") || "0 0 400 300").split(/[\s,]+/).map(Number);
+    const ris = G10disegnaModello(M, M.az, M.el, vb, mem, 0);
+    s.innerHTML = ris.svg + (extra || "");
+    G10animaEtichette(s, et, ris.lab);
+    s._g10ultimo = { M, ris };       /* per i controlli automatici (controlla_animazioni_g10.py) */
+    return ris;
+  }
+  const G10spigoli = (V, F) => {     /* spigoli di un poliedro (una volta sola ciascuno) */
+    const visti = new Set(), out = [];
+    F.forEach(f => f.forEach((a, j) => { const b = f[(j + 1) % f.length], k = a < b ? a + "-" + b : b + "-" + a; if (!visti.has(k)) { visti.add(k); out.push([V[a], V[b]]); } }));
+    return out;
+  };
+
   /* G10-2 ─ Solidi che ruotano: si sceglie il solido e lo si gira nel visualizzatore 3D (sul computer anche trascinandolo con il mouse o con le frecce) */
   ANIM.g10_solidi = function (el, stampa) {
-    const stato = { az: 25, el: 22, nome: "cubo" };
+    const stato = { az: 25, el: 22, nome: "cubo" }, mem = {}, et = {};
     const NOMI = { cubo: "cubo", prisma: "prisma esagonale", piramide: "piramide quadrangolare", tetraedro: "tetraedro", ottaedro: "ottaedro", cilindro: "cilindro", cono: "cono", tronco: "tronco di cono", sfera: "sfera" };
     const COL = { cubo: "o", prisma: "c2", piramide: "c3", tetraedro: "c1", ottaedro: "c2", cilindro: "c2", cono: "c3", tronco: "o", sfera: "c4" };
     const box = H("div", {}, el); const W = 420, Hh = 300;
@@ -9105,28 +9118,26 @@
     s.dataset.chiave = "g10solidi"; /* chiave fissa: il disegno cambia mentre il solido ruota, la descrizione resta (js/descrizioni-figure.js) */
     const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
     function disegna() {
-      while (s.firstChild) s.removeChild(s.firstChild);
-      const v = G10vista(stato.az, stato.el), sc = 70, cx = W / 2, cy = Hh / 2;
-      if (stato.nome === "sfera") {
-        const r = 1.6 * sc;
-        S("circle", { cx, cy, r, fill: G10l.c4, "fill-opacity": .75, stroke: G10c.k, "stroke-width": 2.2 }, s);
-        /* equatore e meridiano: parte davanti piena, parte dietro tratteggiata */
-        [[[1, 0, 0], [0, 1, 0]], [[1, 0, 0], [0, 0, 1]]].forEach(([e1, e2]) => {
-          for (let k = 0; k < 72; k++) {
-            const t0 = 2 * Math.PI * k / 72, t1 = 2 * Math.PI * (k + 1) / 72;
-            const p0 = [0, 1, 2].map(i => 1.6 * (Math.cos(t0) * e1[i] + Math.sin(t0) * e2[i])), p1 = [0, 1, 2].map(i => 1.6 * (Math.cos(t1) * e1[i] + Math.sin(t1) * e2[i]));
-            const m = [0, 1, 2].map(i => (p0[i] + p1[i]) / 2), dav = G10dot(m, v.oc) >= 0;
-            const a = G10pt(v, p0, sc, cx, cy), b = G10pt(v, p1, sc, cx, cy);
-            S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: G10c.k, "stroke-width": dav ? 1.6 : 1.1, "stroke-dasharray": dav ? "" : "4 4" }, s);
-          }
-        });
-        S("circle", { cx, cy, r: 3, fill: G10c.k }, s);
+      const M = G10mod(stato.az, stato.el, { scala: 2, mappa: { s: 70, ox: W / 2, oy: Hh / 2 } }), nome = stato.nome;
+      if (nome === "sfera") {
+        M.sfera([0, 0, 0], 1.6, "k", 2.2, "c4", .75);
+        M.curva(G10cerchio3([0, 0, 0], [0, 0, 1], 1.6, 72), "k", 1.6);       /* equatore e meridiano: dietro tratteggiati */
+        M.curva(G10cerchio3([0, 0, 0], [0, 1, 0], 1.6, 72), "k", 1.6);
+        M.pallino([0, 0, 0]);
+      } else if (["cilindro", "cono", "tronco"].includes(nome)) {
+        const r0 = 1.4, r1 = nome === "cilindro" ? 1.4 : nome === "cono" ? 0 : 0.7, C0 = [0, 0, -1.3], C1 = [0, 0, 1.3];
+        const id = M.corpo({ t: "rot", C0, C1, r0, r1, col: COL[nome], op: .75, N: 64 });
+        M.cerchio(C0, r0, "k", 2.2, -1, 0, 96); if (r1 > 0) M.cerchio(C1, r1, "k", 2.2, -1, 0, 96);
+        M.cont(C0, C1, r0, r1, "k", 2.2, id);
       } else {
-        const [V, F, gr] = G10mesh(stato.nome === "tronco" ? "tronco" : stato.nome);
-        G10solido(s, v, V, F, sc, cx, cy, COL[stato.nome], gr);
+        const [V, F] = G10mesh(nome);
+        M.corpo({ t: "poli", V, F, col: COL[nome], op: .75 });
+        G10spigoli(V, F).forEach(([a, b]) => M.seg(a, b, "k", 2.2));
       }
+      G10disegnaAnim(s, M, mem, et);
       lett.innerHTML = `Solido → <b>${NOMI[stato.nome]}</b>. Per girarlo usa il pulsante «Ruota in 3D» in alto a destra della figura (sul computer anche trascinandola con il mouse o con le frecce della tastiera). Gli spigoli nascosti sono tratteggiati.`;
     }
+    s._g10anim = { stato, disegna, nomi: Object.keys(NOMI), scegli: k => { stato.nome = k; disegna(); } };
     if (!stampa) {
       const com = H("div", { class: "comandi" }, el);
       const bs = Object.keys(NOMI).map(k => [k, bottone(com, NOMI[k], () => { stato.nome = k; bs.forEach(([k2, b]) => b.classList.toggle("secondario", k2 !== k)); disegna(); }, k !== "cubo")]);
@@ -9143,7 +9154,7 @@
   /* G10-3 ─ Lo sviluppo del cubo e della piramide: le facce ruotano attorno agli spigoli della base */
   ANIM.g10_sviluppo = function (el, stampa) {
     let t = stampa ? 0.55 : 0, tipo = "cubo";
-    const stato = { az: 30, el: 30 };
+    const stato = { az: 30, el: 30 }, mem = {}, et = {};
     const box = H("div", {}, el); const W = 440, Hh = 300;
     const s = svg(box, W, Hh); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-sviluppo");
     s.dataset.chiave = "g10sviluppo"; /* chiave fissa: il disegno cambia ruotando */
@@ -9171,7 +9182,6 @@
       return out;
     }
     function disegna() {
-      while (s.firstChild) s.removeChild(s.firstChild);
       const v = G10vista(stato.az, stato.el), c0 = [1, 1, 0];
       /* scala e centro scelti sulle due posizioni estreme (chiuso e aperto), così la figura non esce mai dal riquadro */
       const t0 = t, est = [];
@@ -9180,14 +9190,21 @@
       const xs = est.map(q => q[0]), ys = est.map(q => q[1]);
       const sc = Math.min((W - 30) / (Math.max(...xs) - Math.min(...xs)), (Hh - 30) / (Math.max(...ys) - Math.min(...ys)));
       const cx = W / 2 - sc * (Math.max(...xs) + Math.min(...xs)) / 2, cy = Hh / 2 - sc * (Math.max(...ys) + Math.min(...ys)) / 2;
-      const F = facce().map(f => ({ ...f, z: f.p.reduce((a, q) => a + G10dot(q, v.oc), 0) / f.p.length }));
-      F.sort((a, b) => a.z - b.z);
-      F.forEach(f => S("polygon", { points: G10poly(f.p.map(q => G10pt(v, G10sub(q, c0), sc, cx, cy))), fill: G10l[f.c], "fill-opacity": .85, stroke: G10c.k, "stroke-width": 1.8, "stroke-linejoin": "round" }, s));
+      const M = G10mod(stato.az, stato.el, { scala: 3, mappa: { s: sc, ox: cx, oy: cy } });
+      const F = facce().map(f => f.p.map(q => G10sub(q, c0))), visti = new Set();
+      facce().forEach((f, i) => M.corpo({ t: "piatto", P: F[i], col: f.c, op: .88 }));
+      const chiave = q => q.map(x => Math.round(x * 1e6)).join(",");
+      F.forEach(P => P.forEach((a, j) => {
+        const b = P[(j + 1) % P.length], k1 = chiave(a) + "|" + chiave(b), k2 = chiave(b) + "|" + chiave(a);
+        if (visti.has(k1) || visti.has(k2)) return; visti.add(k1); M.seg(a, b, "k", 1.8);
+      }));
+      G10disegnaAnim(s, M, mem, et);
       const perc = Math.round(t * 100);
       lett.innerHTML = t === 0 ? (tipo === "cubo" ? "Il cubo è chiuso. Sposta il cursore per aprirlo." : "La piramide è chiusa. Sposta il cursore per aprirla.") :
         t === 1 ? `Lo sviluppo è completo, ${tipo === "cubo" ? "sei quadrati a forma di croce" : "un quadrato e quattro triangoli isosceli congruenti"}. L'area dello sviluppo è l'area totale del solido.` :
         `Apertura ${perc}%. Ogni faccia laterale ruota attorno a uno spigolo della base.`;
     }
+    s._g10anim = { stato, disegna, poni: (x, tp) => { t = x; if (tp) tipo = tp; disegna(); } };
     if (!stampa) {
       const com = H("div", { class: "comandi" }, el);
       cursore(com, "Apertura (%)", 0, 100, 0, x => { t = x / 100; disegna(); });
@@ -9201,17 +9218,16 @@
   /* G10-4 ─ Le sezioni del cubo: un piano perpendicolare alla diagonale DF (o parallelo alla base) che si sposta */
   ANIM.g10_sezioni = function (el, stampa) {
     let pos = 50, modo = "diag";
-    const stato = { az: 25, el: 22 };
+    const stato = { az: 25, el: 22 }, mem = {}, et = {};
     const box = H("div", {}, el); const W = 420, Hh = 300;
     const s = svg(box, W, Hh); s.style.maxWidth = "440px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-sezioni");
     s.dataset.chiave = "g10sezioni"; /* chiave fissa: il disegno cambia ruotando */
     const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
     const l = 2, Vn = { A: [l, 0, 0], B: [l, l, 0], C: [0, l, 0], D: [0, 0, 0], E: [l, 0, l], F: [l, l, l], G: [0, l, l], H: [0, 0, l] };
     const Fc = [["A", "D", "C", "B"], ["E", "F", "G", "H"], ["A", "B", "F", "E"], ["B", "C", "G", "F"], ["C", "D", "H", "G"], ["D", "A", "E", "H"]];
-    const SP = ["AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "AE", "BF", "CG", "DH"], sc0 = 72, etS = {};
+    const SP = ["AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "AE", "BF", "CG", "DH"], sc0 = 72;
     function disegna() {
-      while (s.firstChild) s.removeChild(s.firstChild);
-      const v = G10vista(stato.az, stato.el), sc = 72, cx = W / 2, cy = Hh / 2 + 10, c0 = [1, 1, 1];
+      const c0 = [1, 1, 1];
       const V = Object.keys(Vn).map(k => G10sub(Vn[k], c0)), idx = Object.fromEntries(Object.keys(Vn).map((k, i) => [k, i]));
       const n = modo === "diag" ? [1, 1, 1] : modo === "obliquo" ? [2, 3, 4] : [0, 0, 1];
       const lim = modo === "diag" ? Math.sqrt(3) : modo === "obliquo" ? 9 / Math.sqrt(29) : 1, d = -lim + 2 * lim * pos / 100;   /* il piano è n · P = d·|n| */
@@ -9229,10 +9245,17 @@
         const e1 = G10sub(un[0], c), e2 = G10cr(u, e1);
         un.sort((p, q) => Math.atan2(G10dot(G10sub(p, c), e2), G10dot(G10sub(p, c), e1)) - Math.atan2(G10dot(G10sub(q, c), e2), G10dot(G10sub(q, c), e1)));
       }
-      /* la sezione è dentro il cubo: si disegna dopo gli spigoli nascosti e prima di quelli visibili */
-      G10solido(s, v, V, Fc.map(f => f.map(k => idx[k])), sc, cx, cy, "k", null, () => {
-        if (un.length >= 3) S("polygon", { points: G10poly(un.map(p => G10pt(v, p, sc, cx, cy))), fill: G10l.c1, "fill-opacity": .8, stroke: G10c.c1, "stroke-width": 2.6, "stroke-linejoin": "round" }, s);
-      });
+      /* il cubo è trasparente (vetro): nasconde i propri spigoli di dietro (tratteggiati) ma non la sezione, che sta dentro
+         e si vede attraverso le facce davanti (contorno della sezione dichiarato sempre pieno, come nelle figure) */
+      const M = G10mod(stato.az, stato.el, { scala: 2, mappa: { s: 72, ox: W / 2, oy: Hh / 2 + 10 } });
+      M.corpo({ t: "poli", V, F: Fc.map(f => f.map(k => idx[k])), col: "k", op: .4 });
+      SP.forEach(e => M.seg(V[idx[e[0]]], V[idx[e[1]]], "k", 2.2));
+      if (un.length >= 3) {
+        M.corpo({ t: "piatto", P: un, col: "c1", op: .85, opaco: false });
+        M.curva(un.concat([un[0]]), "c1", 2.6, 1);
+      }
+      Object.keys(Vn).forEach((k, i) => M.punto(k, V[i]));
+      G10disegnaAnim(s, M, mem, et);
       if (un.length >= 3) {
         const lati = un.map((p, i) => Math.hypot(...G10sub(un[(i + 1) % un.length], p)));
         const reg = Math.max(...lati) - Math.min(...lati) < 1e-6;
@@ -9242,12 +9265,9 @@
         if (modo === "diag") nome += ` con il lato ${reg ? "di " + G10n(lati[0] * 3, 2) + " cm" : "di " + G10n(Math.min(...lati) * 3, 2) + " cm e di " + G10n(Math.max(...lati) * 3, 2) + " cm"}`;
         else if (modo === "base") nome += ` con il lato di ${G10n(lati[0] * 3, 2)} cm`;
       } else if (un.length) nome = "un solo vertice del cubo";
-      /* nomi dei vertici: lontano dal centro, senza coprire spigoli o altri nomi (come nelle figure ruotabili) */
-      const Pv = V.map(p => G10pt(v, p, sc, cx, cy)), ost = SP.map(e => [Pv[idx[e[0]]], Pv[idx[e[1]]]]);
-      const lab = Object.keys(Vn).map((k, i) => ({ k, q: Pv[i], sz: 15, ang: Math.atan2(-(Pv[i][1] - cy), Pv[i][0] - cx) * 180 / Math.PI, tw: k, col: G10c.k, pt: true, dist: 0, anc: "middle" }));
-      G10etAnimazione(s, etS, lab, ost, Pv.map(q => [q[0] - 1.5, q[1] - 1.5, q[0] + 1.5, q[1] + 1.5]));   /* isteresi e movimento morbido */
       lett.innerHTML = `Cubo di spigolo 6 cm. ${modo === "diag" ? "Piano perpendicolare alla diagonale DF" : modo === "obliquo" ? "Piano inclinato rispetto a tutte le facce" : "Piano parallelo alla base ABCD"} → la sezione è <b>${nome}</b>.`;
     }
+    s._g10anim = { stato, disegna, poni: (x, m) => { pos = x; if (m) modo = m; disegna(); } };
     if (!stampa) {
       const com = H("div", { class: "comandi" }, el);
       cursore(com, "Posizione del piano", 0, 100, 50, x => { pos = x; disegna(); });
@@ -9258,20 +9278,6 @@
     disegna();
   };
 
-  /* visibilità di un punto della circonferenza di base di un solido di rotazione convesso con l'asse verticale: si vede se
-     la superficie laterale o la base, in quel punto, è rivolta verso chi guarda (nl = normale laterale, nb = normale della base) */
-  const G10vedi = (v, nl, nb) => G10dot(nl, v.oc) > 1e-9 || G10dot(nb, v.oc) > 1e-9;
-  /* circonferenza orizzontale (centro C, raggio r) disegnata a tratti pieni e tratteggiati secondo vede(t) */
-  function G10circVis(s, v, C, r, P, vede, col, w, tutta) {
-    const N = 72; let corsa = [], st = null;
-    const fine = () => { if (corsa.length > 1) S("polyline", { points: G10poly(corsa), fill: "none", stroke: col, "stroke-width": st ? w : Math.max(1.1, w * 0.7), "stroke-dasharray": st ? "none" : "5 4", "stroke-linecap": "round" }, s); };
-    for (let i = 0; i <= N; i++) {
-      const t = 2 * Math.PI * i / N, q = P([C[0] + r * Math.cos(t), C[1] + r * Math.sin(t), C[2]]), vi = tutta || vede(t);
-      if (st === null) st = vi;
-      if (vi !== st) { corsa.push(q); fine(); corsa = [q]; st = vi; } else corsa.push(q);
-    }
-    fine();
-  }
   /* archi (in ordine) dei punti di una curva chiusa Q che soddisfano cond */
   function G10archi(Q, cond) {
     const n = Q.length, ok = Q.map(cond), i0 = ok.findIndex(x => !x), out = [];
@@ -9281,19 +9287,27 @@
     return out;
   }
   const G10ellisse = (P, C, r, N) => [...Array(N || 72)].map((_, i) => { const t = 2 * Math.PI * i / (N || 72); return P([C[0] + r * Math.cos(t), C[1] + r * Math.sin(t), C[2]]); });
+  /* parte di un solido di rotazione fra le quote za e zb (za < zb) con il piano secante a quota zp: se sta dalla parte di chi
+     guarda è trasparente («spaccato»), se no opaca; le basi sul piano sono colorate come la sezione */
+  function G10pezzoRot(M, C, za, zb, ra, rb, col, op, zp, sopra, sez, cap0, cap1, N) {
+    if (zb - za < 1e-9) return null;
+    const vicino = sopra ? za >= zp - 1e-9 : zb <= zp + 1e-9;
+    const b = { t: "rot", C0: [C[0], C[1], za], C1: [C[0], C[1], zb], r0: ra, r1: rb, col, op: vicino ? .28 : op, opaco: !vicino, N: N || 40,
+      cap0: Math.abs(za - zp) < 1e-9 ? { col: sez.col, buco: sez.buco } : cap0, cap1: Math.abs(zb - zp) < 1e-9 ? { col: sez.col, buco: sez.buco } : cap1 };
+    M.corpo(b); return b;
+  }
 
   /* G10-5 ─ Il principio di Cavalieri: due pile di fette cilindriche uguali, una diritta e una spostata, disegnate nello
      spazio (si possono ruotare); un piano orizzontale le taglia alla stessa altezza */
   ANIM.g10_cavalieri = function (el, stampa) {
     let sp = stampa ? 60 : 0, nf = 8;
-    const stato = { az: 25, el: 18 }, ini = { az: 25, el: 18 }, R = 2, Hp = 8, yA = -3.6, yB = 2.6, SP = 3, etC = {};
+    const stato = { az: 25, el: 18 }, ini = { az: 25, el: 18 }, R = 2, Hp = 8, yA = -3.6, yB = 2.6, SP = 3, mem = {}, et = {};
     const box = H("div", {}, el); const W = 460, Hh = 300;
     const s = svg(box, W, Hh); s.style.maxWidth = "480px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-cavalieri");
     s.dataset.chiave = "g10cavalieri"; /* chiave fissa: il disegno cambia ruotando, la descrizione resta (js/descrizioni-figure.js) */
     const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
     const centro = (y0, k, spost) => [0, y0 + spost * SP * Math.sin(Math.PI / 2 * k / Math.max(1, nf - 1)), 0];
     function disegna() {
-      while (s.firstChild) s.removeChild(s.firstChild);
       const v = G10vista(stato.az, stato.el), hf = Hp / nf;
       /* scala scelta sulle due pile con lo spostamento massimo: la figura non esce mai dal riquadro */
       const est = [];
@@ -9302,27 +9316,49 @@
       const xs = est.map(q => q[0]), ys = est.map(q => q[1]);
       const sc = Math.min((W - 30) / (Math.max(...xs) - Math.min(...xs)), (Hh - 50) / (Math.max(...ys) - Math.min(...ys)));
       const cx = W / 2 - sc * (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Hh + 28) / 2 + sc * (Math.max(...ys) + Math.min(...ys)) / 2;
-      const P = p => G10pt(v, p, sc, cx, cy);
-      const suolo = [[-3.2, -6.4, 0], [-3.2, 8, 0], [3.2, 8, 0], [3.2, -6.4, 0]].map(P);
-      S("polygon", { points: G10poly(suolo), fill: v.oc[2] > 0 ? G10l.g : "none", "fill-opacity": .7, stroke: G10c.g, "stroke-width": 1.2 }, s);
-      /* fette dalla più lontana alla più vicina */
-      const fette = [];
-      [[yA, 0, "c2"], [yB, sp / 100, "c3"]].forEach(([y0, f, col]) => { for (let k = 0; k < nf; k++) { const C0 = G10add3(centro(y0, k, f), [0, 0, k * hf]); fette.push({ C0, col, z: G10dot(G10add3(C0, [0, 0, hf / 2]), v.oc) }); } });
-      fette.sort((a, b) => a.z - b.z).forEach(({ C0, col }) => {
-        const C1 = G10add3(C0, [0, 0, hf]), e0 = G10ellisse(P, C0, R, 36), e1 = G10ellisse(P, C1, R, 36);
-        S("polygon", { points: G10poly(G10inviluppo(e0.concat(e1))), fill: G10l[col], stroke: G10c[col], "stroke-width": 1.2, "stroke-linejoin": "round" }, s);
-        S("polygon", { points: G10poly(v.oc[2] >= 0 ? e1 : e0), fill: G10l[col], stroke: G10c[col], "stroke-width": 1.2 }, s);
-      });
-      /* piano secante e sezioni alla stessa altezza */
+      const M = G10mod(stato.az, stato.el, { scala: 8, nasc: false, mappa: { s: sc, ox: cx, oy: cy } });
+      M.campMin = 8;          /* fette basse: bastano meno campioni lungo le generatrici (fluidità con 40 fette) */
+      const sopra = v.oc[2] >= 0;
+      /* piano d'appoggio (visto da sopra) */
+      const suolo = [[-3.2, -6.4, 0], [-3.2, 8, 0], [3.2, 8, 0], [3.2, -6.4, 0]];
+      if (v.oc[2] > 0) M.corpo({ t: "piatto", P: suolo, col: "g", op: .7, prio: -1 });
+      suolo.forEach((p, i) => M.seg(p, suolo[(i + 1) % 4], "g", 1.2));
+      /* fette: corpi del motore (l'ordine di disegno lo calcola G10ordinaCorpi); la fetta tagliata dal piano è divisa in due */
       const kz = Math.floor(nf / 2), zk = (kz + 0.5) * hf;
-      S("polygon", { points: G10poly([[-3.2, -6.4, zk], [-3.2, 8, zk], [3.2, 8, zk], [3.2, -6.4, zk]].map(P)), fill: G10l.c1, "fill-opacity": .22, stroke: G10c.c1, "stroke-width": 1.4, "stroke-dasharray": "6 4" }, s);
-      [[yA, 0], [yB, sp / 100]].forEach(([y0, f]) => S("polygon", { points: G10poly(G10ellisse(P, G10add3(centro(y0, kz, f), [0, 0, zk]), R)), fill: G10l.c1, "fill-opacity": .55, stroke: G10c.c1, "stroke-width": 2.4 }, s));
-      /* nomi sopra le pile, senza sovrapporsi */
-      const nomi = [[yA, 0, "pila diritta", G10c.c2], [yB, sp / 100, "pila spostata", G10c.c3]].map(([y0, f, t, c]) => { const q = P(G10add3(centro(y0, nf - 1, f), [0, 0, Hp])); return { q, t, c }; });
-      G10etAnimazione(s, etC, nomi.map(n => ({ k: n.t, q: n.q, sz: 15, ang: 90, tw: n.t, col: n.c, pt: false, dist: R * sc * Math.max(0.35, Math.abs(Math.sin(stato.el * Math.PI / 180))) + 10, anc: "middle" })), [], []);
+      [[yA, 0, "c2"], [yB, sp / 100, "c3"]].forEach(([y0, f, col]) => {
+        const pz = [];
+        for (let k = 0; k < nf; k++) {
+          const C = centro(y0, k, f), z0 = k * hf, z1 = (k + 1) * hf;
+          (k === kz ? [[z0, zk], [zk, z1]] : [[z0, z1]]).forEach(([za, zb]) => {
+            const b = G10pezzoRot(M, C, za, zb, R, R, col, 1, zk, sopra, { col: "c1", buco: 0 }, null, null, 32);
+            if (b) { b.Nd = 64; pz.push(b); }
+          });
+        }
+        /* bordi delle fette: ogni circonferenza una volta; la parte che sta dentro la fetta vicina (dalla parte di chi
+           guarda) è nascosta anche quando quella fetta è trasparente; sul piano secante c'è il contorno rosso della sezione */
+        const nv = nf > 24 ? 28 : nf > 12 ? 36 : 48;          /* punti di ogni bordo (meno punti con molte fette: fluidità) */
+        pz.forEach((b, i) => {
+          const sotto = pz[i - 1], su = pz[i + 1];
+          if (!sotto || Math.hypot(sotto.C1[0] - b.C0[0], sotto.C1[1] - b.C0[1]) > 1e-9) {
+            if (Math.abs(b.C0[2] - zk) > 1e-9) M.cerchio(b.C0, R, col, 1.2, -1, sopra ? b.id : sotto ? sotto.id : b.id, nv);
+          }
+          if (Math.abs(b.C1[2] - zk) > 1e-9) M.cerchio(b.C1, R, col, 1.2, -1, sopra ? (su ? su.id : b.id) : b.id, nv);
+          M.cont(b.C0, b.C1, R, R, col, 1.2, b.id);
+        });
+      });
+      /* piano secante (trasparente, bordo tratteggiato) e contorno delle due sezioni */
+      const pz = [[-3.2, -6.4, zk], [-3.2, 8, zk], [3.2, 8, zk], [3.2, -6.4, zk]];
+      M.corpo({ t: "piatto", P: pz, col: "c1", op: .22, opaco: false, prio: 1 });
+      pz.forEach((p, i) => M.seg(p, pz[(i + 1) % 4], "c1", 1.4, 0));
+      [[yA, 0], [yB, sp / 100]].forEach(([y0, f]) => M.cerchio(G10add3(centro(y0, kz, f), [0, 0, zk]), R, "c1", 2.4, -1, 0, 72));
+      /* nomi sopra le pile */
+      const dn = R * sc * Math.max(0.35, Math.abs(Math.sin(stato.el * Math.PI / 180))) + 10;
+      [[yA, 0, "pila diritta", "c2"], [yB, sp / 100, "pila spostata", "c3"]].forEach(([y0, f, t, c]) => M.testo(G10add3(centro(y0, nf - 1, f), [0, 0, Hp]), t, c, 90, dn));
+      G10disegnaAnim(s, M, mem, et);
       lett.innerHTML = `Ogni pila, alta 8 cm, è formata da ${nf} fette uguali, cilindri con il raggio 2 cm e l'altezza ${Number.isInteger(800 / nf) ? "" : "circa "}${G10n(8 / nf, 2)} cm. ` +
         `Alla stessa altezza le due pile hanno fette con la stessa area, 4π cm<sup>2</sup> (le sezioni rosse del piano tratteggiato), quindi hanno lo stesso volume, 4π · 8 = 32π cm<sup>3</sup>, comunque si spostino le fette.`;
     }
+    s._g10anim = { stato, disegna, poni: (a, b) => { sp = a; nf = b; disegna(); } };
     if (!stampa) {
       const com = H("div", { class: "comandi" }, el);
       cursore(com, "Spostamento della pila", 0, 100, 0, x => { sp = x; disegna(); });
@@ -9336,61 +9372,64 @@
      da un piano orizzontale a distanza d dalla base superiore; sotto, le due sezioni viste dall'alto */
   ANIM.g10_scodella = function (el, stampa) {
     let d = 3;
-    const R = 5, stato = { az: 25, el: 22 }, ini = { az: 25, el: 22 }, yS = -6.6, yC = 6.6, etO = {};
+    const R = 5, stato = { az: 25, el: 22 }, ini = { az: 25, el: 22 }, yS = -6.6, yC = 6.6, mem = {}, et = {};
     const box = H("div", {}, el); const W = 480, Hh = 330, Halto = 262;
     const s = svg(box, W, Hh); s.style.maxWidth = "500px"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-g10-scodella");
     s.dataset.chiave = "g10scodella"; /* chiave fissa: il disegno cambia ruotando, la descrizione resta */
     const lett = H("div", { class: "lettura", "aria-live": "polite" }, el);
     function disegna() {
-      while (s.firstChild) s.removeChild(s.firstChild);
       const v = G10vista(stato.az, stato.el), pr = p => [G10dot(p, v.dx), G10dot(p, v.su)];
       const est = [];
       [yS, yC].forEach(y => [0, R].forEach(z => G10ellisse(pr, [0, y, z], R + 0.6, 24).forEach(q => est.push(q))));
       const xs = est.map(q => q[0]), ys = est.map(q => q[1]);
       const sc = Math.min((W - 30) / (Math.max(...xs) - Math.min(...xs)), (Halto - 40) / (Math.max(...ys) - Math.min(...ys)));
       const cx = W / 2 - sc * (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Halto - 14) / 2 + sc * (Math.max(...ys) + Math.min(...ys)) / 2;
-      const P = p => G10pt(v, p, sc, cx, cy), zs = R - d, ri = Math.sqrt(R * R - d * d);
-      const lat = t => [Math.cos(t), Math.sin(t), 0];
-      /* scodella: sagoma, apertura, contorno, basi; la semisfera tolta (dentro il materiale) tratteggiata in viola */
-      const B0 = [0, yS, 0], B1 = [0, yS, R];
-      S("polygon", { points: G10poly(G10inviluppo(G10ellisse(P, B0, R).concat(G10ellisse(P, B1, R)))), fill: G10l.c4, "fill-opacity": .75, stroke: "none" }, s);
-      if (v.oc[2] > 0) S("polygon", { points: G10poly(G10ellisse(P, B1, R)), fill: "#fbfaf7", "fill-opacity": .9, stroke: "none" }, s);
-      G10archi(G10cerchio3(B1, v.oc, R, 144).slice(0, -1), q => q[2] <= R + 1e-9).forEach(arco =>
-        S("polyline", { points: G10poly(arco.map(P)), fill: "none", stroke: G10c.c4, "stroke-width": 1.6, "stroke-dasharray": "5 4" }, s));
-      G10circVis(s, v, B0, R, P, t => G10vedi(v, lat(t), [0, 0, -1]), G10c.k, 1.9);
-      G10circVis(s, v, B1, R, P, t => G10vedi(v, lat(t), [0, 0, 1]), G10c.k, 1.9);
-      G10contorno(v, B0, B1, R, R).forEach(([a, b]) => { const A = P(a), Bq = P(b); S("line", { x1: A[0], y1: A[1], x2: Bq[0], y2: Bq[1], stroke: G10c.k, "stroke-width": 1.9 }, s); });
-      /* cono con il vertice nel centro della base superiore, dentro un cilindro grigio uguale */
+      const zs = R - d, ri = Math.sqrt(R * R - d * d), sopra = v.oc[2] >= 0;
+      const M = G10mod(stato.az, stato.el, { scala: 12, mappa: { s: sc, ox: cx, oy: cy } });
+      const sez = { col: "c1" };
+      /* scodella: cilindro (pieno, viola) con la semisfera tolta; l'apertura in alto è chiara. Diviso dal piano: sotto la
+         sezione è una corona circolare (foro di raggio √(r² − d²)) */
+      const B0 = [0, yS, 0], B1 = [0, yS, R], apert = { col: "#fbfaf7" };
+      const sezS = d < 1e-9 ? apert : { col: "c1", buco: ri };
+      const s1 = G10pezzoRot(M, B0, 0, zs, R, R, "c4", .8, zs, sopra, sezS, null, null, 64);
+      const s2 = G10pezzoRot(M, B0, zs, R, R, R, "c4", .8, zs, sopra, sezS, null, apert, 64);
+      [s1, s2].forEach(b => { if (b) M.cont(b.C0, b.C1, R, R, "k", 1.9, b.id); });
+      M.cerchio(B0, R, "k", 1.9, -1, (s1 || s2).id, 96); M.cerchio(B1, R, "k", 1.9, -1, (s2 || s1).id, 96);
+      M.csf(B1, R, null, R, "c4", 1.6, 0);          /* la semisfera tolta, dentro il materiale: tratteggiata */
+      /* cono con il vertice V nel centro della base superiore, dentro un cilindro grigio uguale (solo il contorno) */
       const C0 = [0, yC, 0], C1 = [0, yC, R];
-      G10circVis(s, v, C0, R, P, t => G10vedi(v, lat(t), [0, 0, -1]), G10c.g, 1.2);
-      G10circVis(s, v, C1, R, P, t => G10vedi(v, lat(t), [0, 0, 1]), G10c.g, 1.2);
-      G10contorno(v, C0, C1, R, R).forEach(([a, b]) => { const A = P(a), Bq = P(b); S("line", { x1: A[0], y1: A[1], x2: Bq[0], y2: Bq[1], stroke: G10c.g, "stroke-width": 1.2 }, s); });
-      S("polygon", { points: G10poly(G10inviluppo(G10ellisse(P, C0, R).concat([P(C1)]))), fill: G10l.c3, "fill-opacity": .75, stroke: "none" }, s);
-      G10circVis(s, v, C0, R, P, t => G10vedi(v, [Math.cos(t), Math.sin(t), 1], [0, 0, -1]), G10c.k, 1.9);
-      G10contorno(v, C0, C1, R, 0).forEach(([a, b]) => { const A = P(a), Bq = P(b); S("line", { x1: A[0], y1: A[1], x2: Bq[0], y2: Bq[1], stroke: G10c.k, "stroke-width": 1.9 }, s); });
-      /* piano a distanza d dalla base superiore e le due sezioni */
-      S("polygon", { points: G10poly([[-6.6, -13.2, zs], [-6.6, 13.2, zs], [6.6, 13.2, zs], [6.6, -13.2, zs]].map(P)), fill: G10l.c1, "fill-opacity": .2, stroke: G10c.c1, "stroke-width": 1.3, "stroke-dasharray": "6 4" }, s);
-      const anello = (C, r) => "M" + G10ellisse(P, C, r).map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" L") + " Z";
-      S("path", { d: anello([0, yS, zs], R) + " " + anello([0, yS, zs], ri), "fill-rule": "evenodd", fill: G10l.c1, "fill-opacity": .9, stroke: G10c.c1, "stroke-width": 2 }, s);
-      if (d > 0.05) S("path", { d: anello([0, yC, zs], d), fill: G10l.c1, "fill-opacity": .9, stroke: G10c.c1, "stroke-width": 2 }, s);
-      [[B1, "O"], [C1, "V"]].forEach(([q, t]) => { const p = P(q); S("circle", { cx: p[0], cy: p[1], r: 3, fill: G10c.k }, s); });
-      /* nomi sotto i solidi e lettere O, V, senza sovrapporsi */
-      const nomi = [{ q: P([0, yS, 0]), t: "scodella", ang: -90, dist: R * sc * Math.abs(Math.sin(stato.el * Math.PI / 180)) + 14 }, { q: P([0, yC, 0]), t: "cono", ang: -90, dist: R * sc * Math.abs(Math.sin(stato.el * Math.PI / 180)) + 14 },
-        { q: P(B1), t: "O", ang: 90, dist: 0 }, { q: P(C1), t: "V", ang: 90, dist: 0 }];
-      const ost = [];
-      G10etAnimazione(s, etO, nomi.map(n => ({ k: n.t, q: n.q, sz: n.t.length > 1 ? 14 : 15, ang: n.ang, tw: n.t, col: G10c.k, pt: n.t.length === 1, dist: n.dist, anc: "middle" })), ost, []);
+      const cil = M.corpo({ t: "rot", C0, C1, r0: R, r1: R, col: null, opaco: false, N: 64 });
+      M.cerchio(C0, R, "g", 1.2, -1, cil, 96); M.cerchio(C1, R, "g", 1.2, -1, cil, 96); M.cont(C0, C1, R, R, "g", 1.2, cil);
+      const c1 = G10pezzoRot(M, C0, 0, zs, R, d, "c3", .8, zs, sopra, sez, null, null, 64);
+      const c2 = G10pezzoRot(M, C0, zs, R, d, 0, "c3", .8, zs, sopra, sez, null, null, 64);
+      [c1, c2].forEach(b => { if (b) M.cont(b.C0, b.C1, b.r0, b.r1, "k", 1.9, b.id); });
+      M.cerchio(C0, R, "k", 1.9, -1, (c1 || c2).id, 96);
+      /* piano a distanza d dalla base superiore e contorni delle due sezioni */
+      const pz = [[-6.6, -13.2, zs], [-6.6, 13.2, zs], [6.6, 13.2, zs], [6.6, -13.2, zs]];
+      M.corpo({ t: "piatto", P: pz, col: "c1", op: .2, opaco: false, prio: 1 });
+      pz.forEach((p, i) => M.seg(p, pz[(i + 1) % 4], "c1", 1.3, 0));
+      M.cerchio([0, yS, zs], R, "c1", 2, -1, 0, 96); if (ri > 1e-9 && d > 1e-9) M.cerchio([0, yS, zs], ri, "c1", 2, -1, 0, 96);
+      if (d > 0.05) M.cerchio([0, yC, zs], d, "c1", 2, -1, 0, 72);
+      /* punti O, V e nomi sotto i solidi */
+      M.pallino(B1); M.pallino(C1);
+      M.testo(B1, "O", "k", 90, 0); M.testo(C1, "V", "k", 90, 0);
+      const dn = R * sc * Math.abs(Math.sin(stato.el * Math.PI / 180)) + 14;
+      M.testo(B0, "scodella", "k", -90, dn, 14); M.testo(C0, "cono", "k", -90, dn, 14);
       /* le due sezioni viste dall'alto, in piccolo (non ruotano) */
-      const ysz = Halto + 34, us = 5.4;
-      S("line", { x1: 20, y1: Halto, x2: W - 20, y2: Halto, stroke: G10c.g, "stroke-width": .8 }, s);
-      S("circle", { cx: 150, cy: ysz, r: R * us, fill: G10l.c1, stroke: G10c.c1, "stroke-width": 1.5 }, s);
-      S("circle", { cx: 150, cy: ysz, r: ri * us, fill: "#fff", stroke: G10c.c1, "stroke-width": 1.5 }, s);
-      S("circle", { cx: 330, cy: ysz, r: Math.max(d * us, 0.8), fill: G10l.c1, stroke: G10c.c1, "stroke-width": 1.5 }, s);
-      G10tx(s, 150 - R * us - 8, ysz + 5, "dall'alto", G10c.g, "end", 12); G10tx(s, 330 + R * us + 8, ysz + 5, "dall'alto", G10c.g, "start", 12);
+      const ysz = Halto + 34, us = 5.4, f = G10f;
+      const tx = (x, t, an) => `<text x="${x}" y="${ysz + 5}" font-size="12" text-anchor="${an}" fill="${G10c.g}" font-family="serif" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text>`;
+      const extra = `<line x1="20" y1="${Halto}" x2="${W - 20}" y2="${Halto}" stroke="${G10c.g}" stroke-width=".8"/>` +
+        `<circle cx="150" cy="${ysz}" r="${f(R * us)}" fill="${G10l.c1}" stroke="${G10c.c1}" stroke-width="1.5"/>` +
+        `<circle cx="150" cy="${ysz}" r="${f(ri * us)}" fill="#fff" stroke="${G10c.c1}" stroke-width="1.5"/>` +
+        `<circle cx="330" cy="${ysz}" r="${f(Math.max(d * us, 0.8))}" fill="${G10l.c1}" stroke="${G10c.c1}" stroke-width="1.5"/>` +
+        tx(150 - R * us - 8, "dall'alto", "end") + tx(330 + R * us + 8, "dall'alto", "start");
+      G10disegnaAnim(s, M, mem, et, extra);
       const a = Math.PI * d * d;
       lett.innerHTML = d === 0 ? "Con <i>d</i> = 0 il piano tocca l'orlo. La sezione della scodella è soltanto una circonferenza, quella del cono è un punto. È il paradosso discusso da Galileo." :
         `Raggio <i>r</i> = 5 cm, distanza dalla base superiore <i>d</i> = ${d} cm. Corona circolare della scodella → π(5<sup>2</sup> − ${G10n(ri * ri, 2)}) = ${G10n(d * d, 2)}π cm<sup>2</sup>; ` +
         `cerchio del cono → π · ${d}<sup>2</sup> = ${G10n(d * d, 2)}π cm<sup>2</sup> ≈ ${G10n(a, 2)} cm<sup>2</sup>. Le due sezioni hanno sempre la stessa area.`;
     }
+    s._g10anim = { stato, disegna, poni: x => { d = x; disegna(); } };
     if (!stampa) {
       const com = H("div", { class: "comandi" }, el);
       cursore(com, "Distanza d dalla base superiore (cm)", 0, 5, 3, x => { d = x; disegna(); });
@@ -9412,7 +9451,7 @@
      Nella pagina per la stampa (body.pagina-stampa) non si aggiunge nulla. */
   const G10iso = { az: 45, el: Math.atan(Math.SQRT1_2) * 180 / Math.PI };
   const G10LU = G10l, G10CO = G10c;
-  const G10f = v => { const t = (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ""); return t === "-0" ? "0" : t; };
+  const G10f = v => { const r = Math.round(v * 10) / 10; return r === 0 ? "0" : String(r); };     /* come toFixed(1) senza ",0", più veloce */
   const G10add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
   const G10mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
   const G10n3 = a => Math.hypot(a[0], a[1], a[2]);
@@ -9499,17 +9538,23 @@
      direzione preferita, distanza numero mi). Il posto di prima si tiene finché è libero; si passa a un posto «migliore»
      (più vicino alla direzione preferita) solo se è libero con un margine di 5 px; se il posto di prima si occupa, si prova
      prima il posto più vicino a esso. Così, ruotando, un'etichetta non salta avanti e indietro fra due lati di una retta. */
-  function G10etichette(lista, ost, punti) {
+  function G10etichette(lista, ost, punti, cornice) {
     const etich = [], out = [];
+    let ostL = ost;         /* linee abbastanza vicine all'etichetta che si sta sistemando (stesso risultato, più veloce) */
     const libero = (R, liv, m) => {
       const Rm = [R[0] - m, R[1] - m, R[2] + m, R[3] + m];
-      if (liv < 1) for (const [p, q] of ost) if (G10segRett(p, q, Rm)) return false;
+      if (cornice && (R[0] < cornice[0] || R[1] < cornice[1] || R[2] > cornice[2] || R[3] > cornice[3])) return false;   /* animazioni: dentro il riquadro */
+      if (liv < 1) for (const [p, q] of ostL) if (G10segRett(p, q, Rm)) return false;
       if (liv < 2) for (const P of punti) if (G10rr(Rm, P)) return false;
       for (const E of etich) if (G10rr(Rm, E, 1)) return false;
       return true;
     };
     lista.forEach(d => {
       const q = d.q, sz = d.sz;
+      if (ost.length > 200) {
+        const rag = (d.dist || (sz * 0.55 + 6 + 0.25 * sz)) * 3.2 + Math.max(1, G10vis(d.tw).length) * sz * 0.62 + 2 * sz + 20;
+        ostL = ost.filter(([a, b]) => !(Math.max(a[0], b[0]) < q[0] - rag || Math.min(a[0], b[0]) > q[0] + rag || Math.max(a[1], b[1]) < q[1] - rag || Math.min(a[1], b[1]) > q[1] + rag));
+      } else ostL = ost;
       const posto = (ang, molt) => {
         let anc = d.anc || "middle";
         if (ang === null) return [q[0], q[1] + sz * 0.35, anc];
@@ -9584,20 +9629,6 @@
     const passo = t => { st.raf = applica(t) ? 0 : requestAnimationFrame(passo); };
     st.raf = requestAnimationFrame(passo);
   }
-  /* etichette delle animazioni (sezioni, Cavalieri, scodella): stesso posto con l'isteresi e lo stesso movimento morbido;
-     lab = elementi per G10etichette con la chiave k, col, sz; st = memoria dell'animazione */
-  function G10etAnimazione(s, st, lab, ost, punti) {
-    st.prec = st.prec || {};
-    lab.forEach(L => { L.prec = st.prec[L.k]; });
-    const pos = G10etichette(lab, ost, punti), out = [];
-    lab.forEach((L, i) => {
-      const [, ty, , R, j, mi] = pos[i], cx = (R[0] + R[2]) / 2;
-      st.prec[L.k] = { j, mi };
-      const t = G10tx(s, cx, ty, L.tw, L.col, "middle", L.sz); t.setAttribute("data-g10et", L.k);
-      out.push({ k: L.k, q: L.q, c: [cx, ty] });
-    });
-    G10animaEtichette(s, st, out);
-  }
   /* direzioni preferite delle etichette nello spazio (docente, 18/12/2026, sera): per ogni etichetta del disegno iniziale
      (scritto da geoG10, con le posizioni scelte a mano o sistemate) si prende la direzione dal punto all'etichetta e la si
      esprime nello spazio, come combinazione dei versori «destra» e «su» della vista iniziale; ruotando la figura la direzione
@@ -9656,6 +9687,242 @@
     return { az, el, sc0, ox0, oy0, W0, H0, fs, scala, nasc, OCC, cmd };
   }
 
+  /* ======== G10 ─ Motore unico: corpi opachi o trasparenti con l'ordine di disegno calcolato (docente, 18/12/2026, notte) ========
+     Le animazioni costruiscono, a ogni cambiamento (cursore o rotazione), un modello nello stesso formato delle figure
+     (comandi "s", "c", "g", "k", "S", "P", "x", …) più una lista di corpi (M.corpi), disegnati da G10disegnaModello:
+       { t: "poli", V: [punti], F: [[indici]], col: colore o [colore per faccia], op, opaco }   poliedro convesso chiuso
+       { t: "rot", C0, C1, r0, r1, col, cap0: { col, buco }, cap1: { col, buco }, op, opaco, N }   tronco di cono, cono o
+           cilindro con l'asse verticale (cap = colore della base, buco = raggio del foro: corona circolare)
+       { t: "piatto", P: [punti], col, op, opaco }                       poligono piano convesso (piano, sezione, faccia)
+     Riempimenti: di ogni corpo si disegnano solo le parti rivolte verso chi guarda (facce davanti, sagoma e base visibile);
+     l'ordine fra i corpi è calcolato nello spazio, coppia per coppia, solo quando le loro immagini si sovrappongono:
+     1) un piano coordinato che li separa (scatole allineate agli assi), 2) il piano di una faccia di uno dei due che lascia
+     l'altro tutto da una parte, 3) altrimenti un raggio di vista nel punto medio della zona comune (corpi convessi che non si
+     compenetrano: l'ordine è lo stesso in tutta la zona). Poi ordinamento topologico (dal più lontano). Così una fetta bassa
+     non copre mai quella alta. Linee: piene dove si vedono, tratteggiate (o omesse, se il modello non mostra le parti
+     nascoste) dove un corpo opaco le copre; il campionamento è quello delle figure (G10disegnaModello.linea).
+     Un corpo «trasparente» (opaco: false) non nasconde le linee degli altri; una linea può dichiarare il proprio corpo
+     (dentro = id) per essere nascosta anche da esso (circonferenze di un solido trasparente: dietro tratteggiate). */
+  let G10idc = 1000;
+  const G10cacheCorpi = new Map();      /* geometria dei solidi di rotazione già preparati (la rotazione non li cambia) */
+  function G10prepCorpo(b) {
+    if (b._g) return b._g;
+    if (b.t === "rot") {
+      const k = [b.C0[0], b.C0[1], b.C0[2], b.C1[0], b.C1[1], b.C1[2], b.r0, b.r1, b.N || 48].join(",");
+      let g = G10cacheCorpi.get(k);
+      if (!g) { if (G10cacheCorpi.size > 3000) G10cacheCorpi.clear(); g = G10prepCorpo0(b); G10cacheCorpi.set(k, g); }
+      if (b.id === undefined) b.id = ++G10idc;
+      return (b._g = g);
+    }
+    return G10prepCorpo0(b);
+  }
+  function G10prepCorpo0(b) {
+    if (b._g) return b._g;
+    const g = { V: [], piani: [] };
+    if (b.id === undefined) b.id = ++G10idc;
+    if (b.t === "poli") {
+      g.V = b.V.map(p => p.slice());
+      const c = G10mul3(g.V.reduce((a, p) => G10add3(a, p), [0, 0, 0]), 1 / g.V.length);
+      g.facce = b.F.map((f, i) => {
+        const P = f.map(k => g.V[k]);
+        let n = G10cr(G10sub(P[1], P[0]), G10sub(P[2], P[0])), j = 2;
+        while (G10n3(n) < 1e-12 && j + 1 < P.length) { j++; n = G10cr(G10sub(P[1], P[0]), G10sub(P[j], P[0])); }
+        n = G10u3(n); if (G10dot(n, G10sub(c, P[0])) > 0) n = G10mul3(n, -1);     /* normale verso l'esterno */
+        g.piani.push({ n, d: G10dot(n, P[0]) });
+        return { P, n, col: Array.isArray(b.col) ? b.col[i] : b.col };
+      });
+    } else if (b.t === "rot") {
+      const N = b.N || 48, giro = (C, r) => [...Array(N)].map((_, i) => { const t = 2 * Math.PI * i / N; return [C[0] + r * Math.cos(t), C[1] + r * Math.sin(t), C[2]]; });
+      g.B0 = b.r0 > 0 ? giro(b.C0, b.r0) : [b.C0.slice()]; g.B1 = b.r1 > 0 ? giro(b.C1, b.r1) : [b.C1.slice()];
+      g.V = g.B0.concat(g.B1);
+      const hh = b.C1[2] - b.C0[2], kz = (b.r0 - b.r1) / hh, cp = Math.cos(Math.PI / N);
+      for (let i = 0; i < N; i++) {              /* facce laterali del poliedro inscritto */
+        const t = 2 * Math.PI * (i + 0.5) / N, n = G10u3([Math.cos(t), Math.sin(t), kz]);
+        const P0 = [b.C0[0] + b.r0 * cp * Math.cos(t), b.C0[1] + b.r0 * cp * Math.sin(t), b.C0[2]];
+        g.piani.push({ n, d: G10dot(n, P0) });
+      }
+      g.piani.unshift({ n: [0, 0, -1], d: -b.C0[2] });               /* le basi per prime: escludono subito molti raggi */
+      if (b.r1 > 0) g.piani.splice(1, 0, { n: [0, 0, 1], d: b.C1[2] });
+      g.asse = [b.C0[0], b.C0[1], Math.max(b.r0, b.r1)];
+    } else {
+      g.V = b.P.map(p => p.slice());
+      let n = G10cr(G10sub(g.V[1], g.V[0]), G10sub(g.V[2], g.V[0])), j = 2;
+      while (G10n3(n) < 1e-12 && j + 1 < g.V.length) { j++; n = G10cr(G10sub(g.V[1], g.V[0]), G10sub(g.V[j], g.V[0])); }
+      g.n = G10u3(n); g.d = G10dot(g.n, g.V[0]);
+    }
+    g.lo = [0, 1, 2].map(k => Math.min(...g.V.map(p => p[k]))); g.hi = [0, 1, 2].map(k => Math.max(...g.V.map(p => p[k])));
+    g.dim = Math.max(1e-9, ...[0, 1, 2].map(k => g.hi[k] - g.lo[k]));
+    return (b._g = g);
+  }
+  /* raggio X = base + t·oc: intervallo [t0, t1] dentro un corpo convesso chiuso (null se non lo attraversa) */
+  function G10raggioCorpo(g, base, oc) {
+    if (g.asse) {         /* solido di rotazione: il raggio deve passare a distanza ≤ r massimo dall'asse (verticale) */
+      const hx = oc[0], hy = oc[1], h2 = hx * hx + hy * hy, px = base[0] - g.asse[0], py = base[1] - g.asse[1];
+      const d2 = h2 < 1e-18 ? px * px + py * py : (px * hy - py * hx) * (px * hy - py * hx) / h2;
+      if (d2 > g.asse[2] * g.asse[2]) return null;
+    }
+    let t0 = -Infinity, t1 = Infinity;
+    for (const { n, d } of g.piani) {
+      const a = G10dot(n, oc), r = d - G10dot(n, base);
+      if (Math.abs(a) < 1e-12) { if (r < 0) return null; continue; }
+      const t = r / a;
+      if (a > 0) { if (t < t1) t1 = t; } else if (t > t0) t0 = t;
+      if (t0 > t1) return null;
+    }
+    return [t0, t1];
+  }
+  /* inviluppo convesso 2D in senso antiorario (coordinate proiettate) e intersezione di due poligoni convessi */
+  function G10interConv(A, B) {
+    let out = A;
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    for (let i = 0; i < B.length && out.length; i++) {
+      const a = B[i], b = B[(i + 1) % B.length], inp = out; out = [];
+      for (let j = 0; j < inp.length; j++) {
+        const p = inp[j], q = inp[(j + 1) % inp.length], sp = cr(a, b, p), sq = cr(a, b, q);
+        if (sp >= 0) out.push(p);
+        if ((sp >= 0) !== (sq >= 0)) { const t = sp / (sp - sq); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+      }
+    }
+    return out;
+  }
+  function G10areaCentro(P) {
+    let A = 0, cx = 0, cy = 0;
+    for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], c = p[0] * q[1] - q[0] * p[1]; A += c; cx += (p[0] + q[0]) * c; cy += (p[1] + q[1]) * c; }
+    return Math.abs(A) < 1e-14 ? [0, null] : [A / 2, [cx / (3 * A), cy / (3 * A)]];
+  }
+  /* separazione di due insiemi convessi 2D (assi separatori) */
+  function G10sepConv(A, B, m) {
+    for (const [P, Q] of [[A, B], [B, A]]) {
+      const sg = G10areaCentro(P)[0] >= 0 ? 1 : -1;        /* verso di percorrenza: l'interno è a sinistra se antiorario */
+      for (let i = 0; i < P.length; i++) {
+        const a = P[i], b = P[(i + 1) % P.length], nx = -(b[1] - a[1]) * sg, ny = (b[0] - a[0]) * sg, L = Math.hypot(nx, ny);
+        if (L < 1e-12) continue;
+        const pa = nx * a[0] + ny * a[1];                   /* n punta verso l'interno di P: Q tutto dall'altra parte */
+        if (Q.every(p => nx * p[0] + ny * p[1] - pa <= m * L)) return true;
+      }
+    }
+    return false;
+  }
+  /* due solidi di rotazione con lo stesso asse verticale, uno sopra l'altro: +1 se B è davanti, −1 se A, null se non è il caso */
+  function G10stessoAsse(A, B, oc, eps) {
+    const a = A.g.asse, b = B.g.asse;
+    if (!a || !b || Math.abs(a[0] - b[0]) > 1e-12 || Math.abs(a[1] - b[1]) > 1e-12 || Math.abs(oc[2]) < 1e-9) return null;
+    if (A.g.hi[2] <= B.g.lo[2] + eps) return oc[2] > 0 ? 1 : -1;
+    if (B.g.hi[2] <= A.g.lo[2] + eps) return oc[2] > 0 ? -1 : 1;
+    return null;
+  }
+  /* corpi del modello vista da v: ordine di disegno e parti da riempire. sc = scala del modello (per le tolleranze) */
+  function G10ordinaCorpi(corpi, v, sc) {
+    const oc = v.oc, pp = P => [G10dot(P, v.dx), G10dot(P, v.su)], eps = 1e-7 * Math.max(1, sc);
+    const L = corpi.map((b, i) => {
+      const g = G10prepCorpo(b), p2 = g.V.map(pp);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      p2.forEach(q => { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+      let w = 0, wmax = -Infinity;
+      g.V.forEach(p => { const z = G10dot(p, oc); w += z; if (z > wmax) wmax = z; });
+      const X = { b, g, i, bb: [x0, y0, x1, y1], w: w / g.V.length, wmax, _h: null };
+      Object.defineProperty(X, "hull", { get() { return this._h || (this._h = G10inviluppo(p2)); } });   /* sagoma: solo se serve */
+      return X;
+    });
+    const vicino = (A, B) => {      /* +1 se B è davanti ad A (A si disegna prima), −1 se A è davanti, 0 se non si sa */
+      const ga = A.g, gb = B.g;
+      for (let k = 0; k < 3; k++) {          /* 1) piano coordinato che separa */
+        if (Math.abs(oc[k]) < 1e-9) continue;
+        const ab = ga.hi[k] <= gb.lo[k] + eps, ba = gb.hi[k] <= ga.lo[k] + eps;
+        if (ab && ba) continue;               /* complanari (spessore nullo): si decide dopo */
+        if (ab) return oc[k] > 0 ? 1 : -1;
+        if (ba) return oc[k] > 0 ? -1 : 1;
+      }
+      /* 2) piano di una faccia */
+      const prova = (X, Y, segno) => {
+        const pi = X.b.t === "piatto" ? [{ n: X.g.n, d: X.g.d }, { n: G10mul3(X.g.n, -1), d: -X.g.d }] : X.g.piani;
+        for (const { n, d } of pi) {
+          const a = G10dot(n, oc); if (Math.abs(a) < 1e-9) continue;
+          let ok = true, tutti0 = true;
+          for (const p of Y.g.V) { const s = G10dot(n, p) - d; if (s < -eps) { ok = false; break; } if (s > eps) tutti0 = false; }
+          if (!ok) continue;
+          if (tutti0 && X.b.t === "piatto") return 0;          /* due poligoni complanari */
+          return (a > 0 ? 1 : -1) * segno;                     /* Y sta dalla parte esterna della faccia */
+        }
+        return null;
+      };
+      let r = prova(A, B, 1); if (r !== null) return r;
+      r = prova(B, A, -1); if (r !== null) return r;
+      /* 3) raggio nel punto medio della zona comune */
+      const Z = G10interConv(A.hull, B.hull), [ar, cz] = G10areaCentro(Z);
+      if (!cz || Math.abs(ar) < 1e-10 * sc * sc) return 0;
+      const base = G10add3(G10mul3(v.dx, cz[0]), G10mul3(v.su, cz[1]));
+      const prof = X => {
+        if (X.b.t === "piatto") { const a = G10dot(X.g.n, oc); return Math.abs(a) < 1e-12 ? null : (X.g.d - G10dot(X.g.n, base)) / a; }
+        const t = G10raggioCorpo(X.g, base, oc); return t ? t[1] : null;
+      };
+      const ta = prof(A), tb = prof(B);
+      if (ta === null || tb === null || Math.abs(ta - tb) < eps) return 0;
+      return tb > ta ? 1 : -1;
+    };
+    const n = L.length, dopo = L.map(() => []), entra = L.map(() => 0);
+    const visibile = X => X.b.col !== null && X.b.col !== undefined && X.b.op !== 0;     /* i corpi senza colore non si disegnano */
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const A = L[i], B = L[j];
+      if (!visibile(A) || !visibile(B)) continue;
+      if (A.bb[2] < B.bb[0] || B.bb[2] < A.bb[0] || A.bb[3] < B.bb[1] || B.bb[3] < A.bb[1]) continue;
+      /* fette della stessa pila: separate da un piano orizzontale, l'ordine si decide subito (senza confrontare le sagome) */
+      let r = G10stessoAsse(A, B, v.oc, eps);
+      if (r === null && Math.abs(v.oc[2]) > 1e-9) {        /* uno sopra l'altro (piano orizzontale che li separa) */
+        if (A.g.hi[2] <= B.g.lo[2] + eps && B.g.hi[2] > A.g.lo[2] + eps) r = v.oc[2] > 0 ? 1 : -1;
+        else if (B.g.hi[2] <= A.g.lo[2] + eps && A.g.hi[2] > B.g.lo[2] + eps) r = v.oc[2] > 0 ? -1 : 1;
+      }
+      if (r === null) {
+        if (A.hull.length >= 3 && B.hull.length >= 3 && G10sepConv(A.hull, B.hull, 1e-9)) continue;
+        r = vicino(A, B);
+      }
+      if (r === 0) r = (A.b.prio || 0) !== (B.b.prio || 0) ? ((B.b.prio || 0) > (A.b.prio || 0) ? 1 : -1) : 0;
+      if (r > 0) { dopo[i].push(j); entra[j]++; } else if (r < 0) { dopo[j].push(i); entra[i]++; }
+    }
+    /* ordinamento topologico, a parità dal più lontano; un eventuale ciclo si rompe con il più lontano */
+    const fatto = L.map(() => false), ord = [];
+    ord.cicli = 0;          /* cicli rotti (non dovrebbero esserci: i controlli automatici li contano come errori) */
+    for (let k = 0; k < n; k++) {
+      let best = -1;
+      for (let i = 0; i < n; i++) if (!fatto[i] && entra[i] === 0 && (best < 0 || L[i].w < L[best].w)) best = i;
+      if (best < 0) { ord.cicli++; for (let i = 0; i < n; i++) if (!fatto[i] && (best < 0 || L[i].w < L[best].w)) best = i; }
+      fatto[best] = true; ord.push(L[best]); dopo[best].forEach(j => entra[j]--);
+    }
+    return ord;
+  }
+  /* parti da riempire di un corpo (coordinate proiettate), nell'ordine: sagoma, poi base visibile */
+  function G10partiCorpo(L, v) {
+    const b = L.b, g = L.g, oc = v.oc, pp = P => [G10dot(P, v.dx), G10dot(P, v.su)], out = [];
+    if (b.col === null || b.col === undefined || b.op === 0) return out;
+    if (b.t === "poli") g.facce.forEach((f, k) => { if (G10dot(f.n, oc) > 1e-9) out.push({ k: "poli", pts: f.P.map(pp), f: f.col, op: b.op, q: L.i, qp: "f" + k }); });
+    else if (b.t === "piatto") out.push({ k: "poli", pts: g.V.map(pp), f: b.col, op: b.op, q: L.i, qp: "p" });
+    else if (Math.abs(b.r0 - b.r1) < 1e-12 && b.r0 > 0 && Math.abs(b.C0[0] - b.C1[0]) < 1e-12 && Math.abs(b.C0[1] - b.C1[1]) < 1e-12) {
+      /* cilindro con l'asse verticale: le basi si proiettano in ellissi con gli assi orizzontale e verticale (semiassi r e
+         r·|sen el|), la sagoma è un rettangolo con due mezze ellissi: forme esatte e svg molto più leggero (fluidità) */
+      const ry = Math.max(1e-6, b.r0 * Math.abs(v.su[2] === 0 ? 1 : Math.sqrt(Math.max(0, 1 - v.su[2] * v.su[2]))));
+      const c0 = pp(b.C0), c1 = pp(b.C1);
+      out.push({ k: "cil", c0, c1, rx: b.r0, ry, f: b.col, op: b.op, q: L.i, qp: "lat" });
+      const cap = sopra => {
+        const cp = sopra ? b.cap1 : b.cap0, col = cp && cp.col ? cp.col : b.col, buco = cp && cp.buco > 1e-9 ? Math.min(cp.buco, b.r0 * 0.9999) : 0;
+        out.push({ k: "ell", c: sopra ? c1 : c0, rx: b.r0, ry, buco: buco / b.r0, f: col, op: b.op, q: L.i, qp: sopra ? "c1" : "c0" });
+      };
+      if (oc[2] > 1e-9) cap(true); else if (oc[2] < -1e-9) cap(false);
+    }
+    else {
+      const NN = b.Nd || 96, giro = (C, r) => [...Array(NN)].map((_, i) => { const t = 2 * Math.PI * i / NN; return pp([C[0] + r * Math.cos(t), C[1] + r * Math.sin(t), C[2]]); });
+      const e0 = b.r0 > 0 ? giro(b.C0, b.r0) : [pp(b.C0)], e1 = b.r1 > 0 ? giro(b.C1, b.r1) : [pp(b.C1)];
+      out.push({ k: "poli", pts: G10inviluppo(e0.concat(e1)), f: b.col, op: b.op, q: L.i, qp: "lat" });
+      const cap = (sopra) => {
+        const cp = sopra ? b.cap1 : b.cap0, r = sopra ? b.r1 : b.r0, C = sopra ? b.C1 : b.C0;
+        if (!(r > 0)) return;
+        const col = cp && cp.col ? cp.col : b.col, buco = cp && cp.buco > 1e-9 ? cp.buco : 0;
+        if (buco) out.push({ k: "anello", est: giro(C, r), int: giro(C, Math.min(buco, r * 0.9999)), f: col, op: b.op, q: L.i, qp: sopra ? "c1" : "c0" });
+        else out.push({ k: "poli", pts: sopra ? e1 : e0, f: col, op: b.op, q: L.i, qp: sopra ? "c1" : "c0" });
+      };
+      if (oc[2] > 1e-9) cap(true); else if (oc[2] < -1e-9) cap(false);
+    }
+    return out;
+  }
   /* disegno del modello vista da (az, el): restituisce il contenuto dell'svg; vb = viewBox fisso della figura */
   /* kmax (visualizzatore 3D): il disegno può essere fino a kmax volte più grande di quello iniziale ed è centrato nel viewBox */
   function G10disegnaModello(M, az, el, vb, mem, kmax) {
@@ -9668,8 +9935,25 @@
       return { t: 0, p2, bb: [x0, y0, x1, y1], nrm: o.nrm, p0: o.pts[0], den: G10dot(o.nrm, v.oc), own: o.own };
     });
     const marg = 1e-6 * sc;
-    function nascosto(P, salta) {
+    /* corpi (animazioni): ordine di disegno e corpi opachi per le linee */
+    const ordC = M.corpi && M.corpi.length ? G10ordinaCorpi(M.corpi, v, sc) : [], occC = ordC.filter(L => L.b.opaco), perId = {};
+    ordC.forEach(L => { perId[L.b.id] = L; });
+    const nascCorpo = (L, P, q) => {
+      if (q[0] < L.bb[0] || q[0] > L.bb[2] || q[1] < L.bb[1] || q[1] > L.bb[3]) return false;
+      if (L.wmax <= G10dot(P, v.oc) + marg) return false;          /* il corpo è tutto dietro il punto */
+      if ((v.oc[2] > 1e-9 && L.g.hi[2] < P[2] - marg) || (v.oc[2] < -1e-9 && L.g.lo[2] > P[2] + marg)) return false;   /* il raggio sale (scende) */
+      if (L.b.t === "piatto") {
+        const a = G10dot(L.g.n, v.oc); if (Math.abs(a) < 1e-12) return false;
+        return (L.g.d - G10dot(L.g.n, P)) / a > marg && G10dentro(q, L.hull, marg);
+      }
+      const t = G10raggioCorpo(L.g, P, v.oc);
+      return !!t && t[1] > marg && t[1] - Math.max(t[0], 0) > marg;
+    };
+    let occL = occC;          /* corpi opachi che possono coprire la linea che si sta disegnando (scelti per ingombro) */
+    function nascosto(P, salta, dentro) {
       const q = pp(P), w = G10dot(P, v.oc);
+      for (const L of occL) if (L.b.id !== salta && nascCorpo(L, P, q)) return true;
+      if (dentro && perId[dentro] && !perId[dentro].b.opaco && nascCorpo(perId[dentro], P, q)) return true;
       for (const o of occ) {
         if (salta && o.own === salta) continue;
         if (o.t === 1) {
@@ -9686,16 +9970,21 @@
     }
     /* elementi piani (coordinate proiettate), come quelli che Fig3.svg passa a Fig */
     const E = [];
-    const linea = (k, pts, col, w, vis, p, h, salta) => {
-      const camp = [];
+    const linea = (k, pts, col, w, vis, p, h, salta, ci, dentro) => {
+      if (vis === -1 && occC.length > 8) {      /* molti corpi: si tengono solo quelli il cui ingombro tocca quello della linea */
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, w0 = Infinity;
+        pts.forEach(P => { const q = pp(P), w = G10dot(P, v.oc); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); w0 = Math.min(w0, w); });
+        occL = occC.filter(L => !(L.bb[2] < x0 || L.bb[0] > x1 || L.bb[3] < y0 || L.bb[1] > y1 || L.wmax <= w0 + marg));
+      } else occL = occC;
+      const camp = [], hv = k === "c" && vis === -1 ? pts.map(P => nascosto(P, salta, dentro)) : null;   /* curve: un calcolo per vertice */
       for (let i = 0; i < pts.length - 1; i++) {
-        const nn = k === "c" ? 1 : Math.max(40, Math.floor(G10n3(G10sub(pts[i + 1], pts[i])) / sc * 160));
+        const nn = k === "c" ? 1 : Math.max(M.campMin || 40, Math.floor(G10n3(G10sub(pts[i + 1], pts[i])) / sc * 160));
         for (let t = 0; t < nn; t++) {
           const a = G10lerp3(pts[i], pts[i + 1], t / nn), b = G10lerp3(pts[i], pts[i + 1], (t + 1) / nn);
           let vi;
           if (vis !== -1) vi = !!vis;
-          else if (k === "c") vi = !(nascosto(a, salta) && nascosto(b, salta));
-          else vi = !nascosto(G10lerp3(a, b, 0.5), salta);
+          else if (k === "c") vi = !(hv[i] && hv[i + 1]);
+          else vi = !nascosto(G10lerp3(a, b, 0.5), salta, dentro);
           camp.push([a, b, vi]);
         }
       }
@@ -9704,12 +9993,12 @@
       corse.forEach(([vi, q]) => {
         if (!vi && !M.nasc && vis === -1) return;
         const q2 = q.map(pp), ww = vi ? w : Math.max(1.1, w * 0.7);
-        if (q2.length === 2 || k === "s") E.push({ k: "seg", a: q2[0], b: q2[q2.length - 1], col, w: ww, tr: !vi, p, h });
-        else E.push({ k: "pl", pts: q2, col, w: ww, tr: !vi, p, h });
+        if (q2.length === 2 || k === "s") E.push({ k: "seg", a: q2[0], b: q2[q2.length - 1], col, w: ww, tr: !vi, p, h, ci });
+        else E.push({ k: "pl", pts: q2, col, w: ww, tr: !vi, p, h, ci });
       });
     };
     const testi = [];
-    M.cmd.forEach(c => {
+    M.cmd.forEach((c, ci) => {
       const t = c[0], p = c[1], h = c[2];
       if (t === "f") E.push({ k: "poli", pts: G10curva(c[3]).map(pp), f: c[4], op: c[5], p, h });
       else if (t === "F") {
@@ -9723,15 +10012,16 @@
         if (c[7]) E.push({ k: "sett", C: C2, r: c[4], f: c[7], op: c[8], p, h });
         E.push({ k: "arc", C: C2, r: c[4], col: c[5], w: c[6], p, h });
       }
-      else if (t === "s") linea("s", [c[3], c[4]], c[5], c[6], c[7], p, h, 0);
-      else if (t === "c") linea("c", G10curva(c[3]), c[4], c[5], c[6], p, h, 0);
-      else if (t === "g") G10contorno(v, c[3], c[4], c[5], c[6]).forEach(([a, b]) => linea("s", [a, b], c[7], c[8], -1, p, h, c[9]));
+      else if (t === "s") linea("s", [c[3], c[4]], c[5], c[6], c[7], p, h, 0, ci, c[8]);
+      else if (t === "c") linea("c", G10curva(c[3]), c[4], c[5], c[6], p, h, 0, ci, c[7]);
+      else if (t === "g") G10contorno(v, c[3], c[4], c[5], c[6]).forEach(([a, b]) => linea("s", [a, b], c[7], c[8], -1, p, h, c[9], ci, c[10]));
+      else if (t === "d") E.push({ k: "dot", xy: pp(c[3]), col: c[4], p, h });
       else if (t === "k") {
         /* contorno apparente della sfera: la circonferenza massima perpendicolare alla direzione di vista, solo dove
            zmin ≤ z ≤ zmax, divisa nei suoi archi (la parte che resta può essere fatta di due archi) */
         const [C, r, zmin, zmax] = [c[3], c[4], c[5], c[6]];
         G10archi(G10cerchio3(C, v.oc, r, 288).slice(0, -1), q => (zmin === null || q[2] >= zmin - 1e-9) && (zmax === null || q[2] <= zmax + 1e-9))
-          .forEach(arco => linea("c", arco, c[7], c[8], c[9], p, h, 0));
+          .forEach(arco => linea("c", arco, c[7], c[8], c[9], p, h, 0, ci));
       }
       else if (t === "r") {
         const [V0, A, B, l0, col] = [c[3], c[4], c[5], c[6], c[7]], l = l0 || 0.075 * sc;
@@ -9767,9 +10057,12 @@
           q = poly[k0];
           const dd = [cg[0] - q[0], cg[1] - q[1]]; q = [q[0] + dd[0] * 0.1, q[1] + dd[1] * 0.1]; ang = Math.atan2(dd[1], dd[0]) * 180 / Math.PI;
         }
-        testi.push({ k: "txt", xy: q, t: c[4], col: c[5], size: c[9] || null, it: c[6], w: c[8] || null, auto: !!c[7] && ang === null, ang, p, h, P3: c[10] ? null : c[3] });
+        if (ang === null && c[11] !== undefined && c[11] !== null) ang = c[11];      /* animazioni: direzione fissa dell'etichetta */
+        testi.push({ k: "txt", xy: q, t: c[4], col: c[5], size: c[9] || null, it: c[6], w: c[8] || null, auto: !!c[7] && ang === null, ang, d: c[12] || 0, p, h, P3: c[10] ? null : c[3] });
       }
     });
+    /* riempimenti dei corpi, dal più lontano (sopra i riempimenti dei comandi, sotto le linee) */
+    ordC.forEach(L => G10partiCorpo(L, v).forEach(x => E.push(x)));
     /* ingombro (come Fig._bbox) */
     let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
     const allarga = q => { bx0 = Math.min(bx0, q[0]); bx1 = Math.max(bx1, q[0]); by0 = Math.min(by0, q[1]); by1 = Math.max(by1, q[1]); };
@@ -9777,12 +10070,19 @@
       if (d.k === "arc" || d.k === "sett") { for (let t = 0; t <= 72; t++) allarga([d.C[0] + d.r * Math.cos(2 * Math.PI * t / 72), d.C[1] + d.r * Math.sin(2 * Math.PI * t / 72)]); return; }
       ["xy", "a", "b"].forEach(k => { if (d[k]) allarga(d[k]); });
       if (d.pts) d.pts.forEach(allarga);
+      if (d.est) d.est.forEach(allarga);
     });
     const [vx, vy, vw, vh] = vb, mg = 22;
     let s = Math.min(M.sc0 * (kmax || 1), (vw - 2 * mg) / Math.max(1e-9, bx1 - bx0), (vh - 2 * mg) / Math.max(1e-9, by1 - by0));
     const centro = kmax ? [vx + vw / 2, vy + vh / 2] : [M.W0 / 2, M.H0 / 2];
     let ris = null;
     if (mem && mem.orig && !mem.dir) G10direzioni(M, testi, mem);
+    if (M.mappa) {        /* animazioni: scala e posizione scelte dall'animazione (come prima), nessun adattamento */
+      ris = G10scriviFig(E, testi, M.mappa.s, M.mappa.ox, M.mappa.oy, M.fs, { v, mem, vb, unisci: true });
+      ris.mappa = { s: M.mappa.s, ox: M.mappa.ox, oy: M.mappa.oy, az, el }; ris.corpi = ordC;
+      if (mem) mem.prec = ris.prec;
+      return ris;
+    }
     for (let prova = 0; prova < 14; prova++) {
       /* centro del disegno dove era nella vista iniziale, spostato solo se serve a farlo entrare; se un'etichetta esce dal
          riquadro il disegno si rimpicciolisce a piccoli passi (5 %), così la figura non cambia misura di colpo */
@@ -9795,19 +10095,42 @@
       s *= 0.95;
     }
     if (mem) mem.prec = ris.prec;
+    ris.corpi = ordC;
     return ris;
   }
   /* scrittura dell'svg (come Fig.svg): strati, ostacoli per le etichette, etichette */
   function G10scriviFig(E, testi, s, ox, oy, fs, ctx) {
     const X = q => [ox + s * q[0], oy - s * q[1]], f = G10f, out = [];
-    const att = d => (d.p ? ` data-p="${d.p}"` : "") + (d.h ? ` data-h="${d.h.join(" ")}"` : "");
+    const att = d => (d.p ? ` data-p="${d.p}"` : "") + (d.h ? ` data-h="${d.h.join(" ")}"` : "") + (d.ci !== undefined ? ` data-g10c="${d.ci}"` : "") + (d.q !== undefined ? ` data-g10q="${d.q}" data-g10qp="${d.qp}"` : "");
     const col = c => G10CO[c] || c, luce = c => G10LU[c] || c;
     const ost = [], punti = [];
     const tratti = pts => { for (let i = 0; i < pts.length - 1; i++) ost.push([pts[i], pts[i + 1]]); };
+    /* animazioni (ctx.unisci): le linee con lo stesso tratto diventano un solo path con più tratti (molti meno elementi:
+       la pagina analizza e impagina l'svg più in fretta); data-g10cs = comandi del modello, uno per tratto, nell'ordine */
+    const gruppi = {};
+    const unisci = (d, P) => {
+      const key = d.col + "|" + d.w + "|" + (d.tr ? 1 : 0), sub = "M" + P.map(q => f(q[0]) + "," + f(q[1])).join(" ");
+      let g = gruppi[key];
+      if (!g) { g = gruppi[key] = { d: [], c: [], col: d.col, w: d.w, tr: d.tr }; out.push([2, g]); }
+      g.d.push(sub); g.c.push(d.ci === undefined ? -1 : d.ci);
+    };
     E.forEach(d => {
-      if (d.k === "seg") { const a = X(d.a), b = X(d.b); tratti([a, b]); out.push([2, `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col(d.col)}" stroke-width="${d.w}" stroke-linecap="round"${d.tr ? ' stroke-dasharray="6 4"' : ""}${att(d)}/>`]); }
+      if (ctx && ctx.unisci && (d.k === "seg" || d.k === "pl") && !d.p && !d.h) { const P = d.k === "seg" ? [X(d.a), X(d.b)] : d.pts.map(X); tratti(P); unisci(d, P); }
+      else if (d.k === "seg") { const a = X(d.a), b = X(d.b); tratti([a, b]); out.push([2, `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col(d.col)}" stroke-width="${d.w}" stroke-linecap="round"${d.tr ? ' stroke-dasharray="6 4"' : ""}${att(d)}/>`]); }
       else if (d.k === "pl") { const P = d.pts.map(X); tratti(P); out.push([2, `<polyline points="${P.map(q => f(q[0]) + "," + f(q[1])).join(" ")}" fill="none" stroke="${col(d.col)}" stroke-width="${d.w}" stroke-linecap="round" stroke-linejoin="round"${d.tr ? ' stroke-dasharray="6 4"' : ""}${att(d)}/>`]); }
       else if (d.k === "poli") { const P = d.pts.map(X); out.push([0, `<polygon points="${P.map(q => f(q[0]) + "," + f(q[1])).join(" ")}" fill="${luce(d.f)}"${d.op !== 1 ? ` fill-opacity="${d.op}"` : ""} stroke="none"${att(d)}/>`]); }
+      else if (d.k === "cil") {           /* sagoma di un cilindro verticale: mezza ellisse sopra, mezza sotto */
+        const A = X(d.c1), B = X(d.c0), rx = f(d.rx * s), ry = f(d.ry * s);
+        out.push([0, `<path d="M${f(A[0] - d.rx * s)},${f(A[1])} L${f(B[0] - d.rx * s)},${f(B[1])} A${rx},${ry} 0 0 0 ${f(B[0] + d.rx * s)},${f(B[1])} L${f(A[0] + d.rx * s)},${f(A[1])} A${rx},${ry} 0 0 0 ${f(A[0] - d.rx * s)},${f(A[1])} Z" fill="${luce(d.f)}"${d.op !== 1 ? ` fill-opacity="${d.op}"` : ""} stroke="none"${att(d)}/>`]);
+      }
+      else if (d.k === "ell") {           /* base di un cilindro verticale (con il foro, se è una corona circolare) */
+        const C = X(d.c), rx = d.rx * s, ry = d.ry * s, el = (k) => `M${f(C[0] - rx * k)},${f(C[1])} A${f(rx * k)},${f(ry * k)} 0 1 0 ${f(C[0] + rx * k)},${f(C[1])} A${f(rx * k)},${f(ry * k)} 0 1 0 ${f(C[0] - rx * k)},${f(C[1])} Z`;
+        out.push([0, `<path d="${el(1)}${d.buco ? " " + el(d.buco) : ""}"${d.buco ? ' fill-rule="evenodd"' : ""} fill="${luce(d.f)}"${d.op !== 1 ? ` fill-opacity="${d.op}"` : ""} stroke="none"${att(d)}/>`]);
+      }
+      else if (d.k === "anello") {        /* base con il foro (corona circolare) */
+        const anel = Q => "M" + Q.map(X).map(q => f(q[0]) + "," + f(q[1])).join(" L") + " Z";
+        out.push([0, `<path d="${anel(d.est)} ${anel(d.int)}" fill-rule="evenodd" fill="${luce(d.f)}"${d.op !== 1 ? ` fill-opacity="${d.op}"` : ""} stroke="none"${att(d)}/>`]);
+      }
       else if (d.k === "sett") { const q = X(d.C); out.push([0, `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(d.r * s)}" fill="${luce(d.f)}"${d.op !== 1 ? ` fill-opacity="${d.op}"` : ""} stroke="none"${att(d)}/>`]); }
       else if (d.k === "arc") {
         const P = [...Array(91)].map((_, t) => X([d.C[0] + d.r * Math.cos(2 * Math.PI * t / 90), d.C[1] + d.r * Math.sin(2 * Math.PI * t / 90)]));
@@ -9851,12 +10174,13 @@
       const t = d.t, tw = d.k === "txt" || t.includes("<tspan") ? t : G10esc(t);
       return { d, q, sz, ang, tw, pt: d.k === "pt", dist: d.d || 0, anc: "middle", prec: mem && mem.prec ? mem.prec[i] : undefined };
     });
-    const pos = G10etichette(lista, ost, punti), etich = [], lab = [], prec = [];
+    const pos = G10etichette(lista, ost, punti, ctx && ctx.unisci && ctx.vb ? [ctx.vb[0] + 2, ctx.vb[1] + 2, ctx.vb[0] + ctx.vb[2] - 2, ctx.vb[1] + ctx.vb[3] - 2] : null), etich = [], lab = [], prec = [];
     lista.forEach((L, i) => {
       const [, ty, , R, j, mi] = pos[i], d = L.d, tx = (R[0] + R[2]) / 2; etich.push(R); prec[i] = { j, mi };
       lab.push({ k: String(i), q: L.q, c: [tx, ty] });
       out.push([6, `<text x="${f(tx)}" y="${f(ty)}" font-size="${L.sz}" text-anchor="middle" fill="${col(d.col)}" font-family="serif"${d.it ? ' font-style="italic"' : ""}${d.w ? ` font-weight="${d.w}"` : ""} data-g10et="${i}"${att(d)}>${L.tw}</text>`]);
     });
+    out.forEach(z => { if (typeof z[1] !== "string") { const g = z[1]; z[1] = `<path d="${g.d.join(" ")}" fill="none" stroke="${col(g.col)}" stroke-width="${g.w}" stroke-linecap="round" stroke-linejoin="round"${g.tr ? ' stroke-dasharray="6 4"' : ""} data-g10cs="${g.c.join(" ")}"/>`; } });
     out.sort((a, b) => a[0] - b[0]);
     return { svg: out.map(z => z[1]).join(""), etich, lab, prec, lista };
   }
