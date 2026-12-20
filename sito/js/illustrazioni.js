@@ -2696,11 +2696,17 @@
       } };
   })();
   window.G10ILL = { scene: SC10 };
-  /* il disegno statico si fa quando la pagina lo chiede (dopo il caricamento di animazioni.js, che contiene il motore) */
+  /* il disegno statico si fa quando la pagina lo chiede (dopo il caricamento di animazioni.js, che contiene il motore).
+     Caricamento veloce (docente, 20/12/2026): sullo schermo una svg vuota con le stesse chiavi, disegnata da animazioni.js
+     quando la curiosità si apre e si avvicina (o prima di stampare); nella pagina per la stampa (PDF) il disegno statico. */
   const G10illCache = {};
   Object.keys(SC10).forEach(n => Object.defineProperty(I, "g10_" + n, {
     enumerable: true, configurable: true,
-    get: () => G10illCache[n] || (window.G10ILLsvg ? (G10illCache[n] = window.G10ILLsvg(n)) : "")
+    get: () => {
+      if (!window.G10ILLsvg) return "";
+      if (!(document.body && document.body.classList.contains("pagina-stampa"))) return window.G10ILLsvg(n, true);
+      return G10illCache[n] || (G10illCache[n] = window.G10ILLsvg(n));
+    }
   }));
   /* ==== FINE CAPITOLO G10 ==== */
   /* ==== NUOVE ILLUSTRAZIONI: un blocco per capitolo, sopra questa riga ==== */

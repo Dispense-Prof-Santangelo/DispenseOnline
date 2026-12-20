@@ -9133,11 +9133,21 @@
   /* disegno di un modello di un'animazione nella sua svg; extra = disegno piano aggiunto (non ruota, non si ingrandisce).
      Inquadratura (docente, 19/12/2026): opz.F = cornice (sfera che contiene tutte le posizioni dei cursori: la misura non
      cambia muovendoli né ruotando), opz.reg = riquadro del disegno 3D (di solito tutto il viewBox); zoom del cursore «Zoom». */
+  /* Caricamento veloce (20/12/2026): M e opz.F possono essere funzioni (modello e cornice si calcolano solo quando si disegna).
+     Il primo disegno di un'animazione, sullo schermo, si rimanda a quando l'animazione si avvicina (G10pigro: svg vuota della
+     sua misura fino ad allora); un disegno chiesto dopo (cursore, pulsante, rotazione, controlli automatici) la sveglia subito. */
   function G10disegnaAnim(s, M, mem, et, extra, opz) {
+    if (s._g10dorme === undefined) s._g10dorme = !document.body.classList.contains("pagina-stampa") && !!G10io;
+    if (s._g10dorme) {
+      const primo = !s._g10attesa;
+      if (primo) { G10pigro(s, () => { s._g10dorme = false; G10disegnaAnim(s, M, mem, et, extra, opz); }); s._g10passo = opz && opz.F && opz.F.passo; return null; }
+      s._g10dorme = false; G10fatto(s);
+    }
     opz = opz || {};
+    if (typeof M === "function") M = M();
     const vb = (s.getAttribute("viewBox") || "0 0 400 300").split(/[\s,]+/).map(Number);
     if (!s._g10cid) s._g10cid = "g10k" + (++G10nr);
-    const R = s._g10, ris = G10disegnaModello(M, M.az, M.el, vb, mem, { F: opz.F, reg: opz.reg || vb, zoom: R ? R.zoom : 1, cid: s._g10cid, unisci: true });
+    const R = s._g10, ris = G10disegnaModello(M, M.az, M.el, vb, mem, { F: typeof opz.F === "function" ? opz.F() : opz.F, reg: opz.reg || vb, zoom: R ? R.zoom : 1, cid: s._g10cid, unisci: true });
     s.innerHTML = ris.svg + (extra || "");
     G10animaEtichette(s, et, ris.lab);
     s._g10ultimo = { M, ris };       /* per i controlli automatici (controlla_animazioni_g10.py) */
@@ -9145,6 +9155,20 @@
   }
   /* cornice di un'animazione: unione delle voci dei modelli di più stati (le posizioni estreme dei cursori) */
   const G10corniceStati = modelli => G10cornice([].concat(...modelli.map(G10vociModello)));
+  /* cornice di un'animazione che si può preparare a pezzi (caricamento veloce, 20/12/2026): f() la dà subito (calcolandola
+     tutta, se serve); f.passo() fa un pezzo del calcolo e dice se è finito (G10lavora: un pezzo per momento libero) */
+  function G10corniceAPezzi(modelli) {
+    let F = null, g = null;
+    const passo = () => {
+      if (F) return true;
+      if (!g) { g = G10corniceGen([].concat(...modelli().map(G10vociModello))); return false; }
+      const r = g.next(); if (r.done) { F = r.value; return true; }
+      return false;
+    };
+    const f = () => { while (!passo()); return F; };
+    f.passo = passo;
+    return f;
+  }
   const G10spigoli = (V, F) => {     /* spigoli di un poliedro (una volta sola ciascuno) */
     const visti = new Set(), out = [];
     F.forEach(f => f.forEach((a, j) => { const b = f[(j + 1) % f.length], k = a < b ? a + "-" + b : b + "-" + a; if (!visti.has(k)) { visti.add(k); out.push([V[a], V[b]]); } }));
@@ -9185,7 +9209,7 @@
     let Fc = null;
     const cornice = () => Fc || (Fc = G10corniceStati(Object.keys(NOMI).map(costruisci)));
     function disegna() {
-      G10disegnaAnim(s, costruisci(stato.nome), mem, et, "", { F: cornice() });
+      G10disegnaAnim(s, () => costruisci(stato.nome), mem, et, "", { F: cornice });
       lett.innerHTML = `Solido → <b>${NOMI[stato.nome]}</b>. Per girarlo usa il pulsante «Ruota in 3D» in alto a destra della figura (sul computer anche trascinandola con il mouse o con le frecce della tastiera). Gli spigoli nascosti sono tratteggiati.`;
     }
     s._g10anim = { stato, disegna, nomi: Object.keys(NOMI), scegli: k => { stato.nome = k; disegna(); } };
@@ -9248,7 +9272,7 @@
     let Fc = null;
     const cornice = () => Fc || (Fc = G10corniceStati([].concat(...["cubo", "piramide"].map(tp => [...Array(21)].map((_, i) => costruisci(i / 20, tp))))));
     function disegna() {
-      G10disegnaAnim(s, costruisci(t, tipo), mem, et, "", { F: cornice() });
+      G10disegnaAnim(s, () => costruisci(t, tipo), mem, et, "", { F: cornice });
       const perc = Math.round(t * 100);
       lett.innerHTML = t === 0 ? (tipo === "cubo" ? "Il cubo è chiuso. Sposta il cursore per aprirlo." : "La piramide è chiusa. Sposta il cursore per aprirla.") :
         t === 1 ? `Lo sviluppo è completo, ${tipo === "cubo" ? "sei quadrati a forma di croce" : "un quadrato e quattro triangoli isosceli congruenti"}. L'area dello sviluppo è l'area totale del solido.` :
@@ -9314,7 +9338,7 @@
     function disegna() {
       const un = sezione();
       let nome = "nessuna sezione (il piano non taglia il cubo)";
-      G10disegnaAnim(s, costruisci(un), mem, et, "", { F: cornice() });
+      G10disegnaAnim(s, () => costruisci(un), mem, et, "", { F: cornice });
       if (un.length >= 3) {
         const lati = un.map((p, i) => Math.hypot(...G10sub(un[(i + 1) % un.length], p)));
         const reg = Math.max(...lati) - Math.min(...lati) < 1e-6;
@@ -9406,14 +9430,13 @@
       return M;
     }
     /* cornice: tutte le posizioni dei cursori (spostamento 0–100 %, da 2 a 40 fette) */
-    let Fc = null;
-    const cornice = () => Fc || (Fc = G10corniceStati([[0, 2], [100, 2], [50, 3], [100, 8], [100, 40], [0, 40]].map(([a, b]) => costruisci(a, b, true))));
+    const cornice = G10corniceAPezzi(() => [[0, 2], [100, 2], [50, 3], [100, 8], [100, 40], [0, 40]].map(([a, b]) => costruisci(a, b, true)));
     /* legenda fissa in alto (i nomi delle pile non stanno nello spazio: con la sfera che contiene tutto, due scritte lunghe
        sopra le pile costringerebbero a rimpicciolire molto il disegno) */
     const sw = (x, c, t) => `<rect x="${x}" y="9" width="13" height="13" rx="2" fill="${G10l[c]}" stroke="${G10c[c]}" stroke-width="1.5"/><text x="${x + 19}" y="20.5" font-size="15" font-family="serif" fill="${G10c[c]}">${t}</text>`;
     const legenda = sw(W / 2 - 170, "c2", "pila diritta") + sw(W / 2 + 30, "c3", "pila spostata");
     function disegna() {
-      G10disegnaAnim(s, costruisci(sp, nf), mem, et, legenda, { F: cornice(), reg: REG });
+      G10disegnaAnim(s, () => costruisci(sp, nf), mem, et, legenda, { F: cornice, reg: REG });
       lett.innerHTML = `Ogni pila, alta 8 cm, è formata da ${nf} fette uguali, cilindri con il raggio 2 cm e l'altezza ${Number.isInteger(800 / nf) ? "" : "circa "}${G10n(8 / nf, 2)} cm. ` +
         `Alla stessa altezza le due pile hanno fette con la stessa area, 4π cm<sup>2</sup> (le sezioni rosse del piano tratteggiato), quindi hanno lo stesso volume, 4π · 8 = 32π cm<sup>3</sup>, comunque si spostino le fette.`;
     }
@@ -9482,7 +9505,7 @@
         `<circle cx="170" cy="${ysz}" r="${f(ri * us)}" fill="#fff" stroke="${G10c.c1}" stroke-width="1.5"/>` +
         `<circle cx="310" cy="${ysz}" r="${f(Math.max(d * us, 0.8))}" fill="${G10l.c1}" stroke="${G10c.c1}" stroke-width="1.5"/>` +
         tx(170 - R * us - 8, "scodella, dall'alto", "end").replace(`fill="${G10c.g}"`, `fill="${G10c.c4}"`) + tx(310 + R * us + 8, "cono, dall'alto", "start").replace(`fill="${G10c.g}"`, `fill="${G10c.c3}"`);
-      G10disegnaAnim(s, costruisci(d), mem, et, extra, { F: cornice(), reg: REG });
+      G10disegnaAnim(s, () => costruisci(d), mem, et, extra, { F: cornice, reg: REG });
       const a = Math.PI * d * d;
       lett.innerHTML = d === 0 ? "Con <i>d</i> = 0 il piano tocca l'orlo. La sezione della scodella è soltanto una circonferenza, quella del cono è un punto. È il paradosso discusso da Galileo." :
         `Raggio <i>r</i> = 5 cm, distanza dalla base superiore <i>d</i> = ${d} cm. Corona circolare della scodella → π(5<sup>2</sup> − ${G10n(ri * ri, 2)}) = ${G10n(d * d, 2)}π cm<sup>2</sup>; ` +
@@ -10146,7 +10169,13 @@
      allunga le distanze, in nessuna vista una voce esce dal cerchio, quindi dal riquadro: la figura non cambia misura e non
      viene tagliata ruotando (a zoom 1×). Il centro C è anche il centro di rotazione, fisso al centro del riquadro. */
   /* voci: { P: punto (o centro), r: raggio (sfera, o circonferenza se n è il suo asse), n, e: margine in pixel } */
-  function G10cornice(voci) {
+  function G10cornice(voci) { const g = G10corniceGen(voci); let r; while (!(r = g.next()).done); return r.value; }
+  /* lo stesso calcolo a pezzi (yield): un'animazione con molte voci (Cavalieri) prepara la cornice in più momenti liberi */
+  function* G10corniceGen(voci) {
+    /* caricamento veloce (20/12/2026): le voci uguali (stesse circonferenze dichiarate più volte, per esempio da un corpo e
+       dai suoi bordi) si contano una volta sola; i punti, il raggio e le coppie (d, e) restano gli stessi */
+    const vv = new Set();
+    voci = voci.filter(x => { const k = x.P[0] + "," + x.P[1] + "," + x.P[2] + "|" + (x.r || 0) + "|" + (x.n ? x.n.join(",") : "") + "|" + (x.e || 0); if (vv.has(k)) return false; vv.add(k); return true; });
     const P = [];
     voci.forEach(x => {
       if (!x.r) { P.push(x.P); return; }
@@ -10162,15 +10191,25 @@
       return Math.hypot(a, perp + x.r);
     };
     const raggio = C => voci.reduce((m, x) => Math.max(m, dist(x, C)), 0);
+    /* caricamento veloce (20/12/2026): i punti ripetuti (stesse circonferenze in più voci) si contano una volta sola, nello
+       stesso ordine e in un array di numeri: il parallelepipedo e il punto più lontano scelto a ogni passo, e quindi il
+       risultato, non cambiano */
+    const visti = new Set(), Q = [];
+    for (const p of P) { const k = p[0] + "," + p[1] + "," + p[2]; if (!visti.has(k)) { visti.add(k); Q.push(p[0], p[1], p[2]); } }
+    const nq = Q.length, QA = Float64Array.from(Q);
+    yield 0;
     /* centro del parallelepipedo */
-    const lo = [0, 1, 2].map(k => Math.min(...P.map(p => p[k]))), hi = [0, 1, 2].map(k => Math.max(...P.map(p => p[k])));
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (let j = 0; j < nq; j += 3) for (let k = 0; k < 3; k++) { const x = QA[j + k]; if (x < lo[k]) lo[k] = x; if (x > hi[k]) hi[k] = x; }
     const Cb = [0, 1, 2].map(k => (lo[k] + hi[k]) / 2);
     /* sfera piccola (Bădoiu–Clarkson): il centro si sposta verso il punto più lontano con passi sempre più corti */
     let c = Cb.slice();
     for (let i = 1; i <= 300; i++) {
-      let far = P[0], dm = -1;
-      for (const p of P) { const dd = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (dd > dm) { dm = dd; far = p; } }
-      c = G10lerp3(c, far, 1 / (i + 1));
+      let fi = 0, dm = -1;
+      const c0 = c[0], c1 = c[1], c2 = c[2];
+      for (let j = 0; j < nq; j += 3) { const dd = (QA[j] - c0) ** 2 + (QA[j + 1] - c1) ** 2 + (QA[j + 2] - c2) ** 2; if (dd > dm) { dm = dd; fi = j; } }
+      c = G10lerp3(c, [QA[fi], QA[fi + 1], QA[fi + 2]], 1 / (i + 1));
+      if (i % 60 === 0 && nq > 6000) yield i;
     }
     const Rb = raggio(Cb), Rc = raggio(c), C = Rc < Rb ? c : Cb;
     /* coppie (d, e), tenendo solo quelle che possono decidere la scala */
@@ -10439,12 +10478,17 @@
   /* pulsante «Ruota in 3D» nell'angolo in alto a destra della figura (posizione misurata sulla figura, aggiornata se cambia
      misura) e riga dei comandi sotto la figura: «Vista iniziale», «Isometrica», «Zoom» */
   function G10angolo(R) {
-    const s = R.s, id = "g10r-" + (++G10nr);
+    const s = R.s, id = "g10r-aiuto";
     const box = document.createElement("span"); box.className = "g10-angolo";
+    box.style.visibility = "hidden";       /* finché non è al suo posto (prima stava un attimo in cima alla pagina: spostamento) */
     box.innerHTML = `<button type="button" class="g10-ang-b g10-apri" aria-label="Ruota in 3D" title="Ruota in 3D">${G10ICONA}</button>`;
-    const aiuto = document.createElement("span"); aiuto.className = "sr-only"; aiuto.id = id;
-    aiuto.textContent = "Figura dello spazio. Il pulsante «Ruota in 3D» la apre ingrandita in un riquadro, dove si gira trascinandola con il dito o con il mouse e si ingrandisce con il pizzico a due dita; sul computer si gira anche qui, trascinandola con il mouse o, dopo averla selezionata con il tasto Tab, con i tasti freccia; i tasti + e − la ingrandiscono e la rimpiccioliscono, il tasto Inizio riporta alla vista iniziale. Sotto la figura: Vista iniziale, Isometrica e il cursore dello zoom.";
-    box.appendChild(aiuto);
+    /* una sola spiegazione per tutte le figure (caricamento veloce, 20/12/2026: prima una copia per figura), fuori da #app
+       così resta quando si cambia pagina */
+    if (!document.getElementById(id)) {
+      const aiuto = document.createElement("span"); aiuto.className = "sr-only"; aiuto.id = id;
+      aiuto.textContent = "Figura dello spazio. Il pulsante «Ruota in 3D» la apre ingrandita in un riquadro, dove si gira trascinandola con il dito o con il mouse e si ingrandisce con il pizzico a due dita; sul computer si gira anche qui, trascinandola con il mouse o, dopo averla selezionata con il tasto Tab, con i tasti freccia; i tasti + e − la ingrandiscono e la rimpiccioliscono, il tasto Inizio riporta alla vista iniziale. Sotto la figura: Vista iniziale, Isometrica e il cursore dello zoom.";
+      document.body.appendChild(aiuto);
+    }
     const prec = s.getAttribute("aria-describedby"); s.setAttribute("aria-describedby", (prec ? prec + " " : "") + id);
     s.insertAdjacentElement("afterend", box);
     s.classList.add("g10-con-barra");      /* il pulsante sta sopra la figura, in una piccola striscia: non copre il disegno */
@@ -10464,18 +10508,27 @@
     });
     box.insertAdjacentElement("afterend", riga);
     R.riga = riga; R.nota = nota;
-    const posiziona = () => {
-      const par = box.parentNode; if (!par || !s.isConnected || s.parentNode !== par) return;
-      if (getComputedStyle(par).position === "static") par.style.position = "relative";
-      const rs = s.getBoundingClientRect(), rp = par.getBoundingClientRect(), cs = getComputedStyle(par);
-      if (!rs.width) return;
-      box.style.top = Math.round(rs.top - rp.top - parseFloat(cs.borderTopWidth || 0) - box.offsetHeight - 3) + "px";
-      box.style.right = Math.round(rp.right - rs.right - parseFloat(cs.borderRightWidth || 0)) + "px";
+    /* posizione del pulsante (caricamento veloce, 20/12/2026): misura() legge soltanto e restituisce la scrittura; le
+       figure si sistemano insieme (G10posiziona: prima tutte le letture, poi tutte le scritture), con un solo
+       ResizeObserver per la pagina (G10ro) e un solo ascoltatore di «resize» */
+    let ultimo = "";
+    const misura = () => {
+      const par = box.parentNode; if (!par || !s.isConnected || s.parentNode !== par) return null;
+      const rs = s.getBoundingClientRect();
+      if (!rs.width) return null;
+      const rp = par.getBoundingClientRect(), cs = getComputedStyle(par), statico = cs.position === "static";
+      const top = Math.round(rs.top - rp.top - parseFloat(cs.borderTopWidth || 0) - box.offsetHeight - 3) + "px";
+      const right = Math.round(rp.right - rs.right - parseFloat(cs.borderRightWidth || 0)) + "px";
+      if (!statico && top + right === ultimo) return null;
+      return () => { if (statico) par.style.position = "relative"; box.style.top = top; box.style.right = right; box.style.visibility = ""; ultimo = top + right; };
     };
-    R.posiziona = posiziona;
-    if (window.ResizeObserver) { const ro = new ResizeObserver(posiziona); ro.observe(s); if (s.parentNode) ro.observe(s.parentNode); }
-    window.addEventListener("resize", posiziona);
-    requestAnimationFrame(posiziona); setTimeout(posiziona, 400);
+    R.posiziona = () => { const w = misura(); if (w) w(); };
+    misura.s = s;
+    s._g10pos = [misura];
+    G10posTutti.push(misura);
+    if (G10ro) { G10ro.observe(s); if (s.parentNode) { (s.parentNode._g10pos = s.parentNode._g10pos || []).push(misura); G10ro.observe(s.parentNode); } }
+    else { window.addEventListener("resize", R.posiziona); requestAnimationFrame(R.posiziona); }
+    G10posPiu();
   }
   /* tasti del visualizzatore aperto (Esc, Tab): l'ascoltatore si registra quando si carica questo file, prima di quello di
      app.js (che con Esc sale di un livello nel percorso), così Esc chiude soltanto il visualizzatore */
@@ -10484,6 +10537,7 @@
   /* il visualizzatore 3D: riquadro sovrapposto alla pagina con la figura ingrandita */
   function G10apriVisore(R, apri) {
     if (document.querySelector(".g10-visore")) return;
+    if (!R.adatta) G10sveglia(R.s);         /* animazione non ancora disegnata (caricamento veloce): subito */
     const s = R.s, rs = s.getBoundingClientRect(), id = "g10v-" + (++G10nr);
     const posto = document.createElement("div"); posto.className = "g10-posto"; posto.style.height = Math.round(rs.height) + "px";
     posto.style.marginTop = getComputedStyle(s).marginTop;
@@ -10583,61 +10637,178 @@
 
   /* ======== G10 ─ Inquadratura delle figure nella pagina (docente, 19/12/2026) ========
      Il viewBox di ogni figura 3D sullo schermo è la sua misura in pixel (il testo resta della sua misura): larghezza = quella
-     della figura nella pagina, altezza proporzionata (G10altezza). Al caricamento la figura si ridisegna con la nuova
-     inquadratura nella vista iniziale. Per non far vedere salti: la misura si prende e si cambia nel ResizeObserver (prima
-     che la pagina sia dipinta); le figure vicine allo schermo si ridisegnano subito, le altre mostrano intanto il disegno
-     statico (quello dei PDF) portato con una trasformazione nella stessa inquadratura e si ridisegnano quando si avvicinano
-     (IntersectionObserver). Nella pagina per la stampa nulla cambia: resta il disegno statico di geoG10. */
+     della figura nella pagina, altezza proporzionata (G10altezza). Nella pagina per la stampa nulla cambia: resta il disegno
+     statico di geoG10.
+     Caricamento veloce (docente, 20/12/2026): al caricamento nessuna figura si ridisegna, tranne quelle sullo schermo.
+     - La misura si prende nel ResizeObserver (dalla misura che l'osservatore dà, senza chiedere altre impaginazioni) e lo
+       spazio si riserva subito: la figura ha già l'altezza del disegno nuovo; intanto mostra il disegno statico, centrato
+       con un viewBox nelle sue coordinate con le stesse proporzioni (nessun cambiamento del disegno, nessun calcolo).
+     - Le figure sullo schermo si ridisegnano subito, prima che la pagina sia dipinta (G10vicini, nello stesso
+       ResizeObserver); le altre quando si avvicinano: IntersectionObserver con 1000 px di margine sopra e sotto, lavoro a
+       piccoli pezzi nei momenti liberi (requestIdleCallback; Safari, che non lo ha: setTimeout), le più vicine prima.
+     - Un salto (indice laterale, link a un paragrafo): all'evento «scroll», prima che la pagina sia dipinta, si
+       ridisegnano le figure arrivate sullo schermo.
+     - Le figure (e le curiosità) dentro un riquadro chiuso si ridisegnano quando il riquadro si apre.
+     - Al primo uso (mouse, tastiera, pulsanti, zoom, visualizzatore, controlli automatici) una figura non ancora
+       ridisegnata si ridisegna subito: R.disegna prepara da sé modello, cornice ed etichette.
+     - Stampa dalla pagina (beforeprint): figure con il disegno statico; curiosità e animazioni disegnate subito. */
   const G10altezza = w => Math.round(Math.min(0.82 * w, Math.max(0.6 * w, 300), 440));
   const G10altezzaIll = w => Math.round(Math.min(Math.max(0.62 * w, 220), 380));
-  const G10vicino = el => { const r = el.getBoundingClientRect(), h = window.innerHeight || 800; return r.bottom > -0.6 * h && r.top < 1.6 * h; };
-  const G10ro = window.ResizeObserver ? new ResizeObserver(en => en.forEach(e => { const R = e.target._g10; if (R && R.ridimensiona) R.ridimensiona(); })) : null;
-  const G10io = window.IntersectionObserver ? new IntersectionObserver(en => en.forEach(e => {
-    if (!e.isIntersecting) return; G10io.unobserve(e.target); const R = e.target._g10; if (R && R.disegnaOra) R.disegnaOra();
-  }), { rootMargin: "100% 0px" }) : null;
+  const G10attese = new Set();        /* svg in attesa del primo disegno (figure, curiosità, animazioni) */
+  let G10coda = [], G10lavoro = false, G10ultimaY = null;
+  /* in un riquadro chiuso (curiosità, svolgimento)? */
+  const G10chiusa = s => { for (let r = s.closest(".riquadro"); r; r = r.parentElement && r.parentElement.closest(".riquadro")) if (!r.classList.contains("aperto")) return true; return false; };
+  const G10ro = window.ResizeObserver ? new ResizeObserver(en => {
+    const pos = new Set();
+    en.forEach(e => {
+      const t = e.target, R = t._g10;
+      if (R && R.ridimensiona && R.s === t) { const b = e.borderBoxSize && e.borderBoxSize[0]; R.ridimensiona(b ? b.inlineSize : e.contentRect.width); }
+      (t._g10pos || []).forEach(f => pos.add(f));
+    });
+    G10posiziona(pos);
+    G10vicini();
+    G10posVia();
+  }) : null;
+  const G10io = window.IntersectionObserver ? new IntersectionObserver(en => {
+    en.forEach(e => {
+      const s = e.target, i = G10coda.indexOf(s);
+      if (!s._g10attesa) { G10io.unobserve(s); if (i >= 0) G10coda.splice(i, 1); return; }
+      if (e.isIntersecting) { if (i < 0) G10coda.push(s); } else if (i >= 0) G10coda.splice(i, 1);
+    });
+    G10pianifica();
+  }, { rootMargin: "1000px 0px" }) : null;
+  /* pulsanti «Ruota in 3D»: tutte le letture, poi tutte le scritture */
+  const G10posTutti = [];
+  /* il pulsante di una figura che aspetta il primo disegno resta nascosto e non si misura: si sistema quando la figura si
+     disegna (G10fatto → G10posVia, alla fine del lavoro in corso, prima che la pagina sia dipinta) */
+  function G10posiziona(lista) { const w = []; lista.forEach(f => { if (f.s && f.s._g10attesa) return; const x = f(); if (x) w.push(x); }); w.forEach(x => x()); }
+  const G10posDopo = new Set();
+  let G10posChiesto = false;
+  function G10posVia() { G10posChiesto = false; if (!G10posDopo.size) return; const L = [...G10posDopo]; G10posDopo.clear(); G10posiziona(L); }
+  let G10posT = null;
+  function G10posPiu() { clearTimeout(G10posT); G10posT = setTimeout(() => G10posiziona(G10posTutti), 600); }
+  window.addEventListener("resize", () => G10posiziona(G10posTutti));
+  /* attesa del primo disegno */
+  function G10pigro(s, fn) {
+    s._g10attesa = fn;
+    if (G10attese.has(s)) return;
+    G10attese.add(s);
+    if (G10io) G10io.observe(s);
+    if (G10ro && !s._g10) G10ro.observe(s);
+  }
+  function G10fatto(s) {
+    s._g10attesa = null;
+    if (!G10attese.delete(s)) return;
+    if (s._g10pos) { s._g10pos.forEach(f => G10posDopo.add(f)); if (!G10posChiesto) { G10posChiesto = true; queueMicrotask(G10posVia); } }
+    if (G10io) G10io.unobserve(s);
+    const i = G10coda.indexOf(s); if (i >= 0) G10coda.splice(i, 1);
+  }
+  function G10sveglia(s) { const f = s && s._g10attesa; if (!f) return false; G10fatto(s); f(); return true; }
+  /* le figure sullo schermo (o quasi) si disegnano subito: prima tutte le letture, poi i disegni (i disegni non cambiano la
+     misura delle figure) */
+  function G10vicini() {
+    if (!G10attese.size) return;
+    const h = window.innerHeight || 800, L = [];
+    G10attese.forEach(s => {
+      if (!s.isConnected) return;
+      const r = s.getBoundingClientRect();
+      if (r.width > 0 && r.bottom > -0.3 * h && r.top < 1.3 * h && !G10chiusa(s)) L.push([Math.abs(r.top + r.bottom - h), s]);
+    });
+    G10ultimaY = window.scrollY;
+    L.sort((a, b) => a[0] - b[0]).forEach(x => G10sveglia(x[1]));
+  }
+  /* lavoro a pezzi: al massimo circa 25 ms per volta, le figure più vicine allo schermo prima */
+  function G10pianifica() {
+    if (G10lavoro || !G10coda.length) return;
+    G10lavoro = true;
+    if (window.requestIdleCallback) requestIdleCallback(G10lavora, { timeout: 150 });
+    else setTimeout(() => G10lavora(null), 16);
+  }
+  function G10lavora(dl) {
+    G10lavoro = false;
+    const t0 = performance.now(), h = window.innerHeight || 800;
+    G10coda = G10coda.filter(s => s._g10attesa && s.isConnected && !G10chiusa(s));
+    const d = new Map(G10coda.map(s => { const r = s.getBoundingClientRect(); return [s, r.bottom < 0 ? -r.bottom : r.top > h ? r.top - h : 0]; }));
+    G10coda.sort((a, b) => d.get(a) - d.get(b));
+    while (G10coda.length) {
+      const s = G10coda[0];
+      if (s._g10passo && !s._g10passo()) { if (performance.now() - t0 > 12) break; continue; }   /* cornice a pezzi */
+      s._g10passo = null;
+      G10sveglia(G10coda.shift());
+      if (performance.now() - t0 > 25 || (dl && !dl.didTimeout && dl.timeRemaining() < 6)) break;
+    }
+    G10pianifica();
+  }
+  /* salto a un paragrafo: le figure arrivate sullo schermo si disegnano prima che la pagina sia dipinta */
+  window.addEventListener("scroll", () => {
+    if (!G10attese.size) return;
+    if (G10ultimaY !== null && Math.abs(window.scrollY - G10ultimaY) < 0.5 * (window.innerHeight || 800)) return;
+    G10vicini();
+  }, { passive: true });
+  /* riquadro aperto (curiosità, svolgimento): le sue figure si disegnano subito (app.js ha già cambiato la classe) */
+  document.addEventListener("click", e => {
+    const t = e.target && e.target.closest && e.target.closest(".riquadro-testa"), r = t && t.closest(".riquadro");
+    if (!r || !r.classList.contains("aperto") || !G10attese.size) return;
+    r.querySelectorAll("svg").forEach(s => { if (s._g10attesa && !G10chiusa(s)) G10sveglia(s); });
+  });
+  /* stampa dalla pagina: curiosità e animazioni disegnate (le figure tengono il disegno statico, già nella misura giusta) */
+  window.addEventListener("beforeprint", () => { [...G10attese].forEach(s => { if (s.isConnected && !s.dataset.g10m) G10sveglia(s); }); });
+  /* il disegno in un riquadro di altre proporzioni: viewBox nelle coordinate del disegno (base) con le proporzioni di vb,
+     il disegno al centro (la figura ha già l'altezza che avrà) */
+  function G10vistaIn(s, base, vb) {
+    const [x0, y0, w0, h0] = base, k = Math.min(vb[2] / w0, vb[3] / h0), w = vb[2] / k, h = vb[3] / k;
+    s.setAttribute("viewBox", [x0 - (w - w0) / 2, y0 - (h - h0) / 2, w, h].map(x => +x.toFixed(4)).join(" "));
+  }
   /* una figura con il modello diventa ruotabile */
   function G10rendiRuotabile(s) {
     if (s.dataset.g10r) return;
     s.dataset.g10r = "1";
-    const M = G10leggiModello(s); if (!M) return;
+    /* vista iniziale letta subito; il modello, la cornice e le etichette del disegno iniziale al primo disegno (prepara) */
+    let M = null, mem = null, F = null;
+    const m0 = /^\s*\[\s*1\s*,\s*(-?[\d.eE+]+)\s*,\s*(-?[\d.eE+]+)\s*,/.exec(s.getAttribute("data-g10m") || "");
+    if (!m0) { M = G10leggiModello(s); if (!M) return; }
     if (!s.dataset.chiave && window.chiaveFig) s.dataset.chiave = window.chiaveFig(s);   /* la descrizione resta collegata */
-    const originale = s.innerHTML;
-    /* etichette del disegno iniziale (scritte da geoG10): da esse le direzioni preferite nello spazio */
-    const mem = { orig: [...s.querySelectorAll("text")].map(t => {
-      const sz = +t.getAttribute("font-size") || M.fs, x = +t.getAttribute("x"), y = +t.getAttribute("y"), an = t.getAttribute("text-anchor") || "start";
-      const tt = t.textContent.trim(), w = Math.max(1, tt.length) * sz * 0.62 + 2;
-      return { t: tt, col: t.getAttribute("fill"), cx: an === "middle" ? x : an === "end" ? x - w / 2 : x + w / 2, cy: y - sz * 0.33, y };
-    }) };
-    const F = G10cornice(G10vociModello(M));
-    const stato = { az: M.az, el: M.el }, et = {};
+    const vb0 = (s.getAttribute("viewBox") || "0 0 400 300").split(/[\s,]+/).map(Number);
+    function prepara() {
+      if (F) return true;
+      if (!M) M = G10leggiModello(s);
+      if (!M) return false;
+      /* etichette del disegno iniziale (scritte da geoG10): da esse le direzioni preferite nello spazio */
+      mem = { orig: [...s.querySelectorAll("text")].map(t => {
+        const sz = +t.getAttribute("font-size") || M.fs, x = +t.getAttribute("x"), y = +t.getAttribute("y"), an = t.getAttribute("text-anchor") || "start";
+        const tt = t.textContent.trim(), w = Math.max(1, tt.length) * sz * 0.62 + 2;
+        return { t: tt, col: t.getAttribute("fill"), cx: an === "middle" ? x : an === "end" ? x - w / 2 : x + w / 2, cy: y - sz * 0.33, y };
+      }) };
+      F = G10cornice(G10vociModello(M));
+      return true;
+    }
+    const az0 = M ? M.az : +m0[1], el0 = M ? M.el : +m0[2], stato = { az: az0, el: el0 }, et = {};
     const rad = s.closest(".g7-dimanim, .anim"), passi = !!s.closest(".g7-pbox");
     s._g10cid = "g10k" + (++G10nr);
-    let vb = null, visore = false, vera = false, R = null;
+    let vb = null, visore = false, vera = null, R = null;
     function disegna() {
-      if (!vb) return;
+      if (!vb || !prepara()) return;
+      G10fatto(s);
+      const t = vb.join(" ");
+      if (s.getAttribute("viewBox") !== t) s.setAttribute("viewBox", t);
       const ris = G10disegnaModello(M, stato.az, stato.el, vb, mem, { F, zoom: R ? R.zoom : 1, cid: s._g10cid });
       s.innerHTML = ris.svg;
       G10animaEtichette(s, et, ris.lab);
-      vera = true; s.dataset.g10ruotata = "1"; s._g10ultimo = { M, ris };
+      vera = vb.slice(); s.dataset.g10ruotata = "1"; s._g10ultimo = { M, ris };
       if (passi) G10statoPassi(s, rad);
     }
-    /* il disegno statico nella nuova inquadratura (stessa proiezione: cambiano solo scala e posizione) */
-    function anteprima() {
-      const v = G10vista(M.az, M.el), mp = G10inquadra(F, v, vb, 1), k = mp.s / M.sc0;
-      s.innerHTML = `<g transform="translate(${G10f(mp.ox - k * M.ox0)} ${G10f(mp.oy - k * M.oy0)}) scale(${+k.toFixed(5)})">${originale}</g>`;
-      if (passi) G10statoPassi(s, rad);
-    }
-    function misura() {
+    function misura(w) {
       if (visore) return false;
-      const w = s.getBoundingClientRect().width;
+      if (w === undefined) w = s.getBoundingClientRect().width;
       if (!(w > 20)) return false;
       const W = Math.round(w), Hh = G10altezza(W);
       if (vb && vb[2] === W && vb[3] === Hh) return false;
-      vb = [0, 0, W, Hh]; s.setAttribute("viewBox", vb.join(" ")); et.L = {};
+      vb = [0, 0, W, Hh]; et.L = {};
       return true;
     }
-    function iniziale() { stato.az = M.az; stato.el = M.el; disegna(); }
+    function iniziale() { stato.az = az0; stato.el = el0; disegna(); }
     function isometrica() {
+      if (!prepara()) return null;
       const pt = [], sp = [];
       M.cmd.forEach(c => { if (c[0] === "P") pt.push(c[5]); if (c[0] === "s") { pt.push(c[3], c[4]); sp.push([c[3], c[4]]); } });
       const r = G10vistaIso(pt, sp, G10scalaOra(s, M.sc0));
@@ -10646,15 +10817,22 @@
     /* nel visualizzatore il viewBox è la misura in pixel del riquadro (il testo resta della sua misura) */
     function adatta(dentro, w, h) {
       visore = !!dentro;
-      if (dentro) { vb = [0, 0, Math.round(w), Math.round(h)]; s.setAttribute("viewBox", vb.join(" ")); et.L = {}; }
+      if (dentro) { vb = [0, 0, Math.round(w), Math.round(h)]; et.L = {}; }
       else { vb = null; misura(); }
       disegna();
     }
     R = G10registra({ s, stato, disegna, iniziale, isometrica });
     R.adatta = adatta;
-    R.ridimensiona = () => { if (!misura()) return; if (vera || G10vicino(s) || !G10io) disegna(); else { anteprima(); G10io.observe(s); } };
+    /* nuova misura: lo spazio si riserva subito (il disegno che c'è, statico o già ridisegnato, al centro); il disegno nuovo
+       subito se la figura è sullo schermo (G10vicini), se no quando si avvicina */
+    R.ridimensiona = w => {
+      if (!misura(w)) return;
+      if (!G10io) { disegna(); return; }
+      G10vistaIn(s, vera || vb0, vb);
+      G10pigro(s, disegna);
+    };
     R.disegnaOra = () => { if (!vera && vb) disegna(); };
-    if (G10ro) G10ro.observe(s); else R.ridimensiona();
+    if (!G10ro) R.ridimensiona();
     if (passi && rad) {
       const com = rad.querySelector(".g7-comandi");
       if (com) com.addEventListener("click", () => G10statoPassi(s, rad));
@@ -10686,10 +10864,13 @@
   }
   const G10scenaReg = (sc, vb, fs) => sc.reg ? sc.reg(vb, fs) : [vb[0], vb[1] + (sc.titolo ? fs * 1.7 : 0), vb[2], vb[3] - (sc.titolo ? fs * 1.7 : 0) - (sc.piede ? fs * 1.7 : 0)];
   const G10vociScena = (sc, fs) => (sc.voci || []).map(x => Object.assign({}, x, { e: (x.e || 0) * fs / 14 }));
-  /* disegno statico di una curiosità (stringa svg), usato da illustrazioni.js per la pagina e per i PDF */
-  function G10ILLsvg(nome) {
+  /* disegno statico di una curiosità (stringa svg), usato da illustrazioni.js per la pagina e per i PDF.
+     vuota (caricamento veloce, 20/12/2026): sullo schermo la curiosità ha all'inizio una svg vuota con le stesse chiavi;
+     si disegna quando la curiosità si apre e si avvicina (G10rendiIllRuotabile), oppure prima di stampare. */
+  function G10ILLsvg(nome, vuota) {
     const IL = window.G10ILL, sc = IL && IL.scene[nome];
     if (!sc) return "";
+    if (vuota) return `<svg data-d="ill-g10_${nome}" data-chiave="ill-g10_${nome}" data-g10ill="${nome}" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img"></svg>`;
     const vb = [0, 0, 160, 120], fs = 9, reg = G10scenaReg(sc, vb, fs);
     const M = G10scenaModello(sc, sc.az, sc.el, fs), v = G10vista(sc.az, sc.el);
     const mappa = G10inquadraFit(G10vociModello(M).concat(G10vociScena(sc, fs)), v, [reg[0] + 3, reg[1] + 3, reg[2] - 6, reg[3] - 6]);
@@ -10705,23 +10886,27 @@
     if (!s.dataset.chiave && window.chiaveFig) s.dataset.chiave = window.chiaveFig(s);
     const stato = { az: sc.az, el: sc.el }, mem = {}, et = {}, fs = 14;
     s._g10cid = "g10k" + (++G10nr);
-    let vb = null, visore = false, Fc = null, R = null;
+    let vb = null, visore = false, Fc = null, R = null, vera = null;
+    const vb0 = (s.getAttribute("viewBox") || "0 0 160 120").split(/[\s,]+/).map(Number), vuota = !s.firstElementChild;
     const cornice = () => Fc || (Fc = G10cornice(G10vociModello(G10scenaModello(sc, sc.az, sc.el, fs)).concat(G10vociScena(sc, fs))));
     function disegna() {
       if (!vb) return;
+      G10fatto(s);
+      const t = vb.join(" ");
+      if (s.getAttribute("viewBox") !== t) s.setAttribute("viewBox", t);
       const reg = G10scenaReg(sc, vb, fs), M = G10scenaModello(sc, stato.az, stato.el, fs);
       const ris = G10disegnaModello(M, stato.az, stato.el, vb, mem, { F: cornice(), reg, zoom: R ? R.zoom : 1, cid: s._g10cid, unisci: true });
       s.innerHTML = G10scenaSvg(sc, M, ris, vb, fs, reg);
       G10animaEtichette(s, et, ris.lab);
-      s._g10ultimo = { M, ris };
+      s._g10ultimo = { M, ris }; vera = vb.slice();
     }
-    function misura() {
+    function misura(w) {
       if (visore) return false;
-      const w = s.getBoundingClientRect().width;
+      if (w === undefined) w = s.getBoundingClientRect().width;
       if (!(w > 20)) return false;
       const W = Math.round(w), Hh = G10altezzaIll(W);
       if (vb && vb[2] === W && vb[3] === Hh) return false;
-      vb = [0, 0, W, Hh]; s.setAttribute("viewBox", vb.join(" ")); et.L = {};
+      vb = [0, 0, W, Hh]; et.L = {};
       return true;
     }
     const iniziale = () => { stato.az = sc.az; stato.el = sc.el; disegna(); };
@@ -10729,30 +10914,59 @@
     R = G10registra({ s, stato, disegna, iniziale, isometrica, elMin: sc.elMin, elMax: sc.elMax });
     R.adatta = (dentro, w, h) => {
       visore = !!dentro;
-      if (dentro) { vb = [0, 0, Math.round(w), Math.round(Math.min(h, w * 0.8))]; s.setAttribute("viewBox", vb.join(" ")); et.L = {}; }
+      if (dentro) { vb = [0, 0, Math.round(w), Math.round(Math.min(h, w * 0.8))]; et.L = {}; }
       else { vb = null; misura(); }
       disegna();
     };
-    R.ridimensiona = () => { if (misura()) disegna(); };
+    /* primo disegno quando la curiosità è aperta e vicina; prima di stampare, se la misura manca, il disegno statico */
+    const primo = () => {
+      if (!vb) misura();
+      if (vb) { disegna(); return; }
+      if (vuota && !vera) { s.innerHTML = G10ILLsvg(nome).replace(/^<svg[^>]*>|<\/svg>$/g, ""); s.setAttribute("viewBox", "0 0 160 120"); }
+    };
+    R.ridimensiona = w => {
+      if (!misura(w)) return;
+      if (!G10io) { disegna(); return; }
+      if (vera) G10vistaIn(s, vera, vb); else if (vuota) s.setAttribute("viewBox", vb.join(" ")); else G10vistaIn(s, vb0, vb);
+      G10pigro(s, primo);
+    };
+    R.disegnaOra = () => { if (!vera) primo(); };
     s._g10scena = sc;
-    if (G10ro) G10ro.observe(s); else R.ridimensiona();
+    if (!G10ro) R.ridimensiona();
   }
   window.G10vistaIso = G10vistaIso;
   (function () {
     /* le nuove figure si sistemano subito (prima che la pagina sia dipinta): niente salti visibili dopo il caricamento.
        Si ignorano i cambiamenti dentro le figure già ruotabili (i loro ridisegni). */
+    /* al primo caricamento della pagina (documento ancora in lettura) le figure si sistemano subito dopo la prima pittura: la
+       pagina appare prima e il lavoro si unisce all'impaginazione che segue; le figure nuove dopo (cambio di pagina,
+       passi delle dimostrazioni) si sistemano subito, prima che la pagina sia dipinta. Nella pagina di teoria le figure
+       si sistemano comunque prima, alla prima animazione (sotto). */
+    let attesa = false;
+    const G10presto = () => {
+      if (document.readyState !== "loading" || !window.requestAnimationFrame) { G10cercaRuotabili(); return; }
+      if (attesa) return; attesa = true;
+      requestAnimationFrame(() => setTimeout(() => { attesa = false; G10cercaRuotabili(); }, 0));
+    };
     const via = muts => {
       for (const m of muts) {
         if (m.target.closest && m.target.closest("svg.g10-ruotabile")) continue;
         for (const n of m.addedNodes) {
           if (n.nodeType !== 1) continue;
-          if ((n.matches("svg[data-g10m], svg[data-g10ill]") && !n.dataset.g10r) || n.querySelector("svg[data-g10m]:not([data-g10r]), svg[data-g10ill]:not([data-g10r])")) { G10cercaRuotabili(); return; }
+          if ((n.matches("svg[data-g10m], svg[data-g10ill]") && !n.dataset.g10r) || n.querySelector("svg[data-g10m]:not([data-g10r]), svg[data-g10ill]:not([data-g10r])")) { G10presto(); return; }
         }
       }
     };
     const avvia = () => { new MutationObserver(via).observe(document.body, { childList: true, subtree: true }); G10cercaRuotabili(); };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia);
-    else avvia();
+    /* caricamento veloce (20/12/2026): l'osservatore parte subito (gli script stanno nel body), così le figure si
+       sistemano prima della prima impaginazione della pagina e non dopo DOMContentLoaded (una seconda impaginazione) */
+    if (document.body) avvia(); else document.addEventListener("DOMContentLoaded", avvia);
+    /* nella pagina di teoria app.js misura la pagina (figureSchermo) subito dopo aver avviato le animazioni: le figure del
+       capitolo si sistemano già alla prima animazione, prima di quella misura */
+    ["g10_passi", "g10_solidi", "g10_sviluppo", "g10_sezioni", "g10_cavalieri", "g10_scodella"].forEach(k => {
+      const f = ANIM[k];
+      ANIM[k] = function (el, stampa) { if (!stampa) G10cercaRuotabili(); return f.call(this, el, stampa); };
+    });
   })();
   /* ==== FINE CAPITOLO G10 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
