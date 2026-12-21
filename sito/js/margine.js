@@ -5555,6 +5555,578 @@
    }
   ]
  },
+ "cap37": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Derivata destra e derivata sinistra; |<i>x</i>| è continua ma non derivabile in 0.</p>",
+    "vai": "cap36:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Derivata destra e derivata sinistra",
+    "html": "<p>I limiti destro e sinistro e i limiti infiniti.</p>",
+    "vai": "cap34:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Funzioni con parametri da rendere derivabili",
+    "html": "<p>Le funzioni con parametro da rendere continue.</p>",
+    "vai": "cap35:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>punto angoloso</dt><dd>corner point</dd><dt>cuspide</dt><dd>cusp</dd><dt>flesso a tangente verticale</dt><dd>vertical inflection point</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Derivata destra e derivata sinistra",
+    "html": "<dl><dt>semitangente</dt><dd>one-sided tangent</dd><dt>tangente verticale</dt><dd>vertical tangent</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che tipo di punto è <i>x</i> = 0 per <i>f</i>(<i>x</i>) = |3<i>x</i>|?</p><details><summary>Risposta</summary><p>Un punto angoloso, con derivata sinistra −3 e derivata destra 3.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di Weierstrass: massimo e minimo in un intervallo chiuso e limitato.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema della permanenza del segno.</p>",
+    "vai": "cap34:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema di Rolle</dt><dd>Rolle's theorem</dd><dt>ipotesi</dt><dd>hypothesis</dd><dt>tesi</dt><dd>conclusion</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per <i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span> − 6<i>x</i> in [0; 6], dove la tangente è orizzontale?</p><details><summary>Risposta</summary><p>In <i>c</i> = 3, dove <i>f</i>′(<i>x</i>) = 2<i>x</i> − 6 si annulla.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il coefficiente angolare della retta per due punti.</p>",
+    "vai": "cap14:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il significato geometrico e il significato cinematico",
+    "html": "<p>La velocità media e la velocità istantanea.</p>",
+    "vai": "cap36:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema di Lagrange</dt><dd>mean value theorem</dd><dt>velocità media</dt><dd>average velocity</dd><dt>incrementi finiti</dt><dd>finite increments</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un'auto percorre 50 km in mezz'ora. Che cosa dice il teorema di Lagrange?</p><details><summary>Risposta</summary><p>Che in almeno un istante la velocità è stata 100 km/h.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzioni crescenti e decrescenti in senso stretto e in senso lato.</p>",
+    "vai": "cap33:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli intervalli di monotonia",
+    "html": "<p>Il quadro dei segni per prodotti e quozienti.</p>",
+    "vai": "cap17:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione costante</dt><dd>constant function</dd><dt>crescente</dt><dd>increasing</dd><dt>decrescente</dt><dd>decreasing</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Gli intervalli di monotonia",
+    "html": "<dl><dt>intervalli di monotonia</dt><dd>intervals of monotonicity</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In quale intervallo <i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span> − 4<i>x</i> è decrescente?</p><details><summary>Risposta</summary><p>In ]−∞; 2[, dove <i>f</i>′(<i>x</i>) = 2<i>x</i> − 4 &lt; 0.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di Rolle e la funzione ausiliaria del teorema di Lagrange.</p>",
+    "vai": "p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema di Cauchy</dt><dd>Cauchy's mean value theorem</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con quale scelta di <i>g</i> il teorema di Cauchy diventa quello di Lagrange?</p><details><summary>Risposta</summary><p><i>g</i>(<i>x</i>) = <i>x</i>.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le forme indeterminate e i limiti notevoli.</p>",
+    "vai": "cap35:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La dimostrazione della gerarchia degli infiniti",
+    "html": "<p>La gerarchia degli infiniti enunciata con le tabelle.</p>",
+    "vai": "cap35:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le altre forme indeterminate",
+    "html": "<p><span class=\"pot\">[<i>f</i>(<i>x</i>)]<sup><i>g</i>(<i>x</i>)</sup></span> = <span class=\"pot\"><i>e</i><sup><i>g</i>(<i>x</i>) ln <i>f</i>(<i>x</i>)</sup></span>.</p>",
+    "vai": "cap35:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>teorema di De L'Hospital</dt><dd>L'Hospital's rule</dd><dt>forma indeterminata</dt><dd>indeterminate form</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale il limite per <i>x</i> → 0 di <span class=\"fr\"><span><span class=\"pot\"><i>e</i><sup>2<i>x</i></sup></span> − 1</span><span><i>x</i></span></span>?</p><details><summary>Risposta</summary><p>2: il quoziente delle derivate è <span class=\"fr\"><span>2<span class=\"pot\"><i>e</i><sup>2<i>x</i></sup></span></span><span>1</span></span>, che tende a 2.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di esistenza degli zeri.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Dimostrare identità",
+    "html": "<p>Le derivate delle funzioni goniometriche inverse.</p>",
+    "vai": "cap36:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>disuguaglianza</dt><dd>inequality</dd><dt>stima</dt><dd>estimate</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Perché l'equazione <span class=\"pot\"><i>x</i><sup>5</sup></span> + <i>x</i> = 1 ha una sola soluzione reale?</p><details><summary>Risposta</summary><p>La derivata 5<span class=\"pot\"><i>x</i><sup>4</sup></span> + 1 è sempre positiva, quindi c'è al più una soluzione; e <i>f</i>(0) = −1 &lt; 0 &lt; <i>f</i>(1) = 1.</p></details>"
+   }
+  ]
+ },
+ "cap38": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Massimo e minimo letti sul grafico di una funzione.</p>",
+    "vai": "cap33:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di Weierstrass.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Massimi e minimi relativi",
+    "html": "<p>Gli intorni di un punto.</p>",
+    "vai": "cap34:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I punti di flesso",
+    "html": "<p>I punti di non derivabilità: punti angolosi, cuspidi, flessi a tangente verticale.</p>",
+    "vai": "cap37:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>massimo assoluto</dt><dd>absolute maximum</dd><dt>minimo relativo</dt><dd>local minimum</dd><dt>punto di estremo</dt><dd>extremum</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La concavità",
+    "html": "<dl><dt>concavità verso l'alto</dt><dd>concave up</dd><dt>concavità verso il basso</dt><dd>concave down</dd><dt>punto di flesso</dt><dd>inflection point</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La funzione <i>f</i>(<i>x</i>) = 3 − <span class=\"pot\"><i>x</i><sup>2</sup></span> ha un massimo assoluto?</p><details><summary>Risposta</summary><p>Sì, 3 in <i>x</i> = 0, perché −<span class=\"pot\"><i>x</i><sup>2</sup></span> ≤ 0.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema della permanenza del segno e il suo corollario.</p>",
+    "vai": "cap34:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il segno della derivata prima",
+    "html": "<p>Funzioni crescenti e decrescenti e segno della derivata.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il segno della derivata prima",
+    "html": "<p>Il quadro dei segni di un prodotto e di un quoziente.</p>",
+    "vai": "cap17:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il segno della derivata prima",
+    "html": "<p>Il teorema di Lagrange.</p>",
+    "vai": "cap37:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Massimi e minimi assoluti in un intervallo chiuso",
+    "html": "<p>Il teorema di Weierstrass.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>punto stazionario</dt><dd>stationary point</dd><dt>teorema di Fermat</dt><dd>Fermat's theorem</dd><dt>quadro dei segni</dt><dd>sign chart</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <i>f</i>′(<i>x</i>) = (<i>x</i> − 2)(<i>x</i> + 1), in quale punto <i>f</i> ha un minimo relativo?</p><details><summary>Risposta</summary><p>In <i>x</i> = 2, dove <i>f</i>′ passa da − <i>a</i> +.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le derivate successive.</p>",
+    "vai": "cap36:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Concavità e segno della derivata seconda",
+    "html": "<p>Funzioni crescenti e segno della derivata.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La ricerca dei flessi",
+    "html": "<p>La retta tangente in un punto.</p>",
+    "vai": "cap36:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I flessi verticali",
+    "html": "<p>I flessi a tangente verticale.</p>",
+    "vai": "cap37:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>derivata seconda</dt><dd>second derivative</dd><dt>tangente inflessionale</dt><dd>tangent at the inflection point</dd><dt>test della derivata seconda</dt><dd>second derivative test</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove ha un flesso <i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>3</sup></span> − 6<span class=\"pot\"><i>x</i><sup>2</sup></span>?</p><details><summary>Risposta</summary><p>In <i>x</i> = 2: <i>f</i>″(<i>x</i>) = 6<i>x</i> − 12 cambia segno in 2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le aree dei poligoni.</p>",
+    "vai": "g6:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi di geometria piana e di geometria analitica",
+    "html": "<p>La distanza fra due punti.</p>",
+    "vai": "cap14:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi di geometria solida",
+    "html": "<p>Le aree delle superfici dei solidi.</p>",
+    "vai": "g10:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi di geometria solida",
+    "html": "<p>I volumi dei solidi.</p>",
+    "vai": "g10:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi con la goniometria",
+    "html": "<p>L'area di un triangolo con il seno dell'angolo compreso.</p>",
+    "vai": "cap31:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi di economia",
+    "html": "<p>Il costo marginale.</p>",
+    "vai": "cap36:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>ottimizzazione</dt><dd>optimization</dd><dt>funzione obiettivo</dt><dd>objective function</dd><dt>limitazioni</dt><dd>constraints</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Fra i rettangoli di perimetro 12 qual è l'area massima?</p><details><summary>Risposta</summary><p>9, il quadrato di lato 3: <i>A</i>(<i>x</i>) = <i>x</i>(6 − <i>x</i>).</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I sistemi di equazioni in due incognite.</p>",
+    "vai": "cap12:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Disuguaglianze dimostrate con il minimo assoluto",
+    "html": "<p>Le disuguaglianze dimostrate con la monotonia.</p>",
+    "vai": "cap37:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Leggere il grafico della derivata",
+    "html": "<p>Due funzioni con la stessa derivata differiscono per una costante.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>parametro</dt><dd>parameter</dd><dt>disuguaglianza</dt><dd>inequality</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quale <i>k</i> la funzione <span class=\"pot\"><i>x</i><sup>2</sup></span> + <i>kx</i> ha il minimo in <i>x</i> = 1?</p><details><summary>Risposta</summary><p><i>k</i> = −2, perché 2 · 1 + <i>k</i> = 0.</p></details>"
+   }
+  ]
+ },
+ "cap39": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il grafico probabile di una funzione: dominio, simmetrie, segno, limiti e asintoti.</p>",
+    "vai": "cap35:p9"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Crescenza e decrescenza dal segno della derivata.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Massimi e minimi con la derivata prima, concavità e flessi con la derivata seconda.</p>",
+    "vai": "cap38:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni razionali fratte",
+    "html": "<p>Gli asintoti obliqui, con <span class=\"fr\"><span><i>f</i>(<i>x</i>)</span><span><i>x</i></span></span> e <i>f</i>(<i>x</i>) − <i>mx</i>.</p>",
+    "vai": "cap35:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>studio di una funzione</dt><dd>curve sketching</dd><dt>punto stazionario</dt><dd>stationary point</dd><dt>massimo relativo</dt><dd>local maximum</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le funzioni razionali fratte",
+    "html": "<dl><dt>asintoto obliquo</dt><dd>oblique (slant) asymptote</dd><dt>punto di flesso</dt><dd>point of inflection</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanti punti stazionari può avere al massimo una funzione polinomiale di quinto grado?</p><details><summary>Risposta</summary><p>Quattro: la derivata ha grado 4.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Punti angolosi, cuspidi e flessi a tangente verticale.</p>",
+    "vai": "cap37:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni esponenziali e logaritmiche",
+    "html": "<p>Il teorema di De L'Hospital e la gerarchia degli infiniti.</p>",
+    "vai": "cap37:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni esponenziali e logaritmiche",
+    "html": "<p>Le funzioni esponenziale e logaritmo e i loro grafici.</p>",
+    "vai": "cap27:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>cuspide</dt><dd>cusp</dd><dt>tangente verticale</dt><dd>vertical tangent</dd><dt>estremo del dominio</dt><dd>endpoint of the domain</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il grafico di <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span> ha un asintoto?</p><details><summary>Risposta</summary><p>No: <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span> → +∞ e <span class=\"fr\"><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span></span><span><i>x</i></span></span> → 0, quindi non c'è nemmeno un asintoto obliquo.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni goniometriche",
+    "html": "<p>Funzioni periodiche e periodo di una somma.</p>",
+    "vai": "cap28:p9"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni goniometriche",
+    "html": "<p>Equazioni goniometriche elementari e riconducibili.</p>",
+    "vai": "cap30:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni con valori assoluti",
+    "html": "<p>Funzioni a tratti e definite con valori assoluti.</p>",
+    "vai": "cap33:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni con valori assoluti",
+    "html": "<p>I grafici di |<i>f</i>(<i>x</i>)| e di <i>f</i>(|<i>x</i>|).</p>",
+    "vai": "cap33:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione periodica</dt><dd>periodic function</dd><dt>punto angoloso</dt><dd>corner point</dd><dt>funzione definita a tratti</dt><dd>piecewise function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Il punto (0; 0) è un flesso del grafico di <i>y</i> = |<i>x</i>|?</p><details><summary>Risposta</summary><p>No: la concavità non cambia e nell'origine non c'è tangente (punto angoloso).</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il significato geometrico della derivata e la funzione derivata.</p>",
+    "vai": "cap36:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Dal grafico di",
+    "html": "<p>Due funzioni con la stessa derivata in un intervallo differiscono per una costante.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>grafico della derivata</dt><dd>graph of the derivative</dd><dt>concavità verso l'alto</dt><dd>concave up</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se il grafico di <i>f</i>′ è sopra l'asse <i>x</i> in &#93;1; 5&#91;, che cosa si può dire di <i>f</i> in quell'intervallo?</p><details><summary>Risposta</summary><p>È crescente.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "Equazioni con un parametro",
+    "html": "<p>Sistemi parametrici e discussione con il grafico.</p>",
+    "vai": "cap25:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Grafici deducibili",
+    "html": "<p>I grafici deducibili da quello di una funzione.</p>",
+    "vai": "cap33:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>risoluzione grafica</dt><dd>graphical solution</dd><dt>parametro</dt><dd>parameter</dd><dt>famiglia di curve</dt><dd>family of curves</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>L'equazione <span class=\"pot\"><i>x</i><sup>3</sup></span> − 3<i>x</i> = 5 quante soluzioni ha?</p><details><summary>Risposta</summary><p>Una: 5 è maggiore del massimo relativo 2.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di esistenza degli zeri e l'idea della bisezione.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il metodo delle tangenti",
+    "html": "<p>L'equazione della retta tangente al grafico in un punto.</p>",
+    "vai": "cap36:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Con il foglio elettronico",
+    "html": "<p>Successioni definite per ricorrenza e foglio elettronico.</p>",
+    "vai": "cap20:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>radice di un'equazione</dt><dd>root of an equation</dd><dt>metodo di bisezione</dt><dd>bisection method</dd><dt>metodo delle tangenti</dt><dd>Newton's method</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Partendo da un intervallo lungo 1, dopo quanti passi di bisezione l'intervallo è lungo meno di 0,01?</p><details><summary>Risposta</summary><p>7 passi: <span class=\"pot\">2<sup>7</sup></span> = 128 &gt; 100.</p></details>"
+   }
+  ]
+ },
  "cap15": {
   "p1": [
    {
@@ -6077,6 +6649,433 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Dopo cinque teste di fila, la sesta ha più probabilità di essere croce?</p><details><summary>Risposta</summary><p>No, è sempre <span class=\"fr\"><span>1</span><span>2</span></span>. Pensare il contrario è la fallacia di Monte Carlo.</p></details>"
+   }
+  ]
+ },
+ "cap40": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La derivata di una funzione e le derivate fondamentali.</p>",
+    "vai": "cap36:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le primitive di una funzione",
+    "html": "<p>Una funzione con la derivata nulla in un intervallo è costante.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il significato geometrico",
+    "html": "<p>La traslazione verticale: il grafico di <i>y</i> = <i>f</i>(<i>x</i>) + <i>c</i>.</p>",
+    "vai": "cap33:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>primitiva</dt><dd>antiderivative</dd><dt>integrale indefinito</dt><dd>indefinite integral</dd><dt>funzione integranda</dt><dd>integrand</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La linearità",
+    "html": "<dl><dt>costante di integrazione</dt><dd>constant of integration</dd><dt>linearità</dt><dd>linearity</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la primitiva di <i>f</i>(<i>x</i>) = 2<i>x</i> che vale 3 in <i>x</i> = 0?</p><details><summary>Risposta</summary><p><i>F</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span> + 3: le primitive sono <span class=\"pot\"><i>x</i><sup>2</sup></span> + <i>c</i> e <i>F</i>(0) = <i>c</i> = 3.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La tabella delle derivate fondamentali.</p>",
+    "vai": "cap36:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le potenze con esponente razionale.</p>",
+    "vai": "cap13:p11"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli integrali delle funzioni composte",
+    "html": "<p>La derivata della funzione composta (regola della catena).</p>",
+    "vai": "cap36:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli integrali che danno",
+    "html": "<p>Le derivate di arcoseno e arcotangente.</p>",
+    "vai": "cap36:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>integrale immediato</dt><dd>basic integral</dd><dt>regola della potenza</dt><dd>power rule</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Gli integrali delle funzioni composte",
+    "html": "<dl><dt>funzione interna</dt><dd>inner function</dd><dt>regola della catena al contrario</dt><dd>reverse chain rule</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"integ\"><span class=\"integ-s\">∫</span></span> cos 4<i>x</i> d<i>x</i>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>sin 4<i>x</i></span><span>4</span></span> + <i>c</i>: la funzione interna 4<i>x</i> ha derivata 4.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il differenziale d<i>y</i> = <i>f</i>′(<i>x</i>) d<i>x</i> e la notazione di Leibniz.</p>",
+    "vai": "cap36:p9"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La formula di integrazione per sostituzione",
+    "html": "<p>La derivata della funzione inversa.</p>",
+    "vai": "cap36:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La sostituzione",
+    "html": "<p>Le formule di duplicazione: <span class=\"pot\">cos<sup>2</sup></span> <i>t</i> = <span class=\"fr\"><span>1 + cos 2<i>t</i></span><span>2</span></span>.</p>",
+    "vai": "cap29:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>integrazione per sostituzione</dt><dd>integration by substitution</dd><dt>cambio di variabile</dt><dd>change of variable</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con la sostituzione <i>t</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span>, che cosa diventa d<i>x</i>?</p><details><summary>Risposta</summary><p>d<i>x</i> = 2<i>t</i> d<i>t</i>, perché <i>x</i> = <span class=\"pot\"><i>t</i><sup>2</sup></span>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La derivata del prodotto di due funzioni.</p>",
+    "vai": "cap36:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>integrazione per parti</dt><dd>integration by parts</dd><dt>fattore finito</dt><dd>factor to differentiate</dd><dt>fattore differenziale</dt><dd>factor to integrate</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Gli integrali ciclici",
+    "html": "<dl><dt>integrale ciclico</dt><dd>cyclic integral</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Nell'integrale <span class=\"integ\"><span class=\"integ-s\">∫</span></span> <span class=\"pot\"><i>x</i><sup>2</sup></span> ln <i>x</i> d<i>x</i> quale fattore si sceglie come fattore finito?</p><details><summary>Risposta</summary><p>ln <i>x</i>: la sua derivata <span class=\"fr\"><span>1</span><span><i>x</i></span></span> semplifica il prodotto, mentre di <span class=\"pot\"><i>x</i><sup>2</sup></span> si sa trovare una primitiva.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La divisione fra polinomi.</p>",
+    "vai": "cap8:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il denominatore di secondo grado",
+    "html": "<p>Il discriminante e la scomposizione del trinomio di secondo grado.</p>",
+    "vai": "cap15:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il denominatore di secondo grado",
+    "html": "<p>I sistemi di due equazioni in due incognite.</p>",
+    "vai": "cap12:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione razionale fratta</dt><dd>rational function</dd><dt>fratti semplici</dt><dd>partial fractions</dd><dt>completamento del quadrato</dt><dd>completing the square</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"integ\"><span class=\"integ-s\">∫</span></span> <span class=\"fr\"><span>1</span><span><span class=\"pot\"><i>x</i><sup>2</sup></span> − 1</span></span> d<i>x</i>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>2</span></span> ln |<i>x</i> − 1| − <span class=\"fr\"><span>1</span><span>2</span></span> ln |<i>x</i> + 1| + <i>c</i>, con i fratti semplici <span class=\"fr\"><span>1</span><span>2</span></span> · <span class=\"fr\"><span>1</span><span><i>x</i> − 1</span></span> − <span class=\"fr\"><span>1</span><span>2</span></span> · <span class=\"fr\"><span>1</span><span><i>x</i> + 1</span></span>.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Velocità, accelerazione e costo marginale come derivate.</p>",
+    "vai": "cap36:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le primitive di una funzione continua a tratti",
+    "html": "<p>La derivata destra e la derivata sinistra.</p>",
+    "vai": "cap36:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>condizioni iniziali</dt><dd>initial conditions</dd><dt>legge oraria</dt><dd>position function</dd><dt>costo marginale</dt><dd>marginal cost</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un corpo parte dall'origine con la velocità <i>v</i>(<i>t</i>) = 4<i>t</i> m/s. Dove si trova dopo 3 s?</p><details><summary>Risposta</summary><p>18 m, perché <i>s</i>(<i>t</i>) = 2<span class=\"pot\"><i>t</i><sup>2</sup></span>.</p></details>"
+   }
+  ]
+ },
+ "cap41": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'area del cerchio con i poligoni inscritti e circoscritti.</p>",
+    "vai": "g7:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le somme inferiori e superiori",
+    "html": "<p>Il teorema di Weierstrass: una funzione continua in un intervallo chiuso ha massimo e minimo.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La definizione di integrale definito",
+    "html": "<p>Il limite di una successione e il teorema del confronto.</p>",
+    "vai": "cap34:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il teorema della media",
+    "html": "<p>Il teorema dei valori intermedi.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>trapezoide</dt><dd>region under a curve</dd><dt>somma inferiore</dt><dd>lower sum</dd><dt>somma superiore</dt><dd>upper sum</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La definizione di integrale definito",
+    "html": "<dl><dt>integrale definito</dt><dd>definite integral</dd><dt>funzione integranda</dt><dd>integrand</dd><dt>estremi di integrazione</dt><dd>limits of integration</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il teorema della media",
+    "html": "<dl><dt>teorema della media</dt><dd>mean value theorem for integrals</dd><dt>valor medio</dt><dd>average value</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"integ\"><span class=\"integ-s\">∫</span><span class=\"integ-e\"><span class=\"integ-b\">2</span><span class=\"integ-a\">−2</span></span></span> |<i>x</i>| d<i>x</i>?</p><details><summary>Risposta</summary><p>4: sono due triangoli di area 2.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Primitive e integrale indefinito; due primitive differiscono per una costante.</p>",
+    "vai": "cap40:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La formula di Newton-Leibniz",
+    "html": "<p>Le conseguenze del teorema di Lagrange: derivata nulla in un intervallo ⟹ funzione costante.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I metodi di integrazione nell'integrale definito",
+    "html": "<p>L'integrazione per sostituzione.</p>",
+    "vai": "cap40:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I metodi di integrazione nell'integrale definito",
+    "html": "<p>L'integrazione per parti.</p>",
+    "vai": "cap40:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La derivata di una funzione integrale",
+    "html": "<p>La derivata della funzione composta.</p>",
+    "vai": "cap36:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Lo studio di una funzione integrale",
+    "html": "<p>Concavità, flessi e derivata seconda.</p>",
+    "vai": "cap38:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione integrale</dt><dd>integral function</dd><dt>teorema fondamentale del calcolo integrale</dt><dd>fundamental theorem of calculus</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La formula di Newton-Leibniz",
+    "html": "<dl><dt>formula di Newton-Leibniz</dt><dd>Newton-Leibniz formula</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <i>F</i>(<i>x</i>) = <span class=\"integ\"><span class=\"integ-s\">∫</span><span class=\"integ-e\"><span class=\"integ-b\"><i>x</i></span><span class=\"integ-a\">0</span></span></span> <span class=\"pot\"><i>e</i><sup><span class=\"pot\"><i>t</i><sup>2</sup></span></sup></span> d<i>t</i>, quanto vale <i>F</i>′(1)?</p><details><summary>Risposta</summary><p><i>e</i>, perché <i>F</i>′(<i>x</i>) = <span class=\"pot\"><i>e</i><sup><span class=\"pot\"><i>x</i><sup>2</sup></span></sup></span>.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Gli zeri e il segno di una funzione.</p>",
+    "vai": "cap33:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'area compresa fra due curve",
+    "html": "<p>Le intersezioni fra due grafici con un sistema.</p>",
+    "vai": "cap12:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il segmento parabolico e il teorema di Archimede",
+    "html": "<p>La tangente a una parabola parallela a una retta data.</p>",
+    "vai": "cap36:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'area dell'ellisse",
+    "html": "<p>L'area dell'ellisse con le dilatazioni.</p>",
+    "vai": "cap23:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>area fra due curve</dt><dd>area between curves</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il segmento parabolico e il teorema di Archimede",
+    "html": "<dl><dt>segmento parabolico</dt><dd>parabolic segment</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'area della regione fra <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> e <i>y</i> = 4?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>32</span><span>3</span></span>, i due terzi del rettangolo 4 × 4.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Cilindro, cono e sfera e i loro volumi.</p>",
+    "vai": "g10:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il metodo delle sezioni",
+    "html": "<p>Il principio di Cavalieri.</p>",
+    "vai": "g10:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>solido di rotazione</dt><dd>solid of revolution</dd><dt>volume</dt><dd>volume</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il metodo delle sezioni",
+    "html": "<dl><dt>metodo delle sezioni</dt><dd>method of slicing</dd><dt>gusci cilindrici</dt><dd>cylindrical shells</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il volume del solido generato dalla rotazione intorno all'asse <i>x</i> del trapezoide di <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span> su [0; 2]?</p><details><summary>Risposta</summary><p>2π, perché π<span class=\"integ\"><span class=\"integ-s\">∫</span><span class=\"integ-e\"><span class=\"integ-b\">2</span><span class=\"integ-a\">0</span></span></span> <i>x</i> d<i>x</i> = 2π.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I limiti all'infinito e i limiti infiniti.</p>",
+    "vai": "cap34:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I casi guida",
+    "html": "<p>I limiti delle potenze e la gerarchia degli infiniti.</p>",
+    "vai": "cap35:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>integrale improprio</dt><dd>improper integral</dd><dt>convergente</dt><dd>convergent</dd><dt>divergente</dt><dd>divergent</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>L'integrale <span class=\"integ\"><span class=\"integ-s\">∫</span><span class=\"integ-e\"><span class=\"integ-b\">+∞</span><span class=\"integ-a\">1</span></span></span> <span class=\"fr\"><span>1</span><span><span class=\"pot\"><i>x</i><sup>3</sup></span></span></span> d<i>x</i> converge?</p><details><summary>Risposta</summary><p>Sì, vale <span class=\"fr\"><span>1</span><span>2</span></span> (α = 3 &gt; 1).</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La derivata come velocità di variazione.</p>",
+    "vai": "cap36:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>spostamento</dt><dd>displacement</dd><dt>spazio percorso</dt><dd>distance travelled</dd><dt>lavoro</dt><dd>work</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il valor medio di una grandezza",
+    "html": "<dl><dt>valore efficace</dt><dd>root mean square value</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <i>v</i>(<i>t</i>) = 2<i>t</i> m/s, quanta strada si percorre fra 0 s e 3 s?</p><details><summary>Risposta</summary><p>9 m, perché <span class=\"integ\"><span class=\"integ-s\">∫</span><span class=\"integ-e\"><span class=\"integ-b\">3</span><span class=\"integ-a\">0</span></span></span> 2<i>t</i> d<i>t</i> = 9.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le successioni con il foglio elettronico.</p>",
+    "vai": "cap20:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Quanto è buona l'approssimazione",
+    "html": "<p>Il calcolo approssimato e l'errore assoluto.</p>",
+    "vai": "cap3:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>integrazione numerica</dt><dd>numerical integration</dd><dt>metodo dei trapezi</dt><dd>trapezoidal rule</dd><dt>metodo dei rettangoli</dt><dd>rectangle rule</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con un solo trapezio, quanto vale circa <span class=\"integ\"><span class=\"integ-s\">∫</span><span class=\"integ-e\"><span class=\"integ-b\">2</span><span class=\"integ-a\">0</span></span></span> <span class=\"pot\"><i>x</i><sup>2</sup></span> d<i>x</i>?</p><details><summary>Risposta</summary><p>4, perché 2 · <span class=\"fr\"><span>0 + 4</span><span>2</span></span> = 4; il valore esatto è <span class=\"fr\"><span>8</span><span>3</span></span>.</p></details>"
    }
   ]
  },

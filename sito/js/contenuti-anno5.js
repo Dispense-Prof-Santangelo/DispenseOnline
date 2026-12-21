@@ -12,6 +12,16 @@ LIBRO.anno5 = {
       { n: 35, id: "cap35", titolo: "Il calcolo dei limiti e la continuità",
         paragrafi: "Le operazioni sui limiti · Le forme indeterminate · I limiti notevoli · Infinitesimi e infiniti e il loro confronto · Il calcolo del limite di una successione · Le funzioni continue · I punti di discontinuità · Gli asintoti · Il grafico probabile di una funzione" },
       { n: 36, id: "cap36", titolo: "Le derivate",
-        paragrafi: "Il problema della tangente e il rapporto incrementale · La derivata di una funzione · Le derivate fondamentali · Le regole di derivazione · La derivata della funzione composta · La derivata della funzione inversa e le derivate successive · La retta tangente e la retta normale · La derivata come velocità di variazione · Il differenziale" }] }
+        paragrafi: "Il problema della tangente e il rapporto incrementale · La derivata di una funzione · Le derivate fondamentali · Le regole di derivazione · La derivata della funzione composta · La derivata della funzione inversa e le derivate successive · La retta tangente e la retta normale · La derivata come velocità di variazione · Il differenziale" },
+      { n: 37, id: "cap37", titolo: "I teoremi del calcolo differenziale",
+        paragrafi: "I punti di non derivabilità · Il teorema di Rolle · Il teorema di Lagrange · Le conseguenze del teorema di Lagrange · Il teorema di Cauchy · Il teorema di De L'Hospital · I teoremi al lavoro" },
+      { n: 38, id: "cap38", titolo: "Massimi, minimi e flessi",
+        paragrafi: "Massimi, minimi, concavità e flessi: le definizioni · Massimi, minimi e derivata prima · Concavità, flessi e derivata seconda · I problemi di ottimizzazione · Massimi, minimi e flessi al lavoro" },
+      { n: 39, id: "cap39", titolo: "Lo studio di una funzione",
+        paragrafi: "Lo studio completo di una funzione · Funzioni irrazionali, esponenziali e logaritmiche · Funzioni goniometriche e con valori assoluti · Il grafico di una funzione e quello della sua derivata · Lo studio di una funzione al lavoro · La risoluzione approssimata di un'equazione" },
+      { n: 40, id: "cap40", titolo: "L'integrale indefinito",
+        paragrafi: "Primitive e integrale indefinito · Gli integrali immediati · L'integrazione per sostituzione · L'integrazione per parti · L'integrazione delle funzioni razionali fratte · Gli integrali al lavoro" },
+      { n: 41, id: "cap41", titolo: "L'integrale definito",
+        paragrafi: "Il problema delle aree e l'integrale definito · La funzione integrale e il teorema fondamentale del calcolo integrale · Il calcolo delle aree · Il calcolo dei volumi · Gli integrali impropri · Gli integrali nella fisica · L'integrazione numerica" }] }
   ]
 };

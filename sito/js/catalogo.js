@@ -108,7 +108,12 @@ window.SCUOLA = {
     cap33: "in revisione",
     cap34: "in revisione",
     cap35: "in revisione",
-    cap36: "in revisione"
+    cap36: "in revisione",
+    cap37: "in revisione",
+    cap38: "in revisione",
+    cap39: "in revisione",
+    cap40: "in revisione",
+    cap41: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -185,11 +190,12 @@ window.SCUOLA = {
             "cap34",
             "cap35",
             "cap36",
-            { n: 37, titolo: "I teoremi del calcolo differenziale" },
-            { n: 38, titolo: "Lo studio di una funzione" },
-            { n: 39, titolo: "L'integrale indefinito" },
-            { n: 40, titolo: "L'integrale definito" },
-            { n: 41, titolo: "Le equazioni differenziali" }] },
+            "cap37",
+            "cap38",
+            "cap39",
+            "cap40",
+            "cap41",
+            { n: 42, titolo: "Le equazioni differenziali" }] },
           { titolo: "Geometria", capitoli: [
             { n: "G12", titolo: "La geometria analitica dello spazio" }] },
           { titolo: "Dati e previsioni", capitoli: [

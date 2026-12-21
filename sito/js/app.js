@@ -1321,8 +1321,8 @@
      blocco che non si spezza (.lim-gr). */
   function limitiAttaccati(radice) {
     const base = radice && radice.querySelectorAll ? radice : document;
-    base.querySelectorAll(".lim").forEach(l => {
-      if (l.closest("svg, .lim-gr, .c34-nw") || l.dataset.gr) return;
+    base.querySelectorAll(".lim, .integ").forEach(l => {   /* anche il segno ∫ (integrali.py) resta attaccato a ciò che segue */
+      if (l.closest("svg, .lim-gr, .c34-nw, .c41-nw") || l.dataset.gr) return;
       l.dataset.gr = "1";
       const gr = document.createElement("span"); gr.className = "lim-gr";
       const prendi = [];

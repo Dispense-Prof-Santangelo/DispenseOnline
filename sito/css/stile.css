@@ -2856,3 +2856,130 @@ ol.passaggi .c35-fl{display:block;margin:4px 0 2px 1.2em;overflow-x:auto;max-wid
 .c35-sol-graf{max-width:420px;margin:6px 0 8px}
 .c35-sol-graf svg{display:block;width:100%;height:auto;background:#fff}
 /* ==== FINE CAPITOLO 35 ==== */
+
+/* ==== INTEGRALI (5° anno, comune ai cap. 40–42) ==== */
+.integ { display: inline-block; white-space: nowrap; margin: 0 0.06em 0 0; line-height: 1; }
+.integ-s { display: inline-block; font-size: 1.7em; line-height: 1; font-style: normal; vertical-align: -0.28em; }
+.integ-e { display: inline-block; vertical-align: -0.62em; font-size: 0.64em; line-height: 1.1; text-align: left; margin-left: 0.02em; }
+.integ-b, .integ-a { display: block; white-space: nowrap; }
+.integ-b { margin-bottom: 0.85em; }
+.integ-e sup, .integ-e sub { font-size: 0.8em; }
+.val { display: inline-block; white-space: nowrap; line-height: 1; }
+.val-e { margin-left: 0.06em; vertical-align: -0.5em; }
+.val-e .integ-b { margin-bottom: 0.55em; }
+sub.integ-p, sup.integ-p { font-size: 0.68em; }
+p:has(.integ), li:has(.integ), td:has(.integ), p:has(.val), li:has(.val) { line-height: 2.1; }
+/* ==== FINE INTEGRALI ==== */
+/* ==== CAPITOLO 37 ==== */
+table.tab.c37-tab{margin:10px auto 14px;width:auto}
+table.tab.c37-tab td,table.tab.c37-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+@media (max-width:640px){ table.tab.c37-tab{display:block;overflow-x:auto} }
+.fig-riga.c37-tre{gap:8px}
+.fig-riga.c37-tre figure{flex:1 1 190px;max-width:250px;padding:5px}
+.fig-riga.c37-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c37-tre figcaption,.fig-riga.c37-due figcaption{font-size:.76rem}
+@media screen and (max-width:600px){.fig-riga.c37-tre figure,.fig-riga.c37-due figure{flex:1 1 100%;max-width:340px}}
+@media print{.fig-riga.c37-tre figure{flex:0 1 44mm}.fig-riga.c37-due figure{flex:0 1 56mm}}
+.regola>b:first-child .c37-nm{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi */
+/* ipotesi numerate e tesi dei teoremi */
+.c37-ipt{margin:8px 0 2px;padding:6px 10px 4px;background:rgba(255,255,255,.65);border-left:3px solid var(--blu,#1f3260)}
+.c37-ipt .c37-ipt-t{margin:2px 0 2px;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blu-scuro,#1f3260)}
+.c37-ipt ol{margin:2px 0 6px 1.6em;padding:0}
+.c37-ipt ol li{margin:2px 0}
+.c37-ipt .c37-tesi{margin:2px 0 4px 1.6em}
+/* Un passo in più nella teoria */
+.regola.c37-piu{background:#f6f2fb;border-color:#b9a6dc}
+/* quadro dei segni con la riga delle frecce della monotonia */
+table.qsegni.c37-qs tr.c37-fr th,table.qsegni.c37-qs tr.c37-fr td{font-weight:600;color:var(--blu-scuro,#1f3260)}
+table.qsegni.c37-qs tr.c37-fr td.int{font-size:1.25rem;line-height:1.2}
+table.qsegni.c37-qs tr.c37-fr .pt{background:none}
+@media (max-width:640px){ table.qsegni.c37-qs{display:block;overflow-x:auto;max-width:100%} }
+.c37-nf{white-space:nowrap}
+/* ==== FINE CAPITOLO 37 ==== */
+/* ==== CAPITOLO 38 ==== */
+table.qsegni.c38-qs tr.c38-fr th,table.qsegni.c38-qs tr.c38-fr td{border-top:1px dashed var(--bordo)}
+table.qsegni.c38-qs tr.c38-fr td.int{font-size:1.25rem;color:var(--blu-scuro,#173c7a);font-family:'STIX Two',var(--serif)}
+table.qsegni.c38-qs .c38-ev{font-family:var(--sans);font-size:.72rem;font-weight:700;color:#b8322f;letter-spacing:.3px}
+table.qsegni.c38-qs tr:first-child th.pt{font-size:.95rem}
+table.qsegni.c38-qs td.int{min-width:40px}
+.qsegni-box{margin:4px 0}
+@media (max-width:640px){ .qsegni-box{overflow-x:auto;max-width:100%} table.qsegni.c38-qs td.int{min-width:30px} }
+.regola.c38-piu{background:#f6f2fb;border-color:#b9a6dc}
+table.g5-it.c38-it{margin:8px 0 4px;width:100%}
+table.g5-it.c38-it ul{margin:0;padding-left:1.3em}
+.attenzione figure.c38-att{display:block;max-width:250px;margin:8px auto 2px;padding:5px;background:#fff;border:1px solid var(--bordo)}
+.attenzione figure.c38-att svg{display:block;width:100%;height:auto}
+.attenzione figure.c38-att figcaption{font-family:var(--sans);font-size:.76rem;font-style:italic;color:var(--testo-2);margin-top:4px}
+@media print{ .attenzione figure.c38-att{max-width:55mm;break-inside:avoid} table.qsegni.c38-qs .c38-ev{font-size:7pt} }
+/* ==== FINE CAPITOLO 38 ==== */
+/* ==== CAPITOLO 39 ==== */
+table.tab.c39-tab{margin:10px auto 14px;width:auto}
+table.tab.c39-tab td,table.tab.c39-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+table.tab.c39-num td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.c39-tabbox{overflow-x:auto;max-width:100%}
+@media (max-width:640px){ table.tab.c39-tab{display:block;overflow-x:auto;max-width:100%} }
+.paragrafo figure.c39-graf{display:block;margin:12px auto 16px;max-width:560px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c39-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c39-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c39-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c39-due figcaption{font-size:.76rem}
+@media screen and (max-width:600px){.fig-riga.c39-due figure{flex:1 1 100%;max-width:340px}}
+@media print{.paragrafo figure.c39-graf{max-width:120mm;break-inside:avoid}.fig-riga.c39-due figure{flex:0 1 56mm}}
+table.qsegni.c39-qs tr.c39-fr td.int{font-size:1.25rem;color:var(--blu-scuro,#1f4fa3);font-family:var(--sans)}
+table.qsegni.c39-qs tr.c39-fr th.nome{font-style:normal}
+@media (max-width:640px){ table.qsegni.c39-qs{font-size:.92rem} table.qsegni.c39-qs td.int{min-width:30px} }
+p.c39-passo{margin:12px 0 2px;font-family:var(--sans);font-weight:600;font-size:.9rem;color:var(--blu-scuro,#1f4fa3)}
+p.c39-passo span{display:inline-block;min-width:1.5em;text-align:center;background:var(--blu-scuro,#1f4fa3);color:#fff;margin-right:6px;padding:0 4px}
+ol.c39-lista>li{margin-bottom:4px}
+ol.c39-schema{padding-left:1.4em}
+ol.c39-schema>li{margin-bottom:5px;line-height:1.75}
+.regola.c39-piu{background:#f6f2fb;border-color:#b9a6dc}
+.c39-anim-stato{font-family:var(--sans);font-size:.88rem;line-height:1.5;min-height:3em}
+.c39-svfig{display:block;max-width:420px;margin:10px auto 4px;background:#fff;border:1px solid var(--bordo);padding:4px}
+.c39-svfig svg{display:block;width:100%;height:auto}
+.voci.figure .c39-pic svg{max-width:190px}
+.esercizio ol.voci.figure:has(.c39-pic){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.esercizio ol.voci.figure .c39-pic svg{width:100%;max-width:220px;height:auto}
+/* ==== FINE CAPITOLO 39 ==== */
+/* ==== CAPITOLO 40 ==== */
+table.tab.c40-tab{margin:10px auto 14px;width:auto}
+table.tab.c40-tab td,table.tab.c40-tab th{padding:6px 10px;vertical-align:middle;text-align:center}
+table.tab.c40-tab td:first-child{text-align:left}
+@media (max-width:640px){ table.tab.c40-tab{display:block;overflow-x:auto} }
+table.c40-ipt{border-collapse:collapse;margin:10px 0 4px;width:100%;font-family:var(--serif)}
+table.c40-ipt th{background:var(--blu,#1f4fa3);color:#fff;font-family:var(--sans);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;text-align:left;width:5.5em;vertical-align:top}
+table.c40-ipt td{border:1px solid #c9d3e6;padding:5px 10px;background:#fff}
+table.c40-ipt ol{margin:0;padding-left:1.4em}
+table.c40-ipt li{margin:2px 0}
+.fig-riga.c40-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c40-due figcaption{font-size:.76rem}
+@media screen and (max-width:600px){.fig-riga.c40-due figure{flex:1 1 100%;max-width:340px}}
+@media print{.fig-riga.c40-due figure{flex:0 1 56mm}}
+.regola>b:first-child .c40-nm{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi */
+.regola.c40-piu{background:#f6f2fb;border-color:#b9a6dc}
+/* lo svolgimento con integrali: righe un po' più distanti, il segno ∫ non tocca la riga sopra */
+ol.passaggi li:has(.integ){line-height:2.25}
+/* ==== FINE CAPITOLO 40 ==== */
+/* ==== CAPITOLO 41 ==== */
+table.tab.c41-tab{margin:10px auto 14px;width:auto}
+table.tab.c41-tab td,table.tab.c41-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+@media (max-width:640px){ table.tab.c41-tab{display:block;overflow-x:auto} }
+.paragrafo figure.c41-graf{display:block;margin:12px auto 16px;max-width:600px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c41-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c41-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c41-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c41-due figcaption{font-size:.76rem}
+.esempio .fig-riga.c41-due,.regola .fig-riga.c41-due{margin:6px 0 10px}
+@media screen and (max-width:600px){.fig-riga.c41-due figure{flex:1 1 100%;max-width:340px}}
+@media print{.paragrafo figure.c41-graf{max-width:120mm;break-inside:avoid}.fig-riga.c41-due figure{flex:0 1 56mm}}
+.regola>b:first-child .c41-nm{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi */
+.regola.c41-piu{background:#f6f2fb;border-color:#b9a6dc}
+p.c41-ip{margin:.5em 0 .2em}
+ol.c41-ipl{margin:.1em 0 .4em 1.4em;padding-left:.6em}
+ol.c41-prop{margin:.3em 0 .3em 1.2em;padding-left:.6em}
+ol.c41-prop li{margin:.35em 0}
+p.c41-sotto{margin:.9em 0 .1em;font-weight:600}
+code.c41-c{font-family:'Inter',var(--sans),sans-serif;font-size:.9em;background:#eef2f8;padding:0 .25em;white-space:nowrap}
+@media screen and (max-width:700px){code.c41-c{white-space:normal;overflow-wrap:anywhere}}
+span.c41-nw{white-space:nowrap}   /* il segno di integrale resta attaccato all'integranda */
+/* ==== FINE CAPITOLO 41 ==== */
