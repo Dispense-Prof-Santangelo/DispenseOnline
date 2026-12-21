@@ -254,7 +254,7 @@
         const n = cap ? cap.numero : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
         if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${c.titolo}</h3></div><span class="etichetta-presto">in preparazione</span></div>`;
         const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
-        const par = ([L.anno1, L.anno2, L.anno3, L.anno4].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
+        const par = ([L.anno1, L.anno2, L.anno3, L.anno4, L.anno5].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
         return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p></div>
           <div class="azioni"><a class="bottone b-teoria" href="#${c}">Teoria</a><a class="bottone b-esercizi" href="#${c}-esercizi">Esercizi</a></div></div>`;
       }).join("")}</div>`).join("")}
@@ -827,8 +827,14 @@
       <p><b>Cosa c'è.</b> Testi con contrasto sufficiente; sito usabile con la sola tastiera (il link «Vai al contenuto» compare premendo Tab); figure con una descrizione per i lettori di schermo; animazioni con comandi accessibili e risultato scritto anche a parole; animazioni ferme per chi ha impostato «riduci movimento»; testo ingrandibile. Il pulsante <b>Aa</b> in basso a destra apre le opzioni di leggibilità: carattere ad alta leggibilità, testo più grande, più spazio fra righe e parole, colore dello sfondo, lettura ad alta voce del testo selezionato.</p>
       <p><b>Cosa non è ancora del tutto accessibile.</b> Le formule sono lette dai lettori di schermo come testo semplice; alcune figure hanno una descrizione generica, che sarà completata a mano; i PDF non hanno ancora la struttura completa per i lettori di schermo. Chi ha bisogno di una versione diversa di un capitolo può chiederla al docente.</p>
       <p><b>Segnalazioni.</b> Se qualcosa non si riesce a leggere o a usare, segnalalo come si fa per un errore (vedi sopra): la richiesta viene presa in carico.</p>
-      <h3 id="privacy">Privacy</h3>
-      <p>Il sito non chiede né raccoglie dati personali, non usa cookie e non usa strumenti di statistica o di tracciamento. Le scelte di leggibilità restano salvate solo nel browser di chi le fa e si cancellano con il pulsante «Ripristina». La lettura ad alta voce usa la sintesi vocale del dispositivo. Il sito è ospitato da GitHub Pages, che per motivi di sicurezza registra l'indirizzo IP dei visitatori (<a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa di GitHub</a>). L'eventuale modulo per segnalare un errore è anonimo: non scrivere nomi o altri dati personali.</p>`}
+      <h3 id="privacy">Privacy e cookie</h3>
+      <p>Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Aggiornata il ${N.privacyAggiornata || ""}.</p>
+      <p><b>Chi gestisce il sito.</b> Titolare: ${N.titolare || N.supervisore || "il docente supervisore"}. Contatto: ${N.contatto ? `<a href="mailto:${N.contatto}">${N.contatto}</a>` : "indirizzo email da inserire"}.</p>
+      <p><b>Quali dati raccoglie il sito.</b> Nessuno. Non ci sono registrazioni né accessi con password, non si usano cookie, statistiche di visita, pubblicità o strumenti di tracciamento, e le pagine non caricano nulla da siti esterni: caratteri, immagini e programmi sono tutti dentro il sito. Per questo non compare nessun avviso sui cookie.</p>
+      <p><b>Cosa resta sul tuo dispositivo.</b> Le scelte di leggibilità (pulsante <b>Aa</b>) sono salvate solo nel tuo browser, non vengono inviate a nessuno e si cancellano con «Ripristina» o cancellando i dati del sito dal browser. Servono solo a far funzionare una scelta che fai tu, quindi non richiedono consenso. La lettura ad alta voce usa la sintesi vocale del tuo dispositivo; se scegli una voce «online» del browser, il testo selezionato viene elaborato dal produttore del browser.</p>
+      <p><b>Dove è ospitato il sito.</b> Il sito è pubblicato con GitHub Pages (GitHub, Inc., Stati Uniti). Come ogni server, GitHub registra per motivi tecnici e di sicurezza l'indirizzo IP di chi visita le pagine; il titolare del sito non vede questi dati e non li usa. GitHub li tratta come descritto nella sua <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa sulla privacy</a>, che indica anche le garanzie per il trasferimento dei dati negli Stati Uniti.</p>
+      <p><b>Segnalazioni.</b> L'eventuale modulo per segnalare un errore è anonimo: non scrivere nomi o altri dati personali.</p>
+      <p><b>I tuoi diritti.</b> Per qualsiasi domanda sui dati personali puoi scrivere al contatto indicato sopra; per i dati registrati da GitHub puoi rivolgerti direttamente a GitHub. Hai comunque diritto di presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>`}
       ${(window.CREDITI_FOTO && (!chiaviFoto || chiaviFoto.length)) ? `<h3 id="crediti">Crediti delle immagini</h3><p class="crediti-intro">Le foto sono solo illustrative e hanno licenze libere (pubblico dominio, CC0, CC BY, CC BY-SA).</p>${htmlCrediti(chiaviFoto)}` : ""}
     </section>`;
   }
@@ -841,7 +847,7 @@
   (function () {
     const p = document.createElement("footer");
     p.className = "piede";
-    p.innerHTML = `<a href="#note">Note sulle dispense</a> · <a href="#note" data-vai-a="crediti">Crediti delle immagini</a> · <a href="#note" data-vai-a="segnala">Segnala un errore</a> · <a href="#note" data-vai-a="accessibilita">Accessibilità</a> · <a href="#note" data-vai-a="privacy">Privacy</a> · <a href="${(noteDati().licenzaLink) || "#note"}" target="_blank" rel="noopener license">Licenza ${noteDati().licenza || ""}</a>`;
+    p.innerHTML = `<a href="#note">Note sulle dispense</a> · <a href="#note" data-vai-a="crediti">Crediti delle immagini</a> · <a href="#note" data-vai-a="segnala">Segnala un errore</a> · <a href="#note" data-vai-a="accessibilita">Accessibilità</a> · <a href="#note" data-vai-a="privacy">Privacy e cookie</a> · <a href="${(noteDati().licenzaLink) || "#note"}" target="_blank" rel="noopener license">Licenza ${noteDati().licenza || ""}</a>`;
     document.body.appendChild(p);
     p.addEventListener("click", e => {
       const a = e.target.closest("[data-vai-a]");
@@ -1309,11 +1315,34 @@
       });
     });
   }
+
+  /* ---------- simbolo di limite (5° anno): «lim» non resta mai solo in fondo alla riga ----------
+     il simbolo .lim e il primo pezzo che lo segue (una parola, una lettera, una frazione) vanno in un
+     blocco che non si spezza (.lim-gr). */
+  function limitiAttaccati(radice) {
+    const base = radice && radice.querySelectorAll ? radice : document;
+    base.querySelectorAll(".lim").forEach(l => {
+      if (l.closest("svg, .lim-gr, .c34-nw") || l.dataset.gr) return;
+      l.dataset.gr = "1";
+      const gr = document.createElement("span"); gr.className = "lim-gr";
+      const prendi = [];
+      let n = l.nextSibling;
+      if (n && n.nodeType === 3) {
+        const m = n.nodeValue.match(/^(\s*)(\S*)/);
+        if (m[2]) { const resto = n.splitText(m[0].length); prendi.push(n); n = null; void resto; }
+        else { prendi.push(n); n = n.nextSibling; }
+      }
+      if (n && n.nodeType === 1) prendi.push(n);
+      if (!prendi.length) return;
+      l.parentNode.insertBefore(gr, l);
+      gr.appendChild(l); prendi.forEach(x => gr.appendChild(x));
+    });
+  }
   (function () {
     let attesa = null;
     new MutationObserver(lista => {
       /* le radici si disegnano subito, prima che la pagina venga mostrata */
-      for (const m of lista) { if (m.addedNodes.length && (m.target.closest ? m.target.closest("svg") || m.target : m.target)) { radiciSvg(document.body); if (!document.body.classList.contains("pagina-stampa")) operatoriFissi(document.body); break; } }
+      for (const m of lista) { if (m.addedNodes.length && (m.target.closest ? m.target.closest("svg") || m.target : m.target)) { radiciSvg(document.body); limitiAttaccati(document.body); if (!document.body.classList.contains("pagina-stampa")) operatoriFissi(document.body); break; } }
       clearTimeout(attesa); attesa = setTimeout(() => rendiAccessibile(document.body), 150);
     })
       .observe(document.body, { childList: true, subtree: true });

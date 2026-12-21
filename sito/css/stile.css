@@ -2742,3 +2742,117 @@ svg.g10-con-barra{margin-top:32px!important}
 @media (pointer:coarse){ .g10-barra .g10-bb{min-height:34px;padding:4px 12px} .g10-zoom input[type=range]{width:120px;height:28px} }
 @media print{ .g10-angolo,.g10-visore,.g10-barra{display:none!important} svg.g10-con-barra{margin-top:0!important} }
 /* ==== FINE CAPITOLO G10 ==== */
+/* ==== CAPITOLO G11 ==== */
+/* matrici fra parentesi tonde alte (.gp.gt) e determinanti fra barre alte (.gp.gb): griglia di celle (classe g11-mat / g11-det) */
+.g11-g{display:inline-grid;column-gap:.9em;row-gap:.1em;align-items:center;justify-items:center;vertical-align:middle;padding:.06em .22em;line-height:1.6;font-family:var(--serif)}
+.g11-g.g11-c1{grid-template-columns:auto}
+.g11-g.g11-c2{grid-template-columns:repeat(2,auto)}
+.g11-g.g11-c3{grid-template-columns:repeat(3,auto)}
+.g11-g>span{white-space:nowrap}
+.gp.g11-mat,.gp.g11-det{vertical-align:middle;margin:.18em .1em;white-space:nowrap}
+.gp.g11-mat>.gpC,.gp.g11-det>.gpC{padding:.1em .06em}
+.gp.g11-mat>.gpL,.gp.g11-mat>.gpR{width:.38em}
+li:has(.g11-mat),p:has(.g11-mat),li:has(.g11-det),p:has(.g11-det),td:has(.g11-mat){line-height:2.5}
+.g11-g .fr{font-size:.92em}
+b.g11-m,.esercizio ol.voci li b.g11-m{font-weight:700;font-style:normal;font-family:'STIX Two',var(--serif);color:inherit;margin-right:0}
+table.g11-tab td,table.g11-tab th{padding:4px 8px;vertical-align:middle}
+.g11-tab .g11-si{color:#1a7a50;font-weight:700}.g11-tab .g11-no{color:#a8322f;font-weight:700}
+@media (max-width:600px){ .g11-g{column-gap:.6em} .esempio .gp.g11-mat{margin:.1em .04em} }
+.regola>b:first-child .g11-nm,.definizione>b:first-child .g11-nm,.g11-nm{text-transform:none;letter-spacing:.3px}   /* formule nelle etichette dei riquadri e nei titoli dei gruppi */
+/* passaggio di dimostrazione troppo largo per lo smartphone: scorre */
+.g11-scorri { display: block; max-width: 100%; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+/* ==== FINE CAPITOLO G11 ==== */
+
+/* ==== LIMITI (5° anno, comune ai cap. 33–41) ==== */
+.lim { display: inline-block; text-align: center; vertical-align: -0.78em; line-height: 1.05; margin: 0 0.12em 0 0.02em; white-space: nowrap; }
+.lim-t { display: block; font-style: normal; }
+.lim-s { display: block; font-size: 0.68em; line-height: 1.1; }
+.lim-s sup, .lim-s sub { font-size: 0.8em; }
+sub.lim-p { font-size: 0.68em; white-space: nowrap; }
+.lim-gr { white-space: nowrap; }   /* «lim» e il primo pezzo che segue non si separano (app.js, limitiAttaccati) */
+p:has(.lim), li:has(.lim), td:has(.lim) { line-height: 1.9; }
+
+/* ==== CAPITOLO 33 ==== */
+table.tab.c33-tab{margin:10px auto 14px;width:auto}
+table.tab.c33-tab td,table.tab.c33-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+@media (max-width:640px){ table.tab.c33-tab{display:block;overflow-x:auto} }
+.paragrafo figure.c33-graf{display:block;margin:12px auto 16px;max-width:600px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c33-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c33-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c33-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c33-quattro{gap:6px}
+.fig-riga.c33-quattro figure{flex:1 1 150px;max-width:200px;padding:4px}
+.fig-riga.c33-due figcaption,.fig-riga.c33-quattro figcaption{font-size:.76rem}
+.esempio .fig-riga.c33-due,.esempio .fig-riga.c33-quattro{margin:8px 0 10px;clear:both}
+@media screen and (max-width:600px){.fig-riga.c33-due figure{flex:1 1 100%;max-width:340px}.fig-riga.c33-quattro figure{flex:1 1 45%;max-width:48%}}
+@media print{.paragrafo figure.c33-graf{max-width:120mm;break-inside:avoid}.fig-riga.c33-due figure{flex:0 1 56mm}.fig-riga.c33-quattro figure{flex:0 1 38mm}}
+.c33-nf{white-space:nowrap}
+.regola>b:first-child .c33-nm{text-transform:none;letter-spacing:.5px}
+/* ==== FINE CAPITOLO 33 ==== */
+
+/* ==== CAPITOLO 34 ==== */
+table.tab.c34-tab{margin:10px auto 14px;width:auto}
+table.tab.c34-tab td,table.tab.c34-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+table.tab.c34-tab td.c34-x0{color:var(--testo-2);font-style:italic}
+table.tab.c34-quadro td{font-size:.86rem;text-align:left;line-height:1.7}
+p.nota-tab{font-size:.85rem;color:var(--testo-2)}
+@media (max-width:640px){ table.tab.c34-tab{display:block;overflow-x:auto} }
+.paragrafo figure.c34-graf{display:block;margin:12px auto 16px;max-width:560px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c34-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c34-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c34-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.c34-anim-graf{display:block;margin:0 auto;max-width:640px}
+.c34-anim-tab{overflow-x:auto;margin:6px 0}
+.c34-anim-tab table.tab.c34-tab td{font-size:.82rem;padding:4px 6px}
+/* (revisione) il simbolo di limite non si separa dalla funzione */
+.c34-nw{white-space:nowrap}
+.paragrafo p.formula .c34-nw,ol.passaggi .c34-nw{display:inline-block}
+.esercizio ol.voci li>span:has(>b+.c34-nw:last-child){white-space:nowrap}
+@media print{.paragrafo figure.c34-graf{max-width:115mm;break-inside:avoid}}
+/* ==== FINE CAPITOLO 34 ==== */
+
+
+/* ==== CAPITOLO 36 ==== */
+table.tab.c36-tab{margin:10px auto 14px;width:auto}
+table.tab.c36-tab td,table.tab.c36-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+table.tab.c36-val td{min-width:3.2em}
+@media (max-width:640px){ table.tab.c36-tab{display:block;overflow-x:auto} }
+.paragrafo figure.c36-graf{display:block;margin:12px auto 16px;max-width:600px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c36-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c36-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c36-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c36-tre{gap:8px}
+.fig-riga.c36-tre figure{flex:1 1 190px;max-width:250px;padding:5px}
+.fig-riga.c36-due figcaption,.fig-riga.c36-tre figcaption{font-size:.76rem}
+.esempio .fig-riga.c36-due{margin:6px 0 10px}
+@media screen and (max-width:600px){.fig-riga.c36-due figure,.fig-riga.c36-tre figure{flex:1 1 100%;max-width:340px}}
+@media print{.paragrafo figure.c36-graf{max-width:120mm;break-inside:avoid}.fig-riga.c36-due figure{flex:0 1 56mm}.fig-riga.c36-tre figure{flex:0 1 44mm}}
+.c36-nf{white-space:nowrap}   /* revisione: nome della funzione attaccato alla parentesi alta */
+.regola>b:first-child .c36-nm{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi */
+.c36-svd{line-height:2.2}
+/* ==== FINE CAPITOLO 36 ==== */
+/* ==== CAPITOLO 35 ==== */
+table.tab.c35-tab{margin:10px auto 14px;width:auto}
+table.tab.c35-tab td,table.tab.c35-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+/* coordinatore: un limite non si spezza fra «=» e il valore */
+table.tab.c35-tab td{white-space:nowrap}
+table.tab.c35-tab td:last-child:has(.lim){white-space:normal}
+@media (max-width:640px){ table.tab.c35-tab{display:block;overflow-x:auto} }
+.paragrafo figure.c35-graf{display:block;margin:12px auto 16px;max-width:600px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c35-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c35-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c35-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.c35-tre{gap:8px}
+.fig-riga.c35-tre figure{flex:1 1 190px;max-width:250px;padding:5px}
+.fig-riga.c35-quattro{gap:8px}
+.fig-riga.c35-quattro figure{flex:1 1 200px;max-width:240px;padding:5px}
+.fig-riga.c35-due figcaption,.fig-riga.c35-tre figcaption,.fig-riga.c35-quattro figcaption{font-size:.76rem}
+@media screen and (max-width:600px){.fig-riga.c35-due figure,.fig-riga.c35-tre figure,.fig-riga.c35-quattro figure{flex:1 1 100%;max-width:340px}}
+@media print{.paragrafo figure.c35-graf{max-width:120mm;break-inside:avoid}.fig-riga.c35-due figure{flex:0 1 56mm}.fig-riga.c35-tre figure{flex:0 1 44mm}.fig-riga.c35-quattro figure{flex:0 1 40mm}}
+.c35-nf{white-space:nowrap}   /* nome della funzione attaccato alla parentesi alta */
+.regola>b:first-child .c35-nm{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi */
+ol.passaggi .c35-fl{display:block;margin:4px 0 2px 1.2em;overflow-x:auto;max-width:100%}   /* formula lunga su una riga sua */
+.regola.c35-piu{background:#f6f2fb;border-color:#b9a6dc}
+.c35-sol-graf{max-width:420px;margin:6px 0 8px}
+.c35-sol-graf svg{display:block;width:100%;height:auto;background:#fff}
+/* ==== FINE CAPITOLO 35 ==== */

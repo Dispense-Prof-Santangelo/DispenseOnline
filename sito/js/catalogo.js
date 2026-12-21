@@ -45,8 +45,11 @@ window.SCUOLA = {
   note: {
     autori: "",
     supervisore: "prof. Rocco Santangelo",   /* docente supervisore (art. 15, c. 2-bis, DL 112/2008) */
+    titolare: "prof. Rocco Santangelo",      /* chi gestisce il sito (informativa privacy); diventerà la scuola dopo l'autorizzazione */
+    contatto: "",                            /* email pubblica del titolare: finché è vuota il sito scrive «da inserire» */
+    privacyAggiornata: "21/12/2026",
     scuola: "",
-    aggiornamento: "07/12/2026",
+    aggiornamento: "21/12/2026",
     licenza: "CC BY-SA 4.0",
     licenzaLink: "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
     segnalazioni: "",
@@ -100,7 +103,12 @@ window.SCUOLA = {
     cap32: "in revisione",
     s4: "in revisione",
     s5: "in revisione",
-    g10: "in revisione"
+    g10: "in revisione",
+    g11: "in revisione",
+    cap33: "in revisione",
+    cap34: "in revisione",
+    cap35: "in revisione",
+    cap36: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -167,16 +175,16 @@ window.SCUOLA = {
             "s5"] },
           { titolo: "Geometria", capitoli: [
             "g10",
-            { n: "G11", titolo: "Le trasformazioni geometriche nel piano cartesiano" }] }
+            "g11"] }
         ] },
       "scienze-applicate-4": { usa: "scientifico-4" },
       "scientifico-5": {
         parti: [
           { titolo: "Analisi", capitoli: [
-            { n: 33, titolo: "I limiti delle funzioni" },
-            { n: 34, titolo: "Il calcolo dei limiti e la continuità" },
-            { n: 35, titolo: "Le successioni e le serie" },
-            { n: 36, titolo: "La derivata di una funzione" },
+            "cap33",
+            "cap34",
+            "cap35",
+            "cap36",
             { n: 37, titolo: "I teoremi del calcolo differenziale" },
             { n: 38, titolo: "Lo studio di una funzione" },
             { n: 39, titolo: "L'integrale indefinito" },

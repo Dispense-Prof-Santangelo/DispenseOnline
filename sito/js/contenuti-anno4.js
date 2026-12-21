@@ -22,6 +22,8 @@ LIBRO.anno4 = {
         paragrafi: "Probabilità e calcolo combinatorio · La probabilità condizionata · Il teorema del prodotto · Il teorema della probabilità totale · Il teorema di Bayes · La probabilità al lavoro" }] },
     { titolo: "Geometria", capitoli: [
       { n: "G10", id: "g10", titolo: "La geometria euclidea dello spazio",
-        paragrafi: "Punti, rette e piani nello spazio · Il parallelismo nello spazio · La perpendicolarità nello spazio · Distanze e angoli nello spazio · I poliedri · I solidi di rotazione · Le aree delle superfici dei solidi · I volumi dei solidi · Simmetrie nello spazio e solidi al lavoro" }] }
+        paragrafi: "Punti, rette e piani nello spazio · Il parallelismo nello spazio · La perpendicolarità nello spazio · Distanze e angoli nello spazio · I poliedri · I solidi di rotazione · Le aree delle superfici dei solidi · I volumi dei solidi · Simmetrie nello spazio e solidi al lavoro" },
+      { n: "G11", id: "g11", titolo: "Le trasformazioni geometriche nel piano cartesiano",
+        paragrafi: "Le trasformazioni e le loro equazioni · Matrici e trasformazioni · Traslazioni e rotazioni · Le simmetrie centrali e assiali · Le isometrie · Omotetie e similitudini · Le affinità · Le trasformazioni al lavoro" }] }
   ]
 };

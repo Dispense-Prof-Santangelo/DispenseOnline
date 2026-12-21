@@ -4687,6 +4687,874 @@
    }
   ]
  },
+ "cap33": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzioni reali di variabile reale, dominio, zeri e segno.</p>",
+    "vai": "cap19:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il dominio naturale",
+    "html": "<p>Disequazioni esponenziali e logaritmiche con la monotonia.</p>",
+    "vai": "cap27:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il dominio naturale",
+    "html": "<p>Disequazioni goniometriche sulla circonferenza goniometrica.</p>",
+    "vai": "cap30:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Zeri e segno",
+    "html": "<p>Il quadro dei segni per prodotti e quozienti.</p>",
+    "vai": "cap17:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>dominio</dt><dd>domain</dd><dt>insieme immagine</dt><dd>range</dd><dt>funzione trascendente</dt><dd>transcendental function</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Zeri e segno",
+    "html": "<dl><dt>zero di una funzione</dt><dd>zero of a function</dd><dt>studio del segno</dt><dd>sign analysis</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il dominio di <i>f</i>(<i>x</i>) = ln(<i>x</i> − 2) + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">5 − <i>x</i></span></span>?</p><details><summary>Risposta</summary><p>]2; 5], perché <i>x</i> − 2 &gt; 0 e 5 − <i>x</i> ≥ 0.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzioni iniettive, suriettive, biiettive; monotone, pari e dispari, periodiche.</p>",
+    "vai": "cap19:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Funzioni periodiche",
+    "html": "<p>Periodo di sin(ω<i>x</i> + φ) e delle funzioni sinusoidali.</p>",
+    "vai": "cap28:p9"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>iniettiva</dt><dd>injective</dd><dt>crescente</dt><dd>increasing</dd><dt>funzione pari</dt><dd>even function</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Funzioni limitate, massimo e minimo",
+    "html": "<dl><dt>limitata</dt><dd>bounded</dd><dt>massimo assoluto</dt><dd>absolute maximum</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il periodo di <i>y</i> = cos 5<i>x</i>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>2π</span><span>5</span></span>, perché il coseno ha periodo 2π e ω = 5.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Funzione inversa e restrizione del dominio.</p>",
+    "vai": "cap19:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le inverse che conosciamo",
+    "html": "<p>Le funzioni goniometriche inverse.</p>",
+    "vai": "cap28:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le inverse che conosciamo",
+    "html": "<p>La funzione logaritmica come inversa dell'esponenziale.</p>",
+    "vai": "cap27:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione inversa</dt><dd>inverse function</dd><dt>invertibile</dt><dd>invertible</dd><dt>restrizione</dt><dd>restriction</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'inversa di <i>f</i>(<i>x</i>) = <span class=\"pot\"><i>e</i><sup><i>x</i></sup></span> + 1?</p><details><summary>Risposta</summary><p><span class=\"pot\"><i>f</i><sup>−1</sup></span>(<i>x</i>) = ln(<i>x</i> − 1), con <i>x</i> &gt; 1.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La funzione composta, «prima <i>f</i>, poi <i>g</i>».</p>",
+    "vai": "cap19:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione composta</dt><dd>composite function</dd><dt>composizione</dt><dd>composition</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <i>f</i>(<i>x</i>) = <i>x</i> + 1 e <i>g</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span>, quanto vale (<i>g</i> ∘ <i>f</i>)(2)?</p><details><summary>Risposta</summary><p>9, perché <i>f</i>(2) = 3 e <i>g</i>(3) = 9.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Trasformazioni dei grafici, valori assoluti.</p>",
+    "vai": "cap19:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le equazioni delle traslazioni e delle simmetrie.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il grafico della funzione reciproca 1/<i>f</i>.</p>",
+    "vai": "cap28:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>traslazione</dt><dd>translation</dd><dt>simmetria</dt><dd>reflection</dd><dt>dilatazione</dt><dd>stretch</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'asintoto orizzontale di <i>y</i> = <span class=\"pot\">2<sup><i>x</i> + 1</sup></span> − 3?</p><details><summary>Risposta</summary><p><i>y</i> = −3: la traslazione in basso di 3 sposta l'asintoto <i>y</i> = 0.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Successioni, progressioni aritmetiche e geometriche.</p>",
+    "vai": "cap20:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le progressioni aritmetiche e geometriche",
+    "html": "<p>Somma dei termini di una progressione geometrica.</p>",
+    "vai": "cap20:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>successione</dt><dd>sequence</dd><dt>per ricorrenza</dt><dd>recursively defined</dd><dt>progressione geometrica</dt><dd>geometric sequence</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La successione <i>a</i><sub><i>n</i></sub> = <span class=\"fr\"><span>1</span><span><i>n</i></span></span> è limitata?</p><details><summary>Risposta</summary><p>Sì, 0 &lt; <i>a</i><sub><i>n</i></sub> ≤ 1 per ogni <i>n</i> ≥ 1.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il principio di induzione.</p>",
+    "vai": "cap20:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>principio di induzione</dt><dd>principle of mathematical induction</dd><dt>passo induttivo</dt><dd>inductive step</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quale <i>n</i> conviene fare il passo base di «<span class=\"pot\">2<sup><i>n</i></sup></span> &gt; <span class=\"pot\"><i>n</i><sup>2</sup></span>»?</p><details><summary>Risposta</summary><p><i>n</i> = 5: per <i>n</i> = 2, 3, 4 la disuguaglianza è falsa.</p></details>"
+   }
+  ]
+ },
+ "cap34": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Intervalli, disuguaglianze e distanza fra due numeri come valore assoluto della differenza.</p>",
+    "vai": "cap11:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Estremo superiore",
+    "html": "<p>Funzioni limitate, massimo e minimo letti sul grafico.</p>",
+    "vai": "cap33:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>intorno</dt><dd>neighbourhood</dd><dt>estremo superiore</dt><dd>supremum, least upper bound</dd><dt>punto di accumulazione</dt><dd>accumulation point, limit point</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il centro di ]−2; 6[ e qual è il raggio?</p><details><summary>Risposta</summary><p>Centro 2, raggio 4: è I<sub>4</sub>(2).</p></details><p>Qual è l'estremo superiore di [0; 3[? È un massimo?</p><details><summary>Risposta</summary><p>3; non è un massimo perché non appartiene all'insieme.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Disequazioni con il valore assoluto: |<i>A</i>| &lt; <i>k</i> ⟺ −<i>k</i> &lt; <i>A</i> &lt; <i>k</i>.</p>",
+    "vai": "cap11:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La verifica di un limite",
+    "html": "<p>Disequazioni di secondo grado: valori interni ed esterni.</p>",
+    "vai": "cap17:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni continue",
+    "html": "<p>Dominio delle funzioni.</p>",
+    "vai": "cap19:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>limite</dt><dd>limit</dd><dt>tendere a</dt><dd>to tend to, to approach</dd><dt>funzione continua</dt><dd>continuous function</dd><dt>limite destro</dt><dd>right-hand limit</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per verificare <span class=\"lim\"><span class=\"lim-t\">lim</span><span class=\"lim-s\"><i>x</i> → 1</span></span> 4<i>x</i> = 4, quanto vale δ?</p><details><summary>Risposta</summary><p>δ = <span class=\"fr\"><span>ε</span><span>4</span></span>, perché |4<i>x</i> − 4| = 4|<i>x</i> − 1|.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Gli asintoti dell'iperbole, riconosciuti senza i limiti.</p>",
+    "vai": "cap24:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli asintoti verticali",
+    "html": "<p>La funzione logaritmica e il suo grafico.</p>",
+    "vai": "cap27:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli asintoti verticali",
+    "html": "<p>Il grafico della tangente e i suoi asintoti.</p>",
+    "vai": "cap28:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>limite infinito</dt><dd>infinite limit</dd><dt>asintoto verticale</dt><dd>vertical asymptote</dd><dt>divergere</dt><dd>to diverge</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La retta <i>x</i> = 2 è un asintoto verticale di <i>y</i> = <span class=\"fr\"><span><span class=\"pot\"><i>x</i><sup>2</sup></span> − 4</span><span><i>x</i> − 2</span></span>?</p><details><summary>Risposta</summary><p>No: il limite per <i>x</i> → 2 è 4, finito.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La funzione esponenziale e il suo asintoto orizzontale.</p>",
+    "vai": "cap26:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli asintoti orizzontali",
+    "html": "<p>Le funzioni goniometriche inverse: arctan.</p>",
+    "vai": "cap28:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>asintoto orizzontale</dt><dd>horizontal asymptote</dd><dt>per eccesso</dt><dd>from above</dd><dt>per difetto</dt><dd>from below</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quali <i>x</i> &gt; 0 si ha <span class=\"fr\"><span>1</span><span><i>x</i></span></span> &lt; 0,01?</p><details><summary>Risposta</summary><p>Per <i>x</i> &gt; 100.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Logaritmi ed esponenziali: le disequazioni con la base maggiore di 1.</p>",
+    "vai": "cap27:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>definizione unica</dt><dd>unified definition</dd><dt>limite che non esiste</dt><dd>limit that does not exist</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quali <i>x</i> si ha <span class=\"pot\">2<sup><i>x</i></sup></span> &gt; 1000?</p><details><summary>Risposta</summary><p>Per <i>x</i> &gt; log<sub>2</sub> 1000 ≈ 9,97.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le proprietà degli intorni.</p>",
+    "vai": "p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>unicità del limite</dt><dd>uniqueness of the limit</dd><dt>permanenza del segno</dt><dd>sign-preserving property</dd><dt>teorema del confronto</dt><dd>squeeze theorem</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <span class=\"lim\"><span class=\"lim-t\">lim</span><span class=\"lim-s\"><i>x</i> → 0</span></span> <i>f</i>(<i>x</i>) = −1, che segno ha <i>f</i> vicino a 0?</p><details><summary>Risposta</summary><p>Negativo, per il teorema della permanenza del segno.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Successioni, progressioni aritmetiche e geometriche.</p>",
+    "vai": "cap20:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Successioni convergenti",
+    "html": "<p>Successioni monotone e limitate.</p>",
+    "vai": "cap33:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>successione convergente</dt><dd>convergent sequence</dd><dt>successione divergente</dt><dd>divergent sequence</dd><dt>successione irregolare</dt><dd>oscillating sequence</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Da quale indice in poi <span class=\"fr\"><span>1</span><span><i>n</i></span></span> &lt; 0,001?</p><details><summary>Risposta</summary><p>Da <i>n</i> = 1001 in poi (<i>n</i> &gt; 1000).</p></details>"
+   }
+  ]
+ },
+ "cap35": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La definizione di limite e la verifica con la disequazione.</p>",
+    "vai": "cap34:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I limiti delle funzioni elementari",
+    "html": "<p>Le funzioni elementari sono continue nel loro dominio.</p>",
+    "vai": "cap34:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il limite della funzione composta",
+    "html": "<p>La funzione composta <i>g</i> ∘ <i>f</i>, «prima <i>f</i>, poi <i>g</i>».</p>",
+    "vai": "cap19:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>limite</dt><dd>limit</dd><dt>forma indeterminata</dt><dd>indeterminate form</dd><dt>funzione composta</dt><dd>composite function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"lim\"><span class=\"lim-t\">lim</span><span class=\"lim-s\"><i>x</i> → <span class=\"pot\">0<sup>−</sup></span></span></span> <span class=\"fr\"><span>2</span><span><i>x</i></span></span>?</p><details><summary>Risposta</summary><p>−∞, perché <span class=\"fr\"><span>2</span><span><span class=\"pot\">0<sup>−</sup></span></span></span> = −∞.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema del resto e la regola di Ruffini.</p>",
+    "vai": "cap8:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni irrazionali e la razionalizzazione",
+    "html": "<p>La razionalizzazione del denominatore e il prodotto (A − B)(A + B).</p>",
+    "vai": "cap13:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le forme indeterminate con esponenziali e logaritmi",
+    "html": "<p>Le proprietà dei logaritmi.</p>",
+    "vai": "cap27:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>grado</dt><dd>degree</dd><dt>razionalizzare</dt><dd>to rationalize</dd><dt>coniugato</dt><dd>conjugate</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"lim\"><span class=\"lim-t\">lim</span><span class=\"lim-s\"><i>x</i> → +∞</span></span> <span class=\"fr\"><span>6<span class=\"pot\"><i>x</i><sup>2</sup></span></span><span>3<span class=\"pot\"><i>x</i><sup>2</sup></span> + 1</span></span>?</p><details><summary>Risposta</summary><p>2, il rapporto dei coefficienti di grado massimo.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Seno, coseno e tangente sulla circonferenza goniometrica.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il numero",
+    "html": "<p>Il numero <i>e</i> e la tabella di <span class=\"pot\">(1 + 1/n)<sup><i>n</i></sup></span>.</p>",
+    "vai": "cap26:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema del confronto.</p>",
+    "vai": "cap34:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>limite notevole</dt><dd>standard limit</dd><dt>numero di Nepero</dt><dd>Euler's number</dd><dt>radiante</dt><dd>radian</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale <span class=\"lim\"><span class=\"lim-t\">lim</span><span class=\"lim-s\"><i>x</i> → 0</span></span> <span class=\"fr\"><span>sin 4<i>x</i></span><span>2<i>x</i></span></span>?</p><details><summary>Risposta</summary><p>2, perché <span class=\"fr\"><span>sin 4<i>x</i></span><span>2<i>x</i></span></span> = 2 · <span class=\"fr\"><span>sin 4<i>x</i></span><span>4<i>x</i></span></span> → 2.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Limiti infiniti e limiti all'infinito.</p>",
+    "vai": "cap34:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>infinitesimo</dt><dd>infinitesimal</dd><dt>ordine di infinito</dt><dd>order of growth</dd><dt>equivalente</dt><dd>equivalent</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quale cresce più in fretta per <i>x</i> → +∞, <span class=\"pot\"><i>x</i><sup>100</sup></span> o <span class=\"pot\">1,01<sup><i>x</i></sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">1,01<sup><i>x</i></sup></span>: ogni esponenziale con la base maggiore di 1 batte ogni potenza.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il limite di una successione: convergenti, divergenti, irregolari.</p>",
+    "vai": "cap34:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le progressioni aritmetiche e geometriche",
+    "html": "<p>Progressioni aritmetiche e geometriche.</p>",
+    "vai": "cap20:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La successione che definisce",
+    "html": "<p>L'estremo superiore di un insieme.</p>",
+    "vai": "cap34:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>successione convergente</dt><dd>convergent sequence</dd><dt>progressione geometrica</dt><dd>geometric progression</dd><dt>fattoriale</dt><dd>factorial</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La successione <span class=\"pot\">(−0,9)<sup><i>n</i></sup></span> converge?</p><details><summary>Risposta</summary><p>Sì, a 0, perché −1 &lt; −0,9 &lt; 1.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La continuità in un punto.</p>",
+    "vai": "cap34:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il teorema di esistenza degli zeri",
+    "html": "<p>La permanenza del segno.</p>",
+    "vai": "cap34:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La continuità e le operazioni",
+    "html": "<p>Funzione inversa e restrizione del dominio.</p>",
+    "vai": "cap19:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione continua</dt><dd>continuous function</dd><dt>teorema dei valori intermedi</dt><dd>intermediate value theorem</dd><dt>bisezione</dt><dd>bisection</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>L'equazione <span class=\"pot\"><i>x</i><sup>3</sup></span> + <i>x</i> + 1 = 0 ha una soluzione fra −1 e 0?</p><details><summary>Risposta</summary><p>Sì: il primo membro vale −1 in −1 e 1 in 0, ed è continuo.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La parte intera [<i>x</i>].</p>",
+    "vai": "cap19:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>discontinuità</dt><dd>discontinuity</dd><dt>salto</dt><dd>jump</dd><dt>discontinuità eliminabile</dt><dd>removable discontinuity</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Di che specie è il punto 0 per <span class=\"fr\"><span>sin <i>x</i></span><span><i>x</i></span></span>?</p><details><summary>Risposta</summary><p>Terza specie (eliminabile): il limite è 1.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Limiti infiniti e asintoti verticali.</p>",
+    "vai": "cap34:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Asintoti verticali e orizzontali",
+    "html": "<p>Limiti all'infinito e asintoti orizzontali.</p>",
+    "vai": "cap34:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli asintoti obliqui",
+    "html": "<p>Gli asintoti dell'iperbole.</p>",
+    "vai": "cap24:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Gli asintoti obliqui",
+    "html": "<p>La divisione fra polinomi.</p>",
+    "vai": "cap8:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>asintoto</dt><dd>asymptote</dd><dt>asintoto obliquo</dt><dd>slant asymptote</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è l'asintoto obliquo di <i>x</i> + <span class=\"fr\"><span>1</span><span><i>x</i></span></span>?</p><details><summary>Risposta</summary><p><i>y</i> = <i>x</i>, perché <span class=\"fr\"><span>1</span><span><i>x</i></span></span> → 0.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Dominio, zeri e segno di una funzione.</p>",
+    "vai": "cap19:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il quadro dei segni.</p>",
+    "vai": "cap17:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>grafico probabile</dt><dd>rough sketch of a graph</dd><dt>funzione pari</dt><dd>even function</dd><dt>funzione dispari</dt><dd>odd function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <i>x</i> = 3 è un asintoto verticale, 3 può appartenere al dominio?</p><details><summary>Risposta</summary><p>Di solito no. Può succedere solo se la funzione è definita in 3 ma diventa illimitata da un lato, come una funzione a tratti.</p></details>"
+   }
+  ]
+ },
+ "cap36": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La retta tangente a una circonferenza.</p>",
+    "vai": "g5:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La tangente a una parabola con Δ = 0 e con la formula di sdoppiamento.</p>",
+    "vai": "cap21:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Incrementi e rapporto incrementale",
+    "html": "<p>Il coefficiente angolare della retta per due punti, <span class=\"fr\"><span><i>y</i><sub>2</sub> − <i>y</i><sub>1</sub></span><span><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub></span></span>.</p>",
+    "vai": "cap14:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>incremento</dt><dd>increment</dd><dt>rapporto incrementale</dt><dd>difference quotient</dd><dt>secante</dt><dd>secant line</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La velocità media",
+    "html": "<dl><dt>velocità media</dt><dd>average velocity</dd><dt>legge oraria</dt><dd>position function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il rapporto incrementale di <i>f</i>(<i>x</i>) = 3<i>x</i> + 1 relativo a <i>x</i><sub>0</sub> = 2 e <i>h</i> = 0,5?</p><details><summary>Risposta</summary><p>3, perché <span class=\"fr\"><span><i>f</i>(2,5) − <i>f</i>(2)</span><span>0,5</span></span> = <span class=\"fr\"><span>8,5 − 7</span><span>0,5</span></span> = 3.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il limite finito per <i>x</i> che tende a <i>x</i><sub>0</sub>, il limite destro e il limite sinistro.</p>",
+    "vai": "cap34:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Calcolare una derivata con la definizione",
+    "html": "<p>Le forme indeterminate 0/0: scomposizione e razionalizzazione.</p>",
+    "vai": "cap35:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Derivabilità e continuità",
+    "html": "<p>La definizione di funzione continua in un punto.</p>",
+    "vai": "cap35:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>derivata</dt><dd>derivative</dd><dt>derivabile</dt><dd>differentiable</dd><dt>retta tangente</dt><dd>tangent line</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Derivata destra e derivata sinistra",
+    "html": "<dl><dt>derivata destra</dt><dd>right-hand derivative</dd><dt>derivata sinistra</dt><dd>left-hand derivative</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se il rapporto incrementale di <i>f</i> in 3 è 5 − 2<i>h</i>, quanto vale <i>f</i>′(3)?</p><details><summary>Risposta</summary><p>5, il limite per <i>h</i> → 0.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il binomio di Newton.</p>",
+    "vai": "s4:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni goniometriche",
+    "html": "<p>Le formule di addizione del seno e del coseno.</p>",
+    "vai": "cap29:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni goniometriche",
+    "html": "<p>I limiti notevoli <span class=\"fr\"><span>sin <i>x</i></span><span><i>x</i></span></span> e <span class=\"fr\"><span>1 − cos <i>x</i></span><span><i>x</i></span></span>.</p>",
+    "vai": "cap35:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le funzioni esponenziali e logaritmiche",
+    "html": "<p>Il numero <i>e</i> e la funzione esponenziale.</p>",
+    "vai": "cap26:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>derivate fondamentali</dt><dd>basic derivatives</dd><dt>funzione potenza</dt><dd>power function</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la derivata di <i>y</i> = <span class=\"pot\"><i>x</i><sup>10</sup></span> in <i>x</i> = −1?</p><details><summary>Risposta</summary><p>−10, perché <i>y</i>′ = 10<span class=\"pot\"><i>x</i><sup>9</sup></span> e <span class=\"pot\">(−1)<sup>9</sup></span> = −1.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il limite della somma, del prodotto e del quoziente.</p>",
+    "vai": "cap35:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Derivata del reciproco e del quoziente",
+    "html": "<p>Il teorema della permanenza del segno.</p>",
+    "vai": "cap34:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>regola del prodotto</dt><dd>product rule</dd><dt>regola del quoziente</dt><dd>quotient rule</dd><dt>linearità</dt><dd>linearity</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la derivata di <i>y</i> = <i>x</i> sin <i>x</i>?</p><details><summary>Risposta</summary><p>sin <i>x</i> + <i>x</i> cos <i>x</i>, con la regola del prodotto.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La funzione composta e il suo dominio.</p>",
+    "vai": "cap33:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il limite della funzione composta e il cambio di variabile.</p>",
+    "vai": "cap35:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "esponente variabile",
+    "html": "<p>Le proprietà dei logaritmi e <i>b</i> = <span class=\"pot\"><i>e</i><sup>ln <i>b</i></sup></span>.</p>",
+    "vai": "cap27:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione composta</dt><dd>composite function</dd><dt>regola della catena</dt><dd>chain rule</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la derivata di <i>y</i> = <span class=\"pot\"><i>e</i><sup>5<i>x</i></sup></span>?</p><details><summary>Risposta</summary><p>5<span class=\"pot\"><i>e</i><sup>5<i>x</i></sup></span>: la derivata della funzione interna 5<i>x</i> è 5.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La funzione inversa e il grafico simmetrico rispetto a <i>y</i> = <i>x</i>.</p>",
+    "vai": "cap33:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le derivate delle funzioni goniometriche inverse",
+    "html": "<p>Arcoseno, arcocoseno, arcotangente, arcocotangente.</p>",
+    "vai": "cap28:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le derivate successive",
+    "html": "<p>Il principio di induzione.</p>",
+    "vai": "cap33:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>funzione inversa</dt><dd>inverse function</dd><dt>derivata seconda</dt><dd>second derivative</dd><dt>derivate successive</dt><dd>higher-order derivatives</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la derivata seconda di <i>y</i> = <span class=\"pot\"><i>x</i><sup>4</sup></span>?</p><details><summary>Risposta</summary><p>12<span class=\"pot\"><i>x</i><sup>2</sup></span>: <i>y</i>′ = 4<span class=\"pot\"><i>x</i><sup>3</sup></span>, poi <i>y</i>″ = 12<span class=\"pot\"><i>x</i><sup>2</sup></span>.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Rette parallele e perpendicolari: <i>m</i> = <i>m</i>′ e <i>m</i> · <i>m</i>′ = −1.</p>",
+    "vai": "cap14:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Tangenti da un punto esterno",
+    "html": "<p>Le tangenti a una parabola da un punto esterno con Δ = 0.</p>",
+    "vai": "cap21:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Tangenti da un punto esterno",
+    "html": "<p>La tangente alla circonferenza è perpendicolare al raggio.</p>",
+    "vai": "cap22:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>retta normale</dt><dd>normal line</dd><dt>punto stazionario</dt><dd>stationary point</dd><dt>curve tangenti</dt><dd>tangent curves</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la tangente al grafico di <i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> nel punto (2; 4)?</p><details><summary>Risposta</summary><p><i>y</i> = 4<i>x</i> − 4, perché <i>y</i>′(2) = 4.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La velocità media, rapporto incrementale della legge oraria.</p>",
+    "vai": "cap36:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>velocità istantanea</dt><dd>instantaneous velocity</dd><dt>accelerazione</dt><dd>acceleration</dd><dt>costo marginale</dt><dd>marginal cost</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Se <i>s</i>(<i>t</i>) = 3<span class=\"pot\"><i>t</i><sup>2</sup></span> m, qual è la velocità a 4 s?</p><details><summary>Risposta</summary><p>24 m/s, perché <i>v</i>(<i>t</i>) = 6<i>t</i>.</p></details>"
+   }
+  ],
+  "p9": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La retta tangente e la sua equazione.</p>",
+    "vai": "cap36:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>differenziale</dt><dd>differential</dd><dt>approssimazione lineare</dt><dd>linear approximation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Con il differenziale, quanto vale circa ln 1,02?</p><details><summary>Risposta</summary><p>0,02, perché ln(1 + <i>h</i>) ≈ ln 1 + 1 · <i>h</i>.</p></details>"
+   }
+  ]
+ },
  "cap15": {
   "p1": [
    {
@@ -5817,6 +6685,245 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Quanti piani di simmetria ha un parallelepipedo rettangolo con le tre dimensioni diverse?</p><details><summary>Risposta</summary><p>3, quelli per il centro paralleli alle facce.</p></details>"
+   }
+  ]
+ },
+ "g11": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Trasformazioni, punti uniti, inversa e composizione.</p>",
+    "vai": "g8:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>trasformazione affine</dt><dd>affine transformation</dd><dt>trasformazione lineare</dt><dd>linear map</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Trasformazioni lineari e affini",
+    "html": "<p>Il determinante di un sistema di due equazioni e il metodo di Cramer.</p>",
+    "vai": "cap12:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Punti uniti e rette unite",
+    "html": "<dl><dt>punto unito</dt><dd>fixed point</dd><dt>retta unita</dt><dd>invariant line</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'immagine del grafico di una funzione",
+    "html": "<p>Traslazioni, simmetrie e dilatazioni dei grafici.</p>",
+    "vai": "cap19:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Le equazioni <i>x</i>′ = 2<i>x</i> + 4<i>y</i>, <i>y</i>′ = <i>x</i> + 2<i>y</i> descrivono una trasformazione?</p><details><summary>Risposta</summary><p>No, perché 2 · 2 − 4 · 1 = 0.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Matrici e determinanti di ordine 2 e 3.</p>",
+    "vai": "cap12:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>matrice</dt><dd>matrix</dd><dt>vettore colonna</dt><dd>column vector</dd><dt>prodotto riga per colonna</dt><dd>row-by-column product</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La matrice inversa",
+    "html": "<dl><dt>matrice identità</dt><dd>identity matrix</dd><dt>matrice inversa</dt><dd>inverse matrix</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto vale il primo elemento di <span class=\"gp gt g11-mat\"><span class=\"gpL\"></span><span class=\"gpC\"><span class=\"g11-g g11-c2\"><span>1</span><span>2</span><span>0</span><span>1</span></span></span><span class=\"gpR\"></span></span><span class=\"gp gt g11-mat\"><span class=\"gpL\"></span><span class=\"gpC\"><span class=\"g11-g g11-c2\"><span>3</span><span>0</span><span>1</span><span>1</span></span></span><span class=\"gpR\"></span></span>?</p><details><summary>Risposta</summary><p>5, perché 1 · 3 + 2 · 1 = 5.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le rotazioni di 90°, 180° e 270° con il centro nell'origine.</p>",
+    "vai": "g8:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>rotazione</dt><dd>rotation</dd><dt>traslazione</dt><dd>translation</dd><dt>centro di rotazione</dt><dd>centre of rotation</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La rotazione con il centro nell'origine",
+    "html": "<p>Le formule di addizione del seno e del coseno.</p>",
+    "vai": "cap29:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La rotazione con il centro nell'origine",
+    "html": "<p>Seno e coseno di un angolo sulla circonferenza goniometrica.</p>",
+    "vai": "cap28:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Dove va il punto (0; 2) nella rotazione ρ(O; 30°)?</p><details><summary>Risposta</summary><p>In (−1; <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>), perché −2 sin 30° = −1 e 2 cos 30° = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La simmetria centrale e la simmetria assiale con le equazioni.</p>",
+    "vai": "g8:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>simmetria centrale</dt><dd>point reflection</dd><dt>simmetria assiale</dt><dd>reflection</dd><dt>asse di simmetria</dt><dd>axis of symmetry</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La simmetria rispetto a una retta per l'origine",
+    "html": "<p>Le formule parametriche con <i>t</i> = tan(α/2).</p>",
+    "vai": "cap29:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La simmetria rispetto a una retta qualsiasi",
+    "html": "<p>Rette perpendicolari, punto medio di un segmento, asse di un segmento.</p>",
+    "vai": "cap14:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Comporre due simmetrie",
+    "html": "<p>Composizione di due simmetrie assiali con gli assi paralleli o incidenti.</p>",
+    "vai": "g8:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il simmetrico di (2; 0) rispetto alla bisettrice <i>y</i> = <i>x</i>?</p><details><summary>Risposta</summary><p>(0; 2).</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le isometrie e le loro proprietà.</p>",
+    "vai": "g8:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>isometria</dt><dd>isometry</dd><dt>isometria diretta, inversa</dt><dd>direct, opposite isometry</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La glissosimmetria",
+    "html": "<dl><dt>glissosimmetria</dt><dd>glide reflection</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La classificazione delle isometrie",
+    "html": "<p>Ogni isometria è composta da al più tre simmetrie assiali.</p>",
+    "vai": "g8:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un'isometria ha determinante −1 e nessun punto unito. Che cos'è?</p><details><summary>Risposta</summary><p>Una glissosimmetria.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'omotetia con il centro nell'origine e la similitudine.</p>",
+    "vai": "g8:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>omotetia</dt><dd>dilation, homothety</dd><dt>similitudine</dt><dd>similarity</dd><dt>rapporto di similitudine</dt><dd>scale factor</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le similitudini",
+    "html": "<p>Perimetri e aree di figure simili.</p>",
+    "vai": "g7:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è il rapporto della similitudine <i>x</i>′ = 6<i>x</i> − 8<i>y</i>, <i>y</i>′ = 8<i>x</i> + 6<i>y</i>?</p><details><summary>Risposta</summary><p>10, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">36 + 64</span></span> = 10.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>affinità</dt><dd>affine transformation</dd><dt>inclinazione</dt><dd>shear</dd><dt>orientamento</dt><dd>orientation</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il rapporto fra le aree",
+    "html": "<p>La distanza di un punto da una retta.</p>",
+    "vai": "cap14:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La circonferenza e l'ellisse",
+    "html": "<p>L'ellisse come dilatazione di una circonferenza e la sua area.</p>",
+    "vai": "cap23:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Per quanto moltiplica le aree l'affinità <i>x</i>′ = 3<i>x</i> + <i>y</i>, <i>y</i>′ = <i>x</i> + 2<i>y</i>?</p><details><summary>Risposta</summary><p>Per 5, perché 3 · 2 − 1 · 1 = 5.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'equazione di secondo grado in <i>x</i> e <i>y</i> senza il termine <i>xy</i>.</p>",
+    "vai": "cap25:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le coniche con il termine",
+    "html": "<p>Le formule di duplicazione.</p>",
+    "vai": "cap29:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>conica</dt><dd>conic section</dd><dt>rotazione degli assi</dt><dd>rotation of axes</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le coniche con il termine",
+    "html": "<p>L'iperbole equilatera riferita agli asintoti, <i>xy</i> = <i>k</i>.</p>",
+    "vai": "cap24:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Problemi con le rotazioni",
+    "html": "<p>Il prodotto di numeri complessi in forma trigonometrica.</p>",
+    "vai": "cap32:p6"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Che conica rappresenta <span class=\"pot\"><i>x</i><sup>2</sup></span> + 3<i>xy</i> + <span class=\"pot\"><i>y</i><sup>2</sup></span> = 5?</p><details><summary>Risposta</summary><p>Un'iperbole, perché 9 − 4 = 5 &gt; 0.</p></details>"
    }
   ]
  },

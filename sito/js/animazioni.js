@@ -10969,6 +10969,1030 @@
     });
   })();
   /* ==== FINE CAPITOLO G10 ==== */
+  /* ==== CAPITOLO G11 ==== */
+  /* Le trasformazioni geometriche nel piano cartesiano: rotazione di centro qualsiasi, due simmetrie assiali, matrice 2 × 2 che
+     deforma la griglia, affinità che porta tre punti in tre punti, rotazione degli assi di una conica. Usa gli aiuti del blocco G8
+     (g8col, g8luce, g8n, g8rad, g8pts, g8trascina, g8maniglia, g8griglia, g8freccia, g8testo, g8poli, g8BAND). */
+  const G11fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  const G11rq = n => `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${n}</span></span>`;
+  /* seno e coseno esatti per gli angoli multipli di 30° e di 45°, altrimenti con tre decimali */
+  function G11sc(a) {
+    const r = g8rad(a), c = Math.cos(r), s = Math.sin(r);
+    const ab = ((a % 360) + 360) % 360, rif = ab <= 180 ? ab : 360 - ab;
+    const nota = (rif % 30 === 0 || rif % 45 === 0);
+    const sx = v => Math.abs(v) < 1e-12 ? "0" : null;
+    if (!nota) return [g8n(c, 3), g8n(s, 3)];
+    const segno = v => v < -1e-12 ? "−" : "";
+    const val = t => { const k = Math.round(Math.abs(t) * 1000); return { 0: "0", 500: G11fr("1", "2"), 707: G11fr(G11rq(2), "2"), 866: G11fr(G11rq(3), "2"), 1000: "1" }[k]; };
+    return [sx(c) || segno(c) + val(c), sx(s) || segno(s) + val(s)];
+  }
+  /* coefficiente in un'equazione: «+ 0,5x», «− x», niente termine se nullo */
+  function G11termine(co, lett, primo) {
+    if (Math.abs(co) < 5e-4) return "";
+    const s = co < 0 ? "−" : (primo ? "" : "+"), a = Math.abs(co);
+    const n = Math.abs(a - 1) < 5e-4 && lett ? "" : g8n(a, 3);
+    return (primo ? s : ` ${s} `) + n + (lett ? `<i>${lett}</i>` : "");
+  }
+  function G11lin(cx, cy, k) {
+    let t = G11termine(cx, "x", true); t += G11termine(cy, "y", !t); t += G11termine(k, "", !t);
+    return t || "0";
+  }
+  function G11mat(m, dec) {
+    const c = m.map(v => `<span>${g8n(Math.abs(v) < 5e-4 ? 0 : v, dec === undefined ? 2 : dec)}</span>`).join("");
+    return `<span class="gp gt g11-mat"><span class="gpL"></span><span class="gpC"><span class="g11-g g11-c2">${c}</span></span><span class="gpR"></span></span>`;
+  }
+  const G11sis = (a, b) => `<span class="sistema"><span class="graffa"></span><span class="righe"><span>${a}</span><span>${b}</span></span></span>`;
+
+  /* G11-1 ─ Rotazione di centro qualsiasi: il centro C₀ si trascina (anche con le frecce), un cursore cambia l'angolo */
+  ANIM.g11_rotazione = function (el, stampa) {
+    const W = 440, H0 = 330, u = 22, ox = 220, oy = 176;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g11-rotazione");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    const T = [[1, 1], [4, 1], [2, 3]], nomi = ["A", "B", "C"];
+    let a = 60, C0 = [-2, -1], man;
+    const P = q => [ox + q[0] * u, oy - q[1] * u];
+    const ruota = q => { const r = g8rad(a), dx = q[0] - C0[0], dy = q[1] - C0[1]; return [C0[0] + dx * Math.cos(r) - dy * Math.sin(r), C0[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
+    function assi() {
+      S("line", { x1: 0, y1: oy, x2: W, y2: oy, stroke: "#8a8577", "stroke-width": 1.2 }, s); S("line", { x1: ox, y1: 0, x2: ox, y2: H0, stroke: "#8a8577", "stroke-width": 1.2 }, s);
+      g8testo(s, W - 10, oy - 6, "x", g8col.k, { "font-style": "italic" }); g8testo(s, ox + 10, 14, "y", g8col.k, { "font-style": "italic" });
+    }
+    function disegna() {
+      [...s.childNodes].forEach(n => { if (n !== man) n.remove(); });
+      g8griglia(s, W, H0, u, ox, oy); assi();
+      const T2 = T.map(ruota);
+      g8poli(s, T.map(P), "c2", true, .85); g8poli(s, T2.map(P), "c1", true, .85);
+      const c = P(C0), A = T[0], rA = Math.hypot(A[0] - C0[0], A[1] - C0[1]), a0 = Math.atan2(A[1] - C0[1], A[0] - C0[0]) * 180 / Math.PI;
+      let d = ""; for (let k = 0; k <= 40; k++) { const t = a0 + a * k / 40, q = P([C0[0] + rA * Math.cos(g8rad(t)), C0[1] + rA * Math.sin(g8rad(t))]); d += (k ? " L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }
+      if (a) S("path", { d, fill: "none", stroke: g8col.c3, "stroke-width": 2, "stroke-dasharray": "5 4" }, s);
+      const pa = P(A), pa2 = P(T2[0]);
+      S("line", { x1: c[0], y1: c[1], x2: pa[0], y2: pa[1], stroke: g8col.c3, "stroke-width": 1.4 }, s); S("line", { x1: c[0], y1: c[1], x2: pa2[0], y2: pa2[1], stroke: g8col.c3, "stroke-width": 1.4 }, s);
+      T.forEach((q, k) => { const p1 = P(q), p2 = P(T2[k]);
+        S("circle", { cx: p1[0], cy: p1[1], r: 3.2, fill: g8col.c2 }, s); S("circle", { cx: p2[0], cy: p2[1], r: 3.2, fill: g8col.c1 }, s);
+        g8testo(s, p1[0] + (k === 1 ? 11 : -11), p1[1] + (k === 2 ? -8 : 15), nomi[k], g8col.c2);
+        g8testo(s, p2[0] + 12, p2[1] - 7, nomi[k] + "′", g8col.c1); });
+      g8testo(s, c[0] - 14, c[1] + 17, "C₀", g8col.k, { "font-weight": 700 });
+      if (man) { s.appendChild(man); man.setAttribute("transform", `translate(${c[0]},${c[1]})`); }
+      const r = g8rad(a), co = Math.cos(r), si = Math.sin(r);
+      const p = C0[0] - C0[0] * co + C0[1] * si, q = C0[1] - C0[0] * si - C0[1] * co;
+      const [ce, se] = G11sc(a);
+      lett.innerHTML = `Centro C₀(${g8n(C0[0])}; ${g8n(C0[1])}), angolo α = ${g8n(a, 0)}°, cos α = ${ce}, sin α = ${se}. Equazioni della rotazione ` +
+        G11sis(`<i>x</i>′ = ${G11lin(co, -si, p)}`, `<i>y</i>′ = ${G11lin(si, co, q)}`) +
+        ` &ensp; La distanza di ogni punto da C₀ non cambia e C₀ è l'unico punto unito${a === 0 ? " (con α = 0° si ha l'identità, e tutti i punti sono uniti)" : ""}.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Angolo α in gradi", -180, 180, a, v => { a = v; disegna(); }).step = 5;
+      man = g8maniglia(s, "centro C₀ della rotazione", g8col.k);
+      g8trascina(s, man, (X, Y, tast) => {
+        let q = tast ? [C0[0] + X, C0[1] - Y] : [Math.round((X - ox) / u), Math.round((oy - Y) / u)];
+        q[0] = Math.max(-9, Math.min(9, q[0])); q[1] = Math.max(-7, Math.min(7, q[1])); C0 = q; disegna();
+      }, 1);
+    }
+    disegna();
+  };
+
+  /* G11-2 ─ Due simmetrie assiali con gli assi per O: le matrici e la rotazione di angolo doppio */
+  ANIM.g11_simmetrie = function (el, stampa) {
+    const W = 420, H0 = 320, u = 22, ox = 210, oy = 160;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g11-simmetrie");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    let f1 = 20, f2 = 65;
+    const P = q => [ox + q[0] * u, oy - q[1] * u];
+    const B = g8BAND.map(q => [q[0] * 0.8 + 2, q[1] * 0.8 - 4.2]);
+    const Sm = f => { const c = Math.cos(2 * g8rad(f)), sn = Math.sin(2 * g8rad(f)); return [c, sn, sn, -c]; };
+    const ap = (m, q) => [m[0] * q[0] + m[1] * q[1], m[2] * q[0] + m[3] * q[1]];
+    const pr = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3]];
+    function retta(f, col, nome) {
+      const c = Math.cos(g8rad(f)), sn = Math.sin(g8rad(f)), L = 14, a = P([-L * c, -L * sn]), b = P([L * c, L * sn]);
+      S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: g8col[col], "stroke-width": 2.2, "stroke-dasharray": "8 5" }, s);
+      const t = P([6.3 * c, 6.3 * sn]); g8testo(s, t[0] + 10 * sn, t[1] + 10 * c + 5, nome, g8col[col], { "font-style": "italic", "font-weight": 700 });
+    }
+    function disegna() {
+      s.innerHTML = ""; g8griglia(s, W, H0, u, ox, oy);
+      S("line", { x1: 0, y1: oy, x2: W, y2: oy, stroke: "#b9b1a0", "stroke-width": 1 }, s); S("line", { x1: ox, y1: 0, x2: ox, y2: H0, stroke: "#b9b1a0", "stroke-width": 1 }, s);
+      retta(f1, "c3", "r"); retta(f2, "c4", "s");
+      const S1 = Sm(f1), S2 = Sm(f2), Bp = B.map(q => ap(S1, q)), Bs = Bp.map(q => ap(S2, q));
+      g8poli(s, B.map(P), "c2", true, .85); g8poli(s, Bp.map(P), "g", true, .6, true); g8poli(s, Bs.map(P), "c1", true, .85);
+      const t1 = P(B[1]), t2 = P(Bp[1]), t3 = P(Bs[1]);
+      g8testo(s, t1[0] - 10, t1[1] - 6, "F", g8col.c2, { "font-weight": 700 }); g8testo(s, t2[0] - 10, t2[1] - 6, "F′", g8col.g, { "font-weight": 700 }); /* revisione: se l'etichetta di F″ cadrebbe su quella di F′, si sposta sotto il vertice */
+      const vicino = Math.hypot(t3[0] - t2[0], t3[1] - t2[1]) < 26 || Math.hypot(t3[0] - t1[0], t3[1] - t1[1]) < 26;
+      g8testo(s, t3[0] - 10, t3[1] + (vicino ? 20 : -6), "F″", g8col.c1, { "font-weight": 700 });
+      S("circle", { cx: ox, cy: oy, r: 3.4, fill: g8col.k }, s); g8testo(s, ox - 11, oy + 16, "O");
+      const R = pr(S2, S1); let ang = 2 * (f2 - f1); while (ang > 180) ang -= 360; while (ang <= -180) ang += 360;
+      lett.innerHTML = `Prima la simmetria rispetto a <i>r</i> (φ<sub>1</sub> = ${f1}°), poi quella rispetto a <i>s</i> (φ<sub>2</sub> = ${f2}°). ` +
+        `<b class="g11-m">S</b><sub>φ<sub>2</sub></sub><b class="g11-m">S</b><sub>φ<sub>1</sub></sub> = ${G11mat(S2)}${G11mat(S1)} = ${G11mat(R)} &ensp; ` +
+        (Math.abs(ang) < 1e-9 ? "Le rette coincidono e la composizione è l'identità." : `È la matrice della rotazione di centro O e angolo 2(φ<sub>2</sub> − φ<sub>1</sub>) = ${g8n(ang, 0)}°: F″ ha lo stesso verso di F, mentre F′ ha il verso opposto.`.replace("°: F″", "°, e F″"));
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      cursore(com, "Angolo φ₁ di r", 0, 180, f1, v => { f1 = v; disegna(); }).step = 5;
+      cursore(com, "Angolo φ₂ di s", 0, 180, f2, v => { f2 = v; disegna(); }).step = 5;
+    }
+    disegna();
+  };
+
+  /* G11-3 ─ Matrice 2 × 2 con i cursori: griglia trasformata, quadrato unitario, determinante e orientamento */
+  ANIM.g11_matrice = function (el, stampa) {
+    const W = 420, H0 = 340, u = 34, ox = 210, oy = 190;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g11-matrice");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    let m = [2, 1, 0.5, 1.5];
+    const P = q => [ox + q[0] * u, oy - q[1] * u];
+    const ap = q => [m[0] * q[0] + m[1] * q[1], m[2] * q[0] + m[3] * q[1]];
+    function seg(A, B, col, w, tr) { const a = P(A), b = P(B); S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: col, "stroke-width": w, "stroke-dasharray": tr ? "5 4" : "none" }, s); }
+    function disegna() {
+      s.innerHTML = "";
+      S("rect", { x: 0, y: 0, width: W, height: H0, fill: "#fff" }, s);
+      for (let k = -8; k <= 8; k++) { seg(ap([k, -8]), ap([k, 8]), "#e3dccb", 1); seg(ap([-8, k]), ap([8, k]), "#e3dccb", 1); }
+      S("line", { x1: 0, y1: oy, x2: W, y2: oy, stroke: "#8a8577", "stroke-width": 1.2 }, s); S("line", { x1: ox, y1: 0, x2: ox, y2: H0, stroke: "#8a8577", "stroke-width": 1.2 }, s);
+      const det = m[0] * m[3] - m[1] * m[2], col = det > 1e-9 ? "c2" : det < -1e-9 ? "o" : "g";
+      g8poli(s, [[0, 0], [1, 0], [1, 1], [0, 1]].map(P), "g", false, 1, true);
+      g8poli(s, [[0, 0], [1, 0], [1, 1], [0, 1]].map(ap).map(P), col, true, .8);
+      /* bandierina piccola dentro il quadrato: mostra il verso */
+      const Fl = g8BAND.map(q => [0.25 + q[0] * 0.17, 0.15 + q[1] * 0.17]);
+      if (Math.abs(det) > 1e-9) g8poli(s, Fl.map(ap).map(P), "k", false);
+      const o = P([0, 0]);
+      if (Math.hypot(m[0], m[2]) > 1e-9) g8freccia(s, o, P(ap([1, 0])), g8col.c1, 2.4);
+      if (Math.hypot(m[1], m[3]) > 1e-9) g8freccia(s, o, P(ap([0, 1])), g8col.c3, 2.4);
+      const e1 = P(ap([1, 0])), e2 = P(ap([0, 1]));
+      g8testo(s, e1[0] + 12, e1[1] + 5, "E₁′", g8col.c1, { "font-weight": 700 }); g8testo(s, e2[0] - 14, e2[1] - 6, "E₂′", g8col.c3, { "font-weight": 700 });
+      const verso = det > 1e-9 ? "il verso di percorrenza si conserva (la bandierina non è ribaltata)" : det < -1e-9 ? "il verso di percorrenza si inverte (la bandierina è ribaltata)" : "il quadrato si schiaccia su una retta (o su un punto), quindi non è una trasformazione";
+      lett.innerHTML = `<b class="g11-m">A</b> = ${G11mat(m, 1)} &ensp; det <b class="g11-m">A</b> = ${g8n(m[0], 1)} · ${m[3] < 0 ? "(" + g8n(m[3], 1) + ")" : g8n(m[3], 1)} − ${g8n(m[1], 1)} · ${m[2] < 0 ? "(" + g8n(m[2], 1) + ")" : g8n(m[2], 1)} = ${g8n(det, 2)}. ` +
+        `Il quadrato unitario va nel parallelogramma con i lati OE₁′ e OE₂′, le colonne della matrice, di area |det <b class="g11-m">A</b>| = ${g8n(Math.abs(det), 2)}; ${verso}.`;
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      const nomi = ["a", "b", "c", "d"];
+      nomi.forEach((n, k) => {
+        const r = cursore(com, n, -3, 3, m[k], v => { m[k] = v; disegna(); });
+        r.step = 0.5; r.value = m[k]; r.nextElementSibling.textContent = String(m[k]).replace(".", ",");
+        r.addEventListener("input", () => { r.nextElementSibling.textContent = String(r.value).replace(".", ",").replace("-", "−"); });
+      });
+    }
+    disegna();
+  };
+
+  /* G11-4 ─ Affinità che porta O, E₁, E₂ in tre punti trascinabili */
+  ANIM.g11_affinita = function (el, stampa) {
+    const W = 440, H0 = 330, u = 30, ox = 170, oy = 200;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g11-affinita");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    const V = [[1, 1], [4, 2], [2, 4]], nomi = ["A′", "B′", "C′"], man = [];
+    const P = q => [ox + q[0] * u, oy - q[1] * u];
+    function disegna() {
+      [...s.childNodes].forEach(n => { if (!man.includes(n)) n.remove(); });
+      g8griglia(s, W, H0, u, ox, oy);
+      S("line", { x1: 0, y1: oy, x2: W, y2: oy, stroke: "#8a8577", "stroke-width": 1.2 }, s); S("line", { x1: ox, y1: 0, x2: ox, y2: H0, stroke: "#8a8577", "stroke-width": 1.2 }, s);
+      const a = V[1][0] - V[0][0], b = V[2][0] - V[0][0], c = V[1][1] - V[0][1], d = V[2][1] - V[0][1], p = V[0][0], q = V[0][1], det = a * d - b * c;
+      if (Math.abs(det) > 1e-9) {
+        const ap = t => [a * t[0] + b * t[1] + p, c * t[0] + d * t[1] + q];
+        for (let k = -6; k <= 8; k++) {
+          [[[k, -8], [k, 8]], [[-8, k], [8, k]]].forEach(([A, B]) => { const x1 = P(ap(A)), x2 = P(ap(B)); S("line", { x1: x1[0], y1: x1[1], x2: x2[0], y2: x2[1], stroke: "#f0c9c9", "stroke-width": 1 }, s); });
+        }
+      }
+      const T0 = [[0, 0], [1, 0], [0, 1]];
+      g8poli(s, T0.map(P), "c2", true, .85); g8poli(s, V.map(P), Math.abs(det) > 1e-9 ? "c1" : "g", true, .75);
+      ["O", "E₁", "E₂"].forEach((n, k) => { const z = P(T0[k]); S("circle", { cx: z[0], cy: z[1], r: 3.2, fill: g8col.c2 }, s); g8testo(s, z[0] + (k === 1 ? 10 : -11), z[1] + (k === 2 ? -6 : 16), n, g8col.c2, { "font-weight": 700 }); });
+      V.forEach((z, k) => { const w = P(z); g8testo(s, w[0] + 14, w[1] - 9, nomi[k], g8col.c1, { "font-weight": 700 }); });
+      man.forEach((g, k) => { s.appendChild(g); const w = P(V[k]); g.setAttribute("transform", `translate(${w[0]},${w[1]})`); });
+      lett.innerHTML = Math.abs(det) < 1e-9 ? `A′, B′ e C′ sono allineati, quindi nessuna affinità porta O, E₁, E₂ in questi punti, perché il determinante sarebbe nullo.` :
+        `L'affinità che porta O in A′(${g8n(p)}; ${g8n(q)}), E₁ in B′(${g8n(V[1][0])}; ${g8n(V[1][1])}) ed E₂ in C′(${g8n(V[2][0])}; ${g8n(V[2][1])}) ha equazioni ` +
+        G11sis(`<i>x</i>′ = ${G11lin(a, b, p)}`, `<i>y</i>′ = ${G11lin(c, d, q)}`) +
+        ` &ensp; det = ${g8n(det, 0)}: l'area del triangolo rosso è ${g8n(Math.abs(det), 0)} volte quella del triangolo blu e il verso di percorrenza ${det > 0 ? "si conserva" : "si inverte"}.`.replace(": l'area", ", quindi l'area");
+    }
+    if (!stampa) {
+      V.forEach((z, k) => {
+        const g = g8maniglia(s, "vertice " + nomi[k], g8col.c1); man.push(g);
+        g8trascina(s, g, (X, Y, tast) => {
+          let q = tast ? [V[k][0] + X, V[k][1] - Y] : [Math.round((X - ox) / u), Math.round((oy - Y) / u)];
+          q[0] = Math.max(-5, Math.min(8, q[0])); q[1] = Math.max(-4, Math.min(6, q[1])); V[k] = q; disegna();
+        }, 1);
+      });
+    }
+    disegna();
+  };
+
+  /* G11-5 ─ Rotazione degli assi: il termine xy della conica sparisce all'angolo giusto */
+  ANIM.g11_conica = function (el, stampa) {
+    const W = 420, H0 = 320, u = 40, ox = 210, oy = 160;
+    const s = svg(H("div", {}, el), W, H0); s.classList.add("g8-svg"); s.setAttribute("data-d", "anim-g11-conica");
+    const lett = H("div", { class: "lettura g8-lettura", "aria-live": "polite" }, el);
+    const CON = [
+      { nome: "5<i>x</i><sup>2</sup> − 6<i>xy</i> + 5<i>y</i><sup>2</sup> = 8", A: 5, B: -6, C: 5, F: 8, ang: 45, tipo: "e", a: 2, b: 1, ris: "<span class=\"fr\"><span><i>X</i><sup>2</sup></span><span>4</span></span> + <i>Y</i><sup>2</sup> = 1" },
+      { nome: "7<i>x</i><sup>2</sup> − 6" + G11rq(3) + " <i>xy</i> + 13<i>y</i><sup>2</sup> = 16", A: 7, B: -6 * Math.sqrt(3), C: 13, F: 16, ang: 30, tipo: "e", a: 2, b: 1, ris: "<span class=\"fr\"><span><i>X</i><sup>2</sup></span><span>4</span></span> + <i>Y</i><sup>2</sup> = 1" },
+      { nome: "<i>xy</i> = 4", A: 0, B: 1, C: 0, F: 4, ang: 45, tipo: "i", a: 2 * Math.SQRT2, b: 2 * Math.SQRT2, ris: "<i>X</i><sup>2</sup> − <i>Y</i><sup>2</sup> = 8" }];
+    let k = 0, th = 10;
+    const P = q => [ox + q[0] * u, oy - q[1] * u];
+    function curva() {
+      const c = CON[k], r = g8rad(c.ang), cs = Math.cos(r), sn = Math.sin(r), rot = q => [q[0] * cs - q[1] * sn, q[0] * sn + q[1] * cs];
+      const rami = c.tipo === "e" ? [[...Array(121)].map((_, j) => [c.a * Math.cos(j * Math.PI / 60), c.b * Math.sin(j * Math.PI / 60)])] :
+        [1, -1].map(sg => [...Array(81)].map((_, j) => { const t = -2.2 + 4.4 * j / 80; return [sg * c.a * Math.cosh(t), c.b * Math.sinh(t)]; }));
+      rami.forEach(R => S("polyline", { points: g8pts(R.map(rot).map(P)), fill: "none", stroke: g8col.c2, "stroke-width": 2.4 }, s));
+    }
+    function disegna() {
+      s.innerHTML = ""; g8griglia(s, W, H0, u / 2, ox, oy);
+      S("line", { x1: 0, y1: oy, x2: W, y2: oy, stroke: "#8a8577", "stroke-width": 1.2 }, s); S("line", { x1: ox, y1: 0, x2: ox, y2: H0, stroke: "#8a8577", "stroke-width": 1.2 }, s);
+      g8testo(s, W - 10, oy - 6, "x", g8col.k, { "font-style": "italic" }); g8testo(s, ox + 10, 14, "y", g8col.k, { "font-style": "italic" });
+      const c = CON[k];
+      const r = g8rad(th), cs = Math.cos(r), sn = Math.sin(r);
+      const Ap = c.A * cs * cs + c.B * sn * cs + c.C * sn * sn, Cp = c.A * sn * sn - c.B * sn * cs + c.C * cs * cs, Bp = (c.C - c.A) * Math.sin(2 * r) + c.B * Math.cos(2 * r);
+      const giusto = Math.abs(Bp) < 0.005;
+      [[cs, sn, "X"], [-sn, cs, "Y"]].forEach(([dx, dy, n]) => {
+        const a = P([-6 * dx, -6 * dy]), b = P([6 * dx, 6 * dy]);
+        S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: giusto ? g8col.c3 : g8col.g, "stroke-width": giusto ? 2.2 : 1.6, "stroke-dasharray": "7 5" }, s);
+        const t = P([3.7 * dx, 3.7 * dy]); g8testo(s, t[0] + 12 * dy, t[1] + 12 * dx + 4, n, giusto ? g8col.c3 : g8col.g, { "font-style": "italic", "font-weight": 700 });
+      });
+      curva();
+      const f = v => g8n(Math.abs(v) < 0.005 ? 0 : v, 2);
+      lett.innerHTML = `Conica ${c.nome}. Assi ruotati di θ = ${th}°: ${f(Ap)}<i>X</i><sup>2</sup> ${giusto ? "" : (Bp < -0.005 ? "− " : "+ ") + f(Math.abs(Bp)) + "<i>XY</i> "}${Cp < -0.005 ? "−" : "+"} ${f(Math.abs(Cp))}<i>Y</i><sup>2</sup> = ${c.F}. `.replace("°: ", "°, equazione ") +
+        (giusto ? `Il coefficiente di <i>XY</i> è 0: gli assi ruotati sono gli assi della conica, e l'equazione diventa ${c.ris}.`.replace("0: gli", "0, quindi gli") : `Il coefficiente di <i>XY</i> non è 0: ruota ancora gli assi.`.replace("0: ruota", "0, ruota"));
+    }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      const bt = CON.map((c, j) => bottone(com, ["Prima ellisse", "Seconda ellisse", "Iperbole xy = 4"][j], () => { k = j; bt.forEach((b, i) => b.classList.toggle("secondario", i !== j)); disegna(); }, j !== 0));
+      cursore(com, "Angolo θ in gradi", 0, 90, th, v => { th = v; disegna(); });
+    } else th = CON[k].ang;
+    disegna();
+  };
+  /* ==== FINE CAPITOLO G11 ==== */
+  /* ==== CAPITOLO 33 ==== */
+  /* animazioni del capitolo 33 (prefisso C33); i dati sono calcolati da blocchi33/anim33.py con fun33.py */
+  const D33 = {"DOM": [{"f": "ln(9 − <i>x</i><sup>2</sup>) + <span class=\"fr\"><span>1</span><span><i>e</i><sup><i>x</i></sup> − 1</span></span>", "x0": -5, "x1": 5, "c": [{"h": "9 − <i>x</i><sup>2</sup> &gt; 0", "p": [[-3.0, 3.0, false, false, "−3", "3"]], "sol": "−3 &lt; <i>x</i> &lt; 3"}, {"h": "<i>e</i><sup><i>x</i></sup> − 1 ≠ 0", "p": [[-1000000000.0, 0.0, false, false, "", "0"], [0.0, 1000000000.0, false, false, "0", ""]], "sol": "<i>x</i> ≠ 0"}], "D": [[-3.0, 0.0, false, false, "−3", "0"], [0.0, 3.0, false, false, "0", "3"]], "Dh": "<span class=\"nw\"><i>D</i> = &#93;−3; 0&#91;</span> ∪ <span class=\"nw\">&#93;0; 3&#91;</span>"}, {"f": "<span class=\"fr\"><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i> + 2</span></span></span><span>ln(<i>x</i> + 3)</span></span>", "x0": -4, "x1": 4, "c": [{"h": "<i>x</i> + 2 ≥ 0", "p": [[-2.0, 1000000000.0, true, false, "−2", ""]], "sol": "<i>x</i> ≥ −2"}, {"h": "<i>x</i> + 3 &gt; 0", "p": [[-3.0, 1000000000.0, false, false, "−3", ""]], "sol": "<i>x</i> &gt; −3"}, {"h": "ln(<i>x</i> + 3) ≠ 0", "p": [[-3.0, -2.0, false, false, "−3", "−2"], [-2.0, 1000000000.0, false, false, "−2", ""]], "sol": "−3 &lt; <i>x</i> &lt; −2 ∨ <i>x</i> &gt; −2"}], "D": [[-2.0, 1000000000.0, false, false, "−2", ""]], "Dh": "<span class=\"nw\"><i>D</i> = &#93;−2; +∞&#91;</span>"}, {"f": "<span class=\"c33-nf\">arcsin<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\"><span class=\"fr\"><span><i>x</i> − 1</span><span>2</span></span></span><span class=\"gpR\"></span></span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span>", "x0": -3, "x1": 5, "c": [{"h": "<i>x</i> ≥ 0", "p": [[0.0, 1000000000.0, true, false, "0", ""]], "sol": "<i>x</i> ≥ 0"}, {"h": "−1 ≤ <span class=\"fr\"><span><i>x</i> − 1</span><span>2</span></span> ≤ 1", "p": [[-1.0, 3.0, true, true, "−1", "3"]], "sol": "−1 ≤ <i>x</i> ≤ 3"}], "D": [[0.0, 3.0, true, true, "0", "3"]], "Dh": "<span class=\"nw\"><i>D</i> = &#91;0; 3&#93;</span>"}, {"f": "<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><span class=\"fr\"><span><i>x</i> + 1</span><span><i>x</i> − 2</span></span></span></span>", "x0": -5, "x1": 6, "c": [{"h": "<span class=\"fr\"><span><i>x</i> + 1</span><span><i>x</i> − 2</span></span> ≥ 0", "p": [[-1000000000.0, -1.0, false, true, "", "−1"], [2.0, 1000000000.0, false, false, "2", ""]], "sol": "<i>x</i> ≤ −1 ∨ <i>x</i> &gt; 2"}, {"h": "<i>x</i> − 2 ≠ 0", "p": [[-1000000000.0, 2.0, false, false, "", "2"], [2.0, 1000000000.0, false, false, "2", ""]], "sol": "<i>x</i> ≠ 2"}], "D": [[-1000000000.0, -1.0, false, true, "", "−1"], [2.0, 1000000000.0, false, false, "2", ""]], "Dh": "<span class=\"nw\"><i>D</i> = &#93;−∞; −1&#93;</span> ∪ <span class=\"nw\">&#93;2; +∞&#91;</span>"}], "INV": [{"f": x => Math.exp(x), "g": x => x > 0 ? Math.log(x) : null, "a": -3, "b": 2.2, "hf": "<i>y</i> = <i>e</i><sup><i>x</i></sup>", "hg": "<i>y</i> = ln <i>x</i>"}, {"f": x => x * x * x / 4, "g": x => Math.cbrt(4 * x), "a": -2.4, "b": 2.4, "hf": "<i>y</i> = <span class=\"fr\"><span><i>x</i><sup>3</sup></span><span>4</span></span>", "hg": "<i>y</i> = <span class=\"c13-rq c13-n\"><span class=\"c13-ri\">3</span><span class=\"c13-rs\"></span><span class=\"c13-rv\">4<i>x</i></span></span>"}, {"f": x => x * x / 2, "g": x => x >= 0 ? Math.sqrt(2 * x) : null, "a": 0, "b": 3, "hf": "<i>y</i> = <span class=\"fr\"><span><i>x</i><sup>2</sup></span><span>2</span></span>, <i>x</i> ≥ 0", "hg": "<i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2<i>x</i></span></span>"}, {"f": x => Math.pow(2, x - 1) + 3, "g": x => x > 3 ? Math.log2(x - 3) + 1 : null, "a": -4, "b": 3, "hf": "<i>y</i> = 2<sup><i>x</i> − 1</sup> + 3", "hg": "<i>y</i> = log<sub>2</sub>(<i>x</i> − 3) + 1"}], "DED": [{"t": "2 − <i>e</i><sup>|<i>x</i>|</sup>", "w": [-3, 3, -4, 4], "p": [{"h": "<i>y</i> = <i>e</i><sup><i>x</i></sup>", "f": x => Math.exp(x), "d": "Si parte da <i>y</i> = <i>e</i><sup><i>x</i></sup>."}, {"h": "<i>y</i> = <i>e</i><sup>|<i>x</i>|</sup>", "f": x => Math.exp(Math.abs(x)), "d": "Il valore assoluto racchiude solo <i>x</i>, quindi si tiene la parte con <i>x</i> ≥ 0 e la si ribalta rispetto all'asse <i>y</i>."}, {"h": "<i>y</i> = −<i>e</i><sup>|<i>x</i>|</sup>", "f": x => -Math.exp(Math.abs(x)), "d": "Simmetria rispetto all'asse <i>x</i>."}, {"h": "<i>y</i> = 2 − <i>e</i><sup>|<i>x</i>|</sup>", "f": x => 2 - Math.exp(Math.abs(x)), "d": "Traslazione verso l'alto di 2."}]}, {"t": "|ln(<i>x</i> + 2) − 1|", "w": [-3, 5, -3, 3], "p": [{"h": "<i>y</i> = ln <i>x</i>", "f": x => x > 0 ? Math.log(x) : null, "d": "Si parte da <i>y</i> = ln <i>x</i>."}, {"h": "<i>y</i> = ln(<i>x</i> + 2)", "f": x => x > -2 ? Math.log(x + 2) : null, "d": "Traslazione a sinistra di 2, e l'asintoto diventa <i>x</i> = −2."}, {"h": "<i>y</i> = ln(<i>x</i> + 2) − 1", "f": x => x > -2 ? Math.log(x + 2) - 1 : null, "d": "Traslazione verso il basso di 1."}, {"h": "<i>y</i> = |ln(<i>x</i> + 2) − 1|", "f": x => x > -2 ? Math.abs(Math.log(x + 2) - 1) : null, "d": "Il valore assoluto racchiude tutto: la parte sotto l'asse <i>x</i> si ribalta sopra."}]}, {"t": "<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">4 − <i>x</i></span></span>", "w": [-6, 6, -1, 4], "p": [{"h": "<i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span>", "f": x => x >= 0 ? Math.sqrt(x) : null, "d": "Si parte da <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i></span></span>."}, {"h": "<i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">−<i>x</i></span></span>", "f": x => x <= 0 ? Math.sqrt(-x) : null, "d": "Simmetria rispetto all'asse <i>y</i>, si ottiene <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">−<i>x</i></span></span>."}, {"h": "<i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">4 − <i>x</i></span></span>", "f": x => x <= 4 ? Math.sqrt(4 - x) : null, "d": "Traslazione a destra di 4, si ottiene <i>y</i> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">−(<i>x</i> − 4)</span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">4 − <i>x</i></span></span>."}]}, {"t": "3 − 2 <span class=\"c33-nf\">sin<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\"><i>x</i> − <span class=\"fr\"><span>π</span><span>3</span></span></span><span class=\"gpR\"></span></span></span>", "w": [-1, 7.5, -1, 6], "p": [{"h": "<i>y</i> = sin <i>x</i>", "f": x => Math.sin(x), "d": "Si parte da <i>y</i> = sin <i>x</i>."}, {"h": "<i>y</i> = <span class=\"c33-nf\">sin<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\"><i>x</i> − <span class=\"fr\"><span>π</span><span>3</span></span></span><span class=\"gpR\"></span></span></span>", "f": x => Math.sin(x - Math.PI / 3), "d": "Traslazione a destra di <span class=\"fr\"><span>π</span><span>3</span></span>."}, {"h": "<i>y</i> = 2 <span class=\"c33-nf\">sin<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\"><i>x</i> − <span class=\"fr\"><span>π</span><span>3</span></span></span><span class=\"gpR\"></span></span></span>", "f": x => 2 * Math.sin(x - Math.PI / 3), "d": "Dilatazione verticale di fattore 2."}, {"h": "<i>y</i> = −2 <span class=\"c33-nf\">sin<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\"><i>x</i> − <span class=\"fr\"><span>π</span><span>3</span></span></span><span class=\"gpR\"></span></span></span>", "f": x => -2 * Math.sin(x - Math.PI / 3), "d": "Simmetria rispetto all'asse <i>x</i>."}, {"h": "<i>y</i> = 3 − 2 <span class=\"c33-nf\">sin<span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\"><i>x</i> − <span class=\"fr\"><span>π</span><span>3</span></span></span><span class=\"gpR\"></span></span></span>", "f": x => 3 - 2 * Math.sin(x - Math.PI / 3), "d": "Traslazione verso l'alto di 3, e i valori sono fra 1 e 5."}]}], "SUCC": [{"h": "<i>a</i><sub><i>n</i></sub> = <span class=\"fr\"><span><i>n</i> − 1</span><span><i>n</i> + 1</span></span>", "v": [0.0, 0.3333333333333333, 0.5, 0.6, 0.6666666666666666, 0.7142857142857143, 0.75, 0.7777777777777778, 0.8, 0.8181818181818182, 0.8333333333333334, 0.8461538461538461, 0.8571428571428571, 0.8666666666666667, 0.875], "y": [-0.4, 1.3], "r": [1], "m": "crescente, perché ogni punto è più in alto del precedente", "l": "limitata, 0 ≤ <i>a</i><sub><i>n</i></sub> &lt; 1; minimo 0, nessun massimo"}, {"h": "<i>b</i><sub><i>n</i></sub> = <span class=\"fr\"><span>(−1)<sup><i>n</i></sup></span><span><i>n</i></span></span>", "v": [-1.0, 0.5, -0.3333333333333333, 0.25, -0.2, 0.16666666666666666, -0.14285714285714285, 0.125, -0.1111111111111111, 0.1, -0.09090909090909091, 0.08333333333333333, -0.07692307692307693, 0.07142857142857142, -0.06666666666666667], "y": [-1.2, 0.8], "r": [], "m": "non monotòna, perché i termini sono alternativamente negativi e positivi", "l": "limitata, −1 ≤ <i>b</i><sub><i>n</i></sub> ≤ <span class=\"fr\"><span>1</span><span>2</span></span>; minimo −1, massimo <span class=\"fr\"><span>1</span><span>2</span></span>"}, {"h": "<i>c</i><sub>1</sub> = 5, &ensp; <i>c</i><sub><i>n</i> + 1</sub> = <span class=\"fr\"><span><i>c</i><sub><i>n</i></sub></span><span>2</span></span> + 1", "v": [5.0, 3.5, 2.75, 2.375, 2.1875, 2.09375, 2.046875, 2.0234375, 2.01171875, 2.005859375, 2.0029296875, 2.00146484375, 2.000732421875, 2.0003662109375, 2.00018310546875], "y": [0, 5.6], "r": [2], "m": "decrescente, perché ogni punto è più in basso del precedente", "l": "limitata, 2 &lt; <i>c</i><sub><i>n</i></sub> ≤ 5; massimo 5, nessun minimo"}, {"h": "<i>d</i><sub><i>n</i></sub> = <span class=\"fr\"><span><i>n</i></span><span>2<sup><i>n</i></sup></span></span>", "v": [0.5, 0.5, 0.375, 0.25, 0.15625, 0.09375, 0.0546875, 0.03125, 0.017578125, 0.009765625, 0.00537109375, 0.0029296875, 0.0015869140625, 0.0008544921875, 0.000457763671875], "y": [-0.1, 0.7], "r": [], "m": "non crescente, perché <i>d</i><sub>1</sub> = <i>d</i><sub>2</sub>, poi decrescente", "l": "limitata, 0 &lt; <i>d</i><sub><i>n</i></sub> ≤ <span class=\"fr\"><span>1</span><span>2</span></span>; massimo <span class=\"fr\"><span>1</span><span>2</span></span>, nessun minimo"}, {"h": "<i>e</i><sub><i>n</i></sub> = <span class=\"fr\"><span><i>n</i><sup>2</sup> − 8<i>n</i></span><span>4</span></span>", "v": [-1.75, -3.0, -3.75, -4.0, -3.75, -3.0, -1.75, 0.0, 2.25, 5.0, 8.25, 12.0, 16.25, 21.0, 26.25], "y": [-5, 15], "r": [], "m": "non monotòna: decresce fino a <i>n</i> = 4, poi cresce", "l": "limitata inferiormente, minimo −4 per <i>n</i> = 4; non limitata superiormente"}]};
+  const C33n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  function C33txt(par, x, y, t, col, size, anchor, it, peso) {
+    return S("text", { x, y, "font-size": size || 13, "font-family": "serif", "font-weight": peso || 700, "font-style": it ? "italic" : "normal", "text-anchor": anchor || "middle", fill: col || C.testo, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, par, t);
+  }
+  /* pulsanti di scelta con il testo in html; cb(indice) */
+  function C33scelta(par, voci, k0, cb) {
+    const r = H("div", { class: "comandi c33-scelte" }, par);
+    const bb = voci.map((v, k) => { const b = H("button", { type: "button", class: k === k0 ? "" : "secondario", "aria-pressed": k === k0 ? "true" : "false" }, r, v);
+      b.addEventListener("click", () => { bb.forEach((x, j) => { x.className = j === k ? "" : "secondario"; x.setAttribute("aria-pressed", j === k ? "true" : "false"); }); cb(k); }); return b; });
+    return bb;
+  }
+  /* piano cartesiano: finestra [x0; x1] × [y0; y1], larghezza W pixel */
+  function C33piano(box, x0, x1, y0, y1, W, Hh) {
+    const m = 26, u = (W - 2 * m) / (x1 - x0), Hp = Hh || (y1 - y0) * u + 2 * m, v = (Hp - 2 * m) / (y1 - y0);
+    const s = svg(box, W, Hp); s.style.maxWidth = W + "px"; s.style.display = "block"; s.style.margin = "0 auto";
+    const X = x => m + (x - x0) * u, Y = y => Hp - m - (y - y0) * v;
+    S("rect", { x: m, y: m, width: W - 2 * m, height: Hp - 2 * m, fill: "#fff" }, s);
+    for (let k = Math.ceil(x0); k <= x1; k++) S("line", { x1: X(k), y1: m, x2: X(k), y2: Hp - m, stroke: "#ece6d8", "stroke-width": 1 }, s);
+    for (let k = Math.ceil(y0); k <= y1; k++) S("line", { x1: m, y1: Y(k), x2: W - m, y2: Y(k), stroke: "#ece6d8", "stroke-width": 1 }, s);
+    const ax = y0 <= 0 && 0 <= y1 ? Y(0) : Hp - m, ay = x0 <= 0 && 0 <= x1 ? X(0) : m;
+    S("line", { x1: m - 6, y1: ax, x2: W - m + 6, y2: ax, stroke: C.testo, "stroke-width": 1.3 }, s);
+    S("line", { x1: ay, y1: Hp - m + 6, x2: ay, y2: m - 8, stroke: C.testo, "stroke-width": 1.3 }, s);
+    C33txt(s, W - m + 8, ax - 8, "x", C.testo, 13, "middle", true);
+    C33txt(s, ay + 10, m - 6, "y", C.testo, 13, "start", true);
+    const passo = (x1 - x0) > 10 ? 2 : 1;
+    for (let k = Math.ceil(x0); k <= x1; k++) if (k && k % passo === 0) { S("line", { x1: X(k), y1: ax - 3, x2: X(k), y2: ax + 3, stroke: C.testo }, s); S("text", { x: X(k), y: ax + 14, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, s, C33n(k, 0)); }
+    for (let k = Math.ceil(y0); k <= y1; k++) if (k && k % passo === 0) { S("line", { x1: ay - 3, y1: Y(k), x2: ay + 3, y2: Y(k), stroke: C.testo }, s); S("text", { x: ay - 5, y: Y(k) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, s, C33n(k, 0)); }
+    function curva(f, a, b, col, w, dash) {
+      let pts = []; const n = 500, fine = () => { if (pts.length > 1) S("polyline", { points: pts.join(" "), fill: "none", stroke: col, "stroke-width": w || 2.6, "stroke-dasharray": dash || "none", "stroke-linejoin": "round" }, s); pts = []; };
+      for (let k = 0; k <= n; k++) {
+        const t = a + (b - a) * k / n, y = f(t);
+        if (y === null || !isFinite(y) || y < y0 - 0.6 || y > y1 + 0.6) { fine(); continue; }
+        pts.push(X(t).toFixed(1) + "," + Y(y).toFixed(1));
+      }
+      fine();
+    }
+    return { s, X, Y, curva, x0, x1, y0, y1, H: Hp, W };
+  }
+
+  /* 1 ─ il dominio che si colora, una condizione alla volta */
+  ANIM.dominio33 = function (el, stampa) {
+    let k = 0, passo = stampa ? 99 : 0;
+    const formula = H("div", { class: "dis-formula" }, el);
+    if (!stampa) C33scelta(el, D33.DOM.map(d => "<i>f</i>(<i>x</i>) = " + d.f), 0, j => { k = j; passo = 0; disegna(); });
+    const elenco = H("ol", { class: "c33-condizioni" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    let avanti;
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      avanti = bottone(com, "Aggiungi una condizione", () => { passo++; disegna(); });
+      bottone(com, "Ricomincia", () => { passo = 0; disegna(); }, true);
+    }
+    const colori = [C.arancio, C.verde, C.viola, "#b8322f"];
+    function riga(s, y, pezzi, col, x0, x1, X, nome, spess) {
+      S("line", { x1: X(x0), y1: y, x2: X(x1), y2: y, stroke: "#b9b2a2", "stroke-width": 1.2 }, s);
+      for (let t = Math.ceil(x0); t <= x1; t++) { S("line", { x1: X(t), y1: y - 3, x2: X(t), y2: y + 3, stroke: "#b9b2a2" }, s); }
+      C33txt(s, 8, y + 4, nome, col, 12, "start", false);
+      for (const [a, b, ia, ib, ea, eb] of pezzi) {
+        const xa = Math.max(a, x0 - 0.15), xb = Math.min(b, x1 + 0.3);
+        if (xa > xb) continue;
+        if (a === b) { S("circle", { cx: X(a), cy: y, r: 4.6, fill: col, stroke: "#fff", "stroke-width": 1 }, s); continue; }
+        S("line", { x1: X(xa), y1: y, x2: X(xb), y2: y, stroke: col, "stroke-width": spess || 7, "stroke-linecap": "butt", opacity: 0.85 }, s);
+        for (const [v, inc, et] of [[a, ia, ea], [b, ib, eb]]) {
+          if (v < x0 - 0.01 || v > x1 + 0.01 || Math.abs(v) > 1e8) continue;
+          S("circle", { cx: X(v), cy: y, r: 5, fill: inc ? col : "#fff", stroke: col, "stroke-width": 2 }, s);
+          C33txt(s, X(v), y - 10, et, col, 11, "middle", false);
+        }
+      }
+    }
+    function disegna() {
+      const d = D33.DOM[k], n = d.c.length, vis = Math.min(passo, n), tutto = passo > n;
+      formula.innerHTML = "<i>f</i>(<i>x</i>) = " + d.f;
+      elenco.innerHTML = d.c.map((c, j) => `<li style="opacity:${j < vis ? 1 : 0.35}"><span style="color:${colori[j % 4]}">■</span> ${c.h}${j < vis ? " &ensp; → &ensp; " + c.sol : ""}</li>`).join("") +
+        `<li style="opacity:${tutto ? 1 : 0.35}"><span style="color:${C.blu}">■</span> dominio${tutto ? " &ensp; " + d.Dh : ""}</li>`;
+      box.innerHTML = "";
+      const W = 640, Hh = 52 * (n + 1) + 30, x0 = d.x0, x1 = d.x1, X = x => 96 + (x - x0) * (W - 126) / (x1 - x0);   // revisione: spazio per le etichette «condizione n»
+      const s = svg(box, W, Hh); s.style.maxWidth = W + "px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-dominio33");
+      for (let t = Math.ceil(x0); t <= x1; t++) S("text", { x: X(t), y: Hh - 8, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, s, C33n(t, 0));
+      for (let j = 0; j < n; j++) riga(s, 36 + 52 * j, j < vis ? d.c[j].p : [], colori[j % 4], x0, x1, X, "condizione " + (j + 1));
+      riga(s, 36 + 52 * n, tutto ? d.D : [], C.blu, x0, x1, X, "dominio", 9);
+      if (avanti) avanti.disabled = tutto;
+      lett.innerHTML = tutto ? "Il dominio è formato dai numeri che soddisfano <b>tutte</b> le condizioni, cioè dalla parte comune delle righe colorate. &ensp; " + d.Dh
+        : vis === 0 ? "Premi «Aggiungi una condizione»: ogni riga mostra, sulla retta dei numeri, le soluzioni di una condizione di esistenza."
+        : (vis < n ? "Condizione " + vis + " → " + d.c[vis - 1].sol + ". Aggiungi la condizione successiva." : "Condizione " + vis + " → " + d.c[vis - 1].sol + ". Premi ancora per intersecare le soluzioni.");
+    }
+    disegna();
+  };
+
+  /* 2 ─ funzione inversa: il punto P e il suo simmetrico P′ rispetto alla bisettrice */
+  ANIM.inversa33 = function (el, stampa) {
+    let k = 0, t = 1;
+    if (!stampa) C33scelta(el, D33.INV.map(d => d.hf), 0, j => { k = j; const d = D33.INV[k]; t = Math.max(d.a, Math.min(d.b, 1)); rng.min = d.a; rng.max = d.b; rng.value = t; rng.dispatchEvent(new Event("input")); });
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    let rng;
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el), l = H("label", {}, com, "<i>x</i> = ");
+      rng = H("input", { type: "range", min: D33.INV[0].a, max: D33.INV[0].b, step: 0.05, value: t }, l);
+      const o = H("output", {}, l, C33n(t));
+      rng.addEventListener("input", () => { t = +rng.value; o.textContent = C33n(t); disegna(); });
+    }
+    function disegna() {
+      const d = D33.INV[k];
+      box.innerHTML = "";
+      const P = C33piano(box, -4, 8, -4, 8, 400);
+      P.s.setAttribute("data-d", "anim-inversa33");
+      S("line", { x1: P.X(-4), y1: P.Y(-4), x2: P.X(8), y2: P.Y(8), stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "6 4" }, P.s);
+      C33txt(P.s, P.X(7.2), P.Y(7.9), "y = x", C.grigio, 12, "end", false);
+      P.curva(d.f, Math.max(d.a, -4), 8, C.blu, 2.6);
+      P.curva(d.g, -4, 8, C.verde, 2.6);
+      const y = d.f(t), A = [P.X(t), P.Y(y)], B = [P.X(y), P.Y(t)];
+      const dentro = y >= -4 && y <= 8;
+      if (dentro) {
+        S("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: C.rosso, "stroke-width": 1.4, "stroke-dasharray": "4 3" }, P.s);
+        const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+        S("circle", { cx: M[0], cy: M[1], r: 3, fill: C.grigio }, P.s);
+        S("circle", { cx: A[0], cy: A[1], r: 5, fill: C.rosso, stroke: "#fff", "stroke-width": 1.2 }, P.s);
+        S("circle", { cx: B[0], cy: B[1], r: 5, fill: C.rosso, stroke: "#fff", "stroke-width": 1.2 }, P.s);
+        C33txt(P.s, A[0] - 10, A[1] - 8, "P", C.rosso, 14, "end", false);
+        C33txt(P.s, B[0] + 10, B[1] + 16, "P′", C.rosso, 14, "start", false);
+      }
+      lett.innerHTML = `<span style="color:${C.blu}">■</span> ${d.hf} &emsp; <span style="color:${C.verde}">■</span> ${d.hg}<br>` +
+        (dentro ? `P(${C33n(t)}; ${C33n(y)}) appartiene al grafico di <i>f</i>, P′(${C33n(y)}; ${C33n(t)}) a quello di <i>f</i><sup>−1</sup>. Le coordinate sono scambiate e il segmento PP′ ha il punto medio sulla bisettrice <i>y</i> = <i>x</i>.`
+          : "Il punto P esce dalla finestra: sposta il cursore.");
+    }
+    disegna();
+  };
+
+  /* 3 ─ grafici deducibili: una trasformazione alla volta */
+  ANIM.deducibili33 = function (el, stampa) {
+    let k = 0, p = stampa ? 99 : 0;
+    if (!stampa) C33scelta(el, D33.DED.map(d => "<i>y</i> = " + d.t), 0, j => { k = j; p = 0; disegna(); });
+    const formula = H("div", { class: "dis-formula" }, el), box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    let av;
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      av = bottone(com, "Trasformazione successiva", () => { p++; disegna(); });
+      bottone(com, "Ricomincia", () => { p = 0; disegna(); }, true);
+    }
+    function disegna() {
+      const d = D33.DED[k], n = d.p.length, j = Math.min(p, n - 1), [x0, x1, y0, y1] = d.w;
+      formula.innerHTML = "Passo " + (j + 1) + " di " + n + " &ensp; " + d.p[j].h;
+      box.innerHTML = "";
+      const P = C33piano(box, x0, x1, y0, y1, 440);
+      P.s.setAttribute("data-d", "anim-deducibili33");
+      if (j > 0) P.curva(d.p[j - 1].f, x0, x1, C.grigio, 1.8, "6 4");
+      P.curva(d.p[j].f, x0, x1, C.blu, 2.8);
+      if (av) av.disabled = j >= n - 1;
+      lett.innerHTML = d.p[j].d + (j > 0 ? " &ensp; In grigio tratteggiato il grafico del passo prima." : "") + (j === n - 1 ? " &ensp; È il grafico cercato." : "");
+    }
+    disegna();
+  };
+
+  /* 4 ─ una successione che si disegna punto per punto */
+  ANIM.successione33 = function (el, stampa) {
+    let k = 0, n = stampa ? 15 : 0, timer = null;
+    const ferma = () => { if (timer) { clearInterval(timer); timer = null; } };
+    if (!stampa) C33scelta(el, D33.SUCC.map(d => d.h), 0, j => { ferma(); k = j; n = 0; disegna(); });
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      bottone(com, "Avvia", () => {
+        ferma(); n = 0; disegna();
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { n = 15; disegna(); return; }
+        timer = setInterval(() => { if (!el.isConnected) { ferma(); return; } n++; disegna(); if (n >= 15) ferma(); }, 450);
+      });
+      bottone(com, "Mostra tutti", () => { ferma(); n = 15; disegna(); }, true);
+    }
+    function disegna() {
+      const d = D33.SUCC[k], [y0, y1] = d.y;
+      box.innerHTML = "";
+      const W = 560, Hh = 260, m = 34, X = t => m + t * (W - 2 * m) / 15.8, Y = y => Hh - m - (y - y0) * (Hh - 2 * m) / (y1 - y0);
+      const s = svg(box, W, Hh); s.style.maxWidth = W + "px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-successione33");
+      S("rect", { x: m, y: m - 10, width: W - 2 * m, height: Hh - 2 * m + 10, fill: "#fff" }, s);
+      const ax = Y(0);
+      S("line", { x1: m - 4, y1: ax, x2: W - m + 8, y2: ax, stroke: C.testo, "stroke-width": 1.3 }, s);
+      S("line", { x1: X(0), y1: Hh - m + 6, x2: X(0), y2: m - 14, stroke: C.testo, "stroke-width": 1.3 }, s);
+      C33txt(s, W - m + 10, ax - 8, "n", C.testo, 13, "middle", true);
+      for (let t = 1; t <= 15; t++) { S("line", { x1: X(t), y1: ax - 3, x2: X(t), y2: ax + 3, stroke: C.testo }, s); if (t % 2 === 1) S("text", { x: X(t), y: ax + 14, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, s, String(t)); }
+      const pas = (y1 - y0) > 8 ? 5 : ((y1 - y0) > 3 ? 1 : 0.2);
+      for (let v = Math.ceil(y0 / pas) * pas; v <= y1 + 1e-9; v += pas) if (Math.abs(v) > 1e-9) { S("line", { x1: X(0) - 3, y1: Y(v), x2: X(0) + 3, y2: Y(v), stroke: C.testo }, s); S("text", { x: X(0) - 5, y: Y(v) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, s, C33n(v, 1)); }
+      for (const r of d.r) { S("line", { x1: X(0), y1: Y(r), x2: W - m, y2: Y(r), stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "6 4" }, s); C33txt(s, W - m, Y(r) - 6, "y = " + C33n(r, 0), C.grigio, 11, "end", false); }
+      for (let t = 1; t <= n; t++) {
+        const v = d.v[t - 1];
+        if (t > 1) S("line", { x1: X(t - 1), y1: Y(d.v[t - 2]), x2: X(t), y2: Y(v), stroke: "#c9d4ea", "stroke-width": 1 }, s);
+        S("circle", { cx: X(t), cy: Y(v), r: 4.4, fill: t === n && n < 15 ? C.rosso : C.blu, stroke: "#fff", "stroke-width": 1 }, s);
+      }
+      if (n === 0) lett.innerHTML = d.h + " &emsp; Premi «Avvia»: i punti (<i>n</i>; termine) compaiono uno alla volta.";
+      else if (n < 15) lett.innerHTML = d.h + " &emsp; <i>n</i> = " + n + ", termine ≈ " + C33n(d.v[n - 1], 3);
+      else lett.innerHTML = d.h + "<br>Monotonia → " + d.m + ".<br>Limitatezza → " + d.l + ".";
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 33 ==== */
+  /* ==== CAPITOLO 34 ==== */
+  /* helper del capitolo 34 (prefisso C34): numeri con la virgola, assi, curve, fasce, cursori */
+  const C34n = (v, d) => { const k = Math.pow(10, d === undefined ? 3 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  function C34range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(+val) : C34n(+val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C34n(+r.value); cb(+r.value); });
+    return r;
+  }
+  function C34txt(par, x, y, t, col, size, anchor, it) {
+    const el = S("text", { x, y, "font-size": size || 13, "font-family": "serif", "font-weight": 700, "font-style": it ? "italic" : "normal", "text-anchor": anchor || "middle", fill: col || C.testo, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, par, t);
+    /* (revisione) fondo bianco sotto la scritta: le linee tratteggiate delle fasce non la attraversano */
+    try { const bb = el.getBBox(); if (bb.width) { const r = S("rect", { x: bb.x - 1, y: bb.y, width: bb.width + 2, height: bb.height, fill: "#fff" }, par); par.insertBefore(r, el); } } catch (e) { /* svg non ancora nel documento */ }
+    return el;
+  }
+  /* piano: finestra [x0, x1] × [y0, y1] in un rettangolo W × Hh con margine m; restituisce le funzioni X, Y */
+  function C34piano(s, W, Hh, x0, x1, y0, y1, m) {
+    m = m || 26;
+    const X = x => m + (x - x0) / (x1 - x0) * (W - 2 * m), Y = y => Hh - m - (y - y0) / (y1 - y0) * (Hh - 2 * m);
+    S("rect", { x: m, y: m, width: W - 2 * m, height: Hh - 2 * m, fill: "#fff" }, s);
+    return { X, Y, assi: (nx, ny) => {
+      if (y0 <= 0 && 0 <= y1) { S("line", { x1: m - 6, y1: Y(0), x2: W - m + 6, y2: Y(0), stroke: C.testo, "stroke-width": 1.3 }, s); C34txt(s, W - m + 2, Y(0) - 8, nx || "x", C.testo, 13, "middle", true); }
+      if (x0 <= 0 && 0 <= x1) { S("line", { x1: X(0), y1: Hh - m + 6, x2: X(0), y2: m - 8, stroke: C.testo, "stroke-width": 1.3 }, s); C34txt(s, X(0) + 10, m - 4, ny || "y", C.testo, 13, "middle", true); }
+    } };
+  }
+  function C34curva(s, P, f, a, b, col, w, n, y0, y1) {
+    let d = "", su = false; n = n || 400;
+    for (let k = 0; k <= n; k++) {
+      const t = a + (b - a) * k / n, v = f(t);
+      if (!isFinite(v) || v < y0 || v > y1) { su = false; continue; }
+      d += (su ? " L" : "M") + P.X(t).toFixed(1) + " " + P.Y(v).toFixed(1); su = true;
+    }
+    S("path", { d, fill: "none", stroke: col, "stroke-width": w || 2.4, "stroke-linejoin": "round" }, s);
+  }
+  function C34fasciaO(s, P, ya, yb, x0, x1, col, colc) {
+    S("rect", { x: P.X(x0), y: P.Y(yb), width: P.X(x1) - P.X(x0), height: P.Y(ya) - P.Y(yb), fill: colc, opacity: 0.75 }, s);
+    for (const v of [ya, yb]) S("line", { x1: P.X(x0), y1: P.Y(v), x2: P.X(x1), y2: P.Y(v), stroke: col, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+  }
+  function C34fasciaV(s, P, xa, xb, y0, y1, col, colc) {
+    S("rect", { x: P.X(xa), y: P.Y(y1), width: P.X(xb) - P.X(xa), height: P.Y(y0) - P.Y(y1), fill: colc, opacity: 0.7 }, s);
+    for (const v of [xa, xb]) S("line", { x1: P.X(v), y1: P.Y(y0), x2: P.X(v), y2: P.Y(y1), stroke: col, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+  }
+  /* scritta «y = ±x²» con l'esponente in apice */
+  function C34yx2(par, x, y, meno, col) {
+    const t = C34txt(par, x, y, "", col, 12, "end");
+    S("tspan", { "font-style": "italic" }, t, "y");
+    S("tspan", {}, t, meno ? " = −" : " = ");
+    S("tspan", { "font-style": "italic" }, t, "x");
+    S("tspan", { "baseline-shift": "super", "font-size": "9" }, t, "2");
+    return t;
+  }
+  const C34fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+
+  /* 34-2 ─ Il limite con ε e δ: f(x) = x²/4 + 1, x0 = 2, ℓ = 2; il cursore su ε restringe la fascia e δ si adatta */
+  ANIM.epsdelta34 = function (el, stampa) {
+    let e = 0.6;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 330;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-epsdelta34");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C34range(com, "ε =", 0.05, 1.5, 0.05, e, v => { e = v; disegna(); }, v => C34n(v, 2)); }
+    const f = t => t * t / 4 + 1;
+    function disegna() {
+      s.innerHTML = "";
+      const P = C34piano(s, W, Hh, -0.4, 3.8, -0.3, 4.2, 30);
+      /* (revisione) per ε ≥ 1 vale 2 − ε ≤ 1 ≤ f(x): la disuguaglianza è −√(4 + 4ε) < x < √(4 + 4ε) (prima dava NaN) */
+      const b = Math.sqrt(4 + 4 * e), a = e < 1 ? Math.sqrt(4 - 4 * e) : -b, d = Math.min(2 - a, b - 2);
+      C34fasciaV(s, P, 2 - d, 2 + d, -0.3, 4.2, C.viola, C.violac);
+      C34fasciaO(s, P, 2 - e, 2 + e, -0.4, 3.8, C.verde, C.verdec);
+      P.assi();
+      C34curva(s, P, f, -0.4, 3.8, C.blu, 2.6, 300, -0.3, 4.2);
+      /* tratto di grafico sopra la fascia viola, più spesso */
+      C34curva(s, P, f, 2 - d, 2 + d, C.blu, 5, 60, -0.3, 4.2);
+      S("line", { x1: P.X(2), y1: P.Y(0), x2: P.X(2), y2: P.Y(2), stroke: C.grigio, "stroke-dasharray": "3 3" }, s);
+      S("circle", { cx: P.X(2), cy: P.Y(2), r: 4.5, fill: C.rosso }, s);
+      /* (revisione) con ε piccolo le scritte ℓ ± ε si sovrapporrebbero a ℓ = 2: si scrivono solo se c'è posto */
+      if (P.Y(2) - P.Y(2 + e) > 14) { C34txt(s, P.X(0) - 8, P.Y(2 + e) + 4, "ℓ + ε", C.verde, 12, "end"); C34txt(s, P.X(0) - 8, P.Y(2 - e) + 4, "ℓ − ε", C.verde, 12, "end"); }
+      C34txt(s, P.X(0) - 8, P.Y(2) + 4, "ℓ = 2", C.testo, 12, "end");
+      C34txt(s, P.X(2), P.Y(0) + 16, "2", C.testo, 12);
+      C34txt(s, P.X(2 + d) + 4, P.Y(4.2) + 14, "δ ≈ " + C34n(d, 3), C.viola, 12, "start");
+      lett.innerHTML = `ε = ${C34n(e, 2)}: la disuguaglianza |<i>f</i>(<i>x</i>) − 2| &lt; ε vale, vicino a 2, per ${C34n(a, 3)} &lt; <i>x</i> &lt; ${C34n(b, 3)}. ` +
+        `Il più grande intorno circolare di 2 contenuto in questo intervallo ha il raggio δ ≈ ${C34n(d, 3)}: nella fascia viola il grafico sta tutto nella fascia verde. ` +
+        `Più ε è piccolo, più δ deve essere piccolo, ma per ogni ε un δ esiste: quindi il limite per <i>x</i> → 2 è 2.`;
+    }
+    disegna();
+  };
+
+  /* 34-2 ─ Tabella di valori: f(x) = (x³ − 8)/(x − 2) avvicinandosi a 2 da sinistra e da destra */
+  ANIM.tabella34 = function (el, stampa) {
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 250;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-tabella34");
+    const tab = H("div", { class: "c34-anim-tab" }, el);
+    let ks = 0, kd = 0;
+    const f = t => (t * t * t - 8) / (t - 2);
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      bottone(com, "← Avvicinati da sinistra", () => { if (ks < 6) ks++; disegna(); });
+      bottone(com, "Avvicinati da destra →", () => { if (kd < 6) kd++; disegna(); });
+      bottone(com, "Ricomincia", () => { ks = 0; kd = 0; disegna(); }, true);
+    } else { ks = 3; kd = 3; }
+    function disegna() {
+      s.innerHTML = "";
+      const P = C34piano(s, W, Hh, 0.6, 3.4, 1.5, 16.5, 28);
+      S("line", { x1: P.X(0.6), y1: P.Y(1.5), x2: P.X(3.4), y2: P.Y(1.5), stroke: C.testo, "stroke-width": 1.2 }, s);
+      for (const v of [1, 2, 3]) { S("line", { x1: P.X(v), y1: P.Y(1.5) - 3, x2: P.X(v), y2: P.Y(1.5) + 3, stroke: C.testo }, s); C34txt(s, P.X(v), P.Y(1.5) + 16, String(v), C.testo, 12); }
+      for (const v of [4, 8, 12, 16]) C34txt(s, P.X(0.6) - 4, P.Y(v) + 4, String(v), C.testo, 11, "end");
+      C34curva(s, P, f, 0.6, 1.999, C.blu, 2.4, 200, 1.5, 16.5); C34curva(s, P, f, 2.001, 3.4, C.blu, 2.4, 200, 1.5, 16.5);
+      S("circle", { cx: P.X(2), cy: P.Y(12), r: 4.5, fill: "#fff", stroke: C.blu, "stroke-width": 2 }, s);
+      S("line", { x1: P.X(0.6), y1: P.Y(12), x2: P.X(2), y2: P.Y(12), stroke: C.grigio, "stroke-dasharray": "3 3" }, s);
+      C34txt(s, P.X(0.6) - 4, P.Y(12) + 4, "12", C.rosso, 12, "end");
+      const righe = [];
+      for (let k = 1; k <= ks; k++) { const t = 2 - Math.pow(10, -k); righe.push([t, f(t)]); S("circle", { cx: P.X(t), cy: P.Y(f(t)), r: 3.5, fill: C.verde }, s); }
+      for (let k = 1; k <= kd; k++) { const t = 2 + Math.pow(10, -k); righe.push([t, f(t)]); S("circle", { cx: P.X(t), cy: P.Y(f(t)), r: 3.5, fill: C.arancio }, s); }
+      righe.sort((p, q) => p[0] - q[0]);
+      tab.innerHTML = righe.length ? `<table class="tab c34-tab"><tr><th><i>x</i></th>${righe.map(r => `<td>${C34n(r[0], 7)}</td>`).join("")}</tr><tr><th><i>f</i>(<i>x</i>)</th>${righe.map(r => `<td>${C34n(r[1], 6)}</td>`).join("")}</tr></table>` : "";
+      lett.innerHTML = `<i>f</i>(<i>x</i>) = ${C34fr("<i>x</i><sup>3</sup> − 8", "<i>x</i> − 2")} non esiste in 2. ` + (righe.length ? `Più <i>x</i> è vicino a 2, da sinistra (punti verdi) o da destra (punti arancioni), più <i>f</i>(<i>x</i>) è vicino a 12. ` +
+        `Per <i>x</i> ≠ 2 si ha <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 2<i>x</i> + 4, che vale 12 in 2.` : `Premi i pulsanti per calcolare i valori vicino a 2.`);
+    }
+    disegna();
+  };
+
+  /* 34-3 ─ Limite infinito: f(x) = 1/(x − 1)², la retta y = M sale e l'intorno di 1 si restringe */
+  ANIM.verticale34 = function (el, stampa) {
+    let M = 4;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 320;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-verticale34");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C34range(com, "M =", 1, 40, 0.5, M, v => { M = v; disegna(); }, v => C34n(v, 1)); }
+    const f = t => 1 / ((t - 1) * (t - 1));
+    function disegna() {
+      s.innerHTML = "";
+      const P = C34piano(s, W, Hh, -1.2, 3.2, -1, 45, 30);
+      const d = 1 / Math.sqrt(M);
+      C34fasciaV(s, P, 1 - d, 1 + d, -1, 45, C.viola, C.violac);
+      C34fasciaO(s, P, M, 45, -1.2, 3.2, C.verde, C.verdec);
+      P.assi();
+      S("line", { x1: P.X(1), y1: P.Y(-1), x2: P.X(1), y2: P.Y(45), stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "6 4" }, s);
+      C34curva(s, P, f, -1.2, 0.995, C.blu, 2.4, 400, -1, 45); C34curva(s, P, f, 1.005, 3.2, C.blu, 2.4, 400, -1, 45);
+      C34txt(s, P.X(-1.2) + 4, P.Y(M) - 6, "y = M", C.verde, 12, "start");
+      C34txt(s, P.X(1), P.Y(-1) + 18, "1", C.testo, 12);
+      lett.innerHTML = `<i>M</i> = ${C34n(M, 1)}: ${C34fr(1, "(<i>x</i> − 1)<sup>2</sup>")} &gt; <i>M</i> per 0 &lt; |<i>x</i> − 1| &lt; δ, con δ = ${C34fr(1, "√<i>M</i>")} ≈ ${C34n(d, 3)}. ` +
+        `Per quanto in alto si metta la retta <i>y</i> = <i>M</i>, nella fascia viola (tolto <i>x</i> = 1) il grafico sta sopra di essa: il limite per <i>x</i> → 1 è +∞ e <i>x</i> = 1 è un asintoto verticale.`;
+    }
+    disegna();
+  };
+
+  /* 34-6 ─ Teorema del confronto: x² sin(1/x) fra −x² e x², con lo zoom verso l'origine */
+  ANIM.carabinieri34 = function (el, stampa) {
+    let z = 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 320;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-carabinieri34");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C34range(com, "zoom", 0, 3, 0.05, z, v => { z = v; disegna(); }, v => "×" + C34n(Math.pow(10, v), 0)); }
+    function disegna() {
+      s.innerHTML = "";
+      /* (revisione) la finestra verticale scala come w² (prima come w): così le parabole restano visibili a ogni ingrandimento */
+      const w = 0.6 / Math.pow(10, z), hy = w * w;
+      const P = C34piano(s, W, Hh, -w, w, -hy, hy, 30);
+      P.assi();
+      C34curva(s, P, t => t * t, -w, w, C.verde, 2, 200, -hy, hy); C34curva(s, P, t => -t * t, -w, w, C.viola, 2, 200, -hy, hy);
+      C34curva(s, P, t => t * t * Math.sin(1 / t), -w, -w / 4000, C.blu, 1.8, 2500, -hy, hy); C34curva(s, P, t => t * t * Math.sin(1 / t), w / 4000, w, C.blu, 1.8, 2500, -hy, hy);
+      C34yx2(s, P.X(w) - 6, P.Y(Math.min(hy, w * w)) + (w * w > hy ? 16 : -6), false, C.verde);
+      C34yx2(s, P.X(w) - 6, P.Y(-Math.min(hy, w * w)) + (w * w > hy ? -8 : 16), true, C.viola);
+      C34txt(s, P.X(-w) + 4, P.Y(-hy) - 8, "−" + C34n(w, 5) + " ≤ x ≤ " + C34n(w, 5), C.testo, 12, "start");
+      lett.innerHTML = `Ingrandendo verso l'origine la curva blu <i>y</i> = <i>x</i><sup>2</sup> sin ${C34fr(1, "<i>x</i>")} oscilla sempre più in fretta, ma resta stretta fra le parabole <i>y</i> = <i>x</i><sup>2</sup> e <i>y</i> = −<i>x</i><sup>2</sup>, che tendono entrambe a 0: per il teorema del confronto anche il suo limite per <i>x</i> → 0 è 0.`;
+    }
+    disegna();
+  };
+
+  /* 34-7 ─ Limite di una successione: a_n = (n + 1)/n entra nella fascia di semiampiezza ε da un certo indice in poi */
+  ANIM.successione34 = function (el, stampa) {
+    let e = 0.25;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 300;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-successione34");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C34range(com, "ε =", 0.02, 0.6, 0.01, e, v => { e = v; disegna(); }, v => C34n(v, 2)); }
+    function disegna() {
+      s.innerHTML = "";
+      const nmax = 40, P = C34piano(s, W, Hh, -1, nmax + 1, -0.15, 2.3, 30);
+      const N = 1 / e;
+      /* (revisione) con N oltre l'ultimo termine disegnato la fascia viola non si disegna (prima: larghezza negativa) */
+      if (N < nmax + 1) C34fasciaV(s, P, N, nmax + 1, -0.15, 2.3, C.viola, C.violac);
+      C34fasciaO(s, P, 1 - e, 1 + e, -1, nmax + 1, C.verde, C.verdec);
+      P.assi("n", "aₙ");
+      S("line", { x1: P.X(-1), y1: P.Y(1), x2: P.X(nmax + 1), y2: P.Y(1), stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
+      let fuori = 0;
+      for (let n = 1; n <= nmax; n++) {
+        const a = (n + 1) / n, dentro = Math.abs(a - 1) < e;
+        if (!dentro) fuori++;
+        S("circle", { cx: P.X(n), cy: P.Y(a), r: 3.6, fill: dentro ? C.blu : C.rosso, stroke: "#fff", "stroke-width": 0.8 }, s);
+      }
+      for (const v of [1, 10, 20, 30, 40]) C34txt(s, P.X(v), P.Y(0) + 16, String(v), C.testo, 11);
+      C34txt(s, P.X(0) - 6, P.Y(1) + 4, "1", C.testo, 12, "end"); C34txt(s, P.X(0) - 6, P.Y(2) + 4, "2", C.testo, 12, "end");
+      if (N < nmax + 1) C34txt(s, P.X(N) + 4, P.Y(2.3) + 14, "N = " + C34n(N, 2), C.viola, 12, "start");
+      else C34txt(s, P.X(nmax) + 8, P.Y(2.3) + 14, "N = " + C34n(N, 2) + " →", C.viola, 12, "end");
+      fuori = Math.floor(1 / e + 1e-9);   /* termini con 1/n ≥ ε, anche oltre quelli disegnati */
+      lett.innerHTML = `ε = ${C34n(e, 2)}: |<i>a</i><sub><i>n</i></sub> − 1| = ${C34fr(1, "<i>n</i>")} &lt; ε per <i>n</i> &gt; ${C34fr(1, "ε")} = ${C34n(N, 2)}. ` +
+        `I termini fuori dalla fascia verde (in rosso) sono ${fuori}, un numero finito; tutti quelli con l'indice maggiore di <i>N</i> sono nella fascia. La successione converge a 1.`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 34 ==== */
+  /* ==== CAPITOLO 35 ==== */
+  /* helper propri del capitolo 35 (prefisso C35): numeri con la virgola e il meno tipografico, testo con il contorno bianco */
+  const C35n = (v, d) => { const k = Math.pow(10, d === undefined ? 3 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C35fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  function C35txt(par, x, y, t, col, size, anchor, it) {
+    return S("text", { x, y, "font-size": size || 13, "font-family": "serif", "font-weight": 700, "font-style": it ? "italic" : "normal", "text-anchor": anchor || "middle", fill: col || C.testo, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, par, t);
+  }
+  function C35range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(+val) : C35n(+val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C35n(+r.value); cb(+r.value); });
+    return r;
+  }
+  /* assi di un piano cartesiano: X, Y funzioni coordinate → pixel; tacche intere */
+  function C35assi(g, X, Y, x0, x1, y0, y1, px, py) {
+    S("line", { x1: X(x0), y1: Y(0), x2: X(x1), y2: Y(0), stroke: C.testo, "stroke-width": 1.2 }, g);
+    S("line", { x1: X(0), y1: Y(y0), x2: X(0), y2: Y(y1), stroke: C.testo, "stroke-width": 1.2 }, g);
+    for (let k = Math.ceil(x0 / px) * px; k <= x1 + 1e-9; k += px) if (Math.abs(k) > 1e-9) {
+      S("line", { x1: X(k), y1: Y(0) - 3, x2: X(k), y2: Y(0) + 3, stroke: C.testo }, g);
+      S("text", { x: X(k), y: Y(0) + 14, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, g, C35n(k, 2));
+    }
+    for (let k = Math.ceil(y0 / py) * py; k <= y1 + 1e-9; k += py) if (Math.abs(k) > 1e-9) {
+      S("line", { x1: X(0) - 3, y1: Y(k), x2: X(0) + 3, y2: Y(k), stroke: C.testo }, g);
+      S("text", { x: X(0) - 5, y: Y(k) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, g, C35n(k, 2));
+    }
+    C35txt(g, X(x1) - 4, Y(0) - 7, "x", C.testo, 12, "middle", true);
+    C35txt(g, X(0) + 9, Y(y1) + 10, "y", C.testo, 12, "middle", true);
+  }
+  function C35curva(g, X, Y, f, a, b, col, w, y0, y1, n) {
+    let d = "", su = false; n = n || 400;
+    for (let k = 0; k <= n; k++) {
+      const t = a + (b - a) * k / n, v = f(t);
+      if (!isFinite(v) || v < y0 - 1e3 || v > y1 + 1e3) { su = false; continue; }
+      const yy = Math.max(Y(y1) - 20, Math.min(Y(y0) + 20, Y(v)));
+      d += (su ? " L" : " M") + X(t).toFixed(1) + " " + yy.toFixed(1); su = true;
+    }
+    S("path", { d, fill: "none", stroke: col, "stroke-width": w || 2.4, "stroke-linejoin": "round" }, g);
+  }
+
+  /* 35-1 ─ Il limite di sin x / x: settore, triangoli e rapporto */
+  ANIM.sinx35 = function (el, stampa) {
+    let x = stampa ? 0.9 : 1.1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 300, R = 230, cx = 60, cy = 270;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-sinx35");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C35range(com, "angolo x =", 0.05, 1.4, 0.01, x, v => { x = v; disegna(); }); }
+    function disegna() {
+      s.innerHTML = "";
+      const P = (u, v) => [cx + u * R, cy - v * R];
+      S("line", { x1: cx - 10, y1: cy, x2: cx + 1.15 * R, y2: cy, stroke: C.testo, "stroke-width": 1.2 }, s);
+      S("line", { x1: cx, y1: cy + 10, x2: cx, y2: cy - 1.15 * R, stroke: C.testo, "stroke-width": 1.2 }, s);
+      let d = ""; for (let k = 0; k <= 60; k++) { const t = Math.PI / 2 * k / 60, p = P(Math.cos(t), Math.sin(t)); d += (k ? " L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+      S("path", { d, fill: "none", stroke: C.grigio, "stroke-width": 1.6 }, s);
+      const t = Math.tan(x), tt = Math.min(t, 1.12), pP = P(Math.cos(x), Math.sin(x)), pT = P(1, tt), pA = P(1, 0), pO = P(0, 0), pQ = P(Math.cos(x), 0);
+      let sec = `M${pO[0]} ${pO[1]}`; for (let k = 0; k <= 40; k++) { const u = x * k / 40, p = P(Math.cos(u), Math.sin(u)); sec += ` L${p[0].toFixed(1)} ${p[1].toFixed(1)}`; } sec += " Z";
+      S("path", { d: sec, fill: C.verdec, stroke: "none", opacity: 0.85 }, s);
+      S("line", { x1: pA[0], y1: cy - 1.15 * R, x2: pA[0], y2: cy + 6, stroke: C.grigio, "stroke-width": 1.2, "stroke-dasharray": "5 4" }, s);
+      S("polygon", { points: `${pO} ${pA} ${pT}`, fill: "none", stroke: C.arancio, "stroke-width": 1.8 }, s);
+      S("line", { x1: pO[0], y1: pO[1], x2: pP[0], y2: pP[1], stroke: C.testo, "stroke-width": 1.6 }, s);
+      S("line", { x1: pQ[0], y1: pQ[1], x2: pP[0], y2: pP[1], stroke: C.rosso, "stroke-width": 3 }, s);
+      S("line", { x1: pA[0], y1: pA[1], x2: pT[0], y2: pT[1], stroke: C.blu, "stroke-width": 3 }, s);
+      for (const [p, n, dx, dy] of [[pO, "O", -12, 14], [pA, "A", 10, 14], [pP, "P", -10, -8], [pQ, "Q", 0, 16], [pT, t > 1.12 ? "T↑" : "T", 12, 0]]) {
+        S("circle", { cx: p[0], cy: p[1], r: 3.6, fill: C.testo }, s); C35txt(s, p[0] + dx, p[1] + dy, n, C.testo, 13);
+      }
+      /* colonne dei tre valori */
+      const bx = 380, by = 260, scala = 150, vals = [["sin x", Math.sin(x), C.rosso], ["x", x, C.verde], ["tan x", t, C.blu]];
+      vals.forEach(([n, v, col], k) => {
+        const h = Math.min(v, 1.6) * scala, xx = bx + k * 70;
+        S("rect", { x: xx, y: by - h, width: 40, height: h, fill: col, opacity: 0.8 }, s);
+        C35txt(s, xx + 20, by + 16, n, col, 13, "middle", true);
+        C35txt(s, xx + 20, by - h - 6, C35n(v, 3), col, 12);
+      });
+      S("line", { x1: bx - 10, y1: by, x2: bx + 210, y2: by, stroke: C.testo, "stroke-width": 1 }, s);
+      lett.innerHTML = `Con x = ${C35n(x, 2)} si ha sin x ≈ ${C35n(Math.sin(x), 4)} &lt; x &lt; tan x ≈ ${C35n(t, 4)}. Il rapporto ${C35fr("sin x", "x")} ≈ <b>${C35n(Math.sin(x) / x, 4)}</b> è compreso fra cos x ≈ ${C35n(Math.cos(x), 4)} e 1. Avvicinando x a 0 le tre colonne diventano uguali e il rapporto si avvicina a 1.`;
+    }
+    disegna();
+  };
+
+  /* 35-2 ─ (1 + 1/x)^x si avvicina a e */
+  ANIM.nepero35 = function (el, stampa) {
+    let lg = stampa ? 2 : 0.6;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 270, m = 40;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-nepero35");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C35range(com, "x =", 0, 4, 0.01, lg, v => { lg = v; disegna(); }, v => C35n(Math.pow(10, v), Math.pow(10, v) < 10 ? 2 : 0)); }
+    const f = t => Math.pow(1 + 1 / t, t);
+    /* asse x in scala logaritmica: da 1 a 10 000 */
+    const X = u => m + (W - 2 * m) * u / 4, Y = v => Hh - 30 - (v - 2) * 220;
+    function disegna() {
+      s.innerHTML = "";
+      S("line", { x1: X(0), y1: Y(2), x2: X(4) + 8, y2: Y(2), stroke: C.testo, "stroke-width": 1.2 }, s);
+      for (let k = 0; k <= 4; k++) { S("line", { x1: X(k), y1: Y(2) - 3, x2: X(k), y2: Y(2) + 3, stroke: C.testo }, s); S("text", { x: X(k), y: Y(2) + 15, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, s, ["1", "10", "100", "1000", "10 000"][k]); }
+      S("line", { x1: X(0), y1: Y(2), x2: X(0), y2: Y(2.85), stroke: C.testo, "stroke-width": 1.2 }, s);
+      for (const v of [2.2, 2.4, 2.6, 2.8]) S("text", { x: X(0) - 5, y: Y(v) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, s, C35n(v, 1));
+      S("line", { x1: X(0), y1: Y(Math.E), x2: X(4), y2: Y(Math.E), stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+      C35txt(s, X(4) - 4, Y(Math.E) - 7, "y = e ≈ 2,718", C.grigio, 12, "end");
+      let d = ""; for (let k = 0; k <= 200; k++) { const u = 4 * k / 200, p = [X(u), Y(f(Math.pow(10, u)))]; d += (k ? " L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+      S("path", { d, fill: "none", stroke: C.blu, "stroke-width": 2.4 }, s);
+      const xv = Math.pow(10, lg), yv = f(xv);
+      S("circle", { cx: X(lg), cy: Y(yv), r: 5, fill: C.rosso }, s);
+      C35txt(s, 20, 20, "scala logaritmica sull'asse x", "#5a5448", 11, "start");
+      lett.innerHTML = `Con x = ${C35n(xv, xv < 10 ? 2 : 0)} si ha <span class="pot"><span class="gp gt"><span class="gpL"></span><span class="gpC">1 + ${C35fr(1, "x")}</span><span class="gpR"></span></span><sup>x</sup></span> ≈ <b>${C35n(yv, 6)}</b>. La differenza con e è circa ${C35n(Math.E - yv, 6)}. I valori crescono e si avvicinano a e senza superarlo.`;
+    }
+    disegna();
+  };
+
+  /* 35-3 ─ La corsa degli infiniti: ln x, x³, 2^x con la scala che cambia */
+  ANIM.corsa35 = function (el, stampa) {
+    let xm = stampa ? 15 : 6;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 290, m = 46;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-corsa35");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C35range(com, "x fino a", 2, 30, 0.5, xm, v => { xm = v; disegna(); }, v => C35n(v, 1)); }
+    const F = [["ln x", Math.log, C.verde], ["x³", t => t * t * t, C.arancio], ["2ˣ", t => Math.pow(2, t), C.blu]];
+    function disegna() {
+      s.innerHTML = "";
+      const ym = Math.max(...F.map(([, f]) => f(xm))) * 1.08;
+      const X = t => m + (W - 2 * m - 70) * t / xm, Y = v => Hh - 28 - (Hh - 56) * v / ym;
+      S("line", { x1: X(0), y1: Y(0), x2: X(xm) + 6, y2: Y(0), stroke: C.testo, "stroke-width": 1.2 }, s);
+      S("line", { x1: X(0), y1: Y(0), x2: X(0), y2: 14, stroke: C.testo, "stroke-width": 1.2 }, s);
+      const passo = Math.pow(10, Math.floor(Math.log10(ym / 2)));
+      S("text", { x: X(0) - 5, y: Y(passo) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, s, String(passo).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009"));
+      S("line", { x1: X(0) - 3, y1: Y(passo), x2: X(0) + 3, y2: Y(passo), stroke: C.testo }, s);
+      for (let k = 1; k <= 5; k++) { const t = xm * k / 5; S("text", { x: X(t), y: Y(0) + 15, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, s, C35n(t, 1)); }
+      for (const [n, f, col] of F) {
+        let d = ""; for (let k = 0; k <= 300; k++) { const t = 0.02 + (xm - 0.02) * k / 300, v = f(t); d += (k ? " L" : "M") + X(t).toFixed(1) + " " + Math.max(0, Math.min(Hh, Y(v))).toFixed(1); }
+        S("path", { d, fill: "none", stroke: col, "stroke-width": 2.4 }, s);
+        C35txt(s, X(xm) + 8, Math.max(20, Math.min(Hh - 30, Y(f(xm)))) + 4, n, col, 13, "start", true);
+      }
+      const v = F.map(([, f]) => f(xm));
+      lett.innerHTML = `Per x = ${C35n(xm, 1)} si ha ln x ≈ ${C35n(v[0], 2)}, x<sup>3</sup> ≈ ${C35n(v[1], 0)}, 2<sup>x</sup> ≈ ${v[2] < 1e7 ? C35n(v[2], 0) : (() => { const e = Math.floor(Math.log10(v[2])); return C35n(v[2] / Math.pow(10, e), 2) + " · 10<sup>" + e + "</sup>"; })()}. ` +
+        (xm < 10 ? "Fra x ≈ 1,37 e x ≈ 9,94 la potenza x<sup>3</sup> è più grande di 2<sup>x</sup>. " : "") + `La scala dell'asse y cambia per far stare tutto. Allargando la finestra l'esponenziale «stacca» la potenza e il logaritmo sembra schiacciato sull'asse x.`;
+    }
+    disegna();
+  };
+
+  /* 35-4 ─ Il teorema degli zeri e la bisezione, passo per passo */
+  ANIM.bisezione35 = function (el, stampa) {
+    const f = t => t * t * t + t - 1;
+    let a = 0, b = 1, passi = [];
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 260, m = 46;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-bisezione35");
+    const X = t => m + (W - 2 * m) * (t + 0.15) / 1.3, Y = v => 130 - v * 95;
+    function passo() { const c = (a + b) / 2, fc = f(c); passi.push([a, b, c, fc]); if (f(a) * fc < 0) b = c; else a = c; }
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      const b1 = H("button", { type: "button" }, com, "Passo successivo"); b1.addEventListener("click", () => { if (passi.length < 12) passo(); disegna(); });
+      const b2 = H("button", { type: "button" }, com, "Ricomincia"); b2.addEventListener("click", () => { a = 0; b = 1; passi = []; disegna(); });
+    } else { passo(); passo(); passo(); }
+    function disegna() {
+      s.innerHTML = "";
+      S("rect", { x: X(a), y: 20, width: X(b) - X(a), height: 220, fill: C.verdec, opacity: 0.7 }, s);
+      C35assi(s, X, Y, -0.15, 1.15, -1.15, 1.15, 0.25, 0.5);
+      C35curva(s, X, Y, f, -0.15, 1.15, C.blu, 2.4, -1.2, 1.2);
+      for (const [t, n] of [[a, "a"], [b, "b"]]) { S("line", { x1: X(t), y1: Y(0), x2: X(t), y2: Y(f(t)), stroke: C.grigio, "stroke-dasharray": "4 3" }, s); S("circle", { cx: X(t), cy: Y(f(t)), r: 4, fill: f(t) < 0 ? C.rosso : C.verde }, s); C35txt(s, X(t), Y(0) + (f(t) < 0 ? -10 : 28), n, C.testo, 13, "middle", true); }
+      if (passi.length) { const c = passi[passi.length - 1][2]; S("circle", { cx: X(c), cy: Y(0), r: 4, fill: C.arancio }, s); }
+      const ult = passi.length ? passi[passi.length - 1] : null;
+      lett.innerHTML = `f(x) = x<sup>3</sup> + x − 1. ` + (ult ? `Passo ${passi.length}, punto medio m = ${C35n(ult[2], 5)}, f(m) ≈ ${C35n(ult[3], 4)} (${ult[3] < 0 ? "negativo" : "positivo"}), si tiene la metà con il cambio di segno. ` : "f(0) = −1 &lt; 0 e f(1) = 1 &gt; 0, quindi c'è uno zero fra 0 e 1. ") +
+        `Ora lo zero appartiene a [${C35n(a, 5)}; ${C35n(b, 5)}], lungo ${C35n(b - a, 5)}.`;
+    }
+    disegna();
+  };
+
+  /* 35-5 ─ L'asintoto obliquo: la distanza verticale che si annulla */
+  ANIM.obliquo35 = function (el, stampa) {
+    let x = stampa ? 6 : 3;
+    const f = t => (t * t + 1) / (t - 1), r = t => t + 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 640, Hh = 300, m = 40;
+    const s = svg(box, W, Hh); s.style.maxWidth = "640px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-obliquo35");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C35range(com, "x =", 1.5, 11.5, 0.05, x, v => { x = v; disegna(); }, v => C35n(v, 2)); }
+    const X = t => m + (W - 2 * m) * (t + 3) / 15, Y = v => Hh - 30 - (v + 5) * (Hh - 50) / 19;
+    function disegna() {
+      s.innerHTML = "";
+      C35assi(s, X, Y, -3, 12, -5, 14, 2, 4);
+      S("line", { x1: X(1), y1: Y(-5), x2: X(1), y2: Y(14), stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+      S("line", { x1: X(-3), y1: Y(-2), x2: X(12), y2: Y(13), stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+      C35txt(s, X(11), Y(12) + 18, "y = x + 1", C.grigio, 12);
+      C35curva(s, X, Y, f, -3, 0.9, C.blu, 2.4, -5, 14); C35curva(s, X, Y, f, 1.08, 12, C.blu, 2.4, -5, 14);
+      const yv = f(x), yr = r(x);
+      if (yv <= 14) {
+        S("line", { x1: X(x), y1: Y(yv), x2: X(x), y2: Y(yr), stroke: C.rosso, "stroke-width": 3 }, s);
+        S("circle", { cx: X(x), cy: Y(yv), r: 4, fill: C.blu }, s); S("circle", { cx: X(x), cy: Y(yr), r: 4, fill: C.grigio }, s);
+        C35txt(s, X(x) + 8, (Y(yv) + Y(yr)) / 2 + 4, "d", C.rosso, 13, "start", true);
+      }
+      lett.innerHTML = `Con x = ${C35n(x, 2)} si ha f(x) ≈ ${C35n(yv, 3)}, retta ${C35n(yr, 3)}; distanza verticale d = f(x) − (x + 1) = ${C35fr(2, "x − 1")} ≈ <b>${C35n(yv - yr, 4)}</b>. Per x → +∞ la distanza tende a 0, ma resta positiva: il grafico si avvicina all'asintoto da sopra.`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 35 ==== */
+  /* ==== CAPITOLO 36 ==== */
+  /* helper propri del capitolo 36 (prefisso C36): numeri con la virgola e il meno tipografico, assi, curve */
+  const C36n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+  const C36fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  function C36range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, et + " ");
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(+val) : C36n(+val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C36n(+r.value); cb(+r.value); });
+    return r;
+  }
+  function C36txt(par, x, y, t, col, size, anchor, it) {
+    return S("text", { x, y, "font-size": size || 13, "font-family": "serif", "font-weight": 700, "font-style": it ? "italic" : "normal", "text-anchor": anchor || "middle", fill: col || C.testo, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, par, t);
+  }
+  /* sistema di riferimento: finestra [x0; x1] × [y0; y1] nel rettangolo (L, T, W, Hh) */
+  function C36rif(g, L, T, W, Hh, x0, x1, y0, y1, tx, ty, nx, ny) {
+    const X = x => L + (x - x0) / (x1 - x0) * W, Y = y => T + (y1 - y) / (y1 - y0) * Hh;
+    for (const v of tx || []) S("line", { x1: X(v), y1: T, x2: X(v), y2: T + Hh, stroke: "#ece5d6", "stroke-width": 1 }, g);
+    for (const v of ty || []) S("line", { x1: L, y1: Y(v), x2: L + W, y2: Y(v), stroke: "#ece5d6", "stroke-width": 1 }, g);
+    const ay = Math.min(Math.max(Y(0), T), T + Hh), ax = Math.min(Math.max(X(0), L), L + W);
+    S("line", { x1: L - 4, y1: ay, x2: L + W + 6, y2: ay, stroke: C.testo, "stroke-width": 1.2 }, g);
+    S("line", { x1: ax, y1: T + Hh + 4, x2: ax, y2: T - 6, stroke: C.testo, "stroke-width": 1.2 }, g);
+    for (const v of tx || []) { if (!v) continue; S("text", { x: X(v), y: ay + 13, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, g, C36n(v)); }
+    for (const v of ty || []) { if (!v) continue; S("text", { x: ax - 4, y: Y(v) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, g, C36n(v)); }
+    C36txt(g, L + W + 4, ay - 7, nx || "x", C.testo, 12, "middle", true);
+    C36txt(g, ax + 9, T - 2, ny || "y", C.testo, 12, "middle", true);
+    return [X, Y];
+  }
+  function C36curva(g, X, Y, f, a, b, col, w, tratt, y0, y1) {
+    let pts = [];
+    const fine = () => { if (pts.length > 1) S("polyline", { points: pts.join(" "), fill: "none", stroke: col, "stroke-width": w || 2.4, "stroke-dasharray": tratt ? "6 4" : "none", "stroke-linejoin": "round" }, g); pts = []; };
+    for (let k = 0; k <= 300; k++) { const t = a + (b - a) * k / 300, v = f(t); if (!isFinite(v) || v < y0 || v > y1) { fine(); continue; } pts.push(`${X(t).toFixed(1)},${Y(v).toFixed(1)}`); }
+    fine();
+  }
+  /* retta y = m x + q tagliata dalla finestra */
+  function C36retta(g, X, Y, m, q, x0, x1, y0, y1, col, w, tratt) {
+    const pts = [];
+    for (const x of [x0, x1]) { const y = m * x + q; if (y >= y0 && y <= y1) pts.push([x, y]); }
+    if (Math.abs(m) > 1e-12) for (const y of [y0, y1]) { const x = (y - q) / m; if (x > x0 && x < x1) pts.push([x, y]); }
+    if (pts.length < 2) return;
+    S("line", { x1: X(pts[0][0]), y1: Y(pts[0][1]), x2: X(pts[1][0]), y2: Y(pts[1][1]), stroke: col, "stroke-width": w || 2, "stroke-dasharray": tratt ? "6 4" : "none" }, g);
+  }
+  function C36pt(g, p, col, nome, dx, dy) {
+    S("circle", { cx: p[0], cy: p[1], r: 4.2, fill: col, stroke: "#fff", "stroke-width": 1.2 }, g);
+    if (nome) C36txt(g, p[0] + (dx === undefined ? 8 : dx), p[1] + (dy === undefined ? -7 : dy), nome, col, 13);
+  }
+
+  /* 36-1 ─ Dalla secante alla tangente: Q si avvicina a P quando h tende a 0 */
+  ANIM.secante36 = function (el, stampa) {
+    let h = stampa ? 1.2 : 2.5;
+    const f = x => x * x / 4 + 0.5, x0 = 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 520, Hh = 330;
+    const s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-secante36");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C36range(com, "h =", -0.9, 3, 0.05, h, v => { h = Math.abs(v) < 0.025 ? 0.05 : v; disegna(); });
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const [X, Y] = C36rif(s, 40, 20, 440, 280, -0.6, 4.6, -0.5, 5, [1, 2, 3, 4], [1, 2, 3, 4]);
+      C36curva(s, X, Y, f, -0.6, 4.6, C.blu, 2.6, false, -0.5, 5);
+      C36retta(s, X, Y, 0.5, f(x0) - 0.5 * x0, -0.6, 4.6, -0.5, 5, C.arancio, 2, true);
+      const r = (f(x0 + h) - f(x0)) / h;
+      C36retta(s, X, Y, r, f(x0) - r * x0, -0.6, 4.6, -0.5, 5, C.verde, 2.2, false);
+      S("line", { x1: X(x0), y1: Y(f(x0)), x2: X(x0 + h), y2: Y(f(x0)), stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+      S("line", { x1: X(x0 + h), y1: Y(f(x0)), x2: X(x0 + h), y2: Y(f(x0 + h)), stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+      C36pt(s, [X(x0), Y(f(x0))], C.rosso, "P", -12, -8);
+      C36pt(s, [X(x0 + h), Y(f(x0 + h))], C.verde, "Q", 10, -6);
+      lett.innerHTML = `Con <i>h</i> = ${C36n(h)} il punto è Q(${C36n(x0 + h)}; ${C36n(f(x0 + h), 3)}), e il rapporto incrementale è ${C36fr("<i>f</i>(1 + <i>h</i>) − <i>f</i>(1)", "<i>h</i>")} = ${C36n(r, 3)}. Quando <i>h</i> si avvicina a 0, da destra o da sinistra, la secante verde si avvicina alla tangente arancione, che ha coefficiente angolare <i>f</i>′(1) = 0,5.`;
+    }
+    disegna();
+  };
+
+  /* 36-2 ─ Il grafico della derivata: la pendenza della tangente diventa l'ordinata di un punto */
+  ANIM.derivata36 = function (el, stampa) {
+    let xc = stampa ? 2.2 : -2.2, timer = null;
+    const f = x => x * x * x / 3 - x, fp = x => x * x - 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 560, Hh = 420;
+    const s = svg(box, W, Hh); s.style.maxWidth = "560px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-derivata36");
+    let rng;
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      rng = C36range(com, "x =", -2.4, 2.4, 0.02, xc, v => { xc = v; disegna(); });
+      bottone(com, "Avvia / ferma", () => {
+        if (timer) { cancelAnimationFrame(timer); timer = null; return; }
+        let t0 = null, a = xc >= 2.39 ? -2.4 : xc;
+        const passo = t => { if (!el.isConnected) return; if (t0 === null) t0 = t; xc = Math.min(2.4, a + (t - t0) / 2200); rng.value = xc; rng.dispatchEvent(new Event("input")); if (xc < 2.4) timer = requestAnimationFrame(passo); else timer = null; };
+        timer = requestAnimationFrame(passo);
+      });
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const [X, Y] = C36rif(s, 40, 16, 480, 170, -2.6, 2.6, -2.4, 2.4, [-2, -1, 1, 2], [-2, -1, 1, 2]);
+      C36curva(s, X, Y, f, -2.6, 2.6, C.blu, 2.6, false, -2.4, 2.4);
+      C36retta(s, X, Y, fp(xc), f(xc) - fp(xc) * xc, xc - 0.9, xc + 0.9, -2.4, 2.4, C.arancio, 2.4, false);
+      C36pt(s, [X(xc), Y(f(xc))], C.rosso);
+      C36txt(s, X(2.45), Y(2.1), "f", C.blu, 13, "middle", true);
+      const [X2, Y2] = C36rif(s, 40, 225, 480, 175, -2.6, 2.6, -1.4, 5.4, [-2, -1, 1, 2], [-1, 1, 2, 3, 4, 5], "x", "y");
+      C36curva(s, X2, Y2, fp, -2.6, 2.6, "#cfe3d7", 1.6, false, -1.4, 5.4);
+      C36curva(s, X2, Y2, fp, -2.4, xc, C.verde, 2.8, false, -1.4, 5.4);
+      S("line", { x1: X(xc), y1: Y(f(xc)), x2: X2(xc), y2: Y2(fp(xc)), stroke: C.grigio, "stroke-width": 1, "stroke-dasharray": "3 3" }, s);
+      C36pt(s, [X2(xc), Y2(fp(xc))], C.rosso);
+      C36txt(s, X2(2.45), Y2(4.6), "f ′", C.verde, 13, "middle", true);
+      lett.innerHTML = `Per <i>x</i> = ${C36n(xc)} la tangente al grafico di <i>f</i>(<i>x</i>) = ${C36fr("<i>x</i><sup>3</sup>", 3)} − <i>x</i> ha pendenza ${C36n(fp(xc))}, quindi nel grafico verde della derivata il punto ha ordinata <i>f</i>′(${C36n(xc)}) = ${C36n(fp(xc))}.` + (Math.abs(fp(xc)) < 0.05 ? " Qui la tangente è orizzontale e la derivata vale 0." : "");
+    }
+    disegna();
+  };
+
+  /* 36-3 ─ Tangenti alla parabola y = x² da un punto P(1; k) */
+  ANIM.esterno36 = function (el, stampa) {
+    let k = stampa ? -3 : -3;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 520, Hh = 360;
+    const s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-esterno36");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C36range(com, "ordinata di P, k =", -6, 3, 0.5, k, v => { k = v; disegna(); }); }
+    function disegna() {
+      s.innerHTML = "";
+      const x0 = -3.2, x1 = 5.2, y0 = -7, y1 = 12;
+      const [X, Y] = C36rif(s, 40, 16, 440, 320, x0, x1, y0, y1, [-3, -2, -1, 1, 2, 3, 4, 5], [-6, -4, -2, 2, 4, 6, 8, 10]);
+      C36curva(s, X, Y, x => x * x, x0, x1, C.blu, 2.6, false, y0, y1);
+      const d = 1 - k;   /* Δ/4 dell'equazione a² − 2a + k = 0 */
+      let testo;
+      if (d > 1e-9) {
+        for (const a of [1 - Math.sqrt(d), 1 + Math.sqrt(d)]) { C36retta(s, X, Y, 2 * a, -a * a, x0, x1, y0, y1, C.arancio, 2, false); C36pt(s, [X(a), Y(a * a)], C.rosso); }
+        const a1 = 1 - Math.sqrt(d), a2 = 1 + Math.sqrt(d);
+        const ug = v => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? '=' : '≈');   /* revisione: ≈ per i valori arrotondati */
+        testo = `le soluzioni sono due, <i>a</i> ${ug(a1)} ${C36n(a1)} e <i>a</i> ${ug(a2)} ${C36n(a2)}, e da P escono due tangenti, nei punti di ascissa <i>a</i>.`;
+      } else if (Math.abs(d) <= 1e-9) {
+        C36retta(s, X, Y, 2, -1, x0, x1, y0, y1, C.arancio, 2, false);
+        testo = "la soluzione è una sola, <i>a</i> = 1, perché P appartiene alla parabola e la tangente è una sola, <i>y</i> = 2<i>x</i> − 1.";
+      } else testo = "non ci sono soluzioni reali, perché P è interno alla parabola e non ci sono tangenti che passano per P.";
+      C36pt(s, [X(1), Y(k)], C.testo, "P", 10, 14);
+      lett.innerHTML = `P(1; ${C36n(k)}). La tangente nel punto (<i>a</i>; <i>a</i><sup>2</sup>) è <i>y</i> = 2<i>ax</i> − <i>a</i><sup>2</sup>; passa per P se ${C36n(k)} = 2<i>a</i> − <i>a</i><sup>2</sup>, cioè <i>a</i><sup>2</sup> − 2<i>a</i> ${k < 0 ? "− " + C36n(-k) : "+ " + C36n(k)} = 0, con ${C36fr("Δ", 4)} = ${C36n(d)}, quindi ` + testo;
+    }
+    disegna();
+  };
+
+  /* 36-4 ─ Velocità istantanea sul grafico spazio-tempo */
+  ANIM.velocita36 = function (el, stampa) {
+    let t = stampa ? 0.5 : 0.5;
+    const s_ = x => 2 * x * x * x - 9 * x * x + 12 * x, v = x => 6 * x * x - 18 * x + 12, a = x => 12 * x - 18;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 520, Hh = 320;
+    const sv = svg(box, W, Hh); sv.style.maxWidth = "520px"; sv.style.display = "block"; sv.style.margin = "0 auto"; sv.setAttribute("data-d", "anim-velocita36");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C36range(com, "t =", 0, 3.2, 0.02, t, x => { t = x; disegna(); }, x => C36n(x) + " s"); }
+    function disegna() {
+      sv.innerHTML = "";
+      const [X, Y] = C36rif(sv, 44, 16, 300, 270, -0.2, 3.3, -1, 12, [1, 2, 3], [2, 4, 6, 8, 10], "t", "s");
+      C36curva(sv, X, Y, s_, 0, 3.3, C.blu, 2.6, false, -1, 12);
+      C36retta(sv, X, Y, v(t), s_(t) - v(t) * t, t - 0.8, t + 0.8, -1, 12, C.arancio, 2.4, false);
+      C36pt(sv, [X(t), Y(s_(t))], C.rosso);
+      /* barra della posizione sulla guida */
+      const gx = 400, gy0 = 286, gy1 = 30, Ys = y => gy0 - (y + 1) / 13 * (gy0 - gy1);
+      S("line", { x1: gx, y1: gy0, x2: gx, y2: gy1, stroke: C.grigio, "stroke-width": 6, "stroke-linecap": "round" }, sv);
+      S("rect", { x: gx - 14, y: Ys(s_(t)) - 7, width: 28, height: 14, rx: 3, fill: C.rosso }, sv);
+      const L = Math.max(-40, Math.min(40, v(t) * 4));
+      if (Math.abs(L) > 1) S("line", { x1: gx + 24, y1: Ys(s_(t)), x2: gx + 24, y2: Ys(s_(t)) - L, stroke: C.arancio, "stroke-width": 3 }, sv);
+      C36txt(sv, gx, 18, "guida", C.testo, 11);
+      lett.innerHTML = `<i>s</i>(<i>t</i>) = 2<i>t</i><sup>3</sup> − 9<i>t</i><sup>2</sup> + 12<i>t</i> (m). All'istante <i>t</i> = ${C36n(t)} s la posizione è ${C36n(s_(t))} m, la velocità è <i>v</i> = <i>s</i>′(<i>t</i>) = ${C36n(v(t))} m/s (pendenza della tangente arancione) e l'accelerazione è <i>a</i> = <i>s</i>″(<i>t</i>) = ${C36n(a(t))} m/s<sup>2</sup>.` + (Math.abs(v(t)) < 0.12 ? " Il carrello è fermo e la tangente è orizzontale." : (v(t) < 0 ? " La velocità è negativa, quindi il carrello torna indietro." : ""));
+    }
+    disegna();
+  };
+
+  /* 36-5 ─ Incremento Δy e differenziale dy per f(x) = x² in x₀ = 1 */
+  ANIM.differenziale36 = function (el, stampa) {
+    let h = stampa ? 1 : 1.2;
+    const f = x => x * x, x0 = 1;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const W = 520, Hh = 330;
+    const s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-differenziale36");
+    if (!stampa) { const com = H("div", { class: "comandi" }, el); C36range(com, "h =", -0.9, 1.6, 0.02, h, v => { h = v; disegna(); }); }
+    function disegna() {
+      s.innerHTML = "";
+      const [X, Y] = C36rif(s, 40, 16, 440, 290, -0.4, 2.8, -0.5, 7, [1, 2], [1, 2, 3, 4, 5, 6]);
+      C36curva(s, X, Y, f, -0.4, 2.8, C.blu, 2.6, false, -0.5, 7);
+      C36retta(s, X, Y, 2, -1, -0.4, 2.8, -0.5, 7, C.arancio, 2, false);
+      const xq = x0 + h, yt = 1 + 2 * h, yq = f(xq);
+      S("line", { x1: X(x0), y1: Y(1), x2: X(xq), y2: Y(1), stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+      S("line", { x1: X(xq) - 4, y1: Y(1), x2: X(xq) - 4, y2: Y(yt), stroke: C.arancio, "stroke-width": 4 }, s);
+      S("line", { x1: X(xq) + 4, y1: Y(1), x2: X(xq) + 4, y2: Y(yq), stroke: C.blu, "stroke-width": 4, opacity: 0.55 }, s);
+      C36pt(s, [X(x0), Y(1)], C.rosso, "P", -12, -8); C36pt(s, [X(xq), Y(yq)], C.blu, "Q", 12, -4); C36pt(s, [X(xq), Y(yt)], C.arancio, "T", 12, 12);
+      lett.innerHTML = `<i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup>, <i>x</i><sub>0</sub> = 1, <i>h</i> = d<i>x</i> = ${C36n(h)}. Differenziale d<i>y</i> = <i>f</i>′(1) · <i>h</i> = 2 · ${h < 0 ? '(' + C36n(h) + ')' : C36n(h)} = ${C36n(2 * h, 3)} (arancione, lungo la tangente); incremento Δ<i>y</i> = (1 + <i>h</i>)<sup>2</sup> − 1 = ${C36n(2 * h + h * h, 4)} (blu, lungo il grafico). La differenza Δ<i>y</i> − d<i>y</i> è <i>h</i><sup>2</sup> = ${C36n(h * h, 4)}; divisa per <i>h</i> dà <i>h</i> = ${C36n(h)}, che tende a 0 quando <i>h</i> tende a 0.`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 36 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();
