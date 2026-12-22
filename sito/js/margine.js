@@ -185,7 +185,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Qual è il maggiore fra −7 e −3?</p><details><summary>Risposta</summary><p>−3, perché sulla retta sta più a destra.</p></details><p>Quanto vale |−12|?</p><details><summary>Risposta</summary><p>Vale 12.</p></details>"
+    "html": "<p>Qual è il maggiore fra −7 e −3?</p><details><summary>Risposta</summary><p>−3, perché sulla retta si trova più a destra.</p></details><p>Quanto vale |−12|?</p><details><summary>Risposta</summary><p>Vale 12.</p></details>"
    }
   ],
   "p2": [
@@ -824,7 +824,7 @@
    {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>relazione</dt><dd>relation</dd><dt>immagine</dt><dd>image</dd><dt>dominio, codominio</dt><dd>domain, range</dd></dl>"
+    "html": "<dl><dt>relazione</dt><dd>relation</dd><dt>immagine</dt><dd>image</dd><dt>dominio, codominio di una relazione</dt><dd>domain, range</dd></dl>"
    },
    {
     "tipo": "volo",
@@ -841,7 +841,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>La relazione «è fratello di» è transitiva?</p><details><summary>Risposta</summary><p>Sì. Se Marco è fratello di Luca e Luca è fratello di Paolo, Marco è fratello di Paolo (purché Marco e Paolo siano persone diverse). Non è riflessiva, perché nessuno è fratello di sé stesso.</p></details>"
+    "html": "<p>La relazione «è fratello di» è transitiva?</p><details><summary>Risposta</summary><p>No. Se Marco è fratello di Luca, anche Luca è fratello di Marco. Se fosse transitiva, Marco sarebbe fratello di sé stesso, e questo è falso.</p></details>"
    }
   ],
   "p3": [
@@ -878,7 +878,7 @@
    {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>funzione</dt><dd>function</dd><dt>variabile indipendente, dipendente</dt><dd>independent, dependent variable</dd></dl>"
+    "html": "<dl><dt>funzione</dt><dd>function</dd><dt>dominio, codominio</dt><dd>domain, codomain</dd><dt>insieme immagine</dt><dd>range (image)</dd><dt>variabile indipendente, dipendente</dt><dd>independent, dependent variable</dd></dl>"
    },
    {
     "tipo": "parole",
@@ -888,7 +888,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p><i>f</i>(<i>x</i>) = <span class=\"pot\"><i>x</i><sup>2</sup></span> da ℤ a ℤ è iniettiva?</p><details><summary>Risposta</summary><p>No, perché <i>f</i>(2) = <i>f</i>(−2) = 4. Due elementi diversi hanno la stessa immagine.</p></details>"
+    "html": "<p>La funzione <i>f</i>: ℤ → ℤ, <i>x</i> ↦ <span class=\"pot\"><i>x</i><sup>2</sup></span> è iniettiva?</p><details><summary>Risposta</summary><p>No, perché <i>f</i>(2) = <i>f</i>(−2) = 4. Due elementi diversi hanno la stessa immagine.</p></details>"
    }
   ],
   "p6": [
@@ -953,6 +953,11 @@
     "html": "<dl><dt>espressione letterale</dt><dd>algebraic expression</dd><dt>valore numerico</dt><dd>value (of an expression)</dd></dl>"
    },
    {
+    "tipo": "parole",
+    "dove": "perde significato",
+    "html": "<dl><dt>condizioni di esistenza</dt><dd>restrictions on the variables</dd></dl>"
+   },
+   {
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Come si scrive con le lettere «il doppio di un numero diminuito di 3»?</p><details><summary>Risposta</summary><p>2<i>n</i> − 3.</p></details><p>Quanto vale <span class=\"pot\">3<i>a</i><sup>2</sup></span> per <i>a</i> = −2?</p><details><summary>Risposta</summary><p>12, perché <span class=\"pot\">(−2)<sup>2</sup></span> = 4 e 3 · 4 = 12.</p></details>"
@@ -979,7 +984,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Quanto fa 5<i>xy</i> − 2<i>xy</i> + <i>xy</i>?</p><details><summary>Risposta</summary><p>4<i>xy</i>, perché i monomi sono simili e 5 − 2 + 1 = 4.</p></details><p>Si possono sommare 3<i>a</i> e <span class=\"pot\">3<i>a</i><sup>2</sup></span> in un solo monomio?</p><details><summary>Risposta</summary><p>No, non sono simili. La somma resta 3<i>a</i> + <span class=\"pot\">3<i>a</i><sup>2</sup></span>, che è un polinomio.</p></details>"
+    "html": "<p>Quanto fa 5<i>xy</i> − 2<i>xy</i> + <i>xy</i>?</p><details><summary>Risposta</summary><p>4<i>xy</i>, perché i monomi sono simili e 5 − 2 + 1 = 4.</p></details><p>La somma di 3<i>a</i> e <span class=\"pot\">3<i>a</i><sup>2</sup></span> è un monomio?</p><details><summary>Risposta</summary><p>No, non sono simili. La somma resta 3<i>a</i> + <span class=\"pot\">3<i>a</i><sup>2</sup></span>, che è un polinomio.</p></details>"
    }
   ],
   "p4": [
@@ -1032,7 +1037,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Se il lato di un cubo raddoppia, quante volte diventa più grande il volume?</p><details><summary>Risposta</summary><p>8 volte, perché <span class=\"pot\">(2<i>l</i>)<sup>3</sup></span> = <span class=\"pot\">8<i>l</i><sup>3</sup></span>.</p></details>"
+    "html": "<p>Se il lato di un cubo raddoppia, per quale numero si moltiplica il volume?</p><details><summary>Risposta</summary><p>Per 8, perché <span class=\"pot\">(2<i>l</i>)<sup>3</sup></span> = <span class=\"pot\">8<i>l</i><sup>3</sup></span>.</p></details>"
    }
   ]
  },
@@ -1097,7 +1102,7 @@
    {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>triangolo di Tartaglia</dt><dd>Pascal's triangle</dd><dt>coefficienti binomiali</dt><dd>binomial coefficients</dd></dl>"
+    "html": "<dl><dt>triangolo di Tartaglia</dt><dd>Pascal's triangle</dd><dt>sviluppo di una potenza</dt><dd>expansion of a power</dd></dl>"
    },
    {
     "tipo": "volo",
@@ -1106,6 +1111,11 @@
    }
   ],
   "p7": [
+   {
+    "tipo": "parole",
+    "dove": "Verificare",
+    "html": "<dl><dt>identità</dt><dd>identity</dd><dt>membro di un'uguaglianza</dt><dd>side of an equality</dd></dl>"
+   },
    {
     "tipo": "volo",
     "dove": "fine",
@@ -1138,7 +1148,7 @@
    {
     "tipo": "parole",
     "dove": "Il teorema del resto",
-    "html": "<dl><dt>regola di Ruffini</dt><dd>Ruffini's rule (synthetic division)</dd><dt>teorema del resto</dt><dd>remainder theorem</dd><dt>zero di un polinomio</dt><dd>root (zero) of a polynomial</dd></dl>"
+    "html": "<dl><dt>teorema, dimostrazione</dt><dd>theorem, proof</dd><dt>regola di Ruffini</dt><dd>Ruffini's rule (synthetic division)</dd><dt>teorema del resto</dt><dd>remainder theorem</dd><dt>zero di un polinomio</dt><dd>root (zero) of a polynomial</dd></dl>"
    },
    {
     "tipo": "volo",
@@ -1154,9 +1164,15 @@
     "vai": "cap6:p7"
    },
    {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema di Ruffini e gli zeri di un polinomio.</p>",
+    "vai": "p2"
+   },
+   {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>scomporre in fattori</dt><dd>to factorize</dd><dt>raccoglimento</dt><dd>factoring out</dd></dl>"
+    "html": "<dl><dt>scomporre in fattori</dt><dd>to factorize</dd><dt>polinomio irriducibile</dt><dd>irreducible polynomial</dd><dt>raccoglimento</dt><dd>factoring out</dd></dl>"
    },
    {
     "tipo": "volo",
@@ -1186,7 +1202,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p><span class=\"pot\"><i>x</i><sup>2</sup></span> − 10<i>x</i> + 25 è il quadrato di un binomio?</p><details><summary>Risposta</summary><p>Sì, è <span class=\"pot\">(<i>x</i> − 5)<sup>2</sup></span>, perché il doppio prodotto di <i>x</i> e 5 è 10<i>x</i>.</p></details>"
+    "html": "<p><span class=\"pot\"><i>x</i><sup>2</sup></span> − 10<i>x</i> + 25 è il quadrato di un binomio?</p><details><summary>Risposta</summary><p>Sì, è <span class=\"pot\">(<i>x</i> − 5)<sup>2</sup></span>. I due quadrati sono <span class=\"pot\"><i>x</i><sup>2</sup></span> e <span class=\"pot\">5<sup>2</sup></span>, e il doppio prodotto delle basi è 2 · <i>x</i> · 5 = 10<i>x</i>.</p></details>"
    }
   ],
   "p6": [
@@ -3485,7 +3501,7 @@
    {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>principi di equivalenza</dt><dd>equivalence principles</dd><dt>equazioni equivalenti</dt><dd>equivalent equations</dd></dl>"
+    "html": "<dl><dt>princìpi di equivalenza</dt><dd>equivalence principles</dd><dt>equazioni equivalenti</dt><dd>equivalent equations</dd></dl>"
    },
    {
     "tipo": "volo",
@@ -3676,6 +3692,12 @@
   ],
   "p2": [
    {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I princìpi di equivalenza delle equazioni.</p>",
+    "vai": "cap10:p2"
+   },
+   {
     "tipo": "parole",
     "dove": "inizio",
     "html": "<dl><dt>metodo di sostituzione</dt><dd>substitution method</dd></dl>"
@@ -3771,7 +3793,18 @@
    {
     "tipo": "parole",
     "dove": "La radice quadrata",
-    "html": "<dl><dt>radice quadrata</dt><dd>square root</dd><dt>radicando</dt><dd>radicand</dd><dt>quadrato perfetto</dt><dd>perfect square</dd></dl>"
+    "html": "<dl><dt>radice quadrata</dt><dd>square root</dd><dt>radicando</dt><dd>radicand</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Quadrati perfetti e valori approssimati",
+    "html": "<p>La scomposizione in fattori primi è unica.</p>",
+    "vai": "cap1:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Quadrati perfetti e valori approssimati",
+    "html": "<dl><dt>quadrato perfetto</dt><dd>perfect square</dd><dt>irrazionale</dt><dd>irrational</dd><dt>dimostrazione per assurdo</dt><dd>proof by contradiction</dd></dl>"
    },
    {
     "tipo": "parole",
@@ -3781,7 +3814,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Fra quali interi consecutivi sta <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">50</span></span>?</p><details><summary>Risposta</summary><p>Fra 7 e 8, perché 49 &lt; 50 &lt; 64.</p></details><p>Quanto vale la radice cubica di −27?</p><details><summary>Risposta</summary><p>−3, perché <span class=\"pot\">(−3)<sup>3</sup></span> = −27.</p></details>"
+    "html": "<p>Fra quali interi consecutivi è compreso <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">50</span></span>?</p><details><summary>Risposta</summary><p>Fra 7 e 8, perché 49 &lt; 50 &lt; 64.</p></details><p>Quanto vale la radice cubica di −27?</p><details><summary>Risposta</summary><p>−3, perché <span class=\"pot\">(−3)<sup>3</sup></span> = −27.</p></details>"
    }
   ],
   "p2": [
@@ -3812,14 +3845,14 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Quanto fa <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span> · <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">12</span></span>?</p><details><summary>Risposta</summary><p>6, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">36</span></span> = 6.</p></details><p><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9</span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">16</span></span> è uguale a <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25</span></span>?</p><details><summary>Risposta</summary><p>No. <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9</span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">16</span></span> = 3 + 4 = 7, mentre <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25</span></span> = 5. Non c'è una regola per la somma.</p></details>"
+    "html": "<p>Quanto fa <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span> · <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">12</span></span>?</p><details><summary>Risposta</summary><p>6, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">36</span></span> = 6.</p></details><p><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9</span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">16</span></span> è uguale a <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25</span></span>?</p><details><summary>Risposta</summary><p>No. <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">9</span></span> + <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">16</span></span> = 3 + 4 = 7, mentre <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">25</span></span> = 5. La radice di una somma non è la somma delle radici.</p></details>"
    }
   ],
   "p5": [
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Come si porta fuori dalla radice un fattore di <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">72</span></span>?</p><details><summary>Risposta</summary><p>6<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span>, perché 72 = 36 · 2.</p></details>"
+    "html": "<p>Come si porta fuori dalla radice un fattore di <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">72</span></span>?</p><details><summary>Risposta</summary><p>6<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">2</span></span>, perché 72 = <span class=\"pot\">6<sup>2</sup></span> · 2.</p></details>"
    }
   ],
   "p6": [
@@ -3851,7 +3884,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Come si razionalizza <span class=\"fr\"><span>6</span><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span></span>?</p><details><summary>Risposta</summary><p>Si moltiplica sopra e sotto per <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>, e si ottiene <span class=\"fr\"><span>6<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span><span>3</span></span> = 2<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>.</p></details>"
+    "html": "<p>Come si razionalizza <span class=\"fr\"><span>6</span><span><span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span></span>?</p><details><summary>Risposta</summary><p>Si moltiplicano numeratore e denominatore per <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>, e si ottiene <span class=\"fr\"><span>6<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span></span><span>3</span></span> = 2<span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">3</span></span>.</p></details>"
    }
   ],
   "p9": [
@@ -3961,7 +3994,7 @@
    {
     "tipo": "parole",
     "dove": "inizio",
-    "html": "<dl><dt>asse di un segmento</dt><dd>perpendicular bisector</dd><dt>luogo geometrico</dt><dd>locus</dd></dl>"
+    "html": "<dl><dt>asse di un segmento</dt><dd>perpendicular bisector</dd><dt>equidistante</dt><dd>equidistant</dd></dl>"
    },
    {
     "tipo": "volo",
@@ -6256,6 +6289,12 @@
   ],
   "p2": [
    {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La radice <i>n</i>-esima, con indice pari o dispari.</p>",
+    "vai": "cap13:p2"
+   },
+   {
     "tipo": "parole",
     "dove": "inizio",
     "html": "<dl><dt>equazione binomia</dt><dd>binomial equation</dd></dl>"
@@ -6304,6 +6343,12 @@
    }
   ],
   "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La somma e il prodotto delle soluzioni di un'equazione di secondo grado.</p>",
+    "vai": "cap15:p4"
+   },
    {
     "tipo": "parole",
     "dove": "inizio",
@@ -6399,7 +6444,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Un oggetto lanciato in alto è a quota <i>h</i> = 20<i>t</i> − <span class=\"pot\">5<i>t</i><sup>2</sup></span> metri. Per quanto tempo sta sopra i 15 m?</p><details><summary>Risposta</summary><p>Per 2 secondi, da <i>t</i> = 1 s a <i>t</i> = 3 s, perché 20<i>t</i> − <span class=\"pot\">5<i>t</i><sup>2</sup></span> &gt; 15 dà 1 &lt; <i>t</i> &lt; 3.</p></details>"
+    "html": "<p>Un oggetto lanciato in alto è a quota <i>h</i> = 20<i>t</i> − <span class=\"pot\">5<i>t</i><sup>2</sup></span> metri. Per quanto tempo si trova sopra i 15 m?</p><details><summary>Risposta</summary><p>Per 2 secondi, da <i>t</i> = 1 s a <i>t</i> = 3 s, perché 20<i>t</i> − <span class=\"pot\">5<i>t</i><sup>2</sup></span> &gt; 15 dà 1 &lt; <i>t</i> &lt; 3.</p></details>"
    }
   ]
  },
@@ -6410,6 +6455,17 @@
     "dove": "inizio",
     "html": "<p>Le equazioni con un valore assoluto.</p>",
     "vai": "cap11:p7"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le proprietà del valore assoluto",
+    "html": "<p>Due numeri non negativi sono nello stesso ordine dei loro quadrati.</p>",
+    "vai": "cap13:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le proprietà del valore assoluto",
+    "html": "<dl><dt>valore assoluto</dt><dd>absolute value</dd><dt>disuguaglianza triangolare</dt><dd>triangle inequality</dd></dl>"
    },
    {
     "tipo": "volo",
@@ -6439,10 +6495,16 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Risolvi <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i> + 3</span></span> = <i>x</i> − 3.</p><details><summary>Risposta</summary><p><i>x</i> = 6. Elevando al quadrato si trova anche <i>x</i> = 1, che però non va bene, perché il secondo membro sarebbe negativo.</p></details>"
+    "html": "<p>Risolvi <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\"><i>x</i> + 3</span></span> = <i>x</i> − 3.</p><details><summary>Risposta</summary><p><i>x</i> = 6. Elevando al quadrato si trova anche <i>x</i> = 1, che però è una soluzione estranea, perché per <i>x</i> = 1 il secondo membro è negativo.</p></details>"
    }
   ],
   "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Numeri diversi hanno cubi diversi.</p>",
+    "vai": "cap13:p1"
+   },
    {
     "tipo": "volo",
     "dove": "fine",
@@ -6450,6 +6512,12 @@
    }
   ],
   "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il confronto fra i quadrati.</p>",
+    "vai": "cap13:p1"
+   },
    {
     "tipo": "parole",
     "dove": "inizio",
@@ -6519,6 +6587,12 @@
   ],
   "p4": [
    {
+    "tipo": "ricorda",
+    "dove": "Le proprietà della media",
+    "html": "<p>Le proprietà delle disuguaglianze.</p>",
+    "vai": "cap11:p1"
+   },
+   {
     "tipo": "parole",
     "dove": "La media aritmetica",
     "html": "<dl><dt>media</dt><dd>mean</dd><dt>mediana</dt><dd>median</dd><dt>moda</dt><dd>mode</dd></dl>"
@@ -6530,6 +6604,12 @@
    }
   ],
   "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "Un modo più veloce",
+    "html": "<p>Il quadrato di un binomio.</p>",
+    "vai": "cap7:p4"
+   },
    {
     "tipo": "parole",
     "dove": "Il campo di variazione",
@@ -6616,6 +6696,12 @@
    }
   ],
   "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "La somma logica di eventi compatibili",
+    "html": "<p>Il numero degli elementi dell'unione di due insiemi.</p>",
+    "vai": "cap4:p5"
+   },
    {
     "tipo": "parole",
     "dove": "L'evento contrario",
@@ -7333,7 +7419,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Due segmenti consecutivi sono sempre adiacenti?</p><details><summary>Risposta</summary><p>No. Sono adiacenti solo se stanno anche sulla stessa retta.</p></details>"
+    "html": "<p>Due segmenti consecutivi sono sempre adiacenti?</p><details><summary>Risposta</summary><p>No. Sono adiacenti solo se sono anche contenuti nella stessa retta.</p></details>"
    }
   ],
   "p4": [
@@ -7362,7 +7448,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Se AM ≅ MB e M sta sul segmento AB, che cos'è M?</p><details><summary>Risposta</summary><p>Il punto medio di AB.</p></details>"
+    "html": "<p>Se AM ≅ MB e M appartiene al segmento AB, che cos'è M?</p><details><summary>Risposta</summary><p>Il punto medio di AB.</p></details>"
    }
   ],
   "p6": [
@@ -8408,7 +8494,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Che frazione della circonferenza è un arco di 120°?</p><details><summary>Risposta</summary><p>Un terzo, perché 120 : 360 è uguale a 1 : 3.</p></details><p>Quante circonferenze passano per tre punti allineati?</p><details><summary>Risposta</summary><p>Nessuna, perché gli assi di due dei tre segmenti sono paralleli e nessun punto è equidistante dai tre punti.</p></details>"
+    "html": "<p>Che frazione della circonferenza è un arco di 120°?</p><details><summary>Risposta</summary><p>Un terzo, perché 360 : 120 = 3.</p></details><p>Quante circonferenze passano per tre punti allineati?</p><details><summary>Risposta</summary><p>Nessuna, perché gli assi di due dei tre segmenti sono paralleli e nessun punto è equidistante dai tre punti.</p></details>"
    }
   ],
   "p2": [
@@ -8503,7 +8589,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Un angolo al centro misura 150°. Quanto misura un angolo alla circonferenza sullo stesso arco?</p><details><summary>Risposta</summary><p>75°.</p></details><p>Quanto misura un angolo inscritto in una semicirconferenza?</p><details><summary>Risposta</summary><p>90°.</p></details>"
+    "html": "<p>Un angolo al centro misura 150°. Quanto misura un angolo alla circonferenza sullo stesso arco?</p><details><summary>Risposta</summary><p>75°.</p></details><p>Quanto misura un angolo alla circonferenza che insiste su una semicirconferenza?</p><details><summary>Risposta</summary><p>90°.</p></details>"
    }
   ],
   "p6": [
@@ -8544,7 +8630,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Dove sta il circocentro di un triangolo rettangolo?</p><details><summary>Risposta</summary><p>Nel punto medio dell'ipotenusa.</p></details>"
+    "html": "<p>Dove si trova il circocentro di un triangolo rettangolo?</p><details><summary>Risposta</summary><p>Nel punto medio dell'ipotenusa.</p></details>"
    }
   ],
   "p7": [
@@ -8843,7 +8929,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>In un triangolo AB = 10 cm, AC = 15 cm, BC = 20 cm. Quanto misura il segmento BD staccato dalla bisettrice di ∠A?</p><details><summary>Risposta</summary><p>8 cm, perché BD : DC = 2 : 3 e BC = 20.</p></details>"
+    "html": "<p>In un triangolo <span class=\"seg\">AB</span> = 10 cm, <span class=\"seg\">AC</span> = 15 cm, <span class=\"seg\">BC</span> = 20 cm. La bisettrice di ∠A incontra BC in D. Quanto misura BD?</p><details><summary>Risposta</summary><p>8 cm, perché <span class=\"seg\">BD</span> : <span class=\"seg\">DC</span> = 2 : 3 e <span class=\"seg\">BC</span> = 20 cm.</p></details>"
    }
   ],
   "p4": [
@@ -8872,7 +8958,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Due triangoli hanno gli angoli di 40° e 75° e di 75° e 65°. Sono simili?</p><details><summary>Risposta</summary><p>Sì, in tutti e due gli angoli sono 40°, 65° e 75°.</p></details>"
+    "html": "<p>Due triangoli hanno gli angoli di 40° e 75° e di 75° e 65°. Sono simili?</p><details><summary>Risposta</summary><p>Sì, per il primo criterio, perché gli angoli di tutti e due misurano 40°, 65° e 75°.</p></details>"
    }
   ],
   "p5": [
@@ -8896,7 +8982,7 @@
    {
     "tipo": "volo",
     "dove": "fine",
-    "html": "<p>Due triangoli simili hanno $<i>k</i>$ = 3. Se il piccolo ha l'area di 5 <span class=\"pot\">cm<sup>2</sup></span>, quanto vale l'area del grande?</p><details><summary>Risposta</summary><p>45 <span class=\"pot\">cm<sup>2</sup></span>, perché 5 · <span class=\"pot\">3<sup>2</sup></span> = 45.</p></details>"
+    "html": "<p>Due triangoli simili hanno <i>k</i> = 3. Se il piccolo ha l'area di 5 <span class=\"pot\">cm<sup>2</sup></span>, quanto vale l'area del grande?</p><details><summary>Risposta</summary><p>45 <span class=\"pot\">cm<sup>2</sup></span>, perché 5 · <span class=\"pot\">3<sup>2</sup></span> = 45.</p></details>"
    }
   ],
   "p6": [

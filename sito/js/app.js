@@ -22,6 +22,15 @@
       </button>
       <div class="riquadro-corpo"><div><div>${corpo}</div></div></div></div>`;
   }
+  /* «Prima del come… perché?» come tendina chiusa, come le curiosità (docente, 22/12/2026); nei PDF resta tutto aperto */
+  function tendinaStoria(radice) {
+    radice.querySelectorAll(".paragrafo.storia").forEach(s => {
+      const h = s.querySelector("h2"); if (h) h.remove();
+      s.innerHTML = riquadro("Introduzione", "Prima del come… perché?", s.innerHTML, "tenda-storia", "<b>✦</b>");
+      s.querySelector(".riquadro-titolo").setAttribute("role", "heading");
+      s.querySelector(".riquadro-titolo").setAttribute("aria-level", "2");
+    });
+  }
   function attivaRiquadri(radice, aperti) {
     const ILL = window.ILLUSTRAZIONI || {};
     radice.querySelectorAll(".fig-testo[data-img]").forEach(f => { if (ILL[f.dataset.img]) f.insertAdjacentHTML("afterbegin", ILL[f.dataset.img]); });
@@ -275,7 +284,7 @@
         <button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="Capitolo ${cap.numero} - ${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button></div></aside>
       <article>${testata(cap, false)}${corpoTeoria(cap)}</article></div>`;
     noteMargine(cap);
-    attivaRiquadri(app); attivaAnimazioni(app); collegaIndice(app);
+    tendinaStoria(app); attivaRiquadri(app); attivaAnimazioni(app); collegaIndice(app);
     schede(cap, false); navBasso(false);
     figureSchermo();
   }
@@ -703,7 +712,7 @@
   }
   function collegaIndice(radice, sel) {
     const link = radice.querySelectorAll("[data-vai]");
-    link.forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.dataset.vai).scrollIntoView({ behavior: "smooth" }); }));
+    link.forEach(a => a.addEventListener("click", e => { e.preventDefault(); const tenda = a.dataset.vai === "storia" && document.querySelector("#storia .riquadro:not(.aperto) .riquadro-testa"); if (tenda) tenda.click(); document.getElementById(a.dataset.vai).scrollIntoView({ behavior: "smooth" }); }));
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(v => v.forEach(x => {
       if (x.isIntersecting && [...link].some(a => a.dataset.vai === x.target.id)) link.forEach(a => a.classList.toggle("attivo", a.dataset.vai === x.target.id));
@@ -944,7 +953,7 @@
       if (x.matches(".riquadro")) alt.push([x.dataset.k !== undefined ? +x.dataset.k : j, Math.round(x.getBoundingClientRect().height)]);
     }
     /* G5 (revisione 12/12/2026): le dimostrazioni e costruzioni passo passo hanno testo e figura piccoli già al 100%, sotto l'85% non si leggono */
-    const minimo = e.matches('.anim[data-anim="g5_passi"], .anim[data-anim="g7_passi"], .anim[data-anim="g8_passi"], .anim[data-anim="g10_passi"]') ? 0.85 : e.matches(".fig-testo, .anim, .sint-blocco, .box-es") || e.querySelector(".sint-blocco, .box-es") ? 0.6 : 0.68;
+    const minimo = e.matches('.anim[data-anim="g5_passi"], .anim[data-anim="g7_passi"], .anim[data-anim="g6_passi"], .anim[data-anim="g8_passi"], .anim[data-anim="g10_passi"], .anim[data-anim="g12_passi"], .anim.g5-dimanim') ? 0.85 : e.matches(".fig-testo, .anim, .sint-blocco, .box-es") || e.querySelector(".sint-blocco, .box-es") ? 0.6 : 0.68;
     return [id, Math.round(e.getBoundingClientRect().height), minimo, e.matches(".fig-testo"), alt];
   };
   window.applicaZoom = function (lista, figure, sposta) {

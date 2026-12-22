@@ -530,6 +530,7 @@ img.foto{display:block;width:100%;height:auto;border:1px solid var(--bordo)}
 .sint-lista .nota{color:var(--testo-2);font-size:.92em}
 .sint-blocco td small{color:var(--testo-2)}
 .sint-blocco .esempio{margin:8px 0}
+@media screen{ .sint-blocco .esempio{margin:26px 0 10px} }   /* la linguetta ESEMPIO non tocca il testo sopra (22/12/2026) */
 @media screen and (max-width:600px){.sint-lista li{grid-template-columns:1fr;gap:0}}
 .sint-blocco .esempio .sint-lista li{grid-template-columns:19em 1fr}
 @media screen and (max-width:600px){.sint-blocco .esempio .sint-lista li{grid-template-columns:1fr}}
@@ -688,7 +689,8 @@ a.bottone-tema:hover .sfondo-tema{color:#fff}
 
 /* ====== CAPITOLO 4 — insiemi e logica ====== */
 /* complementare di un insieme e negazione di una proposizione: segno sopra */
-.compl{text-decoration:overline;text-decoration-thickness:1.3px;text-decoration-skip-ink:none}
+.compl{display:inline-block;white-space:nowrap;border-top:1.3px solid currentColor;line-height:1.05;padding-top:1px;text-indent:0}   /* linea unica e diritta anche sopra ∩, ∪, ∧, ∨ (22/12/2026) */
+.compl .compl{padding-top:2px}   /* doppia negazione: le due linee restano distinte */
 .seg{display:inline-block;border-top:1.2px solid currentColor;line-height:1.05;padding-top:1px;text-indent:0}   /* distanza fra due punti con il segmento sopra (docente, 17/12/2026) */
 .regola.osservazione{background:#eef0f6;border-top-color:#5b5f97} .regola.osservazione>b:first-child{color:#fff;background:#5b5f97}   /* riquadro Osservazione */
 @media print{.regola.osservazione{background:#fff;border-color:#d4d6ea}}
@@ -707,10 +709,29 @@ table.tav tr.evid td{background:#fdf3d6}
 @media screen and (max-width:600px){.tav-lato{float:none}.tav-lato table.tav{margin:8px auto}}
 @media print{.tav-lato{break-inside:avoid}.schema{break-inside:avoid}table.tav{break-inside:avoid}}
 @media screen and (max-width:600px){table.tav{display:table;white-space:normal;margin:8px auto}}
+/* dimostrazioni dei capitoli 4 e 5: «Dim.» nel quadratino, passaggi numerati con il perché, □ in fondo a destra (come nei capitoli di geometria) */
+.c4-dim{margin:10px 0 18px;clear:both;font-family:var(--serif)}
+.c4-dimq{display:inline-block;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.7em;line-height:1.3;letter-spacing:.01em;padding:.1em .42em;border:1px solid #2a2620;color:#1c2333;background:#fff;margin-right:.6em;vertical-align:.14em;text-indent:0;white-space:nowrap}
+ol.passaggi.c4-dl{padding-left:1.7em;list-style:decimal;margin:6px 0 8px}
+ol.passaggi.c4-dl>li{margin:3px 0;padding:2px 0;border:0;line-height:1.75}
+ol.passaggi.c4-dl>li.c4-frase{list-style:none;margin:8px 0 4px -1.7em;font-style:italic}
+ol.passaggi.c4-dl>li.c4-prima{list-style:none;margin-left:-1.7em;padding-left:1.7em;text-indent:-1.7em}
+ol.c4-dl>li.c4-prima *{text-indent:0}
+.c4-dn{margin-right:.4em}
+.c4-dim .c4-fine{position:relative;padding-right:1.7em!important}
+.c4-dim .fine-dim{position:absolute;right:0;bottom:2px;float:none;margin:0;font-style:normal;font-weight:400;font-size:1.15rem;line-height:1.3}
+.c4-dim table.tav{margin:8px auto 10px}
+.c4-dim .c4-scorre{overflow-x:auto;max-width:100%}
+@media screen and (max-width:600px){.c4-dim table.tav th,.c4-dim table.tav td{padding:4px 6px}}
+.regola>b:first-child .c4-nm{letter-spacing:.5px}
+ol.c4-ol{margin:.4em 0;padding-left:1.6em}
+ol.c4-ol>li{margin:.25em 0;text-align:left}
 
 /* ====== CAPITOLO 5 — relazioni e funzioni ====== */
 /* figura più larga (piano cartesiano, partizioni) */
 .fig-testo.larga{width:290px}
+/* simbolo di funzione f: A → B: non va a capo */
+.c5-fn{white-space:nowrap}
 /* più figure affiancate, non flottanti */
 .fig-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin:10px 0 14px;clear:both}
 .fig-riga figure{flex:0 1 200px;margin:0;padding:8px;background:#fff;border:1px solid var(--bordo)}
@@ -1016,6 +1037,7 @@ p.istruzione.consegna b{font-family:var(--sans);font-size:.82em;color:#185a8a;le
 .esempio.e10{display:flow-root}
 /* svolgimenti delle equazioni nella teoria: righe più fitte nei PDF */
 @media print{.passaggi.p10 li{padding:.1em 0;line-height:1.6}}
+.regola>b:first-child .nm10{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi (cap. 10, 11, 17) */
 /* ==== FINE CAPITOLO 10 ==== */
 /* ==== CAPITOLO 11 ==== */
 /* sistemi con la parentesi graffa (le righe sono blocchi: gli apici restano a posto) */
@@ -1058,6 +1080,7 @@ table.tab-int td:first-child,table.tab-int td:nth-child(2){font-family:var(--ser
 .piano-box{text-align:center;margin:10px 0 4px}
 .piano-box svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
 .piano-box .didascalia{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin:4px 0 0}
+table.tab-prop td:first-child{text-align:left!important;min-width:12em;white-space:normal}
 /* ==== FINE CAPITOLO 11 ==== */
 /* ==== CAPITOLO S1 ==== */
 /* tabelle di frequenza nella teoria (class="tab tab-freq") e negli esercizi (class="tab-es tab-freq") */
@@ -1100,6 +1123,10 @@ figure.fig-stat figcaption{font-family:var(--sans);font-size:.8rem;color:var(--t
 }
 table.tab-freq.testo th,table.tab-freq.testo td{white-space:normal;text-align:left}
 #app table.tab-freq{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+/* titoli lunghi dei riquadri sul cellulare: vanno su due righe senza coprire il testo */
+@media screen and (max-width:640px){
+  .capitolo:has(svg[data-d^="s1-"]) .paragrafo :is(.definizione,.regola,.esempio,.attenzione)>b:first-child{position:relative;top:0;left:0;display:block;width:fit-content;margin:-37px 0 14px -17px}
+}
 /* ==== FINE CAPITOLO S1 ==== */
 /* ==== CAPITOLO G1 ==== */
 /* figure geometriche della teoria (class="g1-fig"): al centro, su fondo bianco; caratteri delle etichette in STIX */
@@ -1112,24 +1139,17 @@ figure.g1-fig svg text,.esercizio svg[data-d^="g1-"] text,.g1-anim svg text{font
 figure.g1-fig figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
 .g1-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
 .g1-riga figure.g1-fig{flex:1 1 170px;margin:0;max-width:230px}
+.teoria-pagina .paragrafo > div.g1-riga.g1-riga.g1-riga,.teoria-pagina .paragrafo > div.g1-fianco.g1-fianco.g1-fianco{display:flex}   /* più forte della regola della colonna laterale (flow-root), come nel G5 */
 .g1-fianco{display:flex;gap:16px;align-items:center}
 .g1-fianco-testo{flex:1 1 auto;min-width:0}
 .g1-post .g1-semplice{margin:.55em 0 .1em;padding-top:.45em;border-top:1px dashed #d8c47a;font-size:.96em}
 .g1-post .g1-semplice b{color:#8f6a00;font-weight:700}
 .g1-post ul{margin:.3em 0}
 .g1-fianco figure.g1-fig{flex:0 0 270px;margin:0}
-.g1-teorema .g1-enunciato{font-style:italic;font-weight:700;margin:4px 0 10px}
-.g1-it{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
-.g1-it figure.g1-fig{flex:1 1 280px;max-width:340px;margin:0}
-table.g1-ipotesi{border-collapse:collapse;flex:1 1 220px;font-family:var(--serif)}
-table.g1-ipotesi th{background:var(--blu,#1f4fa3);color:#fff;font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;text-align:left;width:5.5em;vertical-align:top}
-table.g1-ipotesi td{border:1px solid #c9d3e6;padding:6px 10px;background:#fff}
-.g1-dim{margin-top:12px;border-top:1px solid #c9d3e6;padding-top:8px}
-.g1-dim>b{display:block;font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blu,#1f4fa3)}
-.g1-dim ol.passaggi{counter-reset:g1p}
-.g1-dim ol.passaggi>li{counter-increment:g1p}
-.g1-dim ol.passaggi>li::before{content:counter(g1p) ". ";font-weight:700;color:var(--blu,#1f4fa3)}
-.g1-dim ol.passaggi>li:last-child .perche::after,.g1-dim ol.passaggi>li:last-child::after{content:"";display:block;clear:both}
+/* teoremi e dimostrazioni: formato e classi g5-… del blocco CAPITOLO G5 (docente, 12/12/2026) */
+.g5-dimlato svg[data-d^="g1-"] text{font-family:'STIX Two','STIX Two Text','Times New Roman',serif}
+.esempio table.g5-it{margin:10px 0 4px;max-width:560px}
+.esempio .g5-dim{margin:10px 0 0;font-family:var(--serif)}
 /* fine della dimostrazione: quadratino vuoto □ a destra sull'ultima riga (teoria, svolgimenti, animazioni, PDF) */
 .fine-dim{float:right;margin-left:.8em;font-family:'STIX Two','STIX Two Text','Times New Roman',serif;font-style:normal;font-weight:400;font-size:1.05rem;line-height:inherit;color:var(--testo,#1c2333)}
 table.tab.g1-tab{width:auto;margin:12px auto}
@@ -1152,6 +1172,10 @@ table.tab.g1-tab td,table.tab.g1-tab th{text-align:center}
 @keyframes g1disegna{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.g1-anim .g1-traccia{animation:none;stroke-dashoffset:0}}
 .g1-anim .g1-trascina{cursor:grab}
+/* titoli lunghi dei riquadri: sul cellulare vanno su due righe senza coprire il testo (G1 e G2) */
+@media screen and (max-width:640px){
+  .capitolo:has(svg:is([data-d^="g1-"],[data-d^="g2-"])) .paragrafo :is(.definizione,.regola,.esempio,.attenzione)>b:first-child{position:relative;top:0;left:0;display:block;width:fit-content;margin:-37px 0 14px -17px}
+}
 @media screen and (max-width:640px){
   .g1-fianco{flex-direction:column}
   .g1-fianco figure.g1-fig{flex:none;width:100%;max-width:300px;margin:6px auto 0}
@@ -1166,7 +1190,6 @@ table.tab.g1-tab td,table.tab.g1-tab th{text-align:center}
   .g1-riga{break-inside:avoid}
   .g1-riga figure.g1-fig{max-width:52mm}
   .g1-fianco figure.g1-fig{flex:0 0 55mm}
-  .g1-it figure.g1-fig{flex:0 1 70mm}
   .g1-anim .g1-traccia{animation:none;stroke-dashoffset:0}
   #app .esercizio ol.voci.figure svg[data-d^="g1-"]{max-width:30mm!important}
   /* un esercizio con la figura non si spezza: il numero non resta solo in fondo alla pagina (revisione 07/12/2026) */
@@ -1191,6 +1214,7 @@ figure.g2-fig figcaption{font-family:var(--sans);font-size:.8rem;color:var(--tes
 figure.g2-fig.lato{float:right;clear:right;margin:4px 0 12px 22px;max-width:46%}
 .g2-coppia{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px 18px;margin:12px 0;clear:both}
 .g2-coppia figure.g2-fig{margin:0;flex:0 1 auto}
+.teoria-pagina .paragrafo > div.g2-coppia.g2-coppia.g2-coppia{display:flex}   /* più forte della regola della colonna laterale (flow-root), come nel G5 */
 /* teoremi: ipotesi, tesi e figura */
 .g2-itfig{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px;margin:10px 0 2px}
 .g2-itfig>figure.g2-fig{margin:0}
@@ -1218,6 +1242,13 @@ table.g2-it td{padding:6px 12px;border:1px solid var(--bordo);line-height:1.7}
 /* animazione della dimostrazione che si colora riga per riga */
 .g2-dimbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px 22px;align-items:start}
 .g2-dimfig svg{max-width:100%!important}
+/* dimostrazioni nel formato del G5: figura larga (due triangoli affiancati) sopra il testo, a tutta larghezza */
+.g5-dimlato svg.g2-fig,.g5-pbox svg.g2-fig{margin:0 auto}
+.g5-dimcorpo.g2-largo{grid-template-columns:minmax(0,1fr)}
+.g5-dimcorpo.g2-largo>.g5-dimlato{grid-column:1;grid-row:1;position:static;margin-bottom:12px;float:none;width:auto}
+.g5-dimcorpo.g2-largo>.g5-dimtesto{grid-column:1;grid-row:2}
+.g5-dimcorpo.g2-largo .g5-pbox{max-width:560px;margin:0 auto}
+.g5-dimanim svg.g2-fig .g2-on{filter:drop-shadow(0 0 2px #f4c430)}
 .g2-dimbox.g2-largo{grid-template-columns:minmax(0,1fr)}
 .g2-dimbox.g2-largo .g2-dimfig svg{width:min(100%,560px)!important;margin:0 auto}
 .g2-dimdx{min-width:0}
@@ -1278,8 +1309,18 @@ ol.g3-lista li{padding:3px 8px;margin:2px 0;border-left:3px solid transparent;tr
 ol.g3-lista li.g3-ora{background:#eef2f9;border-left-color:var(--blu,#1f4fa3);color:var(--testo,#1c2333)}
 ol.g3-lista li.g3-dopo,ol.g3-lista li.g3-dopo *{color:#6f7782!important}
 ol.g3-lista .perche{display:block;font-size:.9em;color:#5b5446;font-style:italic;line-height:1.4}
-.g3-passi svg .g3-on,.g3-somma svg .g3-on{filter:drop-shadow(0 0 2px #e8a400) drop-shadow(0 0 2px #e8a400)}
-.g3-passi svg.g3-attivo [data-k]:not(.g3-on){opacity:.28}
+.g3-passi svg .g3-on,.g3-dimo svg .g3-on,.g3-somma svg .g3-on{filter:drop-shadow(0 0 2px #e8a400) drop-shadow(0 0 2px #e8a400)}
+.g3-passi svg.g3-attivo [data-k]:not(.g3-on),.g3-dimo svg.g3-attivo [data-k]:not(.g3-on){opacity:.28}
+/* dimostrazioni nel formato del G5 (22/12/2026): elenco, spaziature e □ come nelle altre dimostrazioni */
+ol.g3-lista.g5-elenco{line-height:1.75}
+ol.g3-lista.g5-elenco li{padding:2px 6px;margin:3px 0}
+ol.g3-lista.g5-elenco li.g5-dimprima{margin-left:-1.6em;padding-left:calc(1.6em + 6px)}
+ol.g3-lista.g5-elenco li.g5-fine{padding-right:1.9em}
+.g3-dimo .comandi button:disabled{opacity:.4}
+.g3-dimo .g3-stato{margin-left:0;text-align:center}
+.g3-teo>ul,.g3-teo>ol{margin:4px 0 8px}
+.formula.g3-eq{text-align:left!important}
+@media screen and (max-width:600px){.regola.g3-teo{padding-top:26px}}   /* titoli su due righe */
 .g3-passi .comandi button:disabled,.g3-somma .comandi button:disabled{opacity:.4}
 .g3-com{margin-top:8px}
 .g3-stato{display:inline-grid;vertical-align:middle;font-family:var(--sans);font-size:.92rem;color:var(--testo-2);margin-left:6px;white-space:nowrap}
@@ -1316,6 +1357,7 @@ table.tab.g3-tab td,table.tab.g3-tab th{text-align:center;padding:4px 10px}
   figure.g3-f{padding:6px}
   .g3-pfig{flex-basis:100%}
 }
+@media screen{ .paragrafo > .g3-coppia{display:flex !important} } /* figure affiancate anche con la colonna laterale (22/12/2026), come nel G4 */
 /* ==== FINE CAPITOLO G3 ==== */
 /* ==== CAPITOLO G4 ==== */
 /* figure geometriche (geoG4.py) */
@@ -1400,6 +1442,8 @@ table.g4-tab td,table.g4-tab th{text-align:center}
   .g4-riga figure{flex-basis:140px}
 }
 @media screen{ .paragrafo > .g4-riga{display:flex !important} } /* righe di figure affiancate anche con la colonna laterale (12/12/2026) */
+.g4-teo>ul,.g4-teo>ol{margin:4px 0 8px}
+@media screen and (max-width:600px){.regola.g4-teo{padding-top:26px}}   /* titoli su due righe */
 /* ==== FINE CAPITOLO G4 ==== */
 /* ==== CAPITOLO 12 ==== */
 /* matrici e determinanti: griglia di numeri fra barre (o parentesi) alte, come le parentesi grandi .gp */
@@ -1447,6 +1491,11 @@ table.c12-tab td,table.c12-tab th{text-align:center;vertical-align:middle}
 }
 .c12-foto3{display:flex;gap:6px;justify-content:center;align-items:flex-end;flex-wrap:nowrap}
 .c12-foto3 img.foto{height:120px;width:auto;max-width:33%;object-fit:cover;margin:0}
+/* cellulare: le tabelle dei teoremi vanno a capo invece di uscire dal riquadro (revisione 22/12/2026) */
+@media screen and (max-width:600px){ .regola table.c12-tab td,.regola table.c12-tab th{white-space:normal!important;padding-left:4px;padding-right:4px;font-size:.86em} }
+/* le tre posizioni di due rette affiancate anche con la colonna laterale (revisione 22/12/2026) */
+@media screen{ .teoria-pagina .paragrafo > div.c12-due{display:flex!important} .c12-due>figure{flex-basis:190px} }
+@media screen and (max-width:600px){ .regola.c12-lungo,.definizione.c12-lungo{padding-top:32px} } /* etichette su due righe (verifica 22/12/2026) */
 /* ==== FINE CAPITOLO 12 ==== */
 /* ==== CAPITOLO 13 ==== */
 /* radicali: segno disegnato (maschera, colore del testo), indice piccolo in alto a sinistra, trattino sopra il radicando */
@@ -1467,6 +1516,16 @@ sup.c13-ef .fr>span{padding:0 .1em}
 .c13-rv:has(.canc),.c13-ri:has(.canc){padding-top:.5em}
 .c13-ri .canc::before{font-size:.9em;top:-.95em}
 p:has(.c13-rq .fr),li:has(.c13-rq .fr),div:has(>.c13-rq .fr){line-height:2.1}
+/* teoremi con la dimostrazione (revisione del 22/12/2026): quadratino «Dim.», casi in corsivo, enunciati numerati */
+.c13-dim{margin:10px 0 18px}
+.c13-dimq{display:inline-block;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.7em;line-height:1.3;letter-spacing:.01em;padding:.1em .42em;border:1px solid #2a2620;color:#1c2333;background:#fff;margin-right:.6em;vertical-align:.14em;text-indent:0;white-space:nowrap}
+ol.c13-dl>li{margin:3px 0;line-height:1.75}
+ol.c13-dl>li.c13-frase{font-style:italic;border-bottom:0;padding-bottom:0}
+b.c13-tit i{text-transform:none} /* etichette con formule: lettere minuscole */
+ol.c13-num{margin:.4em 0 .3em;padding-left:1.6em;list-style:decimal}
+ol.c13-num>li{margin:.25em 0}
+@media print{.c13-dim{margin:4px 0 8px}ol.c13-dl>li{break-inside:avoid}ol.c13-dl>li:first-child{break-after:avoid}}
+@media screen and (max-width:600px){.regola:has(+.c13-dim),.c13-lungo{padding-top:26px}.c13-prop,.c13-prop tbody,.c13-prop tr,.c13-prop td{display:block;width:auto}.c13-prop tr{padding:.35em 0;border-bottom:1px solid #ddd6c8}table.c13-prop td{border:0;padding:.1em .5em;white-space:normal}} /* etichette dei teoremi su due righe */
 /* ==== FINE CAPITOLO 13 ==== */
 /* ==== CAPITOLO 14 ==== */
 /* figure del piano cartesiano (retta.py): centrate, più piccole nei PDF */
@@ -1487,6 +1546,9 @@ table.c14-sol{margin-left:auto;margin-right:auto}table.c14-sol td{text-align:cen
 .c14-nw,.anim .lettura .nw{white-space:nowrap}
 /* nei PDF la figura di un esercizio lungo resta sulla pagina del numero e della consegna */
 @media print{.esercizio.spezzabile .fig:has(>svg.c14-es){break-before:avoid}}
+.g8-dimlato figure.g8-fig>.didascalia{margin:6px 4px 4px;font-family:var(--sans);font-size:.82rem;line-height:1.5;font-style:italic;color:var(--testo-2,#5b5648);text-align:center}
+@media print{.g8-dimlato figure.g8-fig>.didascalia{font-size:8pt;margin:1mm 0 0}}
+@media screen and (max-width:600px){.regola.c14-lungo,.regola.c15-lungo{padding-top:36px}}   /* etichette su due righe (verifica 22/12/2026) */
 /* ==== FINE CAPITOLO 14 ==== */
 /* ==== CAPITOLO 15 ==== */
 /* equazioni scritte nel testo della teoria: vanno a capo tutte intere */
@@ -1497,6 +1559,9 @@ table.c14-sol{margin-left:auto;margin-right:auto}table.c14-sol td{text-align:cen
 /* ==== CAPITOLO 16 ==== */
 .c16-nw{white-space:nowrap}
 .p10 li .f10:has(> table.ruffini), .esercizio .f10:has(> table.ruffini){display:block;margin:4px 0 2px 18px}
+.regola table.c16-tab td,.regola table.c16-tab th{text-align:center} .regola table.c16-tab tr>:nth-child(3){white-space:nowrap!important}
+@media screen and (max-width:600px){ .regola table.c16-tab td,.regola table.c16-tab th{white-space:normal!important;padding-left:4px;padding-right:4px;font-size:.86em} }
+@media screen and (max-width:600px){ .regola.c16-lungo,.definizione.c16-lungo{padding-top:32px} } /* etichette su due righe (verifica 22/12/2026) */
 /* ==== FINE CAPITOLO 16 ==== */
 /* ==== CAPITOLO 17 ==== */
 /* i tre schizzi delle parabole (Δ > 0, Δ = 0, Δ < 0) uno accanto all'altro */
@@ -1507,6 +1572,9 @@ svg.c17-schizzo{width:100%;max-width:320px;height:auto;display:block;margin:0 au
 .c17-casi svg.c17-schizzo{max-width:220px}
 svg.c17-schizzo.c17-mini{max-width:170px}
 @media print{.c17-casi{break-inside:avoid}}
+@media screen{ .teoria-pagina .paragrafo > .c17-casi{display:flex!important} }   /* più forte della regola della colonna laterale (flow-root) */
+table.tab-sx17 td{text-align:left!important;white-space:normal!important}
+table.tab-sx17 td:nth-child(2){min-width:9.5em}
 /* ==== FINE CAPITOLO 17 ==== */
 /* ==== CAPITOLO 18 ==== */
 /* schemi dei sistemi e delle unioni negli svolgimenti degli esercizi: un po' più piccoli */
@@ -1515,6 +1583,16 @@ svg.c17-schizzo.c17-mini{max-width:170px}
 .c18-eq{display:inline-block;max-width:100%}
 .c18-val{display:inline-block;min-width:1.9em} /* definizione del valore assoluto: colonna dei valori */
 .c18-via{display:inline-block;color:#8a8580;background:linear-gradient(currentColor,currentColor) 0 55%/100% .07em no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact} /* condizione che si toglie: riga sopra */
+/* teoremi con la dimostrazione (revisione del 22/12/2026): quadratino «Dim.», casi in corsivo, enunciati numerati */
+.c18-dim{margin:10px 0 18px}
+.c18-dimq{display:inline-block;font-family:var(--sans);font-weight:700;font-style:normal;font-size:.7em;line-height:1.3;letter-spacing:.01em;padding:.1em .42em;border:1px solid #2a2620;color:#1c2333;background:#fff;margin-right:.6em;vertical-align:.14em;text-indent:0;white-space:nowrap}
+ol.c18-dl>li{margin:3px 0;line-height:1.75}
+ol.c18-dl>li.c18-frase{font-style:italic;border-bottom:0;padding-bottom:0}
+b.c18-tit i{text-transform:none} /* etichette con formule: lettere minuscole */
+ol.c18-num{margin:.4em 0 .3em;padding-left:1.6em;list-style:decimal}
+ol.c18-num>li{margin:.25em 0}
+@media print{.c18-dim{margin:4px 0 8px}ol.c18-dl>li{break-inside:avoid}ol.c18-dl>li:first-child{break-after:avoid}}
+@media screen and (max-width:600px){.regola:has(+.c18-dim),.c18-lungo{padding-top:26px}} /* etichette dei teoremi su due righe */
 /* ==== FINE CAPITOLO 18 ==== */
 /* ==== CAPITOLO S2 ==== */
 /* tabella a doppia entrata degli esiti (caselle favorevoli colorate) */
@@ -1530,6 +1608,10 @@ figure.fig-stat.urna{max-width:220px}
   figure.fig-stat.urna{max-width:50mm}
   table.tab-prob{break-inside:avoid}
 }
+/* titoli lunghi dei riquadri sul cellulare: vanno su due righe senza coprire il testo */
+@media screen and (max-width:640px){
+  .capitolo:has(svg[data-d^="s2-"]) .paragrafo :is(.definizione,.regola,.esempio,.attenzione)>b:first-child{position:relative;top:0;left:0;display:block;width:fit-content;margin:-37px 0 14px -17px}
+}
 /* ==== FINE CAPITOLO S2 ==== */
 /* ==== CAPITOLO G5 ==== */
 /* figure geometriche (geoG5.py) */
@@ -1539,7 +1621,7 @@ figure.g5-figc figcaption,.g5-riga figcaption{font-family:var(--sans);font-size:
 .fig-testo.g5-figr{width:270px}
 .g5-figr~.definizione,.g5-figr~.regola,.g5-figr~.attenzione,.g5-figr~.esempio,.g5-figr~.approfondimento,.g5-figr~.g5-dim,.g5-figr~.anim,.g5-figr~h3,.g5-figr~.g5-riga,.g5-figr~figure.g5-figc,.g5-figr~table.g5-tab{clear:both}
 .g5-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
-.teoria-pagina .paragrafo > div.g5-riga.g5-riga{display:flex}   /* più forte della regola della colonna laterale (flow-root) */
+.teoria-pagina .paragrafo > div.g5-riga.g5-riga{display:flex!important}   /* più forte della regola della colonna laterale (flow-root) */
 .g5-riga figure{flex:0 1 170px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
 .g5-riga figure svg{display:block;width:100%;height:auto}
 /* teorema: figura e tabella ipotesi / tesi */
@@ -1690,6 +1772,14 @@ table.g5-tab td:first-child{text-align:left}
   .g5-riga figure{flex-basis:140px}
   table.g5-tab{display:block;overflow-x:auto}
 }
+/* sul cellulare le etichette lunghe dei teoremi vanno su due righe: restano nel flusso, così non coprono la prima riga del testo (G5 e G6, 22/12/2026) */
+@media screen and (max-width:600px){
+  .paragrafo:has(svg[data-d^="g5-"],svg[data-d^="g6-"]) :is(.regola,.definizione)>b:first-child{position:relative;top:auto;left:auto;display:table;margin:calc(-13px - 16px) 0 6px calc(-1px - 16px)}
+}
+/* tabella dei quadrilateri inscrivibili e circoscrivibili: sul cellulare entra intera (22/12/2026) */
+@media screen and (max-width:600px){
+  table.g5-tab:has(.g5-no) :is(th,td){font-size:.8rem;line-height:1.35;padding:6px 5px}
+}
 /* ==== FINE CAPITOLO G5 ==== */
 /* ==== CAPITOLO G6 ==== */
 /* figure geometriche (geoG6.py) */
@@ -1802,7 +1892,7 @@ figure.g7-figc figcaption,.g7-riga figcaption{font-family:var(--sans);font-size:
 .fig-testo.g7-figr{width:270px}
 .g7-figr~.definizione,.g7-figr~.regola,.g7-figr~.attenzione,.g7-figr~.esempio,.g7-figr~.approfondimento,.g7-figr~.g7-dim,.g7-figr~.anim,.g7-figr~h3,.g7-figr~.g7-riga,.g7-figr~figure.g7-figc,.g7-figr~table.g7-tab{clear:both}
 .g7-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
-.teoria-pagina .paragrafo > div.g7-riga.g7-riga{display:flex}   /* più forte della regola della colonna laterale (flow-root) */
+.teoria-pagina .paragrafo > div.g7-riga.g7-riga{display:flex!important}   /* più forte della regola della colonna laterale (flow-root) */
 .g7-riga figure{flex:0 1 170px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
 .g7-riga figure svg{display:block;width:100%;height:auto}
 /* teorema: figura e tabella ipotesi / tesi */
@@ -1956,13 +2046,15 @@ table.g7-tab td:first-child{text-align:left}
 /* ---- regole proprie del G7 ---- */
 figure.g7-figc.larga{max-width:560px}
 .g7-riga.larga figure{flex:1 1 220px;max-width:300px}
-@media screen{ .teoria-pagina .paragrafo > div.g7-riga.g7-riga{display:flex} }
+@media screen{ .teoria-pagina .paragrafo > div.g7-riga.g7-riga{display:flex!important} }
 p.g7-semplice{margin:6px 0 0;font-size:.95em}
 .g7-nobr{white-space:nowrap}   /* revisione 14/12/2026: proporzioni nel testo che non si spezzano fra due righe */
 .anim .g7-lettura{font-family:var(--serif);margin:6px 0 0;text-align:center;line-height:1.6}
 .anim .g7-svg + .g7-lettura{margin-top:4px}
 table.g7-tab th .fr{font-size:.95em}
 @media print{ figure.g7-figc.larga{max-width:120mm} .anim .g7-lettura{font-size:9pt} }
+/* sul cellulare le etichette lunghe vanno su due righe: restano nel flusso, così non coprono la prima riga del testo */
+@media screen and (max-width:600px){ .paragrafo:has(svg[data-d^="g7-"]) :is(.regola,.definizione,.esempio,.attenzione)>b:first-child{position:relative;top:auto;left:auto;display:table;margin:calc(-13px - 16px) 0 6px calc(-1px - 16px)} }
 /* ==== FINE CAPITOLO G7 ==== */
 /* ==== CAPITOLO G8 ==== */
 /* figure geometriche (geoG5.py) */
@@ -1972,7 +2064,7 @@ figure.g8-figc figcaption,.g8-riga figcaption{font-family:var(--sans);font-size:
 .fig-testo.g8-figr{width:270px}
 .g8-figr~.definizione,.g8-figr~.regola,.g8-figr~.attenzione,.g8-figr~.esempio,.g8-figr~.approfondimento,.g8-figr~.g8-dim,.g8-figr~.anim,.g8-figr~h3,.g8-figr~.g8-riga,.g8-figr~figure.g8-figc,.g8-figr~table.g8-tab{clear:both}
 .g8-riga{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:12px 0;clear:both}
-.teoria-pagina .paragrafo > div.g8-riga.g8-riga{display:flex}   /* più forte della regola della colonna laterale (flow-root) */
+.teoria-pagina .paragrafo > div.g8-riga.g8-riga{display:flex!important}   /* più forte della regola della colonna laterale (flow-root) */
 .g8-riga figure{flex:0 1 170px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
 .g8-riga figure svg{display:block;width:100%;height:auto}
 /* teorema: figura e tabella ipotesi / tesi */
@@ -2131,7 +2223,8 @@ table.g8-tab td:first-child{text-align:left}
 /* tabelle delle equazioni e delle proprietà delle trasformazioni */
 table.g8-tab .sistema{margin:2px 0}
 .g8-due{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:flex-start;margin:12px 0;clear:both}
-.teoria-pagina .paragrafo > div.g8-due.g8-due{display:flex}
+.teoria-pagina .paragrafo > div.g8-due.g8-due{display:flex!important}
+.g8-nobr{white-space:nowrap}   /* componenti di un vettore, coordinate e simbolo di funzione su una sola riga */
 .g8-due figure{flex:0 1 240px;margin:0;background:#fff;border:1px solid var(--bordo);padding:6px}
 .g8-due figure svg{display:block;width:100%;height:auto}
 .g8-due figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35;text-align:center}
@@ -2148,6 +2241,8 @@ table.g8-tab .sistema{margin:2px 0}
   .capitolo[data-cap="g8"] .esercizio.spezzabile:has(.corpo>.fig svg[data-d^="g8-"]){break-inside:avoid!important}
   .capitolo[data-cap="g8"] .esercizio.spezzabile:has(ol.opzioni){break-inside:avoid!important}
 }
+/* sul cellulare le etichette lunghe vanno su due righe: restano nel flusso, così non coprono la prima riga del testo */
+@media screen and (max-width:600px){ .paragrafo:has(svg[data-d^="g8-"]) :is(.regola,.definizione,.esempio,.attenzione)>b:first-child{position:relative;top:auto;left:auto;display:table;margin:calc(-13px - 16px) 0 6px calc(-1px - 16px)} }
 /* ==== FINE CAPITOLO G8 ==== */
 
 /* ==== TESTO GIUSTIFICATO (sito 09/12/2026; PDF dal 12/12/2026, decisioni del docente) ====
@@ -2858,17 +2953,23 @@ ol.passaggi .c35-fl{display:block;margin:4px 0 2px 1.2em;overflow-x:auto;max-wid
 /* ==== FINE CAPITOLO 35 ==== */
 
 /* ==== INTEGRALI (5° anno, comune ai cap. 40–42) ==== */
-.integ { display: inline-block; white-space: nowrap; margin: 0 0.06em 0 0; line-height: 1; }
-.integ-s { display: inline-block; font-size: 1.7em; line-height: 1; font-style: normal; vertical-align: -0.28em; }
-.integ-e { display: inline-block; vertical-align: -0.62em; font-size: 0.64em; line-height: 1.1; text-align: left; margin-left: 0.02em; }
+/* Il segno ∫ è nella forma alta (carattere «SegnoIntegrale», font/integrale-400-normal.woff2, creato da fai_font_integrale.py):
+   è già centrato sull'asse delle frazioni, quindi l'integranda sta a metà altezza (richiesta del docente, 22/12/2026).
+   Estremi: quello superiore accanto alla punta in alto, quello inferiore accanto alla punta in basso, più a sinistra. */
+.integ { display: inline-block; white-space: nowrap; margin: 0 0.02em 0 0.04em; line-height: 1; }
+.integ-s { display: inline-block; font-family: "SegnoIntegrale", "STIX Two Math", "Cambria Math", serif; font-size: 1em; font-weight: 400; font-style: normal; line-height: normal; vertical-align: baseline; margin-right: -0.1em; }
+.integ-e { display: inline-block; margin-left: 0.07em; vertical-align: -0.8em; font-size: 0.68em; line-height: 1.1; text-align: left; }
 .integ-b, .integ-a { display: block; white-space: nowrap; }
-.integ-b { margin-bottom: 0.85em; }
+.integ-b { margin-bottom: 1.42em; }
+.integ-a { margin-left: -0.5em; }
+.integ-e:has(> .integ-a .fr) .integ-b { margin-bottom: 0.95em; }
 .integ-e sup, .integ-e sub { font-size: 0.8em; }
 .val { display: inline-block; white-space: nowrap; line-height: 1; }
-.val-e { margin-left: 0.06em; vertical-align: -0.5em; }
-.val-e .integ-b { margin-bottom: 0.55em; }
+.val-e { font-size: 0.64em; margin-left: 0.06em; vertical-align: -0.5em; }
+.val-e .integ-a { margin-left: 0; }
+.integ-e.val-e .integ-b { margin-bottom: 0.55em; }
 sub.integ-p, sup.integ-p { font-size: 0.68em; }
-p:has(.integ), li:has(.integ), td:has(.integ), p:has(.val), li:has(.val) { line-height: 2.1; }
+p:has(.integ), li:has(.integ), td:has(.integ), p:has(.val), li:has(.val) { line-height: 2; }
 /* ==== FINE INTEGRALI ==== */
 /* ==== CAPITOLO 37 ==== */
 table.tab.c37-tab{margin:10px auto 14px;width:auto}
@@ -3055,3 +3156,25 @@ p.formula.s6-scorre{text-align:left}
 .s6-nw{white-space:nowrap}
 .fr .s4-bin.s6-bin{margin-top:.16em;margin-bottom:.16em}
 /* ==== FINE CAPITOLO S6 ==== */
+/* revisione della teoria, primi due anni (22/12/2026): coppie di figure affiancate anche con la colonna laterale; etichette su due righe sul cellulare */
+@media screen{ .teoria-pagina .paragrafo > div.coppia-stat.coppia-stat{display:flex!important} }
+@media screen and (max-width:600px){ .regola.et-lunga{padding-top:34px} }
+/* «Prima del come… perché?» a tendina, come le curiosità (docente, 22/12/2026): solo sullo schermo, nei PDF resta aperto */
+@media screen{
+  .paragrafo.storia:has(>.tenda-storia){background:none;border:0;padding:0!important}
+  .paragrafo.storia .riquadro.tenda-storia{margin:0;background:#fbf6ea;border:1px solid #eadfc6}
+  .tenda-storia .riquadro-testa:hover{background:#f5ecd6}
+  .tenda-storia .icona-tonda{background:#8a6a2f;font-size:1.1rem}
+  .tenda-storia .riquadro-tipo{color:#7a5c26}
+  .tenda-storia .riquadro-titolo{font-size:1.3rem}
+  .tenda-storia .riquadro-freccia{color:#6d5332;background:#f1e6cc}
+  .tenda-storia .riquadro-corpo>div>div{padding:12px 32px 22px}
+  .tenda-storia:not(.aperto) .riquadro-corpo>div{visibility:hidden}
+  .tenda-storia.aperto .riquadro-corpo>div>div{border-top-color:#eadfc6}
+}
+@media screen and (max-width:860px){ .tenda-storia .riquadro-corpo>div>div{padding:10px 16px 18px} .tenda-storia .riquadro-titolo{font-size:1.12rem} }
+@media screen{ .riquadro-titolo{text-align:left} .paragrafo.storia:has(>.tenda-storia){background-image:none!important} .paragrafo.storia:has(>.tenda-storia)::before,.paragrafo.storia:has(>.tenda-storia)::after{content:none!important} }
+@media screen and (max-width:600px){ .teoria-pagina .esempio ol.passaggi>li{overflow-wrap:break-word} } /* passaggi molto lunghi: vanno a capo invece di uscire dal riquadro */
+/* angolo con il cappello sul vertice (notazione italiana, Osservazione del G1; docente, 22/12/2026): tratto disegnato, sempre centrato sulla lettera */
+.g1-cap{display:inline-block;position:relative;line-height:1}
+.g1-cap::before{content:"";position:absolute;left:50%;top:-.02em;width:.3em;height:.3em;border-left:.075em solid currentColor;border-top:.075em solid currentColor;transform:translateX(-50%) scaleY(.6) rotate(45deg);transform-origin:center}

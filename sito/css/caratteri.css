@@ -33,3 +33,5 @@
 @font-face{font-family:"Inter";src:url(../font/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(../font/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(../font/inter-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+/* segno di integrale in forma alta: un solo carattere, da STIX Two Math (OFL 1.1) */
+@font-face{font-family:"SegnoIntegrale";src:url(../font/integrale-400-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:block;unicode-range:U+222B}
