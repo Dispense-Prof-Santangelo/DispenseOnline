@@ -264,7 +264,7 @@
         if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${c.titolo}</h3></div><span class="etichetta-presto">in preparazione</span></div>`;
         const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
         const par = ([L.anno1, L.anno2, L.anno3, L.anno4, L.anno5].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
-        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p></div>
+        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p>${(p.note || {})[c] ? `<p class="nota-piano">${p.note[c]}</p>` : ""}</div>
           <div class="azioni"><a class="bottone b-teoria" href="#${c}">Teoria</a><a class="bottone b-esercizi" href="#${c}-esercizi">Esercizi</a></div></div>`;
       }).join("")}</div>`).join("")}
     </div>`);

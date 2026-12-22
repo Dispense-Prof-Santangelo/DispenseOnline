@@ -3178,3 +3178,6 @@ p.formula.s6-scorre{text-align:left}
 /* angolo con il cappello sul vertice (notazione italiana, Osservazione del G1; docente, 22/12/2026): tratto disegnato, sempre centrato sulla lettera */
 .g1-cap{display:inline-block;position:relative;line-height:1}
 .g1-cap::before{content:"";position:absolute;left:50%;top:-.02em;width:.3em;height:.3em;border-left:.075em solid currentColor;border-top:.075em solid currentColor;transform:translateX(-50%) scaleY(.6) rotate(45deg);transform-origin:center}
+
+/* avvertenza sotto un capitolo nell'indice (piani[…].note in catalogo.js) */
+.capitolo-riga .nota-piano{margin:.35rem 0 0;font:500 .82rem/1.4 Inter,system-ui,sans-serif;color:#7a4a00}

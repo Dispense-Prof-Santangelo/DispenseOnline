@@ -14,7 +14,7 @@ window.SCUOLA = {
   indirizzi: [
     { id: "scientifico",       nome: "Liceo Scientifico",                       breve: "Scientifico",          anni: 5, tema: "scientifico" },
     { id: "scienze-applicate", nome: "Liceo Scientifico – Scienze applicate",   breve: "Scienze applicate",    anni: 5, tema: "scienze-applicate" },
-    { id: "tred",              nome: "Liceo TRED (quadriennale)",               breve: "TRED",                 anni: 4, tema: "tred" },
+    { id: "tred",              nome: "Liceo TRED (Transizione Ecologica e Digitale)", breve: "TRED",                 anni: 4, tema: "tred" },
     { id: "linguistico",       nome: "Liceo Linguistico",                       breve: "Linguistico",          anni: 5, tema: "linguistico" },
     { id: "classico",          nome: "Liceo Classico",                          breve: "Classico",             anni: 5, tema: "classico" },
     { id: "artistico",         nome: "Liceo Artistico",                         breve: "Artistico",            anni: 5, tema: "artistico" },
@@ -31,7 +31,7 @@ window.SCUOLA = {
     { id: "matematica", nome: "Matematica", simbolo: "∑", tema: "matematica",
       gruppi: [
         { nome: "Liceo Scientifico e Scienze applicate", percorsi: ["scientifico", "scienze-applicate"] },
-        { nome: "Liceo TRED (quadriennale)",              percorsi: ["tred"] },
+        { nome: "Liceo TRED (Transizione Ecologica e Digitale)", percorsi: ["tred"] },
         { nome: "Liceo Linguistico, Classico e Artistico", percorsi: ["linguistico", "classico", "artistico"] },
         { nome: "Trasporti e Logistica – primo biennio",  percorsi: ["trasporti"], anni: [1, 2] },
         { nome: "Trasporti e Logistica – Logistica",      percorsi: ["logistica"], anni: [3, 4, 5] },
@@ -378,7 +378,52 @@ window.SCUOLA = {
           { titolo: "Dati e previsioni", capitoli: [
             { n: "S4", titolo: "Statistica inferenziale e distribuzioni di probabilità" }] }
         ] },
-      "tred-1": { usa: "scientifico-1" }   // da verificare con la scansione del TRED
+      /* TRED (Transizione Ecologica e Digitale): i capitoli dello scientifico in 4 anni, secondo lo schema degli argomenti
+         dato dal docente (22/12/2026). «note»: avvertenza facoltativa sotto un capitolo nell'indice. */
+      "tred-1": {
+        note: {
+          cap10: "Comprende le equazioni di secondo grado e di grado superiore che si scompongono in fattori (paragrafo 4).",
+          cap11: "Comprende le disequazioni di secondo grado e di grado superiore che si scompongono in fattori (paragrafo 5)." },
+        parti: [
+          { titolo: "Insiemi, numeri e relazioni", capitoli: ["cap4", "cap1", "cap2", "cap3", "cap5"] },
+          { titolo: "Calcolo letterale", capitoli: ["cap6", "cap7", "cap8", "cap9"] },
+          { titolo: "Equazioni, disequazioni e sistemi lineari", capitoli: ["cap10", "cap11", "cap12"] },
+          { titolo: "Geometria euclidea nel piano", capitoli: ["g1", "g2", "g3", "g4"] },
+          { titolo: "Rappresentazione e analisi di dati", capitoli: ["s1"] }
+        ] },
+      "tred-2": {
+        note: {
+          cap12: "Ripresa dal 1° anno.",
+          cap23: "Nei paragrafi 5 e 6 serve un breve richiamo alle trasformazioni dei grafici (capitolo 19, paragrafo 7).",
+          cap24: "Nel paragrafo 5 serve un breve richiamo alle trasformazioni dei grafici (capitolo 19, paragrafo 7)." },
+        parti: [
+          { titolo: "Sistemi lineari e radicali", capitoli: ["cap12", "cap13"] },
+          { titolo: "Piano cartesiano e retta", capitoli: ["cap14"] },
+          { titolo: "Secondo grado e grado superiore", capitoli: ["cap15", "cap16", "cap17", "cap18"] },
+          { titolo: "Geometria euclidea nel piano", capitoli: ["g5", "g6", "g7"] },
+          { titolo: "Trasformazioni geometriche", capitoli: ["g8"] },
+          { titolo: "Geometria analitica: le coniche", capitoli: ["cap21", "cap22", "cap23", "cap24", "cap25"] }
+        ] },
+      "tred-3": {
+        parti: [
+          { titolo: "Funzioni e successioni", capitoli: ["cap19", "cap20"] },
+          { titolo: "Esponenziali e logaritmi", capitoli: ["cap26", "cap27"] },
+          { titolo: "Goniometria e trigonometria", capitoli: ["cap28", "cap29", "cap30", "cap31"] },
+          { titolo: "Numeri complessi", capitoli: ["cap32"] },
+          { titolo: "Trasformazioni nel piano cartesiano", capitoli: ["g11"] },
+          { titolo: "Calcolo combinatorio", capitoli: ["s4"] },
+          { titolo: "Limiti", capitoli: ["cap33", "cap34"] },
+          { titolo: "Approfondimenti", capitoli: ["g10"] }
+        ] },
+      "tred-4": {
+        parti: [
+          { titolo: "Calcolo delle probabilità", capitoli: ["s2", "s5"] },
+          { titolo: "Limiti e continuità", capitoli: ["cap35"] },
+          { titolo: "Derivate e studio di funzione", capitoli: ["cap36", "cap37", "cap38", "cap39"] },
+          { titolo: "Integrali ed equazioni differenziali", capitoli: ["cap40", "cap41", "cap42"] },
+          { titolo: "Distribuzioni di probabilità", capitoli: ["s6"] },
+          { titolo: "Approfondimenti", capitoli: ["s3", "g12"] }
+        ] }
     }
   }
 };
