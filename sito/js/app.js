@@ -130,6 +130,10 @@
   let contesto = null; // briciole di pane da mostrare sopra teoria ed esercizi
   const nomeAnno = n => ["", "Primo", "Secondo", "Terzo", "Quarto", "Quinto"][n] + " anno";
   const disciplina = id => S.discipline.find(d => d.id === id);
+  /* disciplina di un capitolo, dall'inizio del suo id: f1, fl1, ft1 → fisica; cap1, s1, g1 → matematica (22/12/2026) */
+  const discDi = id => (S.discipline.find(d => d.sigla && new RegExp("^" + d.sigla + "[a-z]?\\d").test(id)) || S.discipline[0]).id;
+  const simboloDi = d => d.simbolo[0] === "@" ? TEMI.icona(d.simbolo.slice(1)) : d.simbolo;
+  const previsto = c => typeof c === "string" ? Object.assign({ n: c.replace(/^\D+/, "") }, (S.previsti || {})[c]) : c;   // capitolo non ancora scritto
   const indirizzo = id => S.indirizzi.find(i => i.id === id);
   /* un "percorso" è un indirizzo oppure un'articolazione (es. logistica) */
   function percorso(id) {
@@ -150,22 +154,25 @@
   let percNum = null;                                   // percorso con numerazione propria della pagina aperta
   const TAB_NUM = {}, CAP_NUM = {};
   const haNumeri = perc => { const p = percorso(perc); return !!(p && p.ind && p.ind.numerazione); };
-  function tabellaNumeri(perc) {                        // { cap21: { n: "19", anno: 2 }, … }
-    if (TAB_NUM[perc]) return TAB_NUM[perc];
-    const t = TAB_NUM[perc] = {}, conta = { S: 0, G: 0, "": 0 };
-    for (let a = 1; a <= percorso(perc).anni; a++) ((piano("matematica", perc, a) || { parti: [] }).parti).forEach(pt => pt.capitoli.forEach(c => {
+  function tabellaNumeri(perc, disc = "matematica") {   // { cap21: { n: "19", anno: 2 }, … }; ogni disciplina ha la sua numerazione
+    const ch = perc + "/" + disc; if (TAB_NUM[ch]) return TAB_NUM[ch];
+    const t = TAB_NUM[ch] = {}, conta = { S: 0, G: 0, "": 0 };
+    for (let a = 1; a <= percorso(perc).anni; a++) ((piano(disc, perc, a) || { parti: [] }).parti).forEach(pt => pt.capitoli.forEach(c => {
       if (typeof c !== "string" || t[c]) return;
       const k = /^[sg]/.test(c) ? c[0].toUpperCase() : "";
       t[c] = { n: k + (++conta[k]), anno: a };
     }));
     return t;
   }
-  const numeroCap = (perc, id) => { const t = perc && tabellaNumeri(perc)[id]; return t ? t.n : L.capitoli[id].numero; };
+  const numeroCap = (perc, id) => { const t = perc && tabellaNumeri(perc, discDi(id))[id]; return t ? t.n : L.capitoli[id] ? L.capitoli[id].numero : previsto(id).n; };
   const linkCap = (id, perc = percNum) => (perc ? "#" + perc + "/" : "#") + id;
   const RIF_CAP = /\b([Cc]apitol[oi]|[Cc]ap\.)((?:&nbsp;|\s)+)([SG]?\d+\b(?:(?:&nbsp;|\s)*(?:,|e|–|-|o)(?:&nbsp;|\s)*[SG]?\d+\b)*)/g;
-  function traduciNumeri(perc, testo) {                 // le figure (svg) non si toccano: dal loro contenuto dipende la descrizione
-    const t = tabellaNumeri(perc), nuovo = n => (t[/^[SG]/.test(n) ? n.toLowerCase() : "cap" + n] || { n }).n;
-    return testo.split(/(<svg[\s\S]*?<\/svg>)/).map((z, i) => i % 2 ? z : z.replace(RIF_CAP, (tutto, parola, sp, num) => {
+  function traduciNumeri(perc, testo, disc = "matematica") {                 // le figure (svg) non si toccano: dal loro contenuto dipende la descrizione
+    const sigla = disciplina(disc).sigla || "cap";
+    return testo.split(/(<svg[\s\S]*?<\/svg>)/).map((z, i) => i % 2 ? z : z.replace(RIF_CAP, (tutto, parola, sp, num, pos, intero) => {
+      /* un capitolo di Fisica cita Matematica scrivendo «capitolo 13 di Matematica»: conta la numerazione di Matematica */
+      const mat = disc === "matematica" || /^(?:&nbsp;|\s)+di(?:&nbsp;|\s)+Matematica/.test(intero.slice(pos + tutto.length));
+      const t = tabellaNumeri(perc, mat ? "matematica" : disc), nuovo = n => (t[/^[SG]/.test(n) ? n.toLowerCase() : (mat ? "cap" : sigla) + n] || { n }).n;
       if (!/i$/.test(parola)) return parola + sp + num.replace(/^[SG]?\d+/, nuovo);     // «capitolo 11, 2…»: conta solo il primo
       const v = (num.match(/[SG]?\d+/g)).map(nuovo);
       if (!/[–-]/.test(num) && v.every(x => /^\d/.test(x))) v.sort((a, b) => a - b);
@@ -175,7 +182,7 @@
   function capitoloPer(perc, id) {                      // copia del capitolo con i numeri del percorso
     if (!perc) return L.capitoli[id];
     const ch = perc + "/" + id; if (CAP_NUM[ch]) return CAP_NUM[ch];
-    const copia = x => typeof x === "string" ? (/[Cc]ap(?:itol|\.)/.test(x) ? traduciNumeri(perc, x) : x)
+    const copia = x => typeof x === "string" ? (/[Cc]ap(?:itol|\.)/.test(x) ? traduciNumeri(perc, x, discDi(id)) : x)
       : Array.isArray(x) ? x.map(copia) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, copia(v)])) : x;
     const c = copia(L.capitoli[id]); c.numero = numeroCap(perc, id);
     return CAP_NUM[ch] = c;
@@ -225,7 +232,7 @@
   function docenti() {
     imposta([["Docenti", "#docenti"]]); contesto = null;
     pagina("neutro", `<h1>Area docenti</h1><p class="sottotitolo">Scegli la disciplina: trovi tutte le dispense, ordinate per indirizzo e anno, comprese quelle ancora in revisione.</p>
-      <div class="griglia-ingressi">${S.discipline.map(d => bottoneTema(`#docenti/${d.id}`, d.nome, "Entra ›", d.tema, d.simbolo)).join("")}</div>`);
+      <div class="griglia-ingressi">${S.discipline.map(d => bottoneTema(`#docenti/${d.id}`, d.nome, "Entra ›", d.tema, simboloDi(d))).join("")}</div>`);
   }
   function docentiDisciplina(d) {
     imposta([["Docenti", "#docenti"], [d.nome, `#docenti/${d.id}`]]); contesto = null;
@@ -234,10 +241,10 @@
         const p0 = percorso(g.percorsi[0]), anni = g.anni || Array.from({ length: p0.anni }, (_, i) => i + 1);
         return `<h2 class="gruppo">${g.nome}</h2><div class="griglia-anni">${anni.map((a, i) => {
           const p = piano(d.id, g.percorsi[0], a), y = L.anni[a - 1];
-          const tot = p ? p.parti.reduce((s, pt) => s + pt.capitoli.filter(pronto).length, 0) : 0;
-          return `<a class="carta-anno ${p ? "" : "disattiva"}" ${p ? `href="#docenti/${d.id}/${g.percorsi[0]}-${a}"` : 'aria-disabled="true"'} data-simbolo="${y.simbolo}" style="--c:${y.colore};animation-delay:${i * 0.08}s">
+          const tot = p ? p.parti.reduce((s, pt) => s + pt.capitoli.filter(pronto).length, 0) : 0, prev = p ? p.parti.reduce((s, pt) => s + pt.capitoli.length, 0) : 0;
+          return `<a class="carta-anno ${p ? "" : "disattiva"}" ${p ? `href="#docenti/${d.id}/${g.percorsi[0]}-${a}"` : 'aria-disabled="true"'} data-simbolo="${(d.simboliAnni || [])[a - 1] || y.simbolo}" style="--c:${y.colore};animation-delay:${i * 0.08}s">
             <div class="num">${a}<sup>°</sup></div><div class="etichetta">${nomeAnno(a)}</div>
-            <div class="stato">${p ? `${tot} capitoli pronti · ${contaRevisionati(p)} revisionati` : "In preparazione"}</div></a>`;
+            <div class="stato">${p ? tot || !d.sigla ? `${tot} capitoli pronti · ${contaRevisionati(p)} revisionati` : `${prev} capitoli previsti` : "In preparazione"}</div></a>`;
         }).join("")}</div>`;
       }).join("")}`);
   }
@@ -276,8 +283,8 @@
     pagina(pc.tema, `<h1>${pc.nome}</h1><p class="sottotitolo">${nomeAnno(anno)} · scegli la disciplina.</p>
       ${lista.length ? `<div class="griglia-ingressi">${lista.map(({ d, p }) => {
         const n = contaRevisionati(p);
-        return n ? bottoneTema(`#studenti/${pc.id}/${anno}/${d.id}`, d.nome, `${n} ${n === 1 ? "capitolo" : "capitoli"} ›`, d.tema, d.simbolo)
-          : `<div class="bottone-tema spento" style="--tc:#6f6656"><span class="simbolo">${d.simbolo}</span><span class="scritta">${d.nome}</span><small>In preparazione</small></div>`;
+        return n ? bottoneTema(`#studenti/${pc.id}/${anno}/${d.id}`, d.nome, `${n} ${n === 1 ? "capitolo" : "capitoli"} ›`, d.tema, simboloDi(d))
+          : `<div class="bottone-tema spento" style="--tc:#6f6656"><span class="simbolo">${simboloDi(d)}</span><span class="scritta">${d.nome}</span><small>In preparazione</small></div>`;
       }).join("")}</div>` : `<p class="vuoto-msg">Le dispense di questo anno sono in preparazione.</p>`}`);
   }
   function studentiIndice(pc, anno, d) {
@@ -297,11 +304,11 @@
         ${!studenti && p.pdf ? `<button class="bottone b-pdf" data-pdf="${p.pdf}" data-nome="${p.pdfNome || "Libro dell'anno.pdf"}">${ICONA_PDF} Scarica il libro dell'anno (PDF)</button>` : ""}</div>
       ${parti.map(pt => `<h2 class="parte">${pt.titolo}</h2><div class="lista-capitoli">${pt.capitoli.map(({ c, g: pos }) => {
         const st = `animation-delay:${(k++) * 0.05}s`, cap = pronto(c);
-        const n = cap ? numeroCap(pn, c) : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
-        if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${c.titolo}</h3></div><span class="etichetta-presto">in preparazione</span></div>`;
+        const pv = cap ? null : previsto(c), n = cap || typeof c === "string" ? numeroCap(pn, c) : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
+        if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${pv.titolo}</h3>${pv.paragrafi ? `<p class="paragrafi">${pv.paragrafi}</p>` : ""}</div><span class="etichetta-presto">in preparazione</span></div>`;
         const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
         const par = ([L.anno1, L.anno2, L.anno3, L.anno4, L.anno5].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
-        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p>${(p.note || {})[c] ? `<p class="nota-piano">${pn ? traduciNumeri(pn, p.note[c]) : p.note[c]}</p>` : ""}</div>
+        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p>${(p.note || {})[c] ? `<p class="nota-piano">${pn ? traduciNumeri(pn, p.note[c], d.id) : p.note[c]}</p>` : ""}</div>
           <div class="azioni"><a class="bottone b-teoria" href="${linkCap(c, pn)}">Teoria</a><a class="bottone b-esercizi" href="${linkCap(c, pn)}-esercizi">Esercizi</a></div></div>`;
       }).join("")}</div>`).join("")}
       ${p.esami ? rigaEsami(studenti) : ""}
@@ -357,12 +364,15 @@
   /* briciole sopra teoria ed esercizi: dal percorso da cui si è arrivati, altrimenti area docenti */
   function briciolePrima(cap) {
     if (contesto && (contesto.num || null) === percNum) return contesto.slice();
+    const d = disciplina(discDi(cap.id)), base = [["Docenti", "#docenti"], [d.nome, `#docenti/${d.id}`]];
     if (percNum) {
-      const a = tabellaNumeri(percNum)[cap.id].anno, g = disciplina("matematica").gruppi.find(x => x.percorsi.includes(percNum));
-      return [["Docenti", "#docenti"], ["Matematica", "#docenti/matematica"], [`${g.nome} · ${a}° anno`, `#docenti/matematica/${percNum}-${a}`]];
+      const a = tabellaNumeri(percNum, d.id)[cap.id].anno, g = d.gruppi.find(x => x.percorsi.includes(percNum));
+      return base.concat([[`${g.nome} · ${a}° anno`, `#docenti/${d.id}/${percNum}-${a}`]]);
     }
-    const an = cap.anno || 1;
-    return [["Docenti", "#docenti"], ["Matematica", "#docenti/matematica"], [`Scientifico · ${an}° anno`, `#docenti/matematica/scientifico-${an}`]];
+    /* percorso del capitolo: il primo, nell'ordine dei gruppi, che lo contiene (senza numerazione propria); per Matematica lo scientifico */
+    const an = cap.anno || 1, dove = pc => ((piano(d.id, pc, an) || { parti: [] }).parti).some(pt => pt.capitoli.includes(cap.id));
+    const pc = d.gruppi.flatMap(x => x.percorsi).find(x => !haNumeri(x) && dove(x)) || "scientifico";
+    return base.concat([[`${percorso(pc).breve} · ${an}° anno`, `#docenti/${d.id}/${pc}-${an}`]]);
   }
   /* ---------- PAGINA 4: teoria del capitolo ---------- */
   function teoria(cap) {
@@ -959,9 +969,9 @@
   /* ---------- versione per la stampa (usata per creare i PDF) ---------- */
   window.preparaStampa = function (tipo, opz) {
     barra.classList.add("nascosta");
-    document.body.classList.add("pagina-stampa");
+    document.body.classList.add("pagina-stampa"); document.body.dataset.disc = discDi(tipo);
     const ma = /^anno(\d)$/.exec(tipo), annoPdf = ma ? +ma[1] : 0;
-    const capitoli = annoPdf ? Object.values(L.capitoli).filter(c => c.anno === annoPdf) : [L.capitoli[tipo]];
+    const capitoli = annoPdf ? Object.values(L.capitoli).filter(c => c.anno === annoPdf && discDi(c.id) === "matematica") : [L.capitoli[tipo]];
     let h = "";
     if (annoPdf) {
       h += `<section class="copertina-pdf"><div style="font-size:60pt;font-family:var(--titoli)">∑</div><h1>Matematica</h1><p>${nomeAnno(annoPdf)} · Teoria ed esercizi</p></section>`;
@@ -1582,6 +1592,8 @@
     if (document.body.classList.contains("pagina-stampa")) return;
     const h = location.hash.slice(1) || "home";
     document.body.classList.remove("insegnante");
+    /* colore della disciplina (stile.css, «COLORE DELLA DISCIPLINA») */
+    document.body.dataset.disc = (S.discipline.find(d => h.split("/").includes(d.id)) || { id: discDi(h.split("/").pop()) }).id;
     window.scrollTo(0, 0);
     if (h === "home") return copertina();
     if (h === "note") return paginaNote();
@@ -1614,8 +1626,8 @@
       return d ? studentiIndice(pc, anno, d) : studentiAnno(pc, anno);
     }
     const pn = r.length === 2 && haNumeri(r[0]) ? r[0] : null;       // #tred/cap26: numeri dei capitoli del percorso
-    const m = (pn ? r[1] : h).match(/^(cap\d+|s\d+|g\d+)(-esercizi)?$/);
-    if (m && L.capitoli[m[1]] && (!pn || tabellaNumeri(pn)[m[1]])) {
+    const m = (pn ? r[1] : h).match(/^(cap\d+|s\d+|g\d+|f[a-z]?\d+)(-esercizi)?$/);
+    if (m && L.capitoli[m[1]] && (!pn || tabellaNumeri(pn, discDi(m[1]))[m[1]])) {
       percNum = pn;
       const c = capitoloPer(pn, m[1]);
       m[2] ? esercizi(c) : teoria(c);

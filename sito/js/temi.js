@@ -44,7 +44,7 @@
   const T = {
     neutro:      { colore: "#1f4fa3", segni: ["A", "π", "α", "?", "!", "@libro", "@matita", "∑", "Ω", "@fumetto", "x", "1", "2", "3"] },
     matematica:  { colore: "#1f4fa3", segni: MAT },
-    fisica:      { colore: "#1f6f8b", segni: ["F = ma", "E = mc²", "λ", "Ω", "v", "g", "Δt", "@atomo", "ħ", "∇", "°C", "Hz", "J", "W", "N"] },
+    fisica:      { colore: "#1e7a3a", segni: ["F = ma", "E = mc²", "λ", "Ω", "v", "g", "Δt", "@atomo", "ħ", "∇", "°C", "Hz", "J", "W", "N"] },
     scientifico: { colore: "#1f4fa3", segni: ["π", "∑", "√", "∫", "E = mc²", "H₂O", "@atomo", "Δ", "λ", "∞", "@provetta", "F = ma", "x²", "θ", "CO₂", "sin", "@libro"] },
     "scienze-applicate": { colore: "#1f6f8b", segni: ["</>", "{ }", "01", "10", "if", "@chip", "@atomo", "CO₂", "DNA", "∑", "Δt", "@provetta", "λ", "f(x)", "for", "π"] },
     tred:        { colore: "#5a3fa8", segni: ["@foglia", "@pala", "@goccia", "0", "1", "@foglia", "CO₂", "O₂", "@pala", "01", "☀", "@goccia"] },
