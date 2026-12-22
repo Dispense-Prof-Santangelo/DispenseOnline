@@ -3193,7 +3193,7 @@ p.formula.s6-scorre{text-align:left}
 .pag-esame .ep-t{font-family:var(--sans);font-size:1rem;color:#185a8a;margin:22px 0 6px;padding-bottom:4px;border-bottom:1px solid #c5ddf0}
 .pag-esame .svolgimento>div>.ep-t:first-child{margin-top:6px}
 .ep-idea,.ep-att{background:#fff;border:1px solid #c5ddf0;padding:10px 14px;margin:8px 0;line-height:1.7}.ep-att{background:#fdf6e3;border-color:#e6d3a3}
-.ep-idea>b,.ep-att>b{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#185a8a;margin-right:6px}.ep-att>b{color:#7a4a00}
+.ep-idea>b:first-child,.ep-att>b:first-child{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#185a8a;margin-right:6px}.ep-att>b:first-child{color:#7a4a00}
 .pag-esame .svolgimento>div{counter-reset:ep}   /* i passaggi si numerano di seguito in tutto lo svolgimento */
 ol.ep{list-style:none;margin:8px 0;padding:0;text-align:left}.pag-esame .ep-a,.pag-esame .ep-p{text-align:left}
 .pag-esame table.qsegni td.pt span{font-weight:400}

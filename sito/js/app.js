@@ -331,7 +331,9 @@
   }
   function esamiProva(E) {
     imposta(bricioleEsami().concat([[E.titolo, "#esami/" + E.id]]));
-    const ripassa = l => l.length ? `<div class="ep-rip"><b>Da ripassare</b> ${l.map(x => `<a href="#${x.cap}" data-salta="${x.par}">capitolo ${x.n}, paragrafo ${x.par.slice(1)}, ${x.tit}</a>`).join(" · ")}</div>` : "";
+    /* chi arriva dal TRED trova nei rimandi i numeri del TRED; un capitolo fuori dal suo piano resta con il numero dello scientifico */
+    const pn = contesto && contesto.esami ? contesto.num : null, dove = c => linkCap(c, pn && tabellaNumeri(pn)[c] ? pn : null);
+    const ripassa = l => l.length ? `<div class="ep-rip"><b>Da ripassare</b> ${l.map(x => `<a href="${dove(x.cap)}" data-salta="${x.par}">capitolo ${dove(x.cap) === "#" + x.cap ? x.n : numeroCap(pn, x.cap)}, paragrafo ${x.par.slice(1)}, ${x.tit}</a>`).join(" · ")}</div>` : "";
     const blocco = (d, id, et) => `<div class="esercizio" id="${id}"><div class="nr"><span>${et}</span></div><div class="corpo"><div class="ep-testo"><p>${d.t}</p></div>
       <button class="mostra-svolg" aria-expanded="false">Mostra svolgimento e soluzione</button><div class="svolgimento"><div>${d.sv}${ripassa(d.rip)}</div></div></div></div>`;
     const qui = "#esami/" + E.id;

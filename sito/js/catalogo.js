@@ -440,6 +440,7 @@ window.SCUOLA = {
           { titolo: "Geometria", capitoli: ["g10", "g11"] }
         ] },
       "tred-4": {
+        esami: true,   /* la stessa voce «Esami di Stato», nell'ultimo anno del quadriennale */
         note: {
           s3: "Approfondimento.",
           g12: "Approfondimento." },
