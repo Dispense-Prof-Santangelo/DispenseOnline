@@ -309,7 +309,7 @@
   }
   /* ---------- ESAMI DI STATO (22/12/2026): capitolo speciale senza numero, in fondo all'indice dell'ultimo anno ----------
      Elenco delle prove in catalogo.js (SCUOLA.esami); ogni prova pronta è js/esami-<id>.js (generata da esame_….py). */
-  const ICONA_ESAMI = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.6V16c1.6 1.5 3.7 2.2 6 2.2s4.4-.7 6-2.2v-4.4M22 9.5V15"/></svg>`;
+  const ICONA_ESAMI = `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M13 3.055a9 9 0 1 0 7.941 7.945"/><path d="M15 6v3h3l3-3h-3V3z"/><path d="M15 9l-3 3"/></svg>`;   /* bersaglio, scelta del docente (22/12/2026); disegno «target-arrow» di Tabler Icons, licenza MIT */
   const proveEsami = soloRev => S.esami.prove.filter(q => !soloRev || (q.stato === "revisionata" && (L.esami || {})[q.id]));
   function rigaEsami(studenti) {
     if (studenti && !proveEsami(true).length) return "";
@@ -325,7 +325,7 @@
     pagina("matematica", `<div class="contenitore indice-tema"><div class="intestazione-anno"><div><h1>${S.esami.titolo}</h1><p>${S.esami.sottotitolo}</p></div></div>
       ${anni.map(a => `<h2 class="parte">Anno ${a}</h2><div class="lista-capitoli">${P.filter(q => q.anno === a).map(q => {
         const ok = (L.esami || {})[q.id], badge = stud ? "" : `<span class="stato-cap ${q.stato === "revisionata" ? "ok" : "rev"}">${q.stato === "revisionata" ? "revisionato" : "in revisione"}</span>`;
-        return ok ? `<div class="capitolo-riga"><div class="n anno">${a}</div><div><h3>Sessione ${q.sessione.toLowerCase()} ${badge}</h3><p class="paragrafi">2 problemi e 8 quesiti, con lo svolgimento passo passo${q.data ? " · prova del " + q.data : ""}</p></div>
+        return ok ? `<div class="capitolo-riga"><div class="n anno">${a}</div><div><h3>Sessione ${q.sessione.toLowerCase()} ${badge}</h3><p class="paragrafi">2 problemi e 8 quesiti${q.data ? " · prova del " + q.data : ""}</p></div>
           <div class="azioni"><a class="bottone b-teoria" href="#esami/${q.id}">Apri la prova</a></div></div>`
           : `<div class="capitolo-riga prossimamente"><div class="n anno">${a}</div><div><h3>Sessione ${q.sessione.toLowerCase()}</h3></div><span class="etichetta-presto">in preparazione</span></div>`; }).join("")}</div>`).join("")}</div>`);
   }

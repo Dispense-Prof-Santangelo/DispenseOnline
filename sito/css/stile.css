@@ -3183,7 +3183,7 @@ p.formula.s6-scorre{text-align:left}
 .capitolo-riga .nota-piano{margin:.35rem 0 0;font:500 .82rem/1.4 Inter,system-ui,sans-serif;color:#7a4a00}
 
 /* ==== ESAMI DI STATO (22/12/2026) ==== */
-.riga-esami .n{background:#7a4a00}.riga-esami .n svg{display:block}
+.riga-esami .n svg{display:block}
 .capitolo-riga .n.anno{font-size:1.05rem}
 .pag-esame .testata-capitolo .grande svg{width:1em;height:1em}
 .ep-regole{border:1px solid #dde5ee;background:#fff;padding:12px 18px;margin:0 0 18px;font-size:.95rem}.ep-regole p{margin:4px 0}

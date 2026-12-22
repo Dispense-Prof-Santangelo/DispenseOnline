@@ -125,9 +125,10 @@ window.SCUOLA = {
      Le prove si vedono nell'elenco dalla più recente; una prova è pronta quando esiste js/esami-<id>.js (incluso in index.html). */
   esami: {
     titolo: "Esami di Stato",
-    sottotitolo: "La seconda prova di matematica del liceo scientifico, con gli svolgimenti spiegati passo passo.",
+    sottotitolo: "In questa pagina trovi le seconde prove di matematica assegnate negli ultimi anni agli studenti del liceo scientifico e dell'opzione scienze applicate. Prova prima a risolverle per conto tuo, poi confronta il tuo lavoro con gli svolgimenti.",
     sommario: "Le seconde prove degli ultimi anni · Sessioni ordinaria, suppletiva e straordinaria · Svolgimenti nel dettaglio, con grafici interattivi",
     prove: [
+      { id: "2026-ordinaria", anno: 2026, sessione: "Ordinaria", stato: "in revisione", data: "19 giugno 2026" },
       { id: "2025-ordinaria", anno: 2025, sessione: "Ordinaria", stato: "in revisione", data: "19 giugno 2025" },
       { id: "2025-suppletiva", anno: 2025, sessione: "Suppletiva", stato: "in revisione" },
       { id: "2025-straordinaria", anno: 2025, sessione: "Straordinaria", stato: "in revisione" },
