@@ -13049,6 +13049,765 @@
     disegna();
   };
   /* ==== FINE CAPITOLO 41 ==== */
+  /* ==== CAPITOLO 42 ==== */
+  /* helper propri del capitolo 42 (prefisso C42): gli stessi del 41, più campo, curve tagliate e ciclo di animazione */
+  const C42n = (v, d) => { const k = Math.pow(10, d === undefined ? 2 : d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d === undefined ? 2 : d).replace(".", ","); };
+  const C42t = v => C42n(v, 2).replace(/,?0+$/, "");   /* numeri delle tacche senza zeri finali */
+  const C42fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  function C42range(com, et, min, max, step, val, cb, fmt) {
+    const l = H("label", {}, com, `<span>${et}</span> `);
+    const r = H("input", { type: "range", min, max, step, value: val }, l);
+    const o = H("output", {}, l, fmt ? fmt(+val) : C42n(+val));
+    r.addEventListener("input", () => { o.innerHTML = fmt ? fmt(+r.value) : C42n(+r.value); cb(+r.value); });
+    return r;
+  }
+  function C42txt(par, x, y, t, col, size, anchor, it) {
+    return S("text", { x, y, "font-size": size || 13, "font-family": "serif", "font-weight": 700, "font-style": it ? "italic" : "normal", "text-anchor": anchor || "middle", fill: col || C.testo, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, par, t);
+  }
+  /* sistema di riferimento: finestra [x0; x1] × [y0; y1] nel rettangolo (L, T, W, Hh) */
+  function C42rif(g, L, T, W, Hh, x0, x1, y0, y1, tx, ty, nx, ny, fmtx) {
+    const X = x => L + (x - x0) / (x1 - x0) * W, Y = y => T + (y1 - y) / (y1 - y0) * Hh;
+    for (const v of tx || []) S("line", { x1: X(v), y1: T, x2: X(v), y2: T + Hh, stroke: "#ece5d6", "stroke-width": 1 }, g);
+    for (const v of ty || []) S("line", { x1: L, y1: Y(v), x2: L + W, y2: Y(v), stroke: "#ece5d6", "stroke-width": 1 }, g);
+    const ay = Math.min(Math.max(Y(0), T), T + Hh), ax = Math.min(Math.max(X(0), L), L + W);
+    S("line", { x1: L - 4, y1: ay, x2: L + W + 6, y2: ay, stroke: C.testo, "stroke-width": 1.2 }, g);
+    S("line", { x1: ax, y1: T + Hh + 4, x2: ax, y2: T - 6, stroke: C.testo, "stroke-width": 1.2 }, g);
+    for (const v of tx || []) { if (!v) continue; S("text", { x: X(v), y: ay + 13, "font-size": 10, "text-anchor": "middle", fill: "#5a5448", "font-family": "serif" }, g, fmtx ? fmtx(v) : C42t(v)); }
+    for (const v of ty || []) { if (!v) continue; S("text", { x: ax - 4, y: Y(v) + 3.5, "font-size": 10, "text-anchor": "end", fill: "#5a5448", "font-family": "serif" }, g, C42t(v)); }
+    C42txt(g, L + W + 4, ay - 7, nx || "x", C.testo, 12, "middle", true);
+    C42txt(g, ax + 9, T - 2, ny || "y", C.testo, 12, "middle", true);
+    return [X, Y];
+  }
+  function C42curva(g, X, Y, f, a, b, col, w, tratt) {
+    const pts = [];
+    for (let k = 0; k <= 300; k++) { const t = a + (b - a) * k / 300; pts.push(`${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`); }
+    S("polyline", { points: pts.join(" "), fill: "none", stroke: col, "stroke-width": w || 2.4, "stroke-dasharray": tratt ? "6 4" : "none", "stroke-linejoin": "round" }, g);
+  }
+  function C42pt(g, p, col, nome, dx, dy) {
+    S("circle", { cx: p[0], cy: p[1], r: 4.2, fill: col, stroke: "#fff", "stroke-width": 1.2 }, g);
+    if (nome) C42txt(g, p[0] + (dx === undefined ? 8 : dx), p[1] + (dy === undefined ? -7 : dy), nome, col, 13);
+  }
+
+  function C42quadro(box, W, Hh, nome) {
+    const s = svg(box, W, Hh); s.style.maxWidth = W + "px"; s.style.display = "block"; s.style.margin = "0 auto"; s.setAttribute("data-d", "anim-" + nome); return s;
+  }
+  /* curva y(x) tagliata dalla finestra: X, Y scale; [y0; y1] ordinate visibili */
+  function C42linea(g, X, Y, pts, y0, y1, col, w, tratt) {
+    let d = "", su = false;
+    for (const [x, y] of pts) {
+      if (y === null || !isFinite(y) || y < y0 || y > y1) { su = false; continue; }
+      d += (su ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); su = true;
+    }
+    if (d) S("path", { d, fill: "none", stroke: col, "stroke-width": w || 2.6, "stroke-dasharray": tratt ? "6 4" : "none", "stroke-linejoin": "round" }, g);
+  }
+  const C42camp = (f, a, b, n) => { const o = []; for (let k = 0; k <= (n || 300); k++) { const x = a + (b - a) * k / (n || 300); o.push([x, f(x)]); } return o; };
+  /* un solo ciclo di animazione: passo(dt in secondi) finché il pulsante non lo ferma o la pagina cambia */
+  function C42ciclo(el, passo) {
+    let id = null, t0 = null;
+    const giro = t => { if (!el.isConnected) { id = null; return; } const dt = t0 === null ? 0 : Math.min(0.05, (t - t0) / 1000); t0 = t; if (passo(dt) === false) { id = null; t0 = null; return; } id = requestAnimationFrame(giro); };
+    return { alterna() { if (id) { cancelAnimationFrame(id); id = null; t0 = null; } else { t0 = null; id = requestAnimationFrame(giro); } } };
+  }
+
+  /* 42-1 ─ Campo delle pendenze con il punto iniziale da spostare e la soluzione (Runge-Kutta) */
+  ANIM.campo42 = function (el, stampa) {
+    const EQ = [
+      { nome: "<i>y</i>′ = <i>x</i> − <i>y</i>", f: (x, y) => x - y, nota: "Tutte le soluzioni si avvicinano verso destra alla retta <i>y</i> = <i>x</i> − 1." },
+      { nome: "<i>y</i>′ = cos <i>x</i>", f: x => Math.cos(x), nota: "Il secondo membro dipende solo da <i>x</i>: sulla stessa retta verticale i trattini sono paralleli e le soluzioni sono traslate in verticale." },
+      { nome: "<i>y</i>′ = " + C42fr("<i>y</i>", 2), f: (x, y) => y / 2, nota: "Il secondo membro dipende solo da <i>y</i>: sulla stessa retta orizzontale i trattini sono paralleli. L'asse <i>x</i> è una soluzione." },
+      { nome: "<i>y</i>′ = −" + C42fr("<i>xy</i>", 2), f: (x, y) => -x * y / 2, nota: "Le soluzioni sono simmetriche rispetto all'asse <i>y</i> e si avvicinano all'asse <i>x</i> da entrambe le parti." }
+    ];
+    let q = 0, x0 = 0, y0 = 2;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const s = C42quadro(box, 520, 400, "campo42");
+    const L = 36, T0 = 20, W = 450, Hh = 350, a = -4, b = 5, c = -3.5, d = 3.5;
+    const X = x => L + (x - a) / (b - a) * W, Y = y => T0 + (d - y) / (d - c) * Hh;
+    let rx, ry;
+    const sync = () => { if (rx) { rx.value = x0; rx.nextElementSibling.textContent = C42n(x0, 1); ry.value = y0; ry.nextElementSibling.textContent = C42n(y0, 1); } };
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      rx = C42range(com, "<i>x</i><sub>0</sub> =", -4, 5, 0.1, x0, v => { x0 = v; disegna(); }, v => C42n(v, 1));
+      ry = C42range(com, "<i>y</i><sub>0</sub> =", -3.4, 3.4, 0.1, y0, v => { y0 = v; disegna(); }, v => C42n(v, 1));
+      bottone(com, "Cambia equazione", () => { q = (q + 1) % EQ.length; disegna(); });
+      const muovi = e => { const r = s.getBoundingClientRect(), k = 520 / r.width;
+        x0 = Math.max(a, Math.min(b, a + ((e.clientX - r.left) * k - L) / W * (b - a))); y0 = Math.max(-3.4, Math.min(3.4, d - ((e.clientY - r.top) * k - T0) / Hh * (d - c)));
+        x0 = Math.round(x0 * 10) / 10; y0 = Math.round(y0 * 10) / 10; sync(); disegna(); };
+      let giu = false;
+      s.style.touchAction = "pan-y"; s.style.cursor = "crosshair";
+      s.addEventListener("pointerdown", e => { giu = true; try { s.setPointerCapture(e.pointerId); } catch (_) {} muovi(e); });
+      s.addEventListener("pointermove", e => { if (giu) muovi(e); });
+      for (const n of ["pointerup", "pointercancel"]) s.addEventListener(n, () => { giu = false; });
+    }
+    function sol(verso) {
+      const f = EQ[q].f, h = 0.02 * verso, p = [[x0, y0]]; let x = x0, y = y0;
+      while (verso > 0 ? x < b : x > a) {
+        const k1 = f(x, y), k2 = f(x + h / 2, y + h / 2 * k1), k3 = f(x + h / 2, y + h / 2 * k2), k4 = f(x + h, y + h * k3);
+        y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); x += h; if (Math.abs(y) > 30) break; p.push([x, y]);
+      }
+      return p;
+    }
+    function disegna() {
+      s.innerHTML = "";
+      C42rif(s, L, T0, W, Hh, a, b, c, d, [-3, -2, -1, 1, 2, 3, 4], [-3, -2, -1, 1, 2, 3]);
+      let dd = "";
+      for (let i = -8; i <= 10; i++) for (let j = -7; j <= 7; j++) {
+        const x = i / 2, y = j / 2, m = EQ[q].f(x, y), n = Math.hypot(1, m), l = 9;
+        dd += `M${(X(x) - l / n).toFixed(1)} ${(Y(y) + l * m / n).toFixed(1)}L${(X(x) + l / n).toFixed(1)} ${(Y(y) - l * m / n).toFixed(1)}`;
+      }
+      S("path", { d: dd, stroke: "#9a9384", "stroke-width": 1.5, fill: "none", "stroke-linecap": "round" }, s);
+      C42linea(s, X, Y, sol(-1), c, d, C.blu, 2.8); C42linea(s, X, Y, sol(1), c, d, C.blu, 2.8);
+      C42pt(s, [X(x0), Y(y0)], C.rosso);
+      const m = EQ[q].f(x0, y0);
+      lett.innerHTML = `Equazione ${EQ[q].nome}. Punto iniziale (${C42n(x0, 1)}; ${C42n(y0, 1)}), dove la pendenza della soluzione è ${C42n(m, 2)}. ${EQ[q].nota}`;
+    }
+    disegna();
+  };
+
+  /* 42-2 ─ Dalle radici dell'equazione caratteristica al grafico della soluzione con y(0) = 1, y′(0) = 0 */
+  ANIM.caratteristica42 = function (el, stampa) {
+    let b = 1, c = 9;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const s = C42quadro(box, 600, 290, "caratteristica42");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C42range(com, "<i>b</i> =", -2, 8, 0.5, b, v => { b = v; disegna(); }, v => C42n(v, 1));
+      C42range(com, "<i>c</i> =", 0, 16, 0.5, c, v => { c = v; disegna(); }, v => C42n(v, 1));
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const D = b * b - 4 * c;
+      const [X, Y] = C42rif(s, 34, 26, 200, 230, -8.5, 3, -4.6, 4.6, [-8, -6, -4, -2, 2], [-4, -2, 2, 4], "Re", "Im");
+      const [X2, Y2] = C42rif(s, 290, 26, 280, 230, -0.2, 6.2, -2.2, 2.2, [1, 2, 3, 4, 5, 6], [-2, -1, 1, 2]);
+      let f, t;
+      const lam = "λ<sup>2</sup> " + (b === 0 ? "" : (b < 0 ? "− " : "+ ") + (Math.abs(b) === 1 ? "" : C42t(Math.abs(b))) + "λ ") + (c === 0 ? "" : "+ " + C42t(c)) + " = 0";
+      if (D > 1e-9) {
+        const r = Math.sqrt(D), l1 = (-b + r) / 2, l2 = (-b - r) / 2, c1 = -l2 / (l1 - l2), c2 = 1 - c1;
+        f = x => c1 * Math.exp(l1 * x) + c2 * Math.exp(l2 * x);
+        C42pt(s, [X(l1), Y(0)], C.rosso); C42pt(s, [X(l2), Y(0)], C.rosso);
+        t = `Δ &gt; 0, due radici reali λ<sub>1</sub> ≈ ${C42n(l1)} e λ<sub>2</sub> ≈ ${C42n(l2)}. La soluzione è una somma di esponenziali e non oscilla.`;
+      } else if (D > -1e-9) {
+        const l = -b / 2; f = x => (1 - l * x) * Math.exp(l * x); C42pt(s, [X(l), Y(0)], C.rosso);
+        t = `Δ = 0, una radice doppia λ<sub>1</sub> = ${C42t(l)}. La soluzione è del tipo (<i>c</i><sub>1</sub> + <i>c</i><sub>2</sub><i>x</i>)<i>e</i><sup>λ<sub>1</sub><i>x</i></sup>.`;
+      } else {
+        const al = -b / 2, be = Math.sqrt(-D) / 2; f = x => Math.exp(al * x) * (Math.cos(be * x) - al / be * Math.sin(be * x));
+        C42pt(s, [X(al), Y(be)], C.rosso); C42pt(s, [X(al), Y(-be)], C.rosso);
+        S("line", { x1: X(al), y1: Y(be), x2: X(al), y2: Y(-be), stroke: C.rosso, "stroke-width": 1, "stroke-dasharray": "3 3" }, s);
+        t = `Δ &lt; 0, due radici complesse con α = ${C42t(al)} e β ≈ ${C42n(be)}. La soluzione oscilla, con ampiezza ${al < 0 ? "che diminuisce" : al > 0 ? "che aumenta" : "costante"}.`;
+      }
+      C42linea(s, X2, Y2, C42camp(f, 0, 6.1, 500), -2.2, 2.2, C.blu, 2.6);
+      C42pt(s, [X2(0), Y2(1)], C.verde);
+      lett.innerHTML = `Equazione <i>y</i>″ + <i>by</i>′ + <i>cy</i> = 0 con <i>b</i> = ${C42n(b, 1)} e <i>c</i> = ${C42n(c, 1)}; equazione caratteristica ${lam}. ${t} A sinistra le radici nel piano di Gauss, a destra la soluzione con <i>y</i>(0) = 1 e <i>y</i>′(0) = 0.`;
+    }
+    disegna();
+  };
+
+  /* 42-3 ─ Crescita esponenziale e logistica */
+  ANIM.crescita42 = function (el, stampa) {
+    let r = 0.5, N0 = 50, K = 800;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const s = C42quadro(box, 540, 320, "crescita42");
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C42range(com, "<i>r</i> =", 0.1, 1, 0.05, r, v => { r = v; disegna(); });
+      C42range(com, "<i>N</i><sub>0</sub> =", 10, 1000, 10, N0, v => { N0 = v; disegna(); }, v => String(v));
+      C42range(com, "<i>K</i> =", 200, 1000, 50, K, v => { K = v; disegna(); }, v => String(v));
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const [X, Y] = C42rif(s, 48, 22, 450, 260, 0, 20, 0, 1100, [5, 10, 15, 20], [200, 400, 600, 800, 1000], "t", "N");
+      const bb = (K - N0) / N0, lo = t => K / (1 + bb * Math.exp(-r * t));
+      S("line", { x1: X(0), y1: Y(K), x2: X(20), y2: Y(K), stroke: C.grigio, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, s);
+      C42txt(s, X(20) - 4, Y(K) - 6, "K", C.testo, 13, "end", true);
+      C42linea(s, X, Y, C42camp(t => N0 * Math.exp(r * t), 0, 20, 800), 0, 1100, "#c8621f", 2.2, true);
+      C42linea(s, X, Y, C42camp(lo, 0, 20), 0, 1100, C.blu, 2.8);
+      const tf = Math.log(bb) / r;
+      let t;
+      if (N0 < K / 2 && tf <= 20) { C42pt(s, [X(tf), Y(K / 2)], C.rosso, "F", 12, 4); t = `La crescita è massima nel flesso F, per <i>t</i> ≈ ${C42n(tf, 1)}, quando <i>N</i> = ${C42n(K / 2, 0)}.`; }
+      else if (N0 < K / 2) t = "Il flesso è fuori dalla finestra, a destra.";
+      else if (N0 < K) t = "La popolazione parte da più di metà di <i>K</i> (o da metà), quindi la crescita rallenta fin dall'inizio.";
+      else if (N0 === K) t = "La popolazione è già uguale a <i>K</i> e resta costante.";
+      else t = "La popolazione parte sopra <i>K</i> e diminuisce verso <i>K</i>.";
+      C42pt(s, [X(0), Y(N0)], C.verde);
+      lett.innerHTML = `Curva blu, modello logistico <i>N</i>′ = <i>rN</i>${"<span style='white-space:nowrap'>(1 − <i>N</i>/<i>K</i>)</span>"}. Curva arancione tratteggiata, crescita esponenziale <i>N</i>′ = <i>rN</i>. Dopo 10 unità di tempo il modello logistico dà circa ${C42n(lo(10), 0)} individui, quello esponenziale circa ${C42n(N0 * Math.exp(r * 10), 0).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")}. ${t}`;
+    }
+    disegna();
+  };
+
+  /* 42-4 ─ Raffreddamento o riscaldamento di una bevanda */
+  ANIM.raffreddamento42 = function (el, stampa) {
+    let Ti = 90, Ta = 20, k = 0.05, t = stampa ? 20 : 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const s = C42quadro(box, 600, 310, "raffreddamento42");
+    let rt; const f = x => Ta + (Ti - Ta) * Math.exp(-k * x);
+    const cic = C42ciclo(el, dt => { t += dt * 8; if (t >= 60) t = 60; rt.value = t; rt.nextElementSibling.textContent = C42n(t, 0); disegna(); return t < 60; });
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C42range(com, "temperatura iniziale", 0, 100, 1, Ti, v => { Ti = v; disegna(); }, v => v + "\u00a0°C");
+      C42range(com, "ambiente", 0, 40, 1, Ta, v => { Ta = v; disegna(); }, v => v + "\u00a0°C");
+      C42range(com, "<i>k</i> =", 0.01, 0.15, 0.01, k, v => { k = v; disegna(); });
+      rt = C42range(com, "<i>t</i> =", 0, 60, 1, t, v => { t = v; disegna(); }, v => C42n(v, 0));
+      bottone(com, "Avvia / ferma", () => { if (t >= 60) t = 0; cic.alterna(); });
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const T = f(t), q = Math.max(0, Math.min(1, T / 100));
+      const col = `rgb(${Math.round(70 + 160 * q)},${Math.round(130 - 40 * q)},${Math.round(200 - 160 * q)})`;
+      /* tazza */
+      S("path", { d: "M150 158 q34 6 30 34 q-4 24 -42 22", fill: "none", stroke: C.testo, "stroke-width": 5 }, s);
+      S("path", { d: "M40 140 L52 226 Q54 238 68 238 L132 238 Q146 238 148 226 L160 140 Z", fill: "#fff", stroke: C.testo, "stroke-width": 2 }, s);
+      S("path", { d: "M44 158 L53 224 Q55 233 68 233 L132 233 Q145 233 147 224 L156 158 Z", fill: col, "fill-opacity": 0.85 }, s);
+      S("line", { x1: 26, y1: 246, x2: 176, y2: 246, stroke: C.testo, "stroke-width": 2 }, s);
+      const vap = Math.max(0, Math.min(1, (T - 40) / 50));
+      if (vap > 0.02) for (const x of [78, 100, 122]) S("path", { d: `M${x} 128 q-8 -14 0 -26 q8 -12 0 -26`, fill: "none", stroke: "#8a8475", "stroke-width": 2.4, "stroke-opacity": vap.toFixed(2), "stroke-linecap": "round" }, s);
+      C42txt(s, 100, 200, C42n(T, 1) + " °C", "#fff", 18).setAttribute("stroke", "#3a3428");
+      const [X, Y] = C42rif(s, 236, 24, 330, 250, 0, 60, 0, 105, [10, 20, 30, 40, 50, 60], [20, 40, 60, 80, 100], "t", "T");
+      S("line", { x1: X(0), y1: Y(Ta), x2: X(60), y2: Y(Ta), stroke: C.grigio, "stroke-width": 1.4, "stroke-dasharray": "5 4" }, s);
+      C42linea(s, X, Y, C42camp(f, 0, 60), 0, 105, "#a9c2e4", 2); C42linea(s, X, Y, C42camp(f, 0, t), 0, 105, C.blu, 2.8);
+      C42pt(s, [X(t), Y(T)], C.rosso);
+      const v = -k * (T - Ta);
+      lett.innerHTML = `Dopo ${C42n(t, 0)} minuti la temperatura è circa ${C42n(T, 1)} °C, e in quell'istante cambia di circa ${C42n(v, 2)} °C al minuto. ` + (Math.abs(Ti - Ta) < 0.5 ? "La bevanda è già alla temperatura dell'ambiente, e la temperatura resta costante." : Ti > Ta ? "Più la bevanda si avvicina alla temperatura dell'ambiente, più lentamente si raffredda." : "La bevanda è più fredda dell'ambiente, quindi si scalda, sempre più lentamente.");
+    }
+    disegna();
+  };
+
+  /* 42-5 ─ Molla con massa, rigidità e smorzamento; accanto il grafico x(t) */
+  ANIM.molla42 = function (el, stampa) {
+    let m = 1, k = 25, b = 1, t = stampa ? 0.3 : 0;
+    const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const s = C42quadro(box, 600, 320, "molla42"); const A = 0.1, Tm = 6;
+    function legge() {
+      const D = b * b - 4 * m * k;
+      if (D > 1e-6) { const r = Math.sqrt(D), l1 = (-b + r) / (2 * m), l2 = (-b - r) / (2 * m), c1 = -A * l2 / (l1 - l2); return [x => c1 * Math.exp(l1 * x) + (A - c1) * Math.exp(l2 * x), "forte", D]; }
+      if (D > -1e-6) { const l = -b / (2 * m); return [x => A * (1 - l * x) * Math.exp(l * x), "critico", 0]; }
+      const a = -b / (2 * m), w = Math.sqrt(-D) / (2 * m); return [x => A * Math.exp(a * x) * (Math.cos(w * x) - a / w * Math.sin(w * x)), b === 0 ? "assente" : "debole", D, w];
+    }
+    const cic = C42ciclo(el, dt => { t += dt; if (t >= Tm) { t = Tm; disegna(); return false; } disegna(); });
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el);
+      C42range(com, "massa <i>m</i> =", 0.5, 4, 0.5, m, v => { m = v; disegna(); }, v => C42n(v, 1) + "\u00a0kg");
+      C42range(com, "rigidità <i>k</i> =", 5, 50, 5, k, v => { k = v; disegna(); }, v => v + "\u00a0N/m");
+      C42range(com, "smorzamento <i>b</i> =", 0, 30, 0.5, b, v => { b = v; disegna(); }, v => C42n(v, 1) + "\u00a0kg/s");
+      bottone(com, "Avvia / ferma", () => { if (t >= Tm) t = 0; cic.alterna(); });
+      bottone(com, "Dall'inizio", () => { t = 0; disegna(); });
+      bottone(com, "Smorzamento critico", () => { const q = 2 * Math.sqrt(m * k); b = q; const i = com.querySelectorAll("input")[2]; i.value = Math.min(30, q); i.nextElementSibling.textContent = C42n(q, 1) + " kg/s"; disegna(); });
+    }
+    function disegna() {
+      s.innerHTML = "";
+      const [f, nome, , w] = legge(), xt = f(t);
+      /* asse x verticale, comune al corpo e al grafico: x verso l'alto */
+      const [X, Y] = C42rif(s, 236, 24, 330, 270, 0, Tm, -0.12, 0.12, [1, 2, 3, 4, 5, 6], [-0.1, -0.05, 0.05, 0.1], "t", "x");
+      S("rect", { x: 40, y: 292, width: 130, height: 8, fill: "#8a8475" }, s);
+      const cy = Y(xt), h = 26 + 5 * m, bas = 292, top = cy + h / 2;
+      let d = `M105 ${bas}`; const n = 10;
+      for (let j = 1; j < n; j++) d += ` L${105 + (j % 2 ? 16 : -16)} ${(bas - (bas - top) * j / n).toFixed(1)}`;
+      S("path", { d: d + ` L105 ${top.toFixed(1)}`, fill: "none", stroke: "#5a5448", "stroke-width": 2.4, "stroke-linejoin": "round" }, s);
+      S("line", { x1: 40, y1: Y(0), x2: X(0), y2: Y(0), stroke: C.grigio, "stroke-width": 1, "stroke-dasharray": "4 4" }, s);
+      S("rect", { x: 72, y: cy - h / 2, width: 66, height: h, rx: 4, fill: "#cfe0f4", stroke: C.blu, "stroke-width": 2 }, s);
+      C42txt(s, 105, cy + 5, "m", C.blu, 15, "middle", true);
+      S("line", { x1: 138, y1: cy, x2: X(t), y2: cy, stroke: C.rosso, "stroke-width": 1, "stroke-dasharray": "3 3" }, s);
+      C42linea(s, X, Y, C42camp(f, 0, Tm, 700), -0.13, 0.13, "#a9c2e4", 2); C42linea(s, X, Y, C42camp(f, 0, t, 700), -0.13, 0.13, C.blu, 2.8);
+      C42pt(s, [X(t), cy], C.rosso);
+      const q = 2 * Math.sqrt(m * k);
+      lett.innerHTML = `Smorzamento ${nome}. Il valore critico è <i>b</i> = 2<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv"><i>mk</i></span></span> ≈ ${C42n(q, 1)} kg/s. Per <i>t</i> ≈ ${C42n(t, 1)} s la posizione è <i>x</i> ≈ ${C42n(xt, 3)} m (0,1 m all'inizio, con velocità iniziale 0). ` +
+        (w ? `Le oscillazioni si ripetono ogni ${C42n(2 * Math.PI / w, 2)} s circa` + (b ? ", sempre più piccole." : ", con la stessa ampiezza, perché non c'è attrito.") : "Il corpo torna verso l'equilibrio senza oscillare.");
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO 42 ==== */
+  /* ==== CAPITOLO G12 ==== */
+  /* geometria analitica dello spazio: animazioni 3D ruotabili disegnate con il motore del capitolo G10 (G10mod, G10disegnaAnim,
+     G10animRuota, non modificato). Qui ci sono gli assi cartesiani graduati, i piani ritagliati in una scatola, i vettori con la
+     punta. Gli elementi che il motore non conosce sono fatti con quelli che conosce: tacche e punte di freccia sono curve. */
+  const G12A = "#5a564c", G12T = "#5a564d", G12P = "#8a8578";      /* assi, tacche, linee di costruzione (come geoG12.py) */
+  const G12v = (n, cls) => `<span class="g8-v g12-v${cls === undefined ? " basso" : cls}">${n}</span>`;
+  const G12i = t => `<i>${t}</i>`;
+  const G12n = (x, d) => G10n(x, d === undefined ? 2 : d);
+  const G12fr = (a, b) => { const g = mcd(Math.abs(a), Math.abs(b)) || 1; a /= g; b /= g; if (b < 0) { a = -a; b = -b; } return b === 1 ? G12n(a) : `${a < 0 ? "−" : ""}<span class="fr"><span>${Math.abs(a)}</span><span>${b}</span></span>`; };
+  /* somma di termini coefficiente · lettera, con i segni */
+  function G12somma(c, l) {
+    let t = "";
+    c.forEach((k, i) => {
+      if (Math.abs(k) < 1e-9) return;
+      const a = Math.abs(k), corpo = (Math.abs(a - 1) < 1e-9 && l[i] ? "" : G12n(a)) + (l[i] ? G12i(l[i]) : "");
+      t += (t ? (k < 0 ? " − " : " + ") : (k < 0 ? "−" : "")) + corpo;
+    });
+    return t || "0";
+  }
+  const G12rad = t => `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${t}</span></span>`;
+  const G12ug = x => (Math.abs(x * 100 - Math.round(x * 100)) < 1e-7 ? "= " : "≈ ") + G12n(x);      /* = se il valore è esatto, altrimenti ≈ */
+  const G12sis = (...r) => `<span class="sistema"><span class="graffa"></span><span class="righe">${r.map(x => `<span>${x}</span>`).join("")}</span></span>`;
+  const G12vet = (n, it) => { const alta = /[bdfhklA-Z]/.test(n); return `<tspan${it === false ? "" : ' font-style="italic"'}>${n}</tspan><tspan font-size="70%" dx="-0.98em" dy="${alta ? "-1.12" : "-0.8"}em">→</tspan>`; };
+  /* punta di freccia in B (dodici raggi di un piccolo cono: si vede da ogni vista; sempre piena, anche se il vettore appartiene a un piano) */
+  function G12punta(M, A, B, col, lun, w) {
+    const u = G10u3(G10sub(B, A)), [e1, e2] = G10baseOrt(u), L = Math.min(lun, 0.45 * G10n3(G10sub(B, A))), C = G10add3(B, G10mul3(u, -L)), r = L * 0.36, P = [];
+    for (let k = 0; k < 12; k++) { const t = (30 * k + 10) * Math.PI / 180; P.push(B, G10add3(C, G10add3(G10mul3(e1, r * Math.cos(t)), G10mul3(e2, r * Math.sin(t))))); }
+    M.curva(P.concat([B]), col, w || 2.2, 1);
+  }
+  const G12mob = () => window.innerWidth <= 600;      /* sul telefono riquadro più piccolo, così il testo resta leggibile */
+  const G12col = { c1: "#c8373b", c2: "#1f4fa3", c3: "#1a7a50", c4: "#6b47b8", o: "#b4501a", k: "#2a2620", g: "#8a8577" };
+  function G12vettore(M, A, B, col, nome, px) {
+    if (G10n3(G10sub(B, A)) < 1e-6) return;
+    M.seg(A, B, col, 2.8); G12punta(M, A, B, G12col[col] || col, px);
+    if (nome) M.testo(G10lerp3(A, B, 0.62), nome, col, undefined);
+  }
+  /* assi: S = [[x0, x1], [y0, y1], [z0, z1]], passo delle tacche, u = lunghezza (unità) corrispondente a circa 1 px */
+  function G12assi(M, S, passo, u) {
+    if (G12mob()) u *= 1.4;
+    const E = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], tr = [[0, 1, 0], [1, 0, 0], [Math.SQRT1_2, -Math.SQRT1_2, 0]], posto = [[0, 0.45, -0.9], [0.45, 0, -0.9], [0.5, -0.8, 0.3]];
+    "xyz".split("").forEach((nome, k) => {
+      const [lo, hi] = S[k], A = G10mul3(E[k], lo - (lo < 0 ? 6 * u : 0)), B = G10mul3(E[k], hi + 16 * u);
+      M.seg(A, B, G12A, 1.5); G12punta(M, A, B, G12A, 9 * u);
+      M.cmd.push(["x", 0, 0, B, nome, G12A, 1, 0, 0, 0, 0, [200, -20, 20][k], 9]);
+      if (!passo) return;
+      for (let j = Math.ceil(lo / passo - 1e-9); j * passo <= hi + 1e-9; j++) {
+        if (!j) continue;
+        const Q = G10mul3(E[k], j * passo);
+        M.curva([G10add3(Q, G10mul3(tr[k], -3.4 * u)), G10add3(Q, G10mul3(tr[k], 3.4 * u))], G12T, 1.3);
+        /* numero in un posto fisso rispetto alla tacca (come in geoG12.py) e, sotto, un pallino invisibile che tiene lontani i nomi dei punti */
+        const R = G10add3(Q, G10mul3(posto[k], 14 * u));
+        M.pallino(R, "none"); M.cmd.push(["x", 0, 0, R, G12n(j * passo), G12T, 0, 0, 0, 10.5, 0, null, 0.01, 1]);
+      }
+    });
+    M.testo([0, 0, 0], "O", G12A, -60);
+  }
+  /* piano a·x + b·y + c·z + d = 0 ritagliato nella scatola S: poligono in ordine */
+  function G12piano(n, d, S) {
+    const X = [], out = [], f = P => G10dot(n, P) + d;
+    for (const x of S[0]) for (const y of S[1]) for (const z of S[2]) X.push([x, y, z]);
+    for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) {
+      if ([0, 1, 2].filter(k => X[i][k] !== X[j][k]).length !== 1) continue;
+      const a = f(X[i]), b = f(X[j]);
+      if (Math.abs(a) < 1e-9) out.push(X[i]); if (Math.abs(b) < 1e-9) out.push(X[j]);
+      if (a * b < -1e-15) out.push(G10lerp3(X[i], X[j], a / (a - b)));
+    }
+    const un = []; out.forEach(p => { if (!un.some(q => G10n3(G10sub(p, q)) < 1e-7)) un.push(p); });
+    if (un.length < 3) return [];
+    const c = G10mul3(un.reduce((a, p) => G10add3(a, p), [0, 0, 0]), 1 / un.length), e1 = G10sub(un[0], c), e2 = G10cr(G10u3(n), e1);
+    const ang = p => Math.atan2(G10dot(G10sub(p, c), e2), G10dot(G10sub(p, c), e1));
+    return un.sort((p, q) => ang(p) - ang(q));
+  }
+  function G12poligono(M, P, col, op, bordo) {
+    if (P.length < 3) return;
+    if (op) M.corpo({ t: "piatto", P, col, op });
+    P.forEach((p, i) => M.seg(p, P[(i + 1) % P.length], bordo || col, 1.4));
+  }
+  /* nome α del piano: in un punto fisso del poligono, vicino al primo vertice (come in geoG12.py) */
+  function G12nome(M, P, col) {
+    const Q = G10lerp3(P[0], G10mul3(P.reduce((a, p) => G10add3(a, p), [0, 0, 0]), 1 / P.length), 0.16);
+    M.pallino(Q, "none"); M.cmd.push(["x", 0, 0, Q, "α", col, 0, 0, "700", 17, 0, null, 0.01, 1]);
+  }
+  /* retta per P con direzione v ritagliata nella scatola */
+  function G12retta(P, v, S) {
+    let t0 = -1e9, t1 = 1e9;
+    for (let k = 0; k < 3; k++) {
+      if (Math.abs(v[k]) < 1e-12) { if (P[k] < S[k][0] - 1e-9 || P[k] > S[k][1] + 1e-9) return null; continue; }
+      const a = (S[k][0] - P[k]) / v[k], b = (S[k][1] - P[k]) / v[k]; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b));
+    }
+    return t1 - t0 > 1e-6 ? [G10add3(P, G10mul3(v, t0)), G10add3(P, G10mul3(v, t1))] : null;
+  }
+  const G12tr = (M, a, b, col, w) => M.curva([a, b], col || G12P, w || 1.3, 0);      /* linea sempre tratteggiata */
+  /* cornice comune di un'animazione: svg, lettura, comandi, rotazione. costruisci(M) riempie il modello; estremi = funzione che
+     dà i modelli delle posizioni estreme (la misura non cambia muovendo i cursori) */
+  function G12scena(el, stampa, nome, def) {
+    const stato = { az: def.az, el: def.el }, mem = {}, et = {};
+    const box = H("div", {}, el), s = G12mob() ? svg(box, 340, 330) : svg(box, 520, 470);
+    s.style.maxWidth = "600px"; s.style.width = "100%"; s.style.margin = "0 auto"; s.style.display = "block"; s.setAttribute("data-d", "anim-" + nome); s.dataset.chiave = nome.replace(/_/g, "");
+    s.classList.add("g12-svg");
+    const lett = H("div", { class: "lettura g12-lett", "aria-live": "polite" }, el);
+    const fa = () => { const M = G10mod(stato.az, stato.el, { scala: 5 }); def.costruisci(M); return M; };
+    let Fc = null;
+    const cornice = () => Fc || (Fc = G10corniceStati(def.estremi(fa)));
+    function disegna() { G10disegnaAnim(s, fa, mem, et, "", { F: cornice }); lett.innerHTML = def.lettura(); }
+    s._g10anim = { stato, disegna, poni: (...a) => { def.poni(...a); disegna(); } };
+    if (!stampa) {
+      const com = H("div", { class: "comandi" }, el); def.comandi(com, disegna);
+      G10animRuota(s, stato, disegna, { az: def.az, el: def.el }, () => [[], [], G10scalaOra(s, 40)]);
+    }
+    disegna();
+  }
+  const G12cur = (com, testo, min, max, val, passo, cb) => {
+    const l = H("label", {}, com, testo + " "), r = H("input", { type: "range", min, max, step: passo, value: val }, l), o = H("output", {}, l, G12n(val));
+    r.addEventListener("input", () => { o.textContent = G12n(+r.value); cb(+r.value); });
+    r.metti = v => { r.value = v; o.textContent = G12n(v); };
+    return r;
+  };
+
+  /* G12-1 ─ un punto con tre cursori e il suo parallelepipedo delle coordinate */
+  ANIM.g12_punto = function (el, stampa) {
+    let P = [2, 3, 2]; const S = [[-2, 3], [-2, 3], [-2, 3]], u = 0.0145;      /* da −2 a 3: tutti gli ottanti e il disegno più grande */
+    const costruisci = M => {
+      G12assi(M, S, 1, u);
+      const [x, y, z] = P, V = []; for (const a of [0, x]) for (const b of [0, y]) for (const c of [0, z]) V.push([a, b, c]);
+      const visti = new Set();
+      for (let i = 0; i < 8; i++) for (const m of [1, 2, 4]) if (!(i & m)) { const A = V[i], B = V[i | m], k = A.join() + "|" + B.join(); if (G10n3(G10sub(A, B)) > 1e-9 && G10n3(A) > 1e-9 && !visti.has(k)) { visti.add(k); G12tr(M, A, B); } }
+      if (x) M.seg([0, 0, 0], [x, 0, 0], "c1", 3.4); if (y) M.seg([x, 0, 0], [x, y, 0], "c2", 3.4); if (z) M.seg([x, y, 0], [x, y, z], "c3", 3.4);
+      M.punto("P", P, "k", true);
+    };
+    const segno = v => v > 0 ? "+" : v < 0 ? "−" : "0";
+    G12scena(el, stampa, "g12_punto", {
+      az: 30, el: 20, costruisci, poni: (...p) => { P = p; },
+      estremi: fa => { const s0 = P, r = [[3, 3, 3], [-2, -2, -2]].map(q => { P = q; return fa(); }); P = s0; return r; },
+      lettura: () => {
+        const [x, y, z] = P, nulli = P.filter(v => !v).length;
+        const dove = nulli === 3 ? "è l'origine" : nulli === 2 ? `appartiene all'asse ${G12i("xyz"[P.findIndex(v => v)])}` : nulli === 1 ? `appartiene al piano ${G12i("xyz".replace("xyz"[P.findIndex(v => !v)], ""))}` : x > 0 && y > 0 && z > 0 ? "è nel primo ottante" : `è nell'ottante (${P.map(segno).join("; ")})`;
+        const q = x * x + y * y + z * z, r = Math.sqrt(q);
+        return `<b>P(<span class="c1">${G12n(x)}</span>; <span class="c2">${G12n(y)}</span>; <span class="c3">${G12n(z)}</span>)</b> ${dove}. Proiezione sul piano ${G12i("xy")} → (${G12n(x)}; ${G12n(y)}; 0). La sua distanza da O è ${G12rad(P.map(v => (v < 0 ? "(" + G12n(v) + ")" : G12n(v)) + "<sup>2</sup>").join(" + "))} = ${G12rad(q)}${Number.isInteger(r) ? " = " + r : " ≈ " + G12n(r)}.`;
+      },
+      comandi: (com, dis) => ["x", "y", "z"].forEach((n, k) => G12cur(com, n, -2, 3, P[k], 1, v => { P[k] = v; dis(); }))
+    });
+  };
+
+  /* G12-2 ─ il piano ax + by + cz + d = 0 e il suo vettore normale */
+  ANIM.g12_piano = function (el, stampa) {
+    let c = [2, 1, 2, -4]; const S = [[-2, 3], [-2, 3], [-2, 3]], u = 0.0165, in3 = v => v >= -2 && v <= 3;
+    const costruisci = M => {
+      G12assi(M, S, 1, u);
+      const n = c.slice(0, 3), l = G10n3(n); if (l < 1e-9) return;
+      const P = G12piano(n, c[3], S); if (!P.length) return;
+      G12poligono(M, P, "c2", 0.5);
+      G12nome(M, P, "c2");
+      let Q = G10mul3(n, -c[3] / (l * l)); if (!Q.every(in3)) Q = G10mul3(P.reduce((a, p) => G10add3(a, p), [0, 0, 0]), 1 / P.length);
+      /* freccia lunga 1,7, più corta se uscirebbe troppo dalla parte di spazio disegnata */
+      const lu = Math.min(1.7, ...n.map((v, k) => v ? ((v > 0 ? 3 : -2) - Q[k]) / v * l : 9));
+      G12vettore(M, Q, G10add3(Q, G10mul3(n, lu / l)), "c3", G12vet("n"), 11 * u); M.pallino(Q, "k");
+      [0, 1, 2].forEach(k => { if (n[k] && c[3]) { const v = -c[3] / n[k]; if (in3(v)) { const R = [0, 0, 0]; R[k] = v; M.pallino(R, "c1"); } } });
+    };
+    const cur = [];
+    G12scena(el, stampa, "g12_piano", {
+      az: 55, el: 20, costruisci, poni: (...p) => { c = p; },
+      estremi: fa => { const s0 = c, r = [[1, 1, 1, 0], [0, 0, 1, -3], [1, 0, 0, -3], [0, 1, 0, -3], [0, 0, 1, 2], [1, 0, 0, 2], [0, 1, 0, 2]].map(q => { c = q; return fa(); }); c = s0; return r; },
+      lettura: () => {
+        const [a, b, k, d] = c, eq = G12somma(c, ["x", "y", "z", ""]) + " = 0", nu = [a, b, k].filter(v => !v).length;
+        if (nu === 3) return `Con ${G12i("a")} = ${G12i("b")} = ${G12i("c")} = 0 il vettore ${G12v("n")} è nullo e l'equazione non rappresenta un piano.`;
+        const L = ["x", "y", "z"], manca = [a, b, k].map((v, i) => v ? "" : L[i]).filter(Boolean);
+        const pos = [];
+        if (nu === 2) pos.push(`${d ? "è parallelo al" : "è il"} piano ${G12i(manca.join(""))}`); else if (nu === 1) pos.push(`${d ? "è parallelo all'" : "contiene l'"}asse ${G12i(manca[0])}`);
+        if (!d) pos.push("passa per l'origine");
+        const int = [a, b, k].map((v, i) => v && d ? `asse ${G12i(L[i])} in ${G12fr(-d, v)}` : "").filter(Boolean);
+        const fuori = !G12piano([a, b, k], d, S).length;
+        return `<b>α → ${eq}</b> &ensp; ${G12v("n")}(${G12n(a)}; ${G12n(b)}; ${G12n(k)}). ${pos.length ? "Il piano " + pos.join(" e ") + ". " : ""}${int.length ? "Taglia l'" + int.join(", l'") + "." : ""}${fuori ? " In questa posizione è fuori dalla parte di spazio disegnata." : ""}`;
+      },
+      comandi: (com, dis) => {
+        ["a", "b", "c", "d"].forEach((n, k) => cur.push(G12cur(com, n, k < 3 ? -3 : -6, k < 3 ? 3 : 6, c[k], 1, v => { c[k] = v; dis(); })));
+        [["z = 2", [0, 0, 1, -2]], ["parallelo all'asse z", [1, 1, 0, -2]], ["per l'origine", [1, -1, 1, 0]]].forEach(([t, q]) => bottone(com, t, () => { c = q.slice(); cur.forEach((r, k) => r.metti(c[k])); dis(); }, true));
+      }
+    });
+  };
+
+  /* G12-3 ─ un punto che scorre sulla retta al variare di t */
+  ANIM.g12_retta = function (el, stampa) {
+    let t = 1, v = [-1, 2, 1]; const P0 = [1, -1, 1], S = [[-3, 3], [-3, 3], [-3, 3]], u = 0.02;
+    const costruisci = M => {
+      G12assi(M, S, 1, u);
+      if (G10n3(v) < 1e-9) { M.punto("P₀", P0, "k", true); return; }
+      const r = G12retta(P0, v, S); M.seg(r[0], r[1], "o", 2.2); M.cmd.push(["x", 0, 0, r[1], "r", "o", 1, 0, 0, 0, 0, 20, 9]);
+      const P = G10add3(P0, G10mul3(v, t));
+      G12vettore(M, P0, G10add3(P0, v), "c1", G12vet("v"), 11 * u);
+      M.punto("P₀", P0, "k", true);
+      if (P.every(x => Math.abs(x) <= 3.001)) {
+        const [x, y, z] = P; G12tr(M, P, [x, y, 0]); G12tr(M, [x, y, 0], [x, 0, 0]); G12tr(M, [x, y, 0], [0, y, 0]); G12tr(M, P, [0, 0, z]);
+        if (Math.abs(t) > 1e-9) M.punto("P", P, "c2", true);
+      }
+    };
+    G12scena(el, stampa, "g12_retta", {
+      az: 34, el: 20, costruisci, poni: (a, w) => { t = a; if (w) v = w; },
+      estremi: fa => {      /* tutte le direzioni che si possono scegliere con i cursori, in un solo modello */
+        const a = v; v = [1, 1, 1]; const M = fa(), K = [-2, -1, 0, 1, 2];
+        K.forEach(l => K.forEach(m => K.forEach(n => { const r = l || m || n ? G12retta(P0, [l, m, n], S) : null; if (r) r.forEach(q => M.testo(q, "r", "o", 20, 9)); G12punta(M, P0, G10add3(P0, [l, m, n].some(x => x) ? [l, m, n] : [1, 0, 0]), "o", 11 * u); })));
+        v = a; return [M];
+      },
+      lettura: () => {
+        if (G10n3(v) < 1e-9) return `Con ${G12v("v")} nullo non c'è nessuna direzione, quindi nessuna retta.`;
+        const P = G10add3(P0, G10mul3(v, t)), fuori = P.some(x => Math.abs(x) > 3.001);
+        return `${G12i("r")} → ${G12sis(...["x", "y", "z"].map((n, k) => `${G12i(n)} = ${G12somma([P0[k], v[k]], ["", "t"])}`))} &ensp; per ${G12i("t")} = ${G12n(t)} → <b>P(${P.map(x => G12n(x)).join("; ")})</b>. ${G12v("P<sub>0</sub>P", " dritto")} = ${Math.abs(t - 1) < 1e-9 ? "" : Math.abs(t + 1) < 1e-9 ? "−" : G12n(t) + " "}${G12v("v")}. ${fuori ? "Il punto è fuori dalla parte di spazio disegnata." : Math.abs(t) < 1e-9 ? "Per <i>t</i> = 0 il punto P coincide con P<sub>0</sub>." : t < 0 ? "Con <i>t</i> negativo ci si sposta nel verso opposto a quello di " + G12v("v") + "." : ""}`;
+      },
+      comandi: (com, dis) => { G12cur(com, "t", -2, 2, t, 0.1, a => { t = a; dis(); }); ["l", "m", "n"].forEach((n, k) => G12cur(com, n, -2, 2, v[k], 1, a => { v[k] = a; dis(); })); }
+    });
+  };
+
+  /* G12-4 ─ il fascio di piani x + y − 2 + k(z − 1) = 0 intorno alla sua retta */
+  ANIM.g12_fascio = function (el, stampa) {
+    let k = 1, sec = false; const S = [[-1, 3], [-1, 3], [-1, 3]], u = 0.014, ax = [[3, -1, 1], [-1, 3, 1]];
+    const costruisci = M => {
+      G12assi(M, S, 1, u);
+      const n = sec ? [0, 0, 1] : [1, 1, k], d = sec ? -1 : -2 - k;
+      const P1 = G12piano([1, 1, 0], -2, S), P2 = G12piano([0, 0, 1], -1, S);
+      P1.forEach((p, i) => G12tr(M, p, P1[(i + 1) % P1.length], "c2")); P2.forEach((p, i) => G12tr(M, p, P2[(i + 1) % P2.length], "c3"));
+      G12poligono(M, G12piano(n, d, S), "c4", 0.55);
+      M.seg(ax[0], ax[1], "o", 3.2); M.cmd.push(["x", 0, 0, ax[1], "r", "o", 1, 0, 0, 0, 0, 20, 9]);
+      const Q = [1, 1, 1], l = G10n3(n); G12vettore(M, Q, G10add3(Q, G10mul3(n, 1.3 / l)), "c1", G12vet("n"), 11 * u);
+    };
+    let cu = null;
+    G12scena(el, stampa, "g12_fascio", {
+      az: 58, el: 20, costruisci, poni: (a, b) => { k = a; sec = !!b; },
+      estremi: fa => { const a = k, r = [-6, -1, 0, 1, 6].map(q => { k = q; return fa(); }); k = a; return r; },
+      lettura: () => `Fascio di asse ${G12i("r")} → ${G12i("x")} + ${G12i("y")} − 2 + ${G12i("k")}(${G12i("z")} − 1) = 0. ` + (sec ? `È il <b>secondo generatore</b> → ${G12i("z")} − 1 = 0, che non si ottiene per nessun valore di ${G12i("k")}.` :
+        `Per ${G12i("k")} = ${G12n(k)} → <b>${G12somma([1, 1, k, -2 - k], ["x", "y", "z", ""])} = 0</b>${k === 0 ? ", il primo generatore" : ""}. ${Math.abs(k) >= 4 ? `Quando |${G12i("k")}| è grande il piano si avvicina al secondo generatore.` : ""}`),
+      comandi: (com, dis) => { cu = G12cur(com, "k", -6, 6, k, 0.5, a => { k = a; sec = false; dis(); }); bottone(com, "Primo generatore (k = 0)", () => { k = 0; sec = false; cu.metti(0); dis(); }, true); bottone(com, "Secondo generatore", () => { sec = true; dis(); }, true); }
+    });
+  };
+
+  /* G12-5 ─ due rette sghembe e il segmento di minima distanza: r → (t; t − 1; −1), s → (s − 1; 2 − s; s) */
+  ANIM.g12_sghembe = function (el, stampa) {
+    let t = 2.5, q = 2.5; const S = [[-2, 3], [-2, 3], [-2, 3]], u = 0.018, R = x => [x, x - 1, -1], U = x => [x - 1, 2 - x, x], v = [1, 1, 0], w = [1, -1, 1];
+    const costruisci = M => {
+      G12assi(M, S, 1, u);
+      const a = G12retta(R(0), v, S), b = G12retta(U(0), w, S);
+      M.seg(a[0], a[1], "o", 2.4); M.cmd.push(["x", 0, 0, a[1], "r", "o", 1, 0, 0, 0, 0, 20, 9]); M.seg(b[0], b[1], "c2", 2.4); M.cmd.push(["x", 0, 0, b[1], "u", "c2", 1, 0, 0, 0, 0, 20, 9]);
+      const A = R(t), B = U(q), min = Math.abs(t - 1) < 1e-9 && Math.abs(q - 1) < 1e-9;
+      if (!min) M.curva([R(1), U(1)], "c3", 1.6, 0);
+      M.seg(A, B, min ? "c3" : "c1", 3); M.punto("A", A, "k", true); M.punto("B", B, "k", true);
+      if (min) { M.cmd.push(["r", 0, 0, A, B, G10add3(A, v), 0.3, "k"]); M.cmd.push(["r", 0, 0, B, A, G10add3(B, w), 0.3, "k"]); }
+    };
+    let c1 = null, c2 = null;
+    G12scena(el, stampa, "g12_sghembe", {
+      az: 28, el: 18, costruisci, poni: (a, b) => { t = a; q = b; },
+      estremi: fa => { const a = [t, q], r = [[-1, 0], [3, 3]].map(x => { [t, q] = x; return fa(); }); [t, q] = a; return r; },
+      lettura: () => {
+        const A = R(t), B = U(q), AB = G10sub(B, A), d = G10n3(AB), p1 = G10dot(AB, v), p2 = G10dot(AB, w), z = x => Math.abs(x) < 1e-9, min = z(p1) && z(p2);
+        return `A(${A.map(x => G12n(x)).join("; ")}) ∈ ${G12i("r")}, &ensp; B(${B.map(x => G12n(x)).join("; ")}) ∈ ${G12i("u")}, &ensp; <b><span class="seg">AB</span> ${G12ug(d)}</b>. &ensp; ${G12v("AB", " dritto")} · ${G12v("v")} = ${G12n(p1)}, &ensp; ${G12v("AB", " dritto")} · ${G12v("w")} = ${G12n(p2)}. ` +
+          (min ? `Il segmento è perpendicolare a tutte e due le rette, quindi è la <b>distanza fra le rette</b>, che vale <span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">6</span></span> ≈ 2,45.` : z(p1) ? `AB è perpendicolare a ${G12i("r")}, ma non a ${G12i("u")}.` : z(p2) ? `AB è perpendicolare a ${G12i("u")}, ma non a ${G12i("r")}.` : "Sposta i due punti per accorciare il segmento finché i due prodotti scalari diventano 0.");
+      },
+      comandi: (com, dis) => { c1 = G12cur(com, "t (punto A)", -1, 3, t, 0.1, a => { t = Math.round(a * 10) / 10; dis(); }); c2 = G12cur(com, "s (punto B)", 0, 3, q, 0.1, a => { q = Math.round(a * 10) / 10; dis(); }); bottone(com, "Minima distanza", () => { t = q = 1; c1.metti(1); c2.metti(1); dis(); }, true); }
+    });
+  };
+
+  /* G12-6 ─ un piano x + 2y + 2z = 3d che taglia la superficie sferica di centro O e raggio 3 */
+  ANIM.g12_sfera = function (el, stampa) {
+    let d = 1.5; const S = [[-3.6, 3.6], [-3.6, 3.6], [-3.6, 3.6]], Sp = [[-3.1, 3.1], [-3.1, 3.1], [-3.1, 3.1]], u = 0.023, n = [1, 2, 2], r = 3;
+    const costruisci = M => {
+      G12assi(M, S, 1, u);
+      const nu = G10mul3(n, 1 / 3), H1 = G10mul3(nu, d), P = G12piano(n, -3 * d, Sp);
+      M.sfera([0, 0, 0], r, "k", 1.8, "c2", 0.55); M.curva(G10cerchio3([0, 0, 0], [0, 0, 1], r, 96), "g", 1.2);
+      if (P.length) { G12poligono(M, P, "c4", 0.3); G12nome(M, P, "c4"); }
+      if (d > 1e-9) M.seg([0, 0, 0], H1, "c3", 2.6, 1);
+      if (d < r - 1e-9) {
+        const r1 = Math.sqrt(r * r - d * d), Q = G10cerchio3(H1, n, r1, 96); M.curva(Q, "c1", 2.8);
+        M.seg(H1, Q[8], "c1", 2, 1); M.punto(d > 1e-9 ? "C′" : "", H1, "c1", true);
+      } else M.punto(Math.abs(d - r) < 1e-9 ? "T" : "H", H1, "c1", true);
+    };
+    let cu = null;
+    G12scena(el, stampa, "g12_sfera", {
+      az: 24, el: 16, costruisci, poni: a => { d = a; },
+      estremi: fa => { const a = d, x = [0, 1.5, 3, 4].map(q => { d = q; return fa(); }); d = a; return x; },
+      lettura: () => {
+        const eq = G12somma([1, 2, 2, -3 * d], ["x", "y", "z", ""]) + " = 0";
+        const q = 9 - d * d, r1 = Math.sqrt(Math.max(0, q));
+        return `Superficie sferica ${G12i("x")}<sup>2</sup> + ${G12i("y")}<sup>2</sup> + ${G12i("z")}<sup>2</sup> = 9, piano α → ${eq}. &ensp; <span class="c3">${G12i("d")} = ${G12n(d)}</span>, ${G12i("r")} = 3. ` +
+          (Math.abs(d - 3) < 1e-9 ? "<b>Piano tangente</b>, un solo punto comune, T(1; 2; 2)." : d > 3 ? "<b>Piano esterno</b>, nessun punto in comune." : `<b>Piano secante</b>. La sezione è una circonferenza di raggio <span class="c1">${G12i("r")}′ = ${G12rad("9 − " + G12n(d * d, 4))} ${G12ug(r1)}</span>${d < 1e-9 ? ", una circonferenza massima, perché il piano passa per il centro" : ""}.`);
+      },
+      comandi: (com, dis) => { cu = G12cur(com, "distanza d del piano dal centro", 0, 4, d, 0.1, a => { d = Math.round(a * 10) / 10; dis(); }); [["Per il centro", 0], ["Secante", 1.8], ["Tangente", 3]].forEach(([t, a]) => bottone(com, t, () => { d = a; cu.metti(a); dis(); }, true)); }
+    });
+  };
+
+  /* G12-7 ─ il prodotto vettoriale: area del parallelogramma e verso */
+  ANIM.g12_vettoriale = function (el, stampa) {
+    let g = 60, lb = 2, scambia = false; const la = 3, S = [[-2.5, 3], [-2.5, 3], [-3, 3]], u = 0.0175, dir = 20;
+    const vA = () => { const t = dir * Math.PI / 180; return [la * Math.cos(t), la * Math.sin(t), 0]; }, vB = () => { const t = (dir + g) * Math.PI / 180; return [lb * Math.cos(t), lb * Math.sin(t), 0]; };
+    const costruisci = M => {
+      G12assi(M, S, 0, u);
+      const a = vA(), b = vB(), O = [0, 0, 0]; let p = G10cr(a, b); if (scambia) p = G10mul3(p, -1);
+      if (Math.abs(g) > 0 && Math.abs(g) < 180) G12poligono(M, [O, a, G10add3(a, b), b], "c4", 0.7);
+      G12vettore(M, O, a, "c1", G12vet("a"), 11 * u); G12vettore(M, O, b, "c2", G12vet("b"), 11 * u);
+      if (G10n3(p) > 1e-6) { const q = G10mul3(p, 0.4); M.seg(O, q, "c3", 3.2); G12punta(M, O, q, G12col.c3, 11 * u); M.testo(q, scambia ? G12vet("b") + '<tspan dy="0.78em"> × </tspan>' + G12vet("a") : G12vet("a") + '<tspan dy="0.56em"> × </tspan>' + G12vet("b"), "c3", 0); }
+      if (Math.abs(g) > 4 && Math.abs(g) < 176) M.cmd.push(["a", 0, 0, O, a, b, "o", "α", 0.75, 1, 1]);
+    };
+    G12scena(el, stampa, "g12_vettoriale", {
+      az: 30, el: 24, costruisci, poni: (a, b, c) => { g = a; lb = b; scambia = !!c; },
+      estremi: fa => { const s0 = [g, lb], x = [[90, 2.5], [-90, 2.5], [0, 2.5], [180, 2.5], [45, 2.5], [-45, 2.5]].map(q => { [g, lb] = q; return fa(); }); [g, lb] = s0; return x; },
+      lettura: () => {
+        const al = Math.abs(g), m = la * lb * Math.sin(al * Math.PI / 180), n1 = scambia ? "b" : "a", n2 = scambia ? "a" : "b", V = x => G12v(x, x === "a" ? " basso" : ""), su = (g > 0) !== scambia;
+        return `|${V("a")}| = 3, |${V("b")}| = ${G12n(lb)}, α = ${al}°. &ensp; <b>|${V(n1)} × ${V(n2)}| = 3 · ${G12n(lb)} · sin ${al}° ${al % 90 === 0 || al === 30 || al === 150 ? "=" : "≈"} ${G12n(m)}</b>, area del parallelogramma viola. ` +
+          (al === 0 || al === 180 ? "I due vettori sono paralleli, quindi il prodotto vettoriale è il vettore nullo." : `Il vettore verde è rivolto verso ${su ? "l'alto" : "il basso"}. ${al === 90 ? "Con i vettori perpendicolari l'area è massima." : ""}`) + ` <span class="perche">Il vettore verde è disegnato accorciato.</span>`;
+      },
+      comandi: (com, dis) => { G12cur(com, "gira b", -180, 180, g, 5, a => { g = a; dis(); }); G12cur(com, "|b|", 1, 2.5, lb, 0.5, a => { lb = a; dis(); }); const bt = bottone(com, "Scambia i due fattori", () => { scambia = !scambia; dis(); }, true); }
+    });
+  };
+  /* ==== FINE CAPITOLO G12 ==== */
+  /* ==== CAPITOLO S6 ==== */
+  /* helper propri del capitolo S6 (prefisso S6) */
+  const S6n = (v, d) => { const k = Math.pow(10, d); let r = Math.round(v * k) / k; if (Object.is(r, -0)) r = 0; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d).replace(".", ","); };
+  const S6t = v => { const s = S6n(v, 3); return s.includes(",") ? s.replace(/0+$/, "").replace(/,$/, "") : s; };
+  const S6mig = n => { const s = String(n); return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") : s; };
+  function S6cur(com, et, min, max, step, val, fmt, cb) {
+    const l = H("label", {}, com, et + " "), r = H("input", { type: "range", min, max, step, value: val }, l), o = H("output", {}, l, fmt(val));
+    r.addEventListener("input", () => { o.textContent = fmt(+r.value); cb(+r.value); });
+    return { set: v => { r.value = v; o.textContent = fmt(v); }, r };
+  }
+  const S6gauss = (x, m, s) => Math.exp(-((x - m) * (x - m)) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
+  function S6Phi(z) { /* Φ(z) con la formula di Simpson (errore minore di un milionesimo per |z| ≤ 8) */
+    if (z > 8) return 1; if (z < -8) return 0; const n = 200, h = z / n; let t = S6gauss(0, 0, 1) + S6gauss(z, 0, 1);
+    for (let i = 1; i < n; i++) t += (i % 2 ? 4 : 2) * S6gauss(i * h, 0, 1); return 0.5 + t * h / 3;
+  }
+  function S6bin(n, p) { /* distribuzione binomiale calcolata con i logaritmi, senza numeri troppo grandi */
+    const L = [0]; for (let i = 1; i <= n; i++) L.push(L[i - 1] + Math.log(i));
+    return Array.from({ length: n + 1 }, (_, k) => Math.exp(L[n] - L[k] - L[n - k] + k * Math.log(p) + (n - k) * Math.log(1 - p)));
+  }
+  const S6passo = (m, n) => { const g = m / n, e = Math.pow(10, Math.floor(Math.log10(g))); return [1, 2, 5, 10].map(k => k * e).find(v => v >= g * 0.999); };
+  function S6tx(par, x, y, t, sz, col, an, it, w) {
+    return S("text", { x, y, "font-size": sz || 13, "font-family": "serif", "text-anchor": an || "middle", "font-style": it ? "italic" : "normal", "font-weight": w || 400, fill: col || C.testo, stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, par, t);
+  }
+  /* assi: finestra [x0; x1] × [0 o y0; y1] nel rettangolo L, T, W, A */
+  function S6assi(g, L, T, W, A, x0, x1, y0, y1, tx, nx, ny) {
+    const X = x => L + (x - x0) / (x1 - x0) * W, Y = y => T + (y1 - y) / (y1 - y0) * A, p = S6passo(y1 - y0, 4);
+    for (let k = Math.ceil(y0 / p - 1e-9); k * p <= y1 + 1e-9; k++) { if (!k) continue;
+      S("line", { x1: L, y1: Y(k * p), x2: L + W, y2: Y(k * p), stroke: "#e9e2d2" }, g); S6tx(g, L - 6, Y(k * p) + 4, S6t(k * p), 11.5, "#5a5448", "end"); }
+    S("line", { x1: L, y1: T - 8, x2: L, y2: T + A, stroke: C.testo, "stroke-width": 1.2 }, g);
+    S("line", { x1: L, y1: Y(0), x2: L + W + 6, y2: Y(0), stroke: C.testo, "stroke-width": 1.3 }, g);
+    for (const v of tx) { S("line", { x1: X(v), y1: Y(0) - 3, x2: X(v), y2: Y(0) + 3, stroke: C.testo }, g); S6tx(g, X(v), T + A + 16, S6t(v), 11.5, "#5a5448"); }
+    S6tx(g, L + W + 10, Y(0) - 7, nx, 13, C.testo, "middle", true); S6tx(g, L + 6, T - 4, ny, 12, C.testo, "start");
+    return [X, Y];
+  }
+  const S6tick = (a, b, n) => { const p = Math.max(1, S6passo(b - a, n)), o = []; for (let k = Math.ceil(a / p); k * p <= b; k++) o.push(k * p); return o; };
+  const S6rnd = stampa => { let s = 20261221; return stampa ? () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648 : Math.random; };
+  const S6fermo = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* S6-1 ─ Un gioco ripetuto molte volte: la media dei guadagni si avvicina a M(G) */
+  ANIM.giocoS6 = function (el, stampa) {
+    const GIOCHI = { urna: ["l'urna della festa", [[-2, .6], [0, .3], [8, .1]], -0.4, [-2, 2]], rosso: ["il rosso alla roulette", [[-1, 19 / 37], [1, 18 / 37]], -1 / 37, [-1, 1]], moneta: ["una moneta equa, 1 € in palio", [[-1, .5], [1, .5]], 0, [-1, 1]] };
+    let ch = "urna", medie = [], somma = 0; const rnd = S6rnd(stampa);
+    el.classList.add("s6-anim");
+    const com = H("div", { class: "comandi" }, el), fig = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    const se = H("select", { "aria-label": "gioco" }, H("label", {}, com, "gioco "), Object.keys(GIOCHI).map(k => `<option value="${k}">${GIOCHI[k][0]}</option>`).join(""));
+    se.addEventListener("change", () => { ch = se.value; medie = []; somma = 0; disegna(); });
+    const gioca = n => { for (let i = 0; i < n && medie.length < 50000; i++) { let u = rnd(), g = 0; for (const [v, p] of GIOCHI[ch][1]) { g = v; if ((u -= p) < 0) break; } somma += g; medie.push(somma / (medie.length + 1)); } disegna(); };
+    [1, 10, 100, 1000].forEach(n => bottone(com, n === 1 ? "1 partita" : n + " partite", () => gioca(n), n > 1));
+    bottone(com, "ricomincia", () => { medie = []; somma = 0; disegna(); }, true);
+    function disegna() {
+      fig.innerHTML = ""; const s = svg(fig, 440, 250); s.setAttribute("data-d", "anim-giocoS6");
+      const [, , m, [y0, y1]] = GIOCHI[ch], n = medie.length, x1 = Math.max(20, n);
+      const [X, Y] = S6assi(s, 46, 22, 360, 196, 0, x1, y0, y1, S6tick(1, x1, 5), "n", "guadagno medio (€)");
+      S("line", { x1: X(0), y1: Y(m), x2: X(x1), y2: Y(m), stroke: C.rosso, "stroke-width": 1.8, "stroke-dasharray": "6 4" }, s);
+      S6tx(s, X(x1), Y(m) - 6, "M(G) = " + S6n(m, 3), 12.5, C.rosso, "end", false, 700);
+      if (n) { const pas = Math.max(1, Math.floor(n / 700)), pt = []; for (let i = 0; i < n; i += pas) pt.push([i + 1, medie[i]]); pt.push([n, medie[n - 1]]);
+        const q = v => Math.min(y1, Math.max(y0, v));
+        S("path", { d: "M" + pt.map(([a, b]) => X(a).toFixed(1) + " " + Y(q(b)).toFixed(1)).join("L"), fill: "none", stroke: C.blu, "stroke-width": 1.8, "stroke-linejoin": "round" }, s);
+        S("circle", { cx: X(n), cy: Y(q(medie[n - 1])), r: 4, fill: C.blu }, s); }
+      lett.innerHTML = n ? `Partite giocate <b>${S6mig(n)}</b>. Guadagno totale <b>${S6mig(Math.round(somma)).replace("-", "−")} €</b>, guadagno medio per partita <b>${S6n(medie[n - 1], 3)} €</b>, valore medio M(<i>G</i>) = ${S6n(m, 3)} €.` : "Gioca qualche partita, poi cento, poi mille. Il guadagno medio all'inizio oscilla molto, poi si avvicina a M(<i>G</i>).";
+    }
+    if (stampa) gioca(400); else disegna();
+  };
+
+  /* S6-2 ─ La macchina di Galton: n file di chiodi, probabilità p di andare a destra */
+  ANIM.galtonS6 = function (el, stampa) {
+    let n = 8, p = 0.5, conta = [], tot = 0, curva = true, inVolo = [], coda = 0, timer = null, ult = 0; const rnd = S6rnd(stampa);
+    el.classList.add("s6-anim");
+    const com = H("div", { class: "comandi" }, el), fig = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    S6cur(com, "file di chiodi", 2, 14, 1, n, v => String(v), v => { n = v; azzera(); });
+    S6cur(com, "probabilità di andare a destra", 0.2, 0.8, 0.05, p, v => S6n(v, 2), v => { p = v; azzera(); });
+    bottone(com, "una pallina", () => lancia(1)); bottone(com, "50 palline", () => lancia(50), true);
+    bottone(com, "1000 subito", () => { for (let i = 0; i < 1000; i++) arriva(cammino()); istogramma(); testo(); }, true);
+    bottone(com, "ricomincia", () => azzera(), true);
+    const bc = bottone(com, "nascondi la curva", () => { curva = !curva; bc.textContent = curva ? "nascondi la curva" : "mostra la curva"; istogramma(); }, true);
+    const W = 440, X = c => 220 + c * Math.min(26, 396 / (n + 1)), alto = 18, chiodi = 190, base = 352; let gI, gP;
+    const cammino = () => { const v = [0]; for (let i = 0; i < n; i++) v.push(v[i] + (rnd() < p ? 1 : 0)); return v; };
+    const arriva = v => { conta[v[n]]++; tot++; };
+    function azzera() { conta = Array(n + 1).fill(0); tot = 0; inVolo = []; coda = 0; disegna(); }
+    const Yf = i => alto + (i + 0.5) * chiodi / n;
+    function disegna() {
+      fig.innerHTML = ""; const s = svg(fig, W, 384); s.setAttribute("data-d", "anim-galtonS6");
+      for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) S("circle", { cx: X(j - i / 2), cy: Yf(i), r: 3, fill: "#5a5448" }, s);
+      for (let k = 0; k <= n + 1; k++) S("line", { x1: X(k - n / 2 - 0.5), y1: 218, x2: X(k - n / 2 - 0.5), y2: base, stroke: "#cfc6b2" }, s);
+      S("line", { x1: X(-n / 2 - 0.5) - 4, y1: base, x2: X(n / 2 + 0.5) + 4, y2: base, stroke: C.testo, "stroke-width": 1.6 }, s);
+      for (let k = 0; k <= n; k++) S6tx(s, X(k - n / 2), base + 15, String(k), 11.5, "#5a5448");
+      S6tx(s, W / 2, base + 30, "volte a destra", 12, C.testo);
+      gI = S("g", {}, s); gP = S("g", {}, s); istogramma(); testo();
+    }
+    function istogramma() {
+      gI.innerHTML = ""; const P = S6bin(n, p), h = 118 / Math.max(...P, ...(tot ? conta.map(c => c / tot) : [0])), l = X(1) - X(0);
+      conta.forEach((c, k) => { if (c) S("rect", { x: X(k - n / 2) - l * .42, y: base - h * c / tot, width: l * .84, height: h * c / tot, fill: "#6f97d8", stroke: C.blu }, gI); });
+      P.forEach((q, k) => S("line", { x1: X(k - n / 2) - l * .42, y1: base - h * q, x2: X(k - n / 2) + l * .42, y2: base - h * q, stroke: C.arancio, "stroke-width": 2.4 }, gI));
+      if (curva) { const m = n * p, s = Math.sqrt(n * p * (1 - p)), d = []; for (let i = 0; i <= 160; i++) { const x = -0.5 + (n + 1) * i / 160; d.push(X(x - n / 2).toFixed(1) + " " + (base - h * S6gauss(x, m, s)).toFixed(1)); }
+        S("path", { d: "M" + d.join("L"), fill: "none", stroke: C.rosso, "stroke-width": 1.8 }, gI); }
+    }
+    function testo() {
+      const m = tot ? conta.reduce((a, c, k) => a + c * k, 0) / tot : 0;
+      lett.innerHTML = (tot ? `Palline <b>${S6mig(tot)}</b>, media delle volte a destra <b>${S6n(m, 2)}</b>. ` : "Lancia qualche pallina. ") +
+        `Il numero di volte a destra ha distribuzione binomiale con <i>n</i> = ${n} e <i>p</i> = ${S6n(p, 2)}, valore medio <i>np</i> = ${S6n(n * p, 2)}. Le barre blu sono le frequenze relative, le lineette arancioni le probabilità` + (curva ? ", la curva rossa è quella di Gauss con la stessa media e la stessa deviazione standard." : ".");
+    }
+    function lancia(k) {
+      if (S6fermo()) { for (let i = 0; i < k; i++) arriva(cammino()); istogramma(); testo(); return; }
+      coda += k; if (!timer) { ult = 0; timer = requestAnimationFrame(passo); }
+    }
+    function passo(t) {
+      if (!el.isConnected) { timer = null; return; }
+      if (coda > 0 && t - ult > 70) { inVolo.push({ v: cammino(), t0: t }); coda--; ult = t; }
+      gP.innerHTML = ""; let nuove = false;
+      inVolo = inVolo.filter(b => { const u = (t - b.t0) / 130, i = Math.floor(u), f = u - i;
+        if (i >= n + 2) { arriva(b.v); nuove = true; return false; }
+        const pos = j => j <= 0 ? [220, 4] : j <= n ? [X(b.v[j - 1] - (j - 1) / 2), Yf(j - 1) - 7] : j === n + 1 ? [X(b.v[n] - n / 2), 226] : [X(b.v[n] - n / 2), base - 6];
+        const [xa, ya] = pos(i), [xb, yb] = pos(i + 1);
+        S("circle", { cx: xa + (xb - xa) * f, cy: ya + (yb - ya) * f * f, r: 4.5, fill: C.verde, stroke: "#fff", "stroke-width": 1 }, gP); return true; });
+      if (nuove) { istogramma(); testo(); }
+      timer = inVolo.length || coda ? requestAnimationFrame(passo) : null;
+    }
+    azzera();
+    if (stampa) { for (let i = 0; i < 300; i++) arriva(cammino()); istogramma(); testo(); }
+  };
+
+  /* S6-3 ─ Binomiale con n e p e curva di Gauss sovrapposta */
+  ANIM.binomialeS6 = function (el, stampa) {
+    let n = 20, p = 0.3, curva = true;
+    el.classList.add("s6-anim");
+    const com = H("div", { class: "comandi" }, el), fig = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    S6cur(com, "<i>n</i>", 1, 120, 1, n, v => String(v), v => { n = v; disegna(); });
+    S6cur(com, "<i>p</i>", 0.02, 0.98, 0.01, p, v => S6n(v, 2), v => { p = v; disegna(); });
+    const b = bottone(com, "nascondi la curva di Gauss", () => { curva = !curva; b.textContent = curva ? "nascondi la curva di Gauss" : "mostra la curva di Gauss"; disegna(); }, true);
+    function disegna() {
+      fig.innerHTML = ""; const s = svg(fig, 440, 250); s.setAttribute("data-d", "anim-binomialeS6");
+      const P = S6bin(n, p), m = n * p, sg = Math.sqrt(n * p * (1 - p)), a = n <= 20 ? -0.6 : Math.max(-0.6, m - 5 * sg), z = n <= 20 ? n + 0.6 : Math.min(n + 0.6, m + 5 * sg);
+      const mx = Math.max(...P, curva ? S6gauss(m, m, sg) : 0) * 1.1;
+      const [X, Y] = S6assi(s, 48, 22, 360, 196, a, z, 0, mx, S6tick(Math.max(0, a), Math.min(n, z), 8), "k", "P(X = k)");
+      const l = X(1) - X(0); P.forEach((q, k) => { if (k > a && k < z && Y(0) - Y(q) > .2) S("rect", { x: X(k) - Math.min(l / 2, 24), y: Y(q), width: Math.min(l, 48), height: Y(0) - Y(q), fill: "#6f97d8", stroke: C.blu, "stroke-width": l > 5 ? 1 : .5 }, s); });
+      if (curva) { const d = []; for (let i = 0; i <= 240; i++) { const x = a + (z - a) * i / 240; d.push(X(x).toFixed(1) + " " + Y(S6gauss(x, m, sg)).toFixed(1)); } S("path", { d: "M" + d.join("L"), fill: "none", stroke: C.rosso, "stroke-width": 2 }, s); }
+      const ok = m >= 5 - 1e-9 && n - m >= 5 - 1e-9;
+      lett.innerHTML = `μ = <i>np</i> = <b>${S6n(m, 2)}</b> &ensp; σ = <b>${S6n(sg, 2)}</b> &ensp; <i>nq</i> = ${S6n(n - m, 2)}. ` + (ok ? "Sono verificate le condizioni <i>np</i> ≥ 5 e <i>nq</i> ≥ 5, e la curva di Gauss approssima bene le barre." : "Almeno uno fra <i>np</i> e <i>nq</i> è minore di 5, quindi l'approssimazione con la curva di Gauss non è affidabile.");
+    }
+    disegna();
+  };
+
+  /* S6-4 ─ La binomiale con np = λ fissato che si avvicina alla distribuzione di Poisson */
+  ANIM.poissonS6 = function (el, stampa) {
+    const N = [10, 20, 30, 50, 100, 200, 500, 1000, 5000]; let i = stampa ? 3 : 0, lam = 3;
+    el.classList.add("s6-anim");
+    const com = H("div", { class: "comandi" }, el), fig = H("div", {}, el), lett = H("div", { class: "lettura" }, el);
+    S6cur(com, "<i>n</i>", 0, N.length - 1, 1, i, v => S6mig(N[v]), v => { i = v; disegna(); });
+    S6cur(com, "λ", 0.5, 8, 0.5, lam, v => S6t(v), v => { lam = v; disegna(); });
+    function disegna() {
+      fig.innerHTML = ""; const s = svg(fig, 440, 262); s.setAttribute("data-d", "anim-poissonS6");
+      const n = N[i], p = lam / n, B = S6bin(n, p), Q = [Math.exp(-lam)]; for (let k = 1; k <= 30; k++) Q.push(Q[k - 1] * lam / k);
+      const kM = Math.max(8, Math.ceil(lam + 3.2 * Math.sqrt(lam))), mx = Math.max(...B, ...Q) * 1.12;
+      const [X, Y] = S6assi(s, 48, 34, 360, 196, -0.6, kM + 0.6, 0, mx, S6tick(0, kM, 16), "k", "P(X = k)"), l = Math.min(15, (X(1) - X(0)) * .4);
+      for (let k = 0; k <= kM; k++) { const b = B[k] || 0; S("rect", { x: X(k) - l, y: Y(b), width: l, height: Y(0) - Y(b), fill: "#6f97d8", stroke: C.blu }, s); S("rect", { x: X(k), y: Y(Q[k]), width: l, height: Y(0) - Y(Q[k]), fill: "#7fc09c", stroke: C.verde }, s); }
+      [["binomiale", "#6f97d8", C.blu, 230], ["Poisson", "#7fc09c", C.verde, 330]].forEach(([t, f, c, x]) => { S("rect", { x, y: 6, width: 11, height: 11, fill: f, stroke: c }, s); S6tx(s, x + 16, 16, t, 12.5, C.testo, "start"); });
+      let d = 0; for (let k = 0; k <= 30; k++) d = Math.max(d, Math.abs((B[k] || 0) - Q[k]));
+      lett.innerHTML = `Binomiale con <i>n</i> = ${S6mig(n)} e <i>p</i> = λ/<i>n</i> = ${S6n(p, 4)}, varianza <i>npq</i> = ${S6n(lam * (1 - p), 3)}. Poisson con λ = ${S6t(lam)}, varianza ${S6t(lam)}. La differenza più grande fra due barre vicine è <b>${S6n(d, 4)}</b>` + (n >= 50 && p <= 0.05 ? ", e l'approssimazione è buona." : "; con <i>n</i> più grande e <i>p</i> più piccolo diminuisce.");
+    }
+    disegna();
+  };
+
+  /* S6-5 ─ L'area sotto la curva di Gauss fra a e b, con la standardizzazione */
+  ANIM.areaS6 = function (el, stampa) {
+    let m = 170, sg = 8, a = 162, b = 178;
+    el.classList.add("s6-anim");
+    const com = H("div", { class: "comandi" }, el), fig = H("div", {}, el), lett = H("div", { class: "lettura" }, el), f1 = v => S6n(v, 1).replace(",0", "");
+    const cm = S6cur(com, "μ", 150, 190, 1, m, f1, v => { m = v; disegna(); }), cs = S6cur(com, "σ", 4, 14, 0.5, sg, f1, v => { sg = v; disegna(); });
+    const ca = S6cur(com, "<i>a</i>", 105, 235, 0.5, a, f1, v => { a = v; if (a > b) { b = a; cb.set(b); } disegna(); }), cb = S6cur(com, "<i>b</i>", 105, 235, 0.5, b, f1, v => { b = v; if (b < a) { a = b; ca.set(a); } disegna(); });
+    [1, 2, 3].forEach(k => bottone(com, `μ ± ${k > 1 ? k : ""}σ`, () => { a = m - k * sg; b = m + k * sg; ca.set(a); cb.set(b); disegna(); }, true));
+    function disegna() {
+      fig.innerHTML = ""; const s = svg(fig, 440, 240); s.setAttribute("data-d", "anim-areaS6");
+      const X = x => 16 + (x - 102) / 136 * 404, Y = y => 208 - y / 0.104 * 192, P = (u, v) => { const o = []; for (let i = 0; i <= 260; i++) { const x = u + (v - u) * i / 260; o.push(X(x).toFixed(1) + " " + Y(S6gauss(x, m, sg)).toFixed(1)); } return o.join("L"); };
+      if (b > a) S("path", { d: `M${X(a)} ${Y(0)}L${P(a, b)}L${X(b)} ${Y(0)}Z`, fill: "#f0a566", "fill-opacity": .65, stroke: C.arancio }, s);
+      S("line", { x1: X(m), y1: Y(0), x2: X(m), y2: Y(S6gauss(m, m, sg)), stroke: C.grigio, "stroke-dasharray": "4 3" }, s);
+      S("path", { d: "M" + P(102, 238), fill: "none", stroke: C.blu, "stroke-width": 2.4 }, s);
+      S("line", { x1: 8, y1: 208, x2: 430, y2: 208, stroke: C.testo, "stroke-width": 1.3 }, s); S6tx(s, 432, 200, "x", 13, C.testo, "middle", true);
+      for (let v = 110; v <= 230; v += 20) { S("line", { x1: X(v), y1: 205, x2: X(v), y2: 211, stroke: C.testo }, s); S6tx(s, X(v), 224, String(v), 11.5, "#5a5448"); }
+      S6tx(s, X(a), 237, "a", 13, C.arancio, b - a < 3 ? "end" : "middle", true, 700); S6tx(s, X(b), 237, "b", 13, C.arancio, b - a < 3 ? "start" : "middle", true, 700);
+      const z1 = (a - m) / sg, z2 = (b - m) / sg, r1 = S6Phi(z1), r2 = S6Phi(z2);
+      lett.innerHTML = `z<sub>1</sub> = (<i>a</i> − μ) : σ = ${S6n(z1, 2)} &ensp; z<sub>2</sub> = (<i>b</i> − μ) : σ = ${S6n(z2, 2)}. &ensp; P(${f1(a)} ≤ <i>X</i> ≤ ${f1(b)}) = Φ(z<sub>2</sub>) − Φ(z<sub>1</sub>) ≈ ${S6n(r2, 4)} − ${S6n(r1, 4)} ≈ <b>${S6n(r2 - r1, 4)}</b>.`;
+    }
+    disegna();
+  };
+  /* ==== FINE CAPITOLO S6 ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();

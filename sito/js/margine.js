@@ -7079,6 +7079,221 @@
    }
   ]
  },
+ "cap42": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "Dalla legge fisica all'equazione",
+    "html": "<p>La derivata come velocità di variazione.</p>",
+    "vai": "cap36:p8"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Verificare una soluzione",
+    "html": "<p>La derivata della funzione composta.</p>",
+    "vai": "cap36:p5"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il campo delle pendenze",
+    "html": "<p>La derivata come coefficiente angolare della tangente.</p>",
+    "vai": "cap36:p7"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La definizione e l'ordine",
+    "html": "<dl><dt>equazione differenziale</dt><dd>differential equation</dd><dt>ordine</dt><dd>order</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Soluzione generale e soluzioni particolari",
+    "html": "<dl><dt>soluzione generale</dt><dd>general solution</dd><dt>soluzione particolare</dt><dd>particular solution</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il problema di Cauchy",
+    "html": "<dl><dt>problema di Cauchy</dt><dd>initial value problem</dd><dt>condizione iniziale</dt><dd>initial condition</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il campo delle pendenze",
+    "html": "<dl><dt>campo delle pendenze</dt><dd>slope field</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>y</i> = <span class=\"pot\"><i>e</i><sup>3<i>x</i></sup></span> è una soluzione di <i>y</i>′ = 3<i>y</i>?</p><details><summary>Risposta</summary><p>Sì, perché <i>y</i>′ = 3<span class=\"pot\"><i>e</i><sup>3<i>x</i></sup></span> = 3<i>y</i>.</p></details><p>Nel campo delle pendenze di <i>y</i>′ = <i>x</i> + <i>y</i>, quanto vale la pendenza nel punto (1; −1)?</p><details><summary>Risposta</summary><p>0, il trattino è orizzontale.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'integrale indefinito e gli integrali immediati.</p>",
+    "vai": "cap40:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il problema di Cauchy",
+    "html": "<p>L'integrazione per parti.</p>",
+    "vai": "cap40:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le equazioni del tipo",
+    "html": "<p>Velocità e spostamento con gli integrali.</p>",
+    "vai": "cap41:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>integrare due volte</dt><dd>integrate twice</dd><dt>costante arbitraria</dt><dd>arbitrary constant</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la soluzione di <i>y</i>′ = 2<i>x</i> con <i>y</i>(0) = 5?</p><details><summary>Risposta</summary><p><i>y</i> = <span class=\"pot\"><i>x</i><sup>2</sup></span> + 5</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "Il metodo",
+    "html": "<p>Il differenziale e la notazione di Leibniz.</p>",
+    "vai": "cap36:p9"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'equazione",
+    "html": "<p>Una funzione con derivata nulla in un intervallo è costante.</p>",
+    "vai": "cap37:p4"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il problema di Cauchy e l'intervallo",
+    "html": "<p>L'integrazione delle funzioni razionali fratte.</p>",
+    "vai": "cap40:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>variabili separabili</dt><dd>separable variables</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le soluzioni costanti",
+    "html": "<dl><dt>soluzione costante</dt><dd>constant solution</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quali sono le soluzioni costanti di <i>y</i>′ = <i>x</i>(<i>y</i> − 1)?</p><details><summary>Risposta</summary><p>Solo <i>y</i> = 1.</p></details><p>Qual è la soluzione di <i>y</i>′ = 2<i>y</i> con <i>y</i>(0) = 3?</p><details><summary>Risposta</summary><p><i>y</i> = 3<span class=\"pot\"><i>e</i><sup>2<i>x</i></sup></span></p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "Le equazioni lineari omogenee",
+    "html": "<p>Le proprietà dei logaritmi e degli esponenziali.</p>",
+    "vai": "cap27:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le equazioni lineari complete",
+    "html": "<p>La derivata del prodotto.</p>",
+    "vai": "cap36:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>equazione lineare</dt><dd>linear equation</dd><dt>omogenea</dt><dd>homogeneous</dd><dt>completa</dt><dd>non-homogeneous</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La struttura della soluzione generale",
+    "html": "<dl><dt>soluzione di equilibrio</dt><dd>equilibrium solution</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la soluzione costante di <i>y</i>′ + 4<i>y</i> = 8?</p><details><summary>Risposta</summary><p><i>y</i> = 2</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "L'equazione caratteristica",
+    "html": "<p>Le equazioni di secondo grado e il discriminante.</p>",
+    "vai": "cap15:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il caso Δ < 0",
+    "html": "<p>Le equazioni con Δ &lt; 0 in ℂ e la forma esponenziale.</p>",
+    "vai": "cap32:p9"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il problema di Cauchy",
+    "html": "<p>I sistemi lineari.</p>",
+    "vai": "cap12:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "L'equazione caratteristica",
+    "html": "<dl><dt>equazione caratteristica</dt><dd>characteristic equation</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>secondo ordine</dt><dd>second order</dd><dt>coefficienti costanti</dt><dd>constant coefficients</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è la soluzione generale di <i>y</i>″ − 4<i>y</i> = 0?</p><details><summary>Risposta</summary><p><i>y</i> = <i>c</i><sub>1</sub><span class=\"pot\"><i>e</i><sup>2<i>x</i></sup></span> + <i>c</i><sub>2</sub><span class=\"pot\"><i>e</i><sup>−2<i>x</i></sup></span></p></details><p>Le soluzioni di <i>y</i>″ + 4<i>y</i> = 0 oscillano?</p><details><summary>Risposta</summary><p>Sì, le radici sono ±2<i>i</i> e la parte reale è 0.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "Crescita e decadimento",
+    "html": "<p>Le equazioni esponenziali risolte con i logaritmi.</p>",
+    "vai": "cap27:p6"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il modello logistico",
+    "html": "<p>La curva logistica come funzione da studiare.</p>",
+    "vai": "cap39:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Crescita e decadimento",
+    "html": "<dl><dt>tempo di dimezzamento</dt><dd>half-life</dd><dt>decadimento</dt><dd>decay</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il modello logistico",
+    "html": "<dl><dt>crescita logistica</dt><dd>logistic growth</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La caduta con attrito",
+    "html": "<dl><dt>velocità limite</dt><dd>terminal velocity</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le oscillazioni smorzate",
+    "html": "<dl><dt>smorzamento</dt><dd>damping</dd><dt>risonanza</dt><dd>resonance</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Una sostanza si dimezza ogni 3 ore. Quale frazione ne resta dopo 9 ore?</p><details><summary>Risposta</summary><p>Un ottavo, perché si dimezza tre volte.</p></details>"
+   }
+  ]
+ },
  "g1": {
   "p1": [
    {
@@ -7923,6 +8138,219 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Che conica rappresenta <span class=\"pot\"><i>x</i><sup>2</sup></span> + 3<i>xy</i> + <span class=\"pot\"><i>y</i><sup>2</sup></span> = 5?</p><details><summary>Risposta</summary><p>Un'iperbole, perché 9 − 4 = 5 &gt; 0.</p></details>"
+   }
+  ]
+ },
+ "g12": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il piano cartesiano, la distanza fra due punti e il punto medio.</p>",
+    "vai": "cap14:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>ascissa, ordinata, quota</dt><dd><i>x</i>-, <i>y</i>-, <i>z</i>-coordinate</dd><dt>terna destra</dt><dd>right-handed system</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I piani coordinati e gli ottanti",
+    "html": "<dl><dt>piano coordinato</dt><dd>coordinate plane</dd><dt>ottante</dt><dd>octant</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La distanza fra due punti",
+    "html": "<p>La diagonale di un parallelepipedo rettangolo.</p>",
+    "vai": "g10:p5"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto dista P(2; 3; 6) dall'origine?</p><details><summary>Risposta</summary><p>7, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">4 + 9 + 36</span></span> = <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">49</span></span>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I vettori nel piano, con le componenti e il modulo.</p>",
+    "vai": "g8:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>componenti</dt><dd>components</dd><dt>versore</dt><dd>unit vector</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il prodotto scalare",
+    "html": "<p>Il teorema del coseno.</p>",
+    "vai": "cap31:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il prodotto scalare",
+    "html": "<dl><dt>prodotto scalare</dt><dd>dot product</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il prodotto vettoriale",
+    "html": "<dl><dt>prodotto vettoriale</dt><dd>cross product</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>I vettori (1; 2; 3) e (3; 0; −1) sono perpendicolari?</p><details><summary>Risposta</summary><p>Sì, perché 3 + 0 − 3 = 0.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il piano per un punto perpendicolare a una retta.</p>",
+    "vai": "g10:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>vettore normale</dt><dd>normal vector</dd><dt>equazione del piano</dt><dd>equation of a plane</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La forma segmentaria",
+    "html": "<p>Per tre punti non allineati passa un solo piano.</p>",
+    "vai": "g1:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In quale punto il piano <i>x</i> + 2<i>y</i> + 5<i>z</i> − 10 = 0 taglia l'asse <i>z</i>?</p><details><summary>Risposta</summary><p>In (0; 0; 2), perché con <i>x</i> = <i>y</i> = 0 si ha 5<i>z</i> = 10.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il prodotto vettoriale di due vettori.</p>",
+    "vai": "g12:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>vettore direzione</dt><dd>direction vector</dd><dt>equazioni parametriche</dt><dd>parametric equations</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il fascio di piani",
+    "html": "<p>I fasci di rette nel piano.</p>",
+    "vai": "cap14:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il fascio di piani",
+    "html": "<dl><dt>fascio di piani</dt><dd>pencil of planes</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Qual è un vettore direzione della retta per A(1; 0; 2) e B(4; 1; 2)?</p><details><summary>Risposta</summary><p>(3; 1; 0), le differenze delle coordinate.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Le posizioni reciproche di rette e piani e le rette sghembe.</p>",
+    "vai": "g10:p1"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>piani paralleli</dt><dd>parallel planes</dd><dt>rette sghembe</dt><dd>skew lines</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>La retta con vettore direzione (1; 1; 1) è perpendicolare al piano 2<i>x</i> + 2<i>y</i> + 2<i>z</i> − 5 = 0?</p><details><summary>Risposta</summary><p>Sì, perché (1; 1; 1) e (2; 2; 2) sono paralleli.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Distanze e angoli nello spazio, definiti con le proiezioni.</p>",
+    "vai": "g10:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>distanza punto-piano</dt><dd>point–plane distance</dd><dt>proiezione</dt><dd>projection</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "L'angolo fra una retta e un piano",
+    "html": "<p>Seno e coseno di angoli complementari.</p>",
+    "vai": "cap28:p7"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quanto dista l'origine dal piano <i>x</i> + 2<i>y</i> + 2<i>z</i> − 12 = 0?</p><details><summary>Risposta</summary><p>4, perché 12 : 3 = 4.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'equazione della circonferenza e il completamento dei quadrati.</p>",
+    "vai": "cap22:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>superficie sferica</dt><dd>sphere (surface)</dd><dt>sfera</dt><dd>ball</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La superficie sferica e un piano",
+    "html": "<p>Le sezioni piane della sfera.</p>",
+    "vai": "g10:p6"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il piano tangente",
+    "html": "<dl><dt>piano tangente</dt><dd>tangent plane</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un piano dista 5 dal centro di una sfera di raggio 13. Qual è il raggio della sezione?</p><details><summary>Risposta</summary><p>12, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">169 − 25</span></span> = 12.</p></details>"
+   }
+  ],
+  "p8": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il volume della piramide.</p>",
+    "vai": "g10:p8"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>traiettoria</dt><dd>trajectory</dd><dt>legge oraria</dt><dd>equation of motion</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I massimi e i minimi",
+    "html": "<p>Come si cercano massimi e minimi con la derivata prima.</p>",
+    "vai": "cap38:p2"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Un punto si muove con velocità di componenti (2; −1; 2) m/s. Qual è la sua velocità scalare?</p><details><summary>Risposta</summary><p>3 m/s, perché <span class=\"c13-rq\"><span class=\"c13-rs\"></span><span class=\"c13-rv\">4 + 1 + 4</span></span> = 3.</p></details>"
    }
   ]
  },
@@ -9403,6 +9831,266 @@
     "tipo": "volo",
     "dove": "fine",
     "html": "<p>Nel gioco delle tre porte, con che probabilità vince chi cambia porta?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>2</span><span>3</span></span>, perché vince ogni volta che la prima scelta era sbagliata.</p></details><p>Due componenti in parallelo funzionano ognuno con probabilità 0,9. Con che probabilità funziona l'impianto?</p><details><summary>Risposta</summary><p>0,99, perché 1 − 0,1 · 0,1 = 0,99.</p></details>"
+   }
+  ]
+ },
+ "s6": {
+  "p1": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Lo spazio campionario Ω e gli eventi come insiemi di esiti.</p>",
+    "vai": "s2:p1"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Contare i casi con le combinazioni.</p>",
+    "vai": "s4:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>variabile casuale</dt><dd>random variable</dd><dt>discreta</dt><dd>discrete</dd><dt>distribuzione di probabilità</dt><dd>probability distribution</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La funzione di ripartizione",
+    "html": "<p>Le frequenze cumulate.</p>",
+    "vai": "s1:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La funzione di ripartizione",
+    "html": "<dl><dt>funzione di ripartizione</dt><dd>cumulative distribution function</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La distribuzione uniforme discreta",
+    "html": "<dl><dt>distribuzione uniforme</dt><dd>uniform distribution</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Le operazioni con le variabili casuali",
+    "html": "<p>Gli eventi indipendenti, <span class=\"s6-nw\">P(<i>A</i> ∩ <i>B</i>)</span> = P(<i>A</i>) · P(<i>B</i>).</p>",
+    "vai": "s5:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le operazioni con le variabili casuali",
+    "html": "<dl><dt>variabili casuali indipendenti</dt><dd>independent random variables</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>X</i> assume i valori 1, 2, 3 con probabilità 0,2; 0,5; <i>p</i>. Quanto vale <i>p</i>?</p><details><summary>Risposta</summary><p>0,3, perché la somma deve essere 1.</p></details><p><i>X</i> è il punteggio di un dado. Quanto vale <i>F</i>(4) = <span class=\"s6-nw\">P(<i>X</i> ≤ 4)</span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>4</span><span>6</span></span> = <span class=\"fr\"><span>2</span><span>3</span></span>.</p></details>"
+   }
+  ],
+  "p2": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>La media aritmetica e la media ponderata.</p>",
+    "vai": "s1:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>valore medio</dt><dd>expected value, mean</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La varianza e la deviazione standard",
+    "html": "<p>Varianza e deviazione standard di un insieme di dati.</p>",
+    "vai": "s1:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La varianza e la deviazione standard",
+    "html": "<dl><dt>varianza</dt><dd>variance</dd><dt>deviazione standard</dt><dd>standard deviation</dd><dt>scarto</dt><dd>deviation</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I giochi aleatori e l'equità",
+    "html": "<dl><dt>gioco equo</dt><dd>fair game</dd><dt>guadagno</dt><dd>gain</dd><dt>puntata</dt><dd>stake</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>M(<i>X</i>) = 5 e σ(<i>X</i>) = 2. Quanto valgono il valore medio e la deviazione standard di <span class=\"s6-nw\">3<i>X</i> − 1</span>?</p><details><summary>Risposta</summary><p>14 e 6.</p></details><p>In un gioco si vincono 6 € con probabilità <span class=\"fr\"><span>1</span><span>3</span></span> e niente altrimenti. Qual è la puntata equa?</p><details><summary>Risposta</summary><p>2 €, il valore medio della vincita.</p></details>"
+   }
+  ],
+  "p3": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il teorema delle prove ripetute.</p>",
+    "vai": "s5:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>I coefficienti binomiali.</p>",
+    "vai": "s4:p4"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>distribuzione binomiale</dt><dd>binomial distribution</dd><dt>successo</dt><dd>success</dd><dt>insuccesso</dt><dd>failure</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "Il valore medio e la varianza",
+    "html": "<p>Valore medio e varianza di una somma di variabili casuali indipendenti.</p>",
+    "vai": "s6:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il valore più probabile",
+    "html": "<dl><dt>valore più probabile, moda</dt><dd>mode</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>X</i> è binomiale con <i>n</i> = 100 e <i>p</i> = 0,2. Quanto valgono M(<i>X</i>) e σ(<i>X</i>)?</p><details><summary>Risposta</summary><p>20 e 4.</p></details><p>Si lancia 5 volte una moneta. Qual è la probabilità di ottenere 5 teste?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>32</span></span>.</p></details>"
+   }
+  ],
+  "p4": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Il limite di <span class=\"pot\"><span class=\"gp gt\"><span class=\"gpL\"></span><span class=\"gpC\">1 + <span class=\"fr\"><span>1</span><span><i>x</i></span></span></span><span class=\"gpR\"></span></span><sup><i>x</i></sup></span> per <i>x</i> che tende all'infinito.</p>",
+    "vai": "cap35:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>distribuzione di Poisson</dt><dd>Poisson distribution</dd><dt>parametro</dt><dd>parameter</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Quando si usa la distribuzione di Poisson",
+    "html": "<dl><dt>evento raro</dt><dd>rare event</dd><dt>approssimazione</dt><dd>approximation</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>In media arrivano 4 mail all'ora. Qual è il parametro λ per mezz'ora?</p><details><summary>Risposta</summary><p>λ = 2.</p></details><p><i>X</i> ha distribuzione di Poisson con λ = 9. Quanto vale la deviazione standard?</p><details><summary>Risposta</summary><p>3, cioè la radice quadrata di λ.</p></details>"
+   }
+  ],
+  "p5": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>L'istogramma, in cui l'area dei rettangoli rappresenta la frequenza.</p>",
+    "vai": "s1:p3"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La densità di probabilità",
+    "html": "<p>Gli integrali impropri.</p>",
+    "vai": "cap41:p5"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La densità di probabilità",
+    "html": "<dl><dt>variabile casuale continua</dt><dd>continuous random variable</dd><dt>densità di probabilità</dt><dd>probability density function</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La funzione di ripartizione",
+    "html": "<p>La funzione integrale e il teorema fondamentale del calcolo integrale.</p>",
+    "vai": "cap41:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Valore medio, varianza e mediana",
+    "html": "<dl><dt>mediana</dt><dd>median</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La distribuzione uniforme",
+    "html": "<p>L'integrazione per parti, che serve in «Un passo in più».</p>",
+    "vai": "cap40:p4"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>X</i> ha distribuzione uniforme in [2; 8]. Quanto vale <span class=\"s6-nw\">P(<i>X</i> ≤ 4)</span>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>3</span></span>, cioè <span class=\"fr\"><span>2</span><span>6</span></span>.</p></details><p>La funzione che vale <i>k</i> in <span class=\"s6-nw\">[0; 5]</span> e 0 altrove è una densità. Quanto vale <i>k</i>?</p><details><summary>Risposta</summary><p><span class=\"fr\"><span>1</span><span>5</span></span>, perché l'area deve essere 1.</p></details>"
+   }
+  ],
+  "p6": [
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Massimi, minimi e derivata prima.</p>",
+    "vai": "cap38:p2"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "inizio",
+    "html": "<p>Flessi e derivata seconda.</p>",
+    "vai": "cap38:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>distribuzione normale</dt><dd>normal distribution</dd><dt>curva di Gauss</dt><dd>bell curve</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La standardizzazione e la tavola",
+    "html": "<p>L'integrazione per sostituzione.</p>",
+    "vai": "cap40:p3"
+   },
+   {
+    "tipo": "parole",
+    "dove": "La standardizzazione e la tavola",
+    "html": "<dl><dt>punteggio standard</dt><dd><i>z</i>-score</dd><dt>distribuzione normale standard</dt><dd>standard normal distribution</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "La binomiale e la normale",
+    "html": "<p>Valore medio e deviazione standard della binomiale.</p>",
+    "vai": "s6:p3"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p><i>X</i> è normale con μ = 50 e <span class=\"s6-nw\">σ = 4</span>. Quanto vale il punteggio standard di 56?</p><details><summary>Risposta</summary><p><i>z</i> = 1,5.</p></details><p>Sapendo che Φ(1) = 0,8413, quanto vale Φ(−1)?</p><details><summary>Risposta</summary><p>0,1587.</p></details>"
+   }
+  ],
+  "p7": [
+   {
+    "tipo": "parole",
+    "dove": "inizio",
+    "html": "<dl><dt>modello</dt><dd>model</dd><dt>ipotesi</dt><dd>assumption</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Il controllo di qualità",
+    "html": "<dl><dt>controllo di qualità</dt><dd>quality control</dd><dt>campione</dt><dd>sample</dd></dl>"
+   },
+   {
+    "tipo": "parole",
+    "dove": "Le assicurazioni",
+    "html": "<dl><dt>assicurazione</dt><dd>insurance</dd><dt>premio</dt><dd>premium</dd></dl>"
+   },
+   {
+    "tipo": "ricorda",
+    "dove": "I sondaggi",
+    "html": "<p>Valore medio e varianza di <i>aX</i> + <i>b</i>.</p>",
+    "vai": "s6:p2"
+   },
+   {
+    "tipo": "parole",
+    "dove": "I sondaggi",
+    "html": "<dl><dt>sondaggio</dt><dd>poll, survey</dd></dl>"
+   },
+   {
+    "tipo": "volo",
+    "dove": "fine",
+    "html": "<p>Quale distribuzione descrive il numero di risposte giuste in un test di 20 domande a cui si risponde a caso?</p><details><summary>Risposta</summary><p>La binomiale con <i>n</i> = 20.</p></details><p>Per ridurre a un terzo l'errore di un sondaggio, quante volte più persone bisogna intervistare?</p><details><summary>Risposta</summary><p>9 volte.</p></details>"
    }
   ]
  }

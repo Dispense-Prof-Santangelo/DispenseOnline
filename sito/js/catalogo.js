@@ -113,7 +113,10 @@ window.SCUOLA = {
     cap38: "in revisione",
     cap39: "in revisione",
     cap40: "in revisione",
-    cap41: "in revisione"
+    cap41: "in revisione",
+    cap42: "in revisione",
+    g12: "in revisione",
+    s6: "in revisione"
   },
 
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
@@ -195,11 +198,11 @@ window.SCUOLA = {
             "cap39",
             "cap40",
             "cap41",
-            { n: 42, titolo: "Le equazioni differenziali" }] },
+            "cap42"] },
           { titolo: "Geometria", capitoli: [
-            { n: "G12", titolo: "La geometria analitica dello spazio" }] },
+            "g12"] },
           { titolo: "Dati e previsioni", capitoli: [
-            { n: "S6", titolo: "Le distribuzioni di probabilità" }] }
+            "s6"] }
         ] },
       "scienze-applicate-5": { usa: "scientifico-5" },
       /* Linguistico, Classico, Artistico: dispense proprie, numerazione propria del gruppo (proposta da rivedere con il docente) */

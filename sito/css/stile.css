@@ -2983,3 +2983,75 @@ code.c41-c{font-family:'Inter',var(--sans),sans-serif;font-size:.9em;background:
 @media screen and (max-width:700px){code.c41-c{white-space:normal;overflow-wrap:anywhere}}
 span.c41-nw{white-space:nowrap}   /* il segno di integrale resta attaccato all'integranda */
 /* ==== FINE CAPITOLO 41 ==== */
+/* ==== CAPITOLO 42 ==== */
+table.tab.c42-tab{margin:10px auto 14px;width:auto}
+table.tab.c42-tab td,table.tab.c42-tab th{padding:5px 9px;vertical-align:middle;text-align:center}
+@media (max-width:640px){ table.tab.c42-tab{display:block;overflow-x:auto} table.tab.c42-tab td,table.tab.c42-tab th{white-space:normal;padding:5px 6px} table.tab.c42-lar td,table.tab.c42-lar th{white-space:nowrap} }
+.paragrafo figure.c42-graf{display:block;margin:12px auto 16px;max-width:470px;padding:8px;background:#fff;border:1px solid var(--bordo)}
+.paragrafo figure.c42-graf svg{display:block;width:100%;height:auto}
+.paragrafo figure.c42-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.c42-due figure{flex:1 1 230px;max-width:340px;padding:6px}
+.fig-riga.c42-due figcaption{font-size:.76rem}
+.esempio .fig-riga.c42-due,.regola .fig-riga.c42-due{margin:6px 0 10px}
+@media screen and (max-width:600px){.fig-riga.c42-due figure{flex:1 1 100%;max-width:340px}}
+@media print{.paragrafo figure.c42-graf{max-width:120mm;break-inside:avoid}.fig-riga.c42-due figure{flex:0 1 56mm}}
+.regola>b:first-child .c42-nm{text-transform:none;letter-spacing:.5px}   /* formule nelle etichette dei teoremi */
+.regola.c42-piu{background:#f6f2fb;border-color:#b9a6dc}
+em.c42-tt{font-style:normal}
+p.c42-ip{margin:.5em 0 .2em}
+ol.c42-ipl{margin:.1em 0 .4em 1.4em;padding-left:.6em}
+ol.c42-prop{margin:.3em 0 .3em 1.2em;padding-left:.6em}
+ol.c42-prop li{margin:.35em 0}
+@media screen and (min-width:601px){.fig-riga.c42-tre figure{flex:1 1 170px}}
+span.c42-nw{white-space:nowrap}   /* formule brevi e segni di integrale non si spezzano fra due righe */
+/* ==== FINE CAPITOLO 42 ==== */
+/* ==== CAPITOLO G12 ==== */
+/* geometria analitica dello spazio: usa le classi del G7–G10 (g7-teo, g7-dimfig, g10-figt, g10-riga) e del G11 (determinanti);
+   le figure con gli assi cartesiani sono più larghe di quelle del G10, perché oltre al disegno contengono gli assi e i numeri */
+figure.g10-figt.g12-figt{max-width:600px}
+@media screen and (max-width:600px){ figure.g10-figt.g12-figt{max-width:none} }
+/* nomi e numeri leggibili anche dove attraversano una linea: un sottile alone bianco intorno alle lettere */
+svg.g12-svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;stroke-opacity:.8}
+svg.g12-svg text[fill="#5a564d"]{stroke-width:4px;stroke-opacity:1}      /* numeri delle tacche */
+.g12-tab{margin:12px auto 16px}
+.g12-tab td,.g12-tab th{padding:5px 14px}
+/* vettori nel testo: freccia vicina alla lettera (basso = lettere senza asta) e più larga sulle lettere strette i, j; nelle
+   frazioni un po' di spazio sopra, così la freccia non tocca la linea */
+.g8-v.g12-v.basso{padding-top:.12em}
+.g8-v.g12-v.basso::before{top:.12em}
+.g8-v.g12-v.basso::after{top:-.06em}
+.g8-v.g12-v.stretto{min-width:.42em;text-align:center}
+.g8-v.g12-v.stretto::before{left:-6%}
+.fr > span + span:has(.g8-v){padding-top:.28em}
+.fr > span:first-child:has(.g8-v){padding-top:.12em}
+@media screen and (max-width:600px){ .g12-tab{width:100%} .g12-tab td,.g12-tab th{white-space:normal;padding:5px 6px;font-size:.92rem} }
+/* lettura delle animazioni: spazio per le frecce dei vettori e per i sistemi */
+.lettura.g12-lett{line-height:1.9}
+/* ==== FINE CAPITOLO G12 ==== */
+/* ==== CAPITOLO S6 ==== */
+.s6-scorre{overflow-x:auto;overflow-y:hidden;max-width:100%}
+p.formula.s6-scorre{overflow-x:auto;overflow-y:hidden;max-width:100%}
+#app .s6-scorre>table.tab-freq{display:table;width:auto;margin:10px auto;overflow:visible}
+table.s6-tab th,table.s6-tab td{vertical-align:middle}
+#app table.tab.s6-tavola{font-size:.86rem}
+#app table.tab.s6-tavola th,#app table.tab.s6-tavola td{padding:2px 7px}
+table.s6-tavola tr:nth-child(5n+1) td,table.s6-tavola tr:nth-child(5n+1) th{border-bottom:1.6px solid #9db0d2}
+table.s6-tavola tr:hover td{background:#f3f6fc}
+table.s6-tavola th:first-child{position:sticky;left:0}
+#app p.s6-tit-tav{text-align:center;font-weight:600;margin:1.2em 0 .2em}
+#app .s6-scorre>table.s6-mod{min-width:560px;margin:10px auto;border-collapse:collapse}
+#app table.s6-mod td,#app table.s6-mod th{padding:7px 10px;text-align:left;vertical-align:middle}
+figure.s6-figl{clear:both;margin:14px auto;max-width:520px;text-align:center;background:#fff;border:1px solid var(--bordo);padding:8px}
+figure.s6-figl svg{display:block;width:100%;height:auto;margin:0 auto}
+figure.s6-figl figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.35}
+.fig-riga.s6-due figure{flex:1 1 230px;max-width:300px;padding:6px}
+.fig-riga.s6-due figcaption{font-size:.76rem}
+@media screen and (max-width:600px){.fig-riga.s6-due figure{flex:1 1 100%;max-width:340px}}
+@media print{figure.s6-figl{max-width:110mm;break-inside:avoid}.fig-riga.s6-due figure{flex:0 1 56mm}#app table.tab.s6-tavola{font-size:7.5pt}}
+.s6-es{border-top:1px solid #e6d9bf;margin-top:10px;padding-top:4px}
+.s6-anim{max-width:100%;min-width:0}
+.s6-anim svg{display:block;margin:6px auto;width:100%;max-width:520px;height:auto}
+p.formula.s6-scorre{text-align:left}
+.s6-nw{white-space:nowrap}
+.fr .s4-bin.s6-bin{margin-top:.16em;margin-bottom:.16em}
+/* ==== FINE CAPITOLO S6 ==== */

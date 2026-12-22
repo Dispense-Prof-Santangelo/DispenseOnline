@@ -22,6 +22,14 @@ LIBRO.anno5 = {
       { n: 40, id: "cap40", titolo: "L'integrale indefinito",
         paragrafi: "Primitive e integrale indefinito · Gli integrali immediati · L'integrazione per sostituzione · L'integrazione per parti · L'integrazione delle funzioni razionali fratte · Gli integrali al lavoro" },
       { n: 41, id: "cap41", titolo: "L'integrale definito",
-        paragrafi: "Il problema delle aree e l'integrale definito · La funzione integrale e il teorema fondamentale del calcolo integrale · Il calcolo delle aree · Il calcolo dei volumi · Gli integrali impropri · Gli integrali nella fisica · L'integrazione numerica" }] }
+        paragrafi: "Il problema delle aree e l'integrale definito · La funzione integrale e il teorema fondamentale del calcolo integrale · Il calcolo delle aree · Il calcolo dei volumi · Gli integrali impropri · Gli integrali nella fisica · L'integrazione numerica" },
+      { n: 42, id: "cap42", titolo: "Le equazioni differenziali",
+        paragrafi: "Che cos'è un'equazione differenziale · Le equazioni del tipo y′ = f(x) · Le equazioni a variabili separabili · Le equazioni lineari del primo ordine · Le equazioni lineari del secondo ordine a coefficienti costanti · Le equazioni differenziali al lavoro" }] },
+    { titolo: "Geometria", capitoli: [
+      { n: "G12", id: "g12", titolo: "La geometria analitica dello spazio",
+        paragrafi: "Le coordinate cartesiane nello spazio · I vettori nello spazio · Il piano e la sua equazione · La retta e le sue equazioni · Le posizioni reciproche di rette e piani · Distanze e angoli · La superficie sferica · La geometria analitica dello spazio al lavoro" }] },
+    { titolo: "Dati e previsioni", capitoli: [
+      { n: "S6", id: "s6", titolo: "Le distribuzioni di probabilità",
+        paragrafi: "Le variabili casuali discrete · Valore medio, varianza e deviazione standard · La distribuzione binomiale · La distribuzione di Poisson · Le variabili casuali continue · La distribuzione normale · Le distribuzioni al lavoro" }] }
   ]
 };
