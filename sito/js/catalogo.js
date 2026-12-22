@@ -10,11 +10,13 @@ window.SCUOLA = {
 
   /* ---------- INDIRIZZI ----------
      anni: quanti anni dura il percorso.
+     numerazione: true → i capitoli prendono i numeri dall'ordine dei suoi piani (vedi app.js); nei piani e nelle note si
+       scrivono sempre gli id e i numeri dello scientifico, che il sito traduce da solo.
      articolazioni: dal terzo anno il percorso si divide (es. Trasporti e logistica). */
   indirizzi: [
     { id: "scientifico",       nome: "Liceo Scientifico",                       breve: "Scientifico",          anni: 5, tema: "scientifico" },
     { id: "scienze-applicate", nome: "Liceo Scientifico – Scienze applicate",   breve: "Scienze applicate",    anni: 5, tema: "scienze-applicate" },
-    { id: "tred",              nome: "Liceo TRED (Transizione Ecologica e Digitale)", breve: "TRED",                 anni: 4, tema: "tred" },
+    { id: "tred",              nome: "Liceo TRED (Transizione Ecologica e Digitale)", breve: "TRED", anni: 4, numerazione: true, tema: "tred" },
     { id: "linguistico",       nome: "Liceo Linguistico",                       breve: "Linguistico",          anni: 5, tema: "linguistico" },
     { id: "classico",          nome: "Liceo Classico",                          breve: "Classico",             anni: 5, tema: "classico" },
     { id: "artistico",         nome: "Liceo Artistico",                         breve: "Artistico",            anni: 5, tema: "artistico" },
@@ -119,10 +121,30 @@ window.SCUOLA = {
     s6: "in revisione"
   },
 
+  /* ---------- ESAMI DI STATO ----------
+     Le prove si vedono nell'elenco dalla più recente; una prova è pronta quando esiste js/esami-<id>.js (incluso in index.html). */
+  esami: {
+    titolo: "Esami di Stato",
+    sottotitolo: "La seconda prova di matematica del liceo scientifico, con gli svolgimenti spiegati passo passo.",
+    sommario: "Le seconde prove degli ultimi anni · Sessioni ordinaria, suppletiva e straordinaria · Svolgimenti nel dettaglio, con grafici interattivi",
+    prove: [
+      { id: "2025-ordinaria", anno: 2025, sessione: "Ordinaria", stato: "in revisione", data: "19 giugno 2025" },
+      { id: "2025-suppletiva", anno: 2025, sessione: "Suppletiva", stato: "in revisione" },
+      { id: "2025-straordinaria", anno: 2025, sessione: "Straordinaria", stato: "in revisione" },
+      { id: "2024-ordinaria", anno: 2024, sessione: "Ordinaria", stato: "in revisione" },
+      { id: "2024-suppletiva", anno: 2024, sessione: "Suppletiva", stato: "in revisione" },
+      { id: "2024-straordinaria", anno: 2024, sessione: "Straordinaria", stato: "in revisione" },
+      { id: "2023-ordinaria", anno: 2023, sessione: "Ordinaria", stato: "in revisione" },
+      { id: "2023-suppletiva", anno: 2023, sessione: "Suppletiva", stato: "in revisione" },
+      { id: "2023-straordinaria", anno: 2023, sessione: "Straordinaria", stato: "in revisione" }
+    ]
+  },
+
   /* ---------- PIANI: capitoli di ogni disciplina per percorso e anno ----------
      Chiave: "<percorso>-<anno>" (percorso = indirizzo, oppure articolazione dal 3° anno).
      Un capitolo pronto si indica con il suo id ("cap1"); uno in preparazione con { titolo }.
-     Più percorsi possono puntare allo stesso piano (vedi "usa"). */
+     Più percorsi possono puntare allo stesso piano (vedi "usa").
+     Ordine in ogni anno: prima i capitoli con il numero, poi quelli S, poi quelli G (decisione del docente, 22/12/2026). */
   piani: {
     matematica: {
       "scientifico-1": {
@@ -187,6 +209,7 @@ window.SCUOLA = {
         ] },
       "scienze-applicate-4": { usa: "scientifico-4" },
       "scientifico-5": {
+        esami: true,   /* in fondo all'indice la voce «Esami di Stato» (elenco in SCUOLA.esami) */
         parti: [
           { titolo: "Analisi", capitoli: [
             "cap33",
@@ -199,10 +222,10 @@ window.SCUOLA = {
             "cap40",
             "cap41",
             "cap42"] },
-          { titolo: "Geometria", capitoli: [
-            "g12"] },
           { titolo: "Dati e previsioni", capitoli: [
-            "s6"] }
+            "s6"] },
+          { titolo: "Geometria", capitoli: [
+            "g12"] }
         ] },
       "scienze-applicate-5": { usa: "scientifico-5" },
       /* Linguistico, Classico, Artistico: dispense proprie, numerazione propria del gruppo (proposta da rivedere con il docente) */
@@ -385,44 +408,47 @@ window.SCUOLA = {
           cap10: "Comprende le equazioni di secondo grado e di grado superiore che si scompongono in fattori (paragrafo 4).",
           cap11: "Comprende le disequazioni di secondo grado e di grado superiore che si scompongono in fattori (paragrafo 5)." },
         parti: [
-          { titolo: "Insiemi, numeri e relazioni", capitoli: ["cap4", "cap1", "cap2", "cap3", "cap5"] },
+          { titolo: "Numeri, insiemi e relazioni", capitoli: ["cap1", "cap2", "cap3", "cap4", "cap5"] },
           { titolo: "Calcolo letterale", capitoli: ["cap6", "cap7", "cap8", "cap9"] },
           { titolo: "Equazioni, disequazioni e sistemi lineari", capitoli: ["cap10", "cap11", "cap12"] },
-          { titolo: "Geometria euclidea nel piano", capitoli: ["g1", "g2", "g3", "g4"] },
-          { titolo: "Rappresentazione e analisi di dati", capitoli: ["s1"] }
+          { titolo: "Dati e previsioni", capitoli: ["s1"] },
+          { titolo: "Geometria", capitoli: ["g1", "g2", "g3", "g4"] }
         ] },
       "tred-2": {
         note: {
           cap12: "Ripresa dal 1° anno.",
+          cap21: "Prima delle coniche si svolgono i capitoli G5, G7 e G8 di geometria.",
           cap23: "Nei paragrafi 5 e 6 serve un breve richiamo alle trasformazioni dei grafici (capitolo 19, paragrafo 7).",
           cap24: "Nel paragrafo 5 serve un breve richiamo alle trasformazioni dei grafici (capitolo 19, paragrafo 7)." },
         parti: [
           { titolo: "Sistemi lineari e radicali", capitoli: ["cap12", "cap13"] },
           { titolo: "Piano cartesiano e retta", capitoli: ["cap14"] },
           { titolo: "Secondo grado e grado superiore", capitoli: ["cap15", "cap16", "cap17", "cap18"] },
-          { titolo: "Geometria euclidea nel piano", capitoli: ["g5", "g6", "g7"] },
-          { titolo: "Trasformazioni geometriche", capitoli: ["g8"] },
-          { titolo: "Geometria analitica: le coniche", capitoli: ["cap21", "cap22", "cap23", "cap24", "cap25"] }
+          { titolo: "Geometria analitica: le coniche", capitoli: ["cap21", "cap22", "cap23", "cap24", "cap25"] },
+          { titolo: "Geometria", capitoli: ["g5", "g6", "g7", "g8"] }
         ] },
       "tred-3": {
+        note: {
+          g10: "Approfondimento." },
         parti: [
           { titolo: "Funzioni e successioni", capitoli: ["cap19", "cap20"] },
           { titolo: "Esponenziali e logaritmi", capitoli: ["cap26", "cap27"] },
           { titolo: "Goniometria e trigonometria", capitoli: ["cap28", "cap29", "cap30", "cap31"] },
           { titolo: "Numeri complessi", capitoli: ["cap32"] },
-          { titolo: "Trasformazioni nel piano cartesiano", capitoli: ["g11"] },
-          { titolo: "Calcolo combinatorio", capitoli: ["s4"] },
           { titolo: "Limiti", capitoli: ["cap33", "cap34"] },
-          { titolo: "Approfondimenti", capitoli: ["g10"] }
+          { titolo: "Dati e previsioni", capitoli: ["s4"] },
+          { titolo: "Geometria", capitoli: ["g10", "g11"] }
         ] },
       "tred-4": {
+        note: {
+          s3: "Approfondimento.",
+          g12: "Approfondimento." },
         parti: [
-          { titolo: "Calcolo delle probabilità", capitoli: ["s2", "s5"] },
           { titolo: "Limiti e continuità", capitoli: ["cap35"] },
           { titolo: "Derivate e studio di funzione", capitoli: ["cap36", "cap37", "cap38", "cap39"] },
           { titolo: "Integrali ed equazioni differenziali", capitoli: ["cap40", "cap41", "cap42"] },
-          { titolo: "Distribuzioni di probabilità", capitoli: ["s6"] },
-          { titolo: "Approfondimenti", capitoli: ["s3", "g12"] }
+          { titolo: "Dati e previsioni", capitoli: ["s2", "s3", "s5", "s6"] },
+          { titolo: "Geometria", capitoli: ["g12"] }
         ] }
     }
   }

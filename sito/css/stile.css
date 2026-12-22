@@ -3181,3 +3181,34 @@ p.formula.s6-scorre{text-align:left}
 
 /* avvertenza sotto un capitolo nell'indice (piani[…].note in catalogo.js) */
 .capitolo-riga .nota-piano{margin:.35rem 0 0;font:500 .82rem/1.4 Inter,system-ui,sans-serif;color:#7a4a00}
+
+/* ==== ESAMI DI STATO (22/12/2026) ==== */
+.riga-esami .n{background:#7a4a00}.riga-esami .n svg{display:block}
+.capitolo-riga .n.anno{font-size:1.05rem}
+.pag-esame .testata-capitolo .grande svg{width:1em;height:1em}
+.ep-regole{border:1px solid #dde5ee;background:#fff;padding:12px 18px;margin:0 0 18px;font-size:.95rem}.ep-regole p{margin:4px 0}
+.ep-comune{background:#fff;border:1px solid #dde5ee;padding:14px 20px;margin:12px 0}
+.ep-motto{font-style:italic;color:#5b5446}
+.ep-testo p{margin:0 0 8px}.ep-nota{font-size:.86rem;color:#5b5446;font-style:italic}
+.pag-esame .ep-t{font-family:var(--sans);font-size:1rem;color:#185a8a;margin:22px 0 6px;padding-bottom:4px;border-bottom:1px solid #c5ddf0}
+.pag-esame .svolgimento>div>.ep-t:first-child{margin-top:6px}
+.ep-idea,.ep-att{background:#fff;border:1px solid #c5ddf0;padding:10px 14px;margin:8px 0;line-height:1.7}.ep-att{background:#fdf6e3;border-color:#e6d3a3}
+.ep-idea>b,.ep-att>b{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#185a8a;margin-right:6px}.ep-att>b{color:#7a4a00}
+.pag-esame .svolgimento>div{counter-reset:ep}   /* i passaggi si numerano di seguito in tutto lo svolgimento */
+ol.ep{list-style:none;margin:8px 0;padding:0;text-align:left}.pag-esame .ep-a,.pag-esame .ep-p{text-align:left}
+.pag-esame table.qsegni td.pt span{font-weight:400}
+ol.ep>li{counter-increment:ep;position:relative;padding:8px 0 8px 40px;border-bottom:1px dotted #c5ddf0;line-height:1.7}
+ol.ep>li:last-child{border-bottom:0}
+ol.ep>li::before{content:counter(ep);position:absolute;left:0;top:10px;width:26px;height:26px;display:grid;place-items:center;background:#185a8a;color:#fff;font:600 .85rem/1 var(--sans)}
+.ep-f{margin:2px 0;padding:1px 0 1px 14px;overflow-x:auto;overflow-y:hidden;line-height:1.9;font-size:1.05em}
+.ep-f:has(.fr),.ep-f:has(.lim),.ep-f:has(.integ){line-height:2.6}
+.ep-a:has(.fr),.ep-p:has(.fr),.ep-idea:has(.fr),.ep-testo p:has(.fr),.pag-esame .sol-finale p:has(.fr),.ep-t:has(.fr){line-height:2.5}
+.ep-p{font-size:.93em;color:#5b5446}.ep-sp{margin-right:4px;font-family:var(--sans);font-size:.76rem;color:#7a4a00}
+.ep-graf{margin:14px auto;max-width:560px;background:#fff;border:1px solid var(--bordo);padding:8px}.ep-graf svg{display:block;width:100%;height:auto}
+.ep-graf figcaption{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);font-style:italic;margin-top:6px;line-height:1.6}
+.ep-tab{overflow-x:auto}.ep-tab table{margin:8px auto}.ep-tab td,.ep-tab th{padding:4px 14px}
+.ep-rip{margin:12px 0 4px;padding-top:8px;border-top:1px solid #d6e6f3;font-family:var(--sans);font-size:.82rem;line-height:1.8}
+.ep-fonte{font-family:var(--sans);font-size:.8rem;color:var(--testo-2);margin:22px 0}
+.pag-esame .esercizio .nr span{font-size:1.15rem}
+@media screen and (max-width:600px){ol.ep>li{padding-left:0;padding-top:40px}ol.ep>li::before{top:8px}.ep-f{padding-left:0}.ep-comune{padding:12px 14px}}
+/* ==== FINE ESAMI DI STATO ==== */

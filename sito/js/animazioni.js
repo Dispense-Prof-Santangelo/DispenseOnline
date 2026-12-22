@@ -13851,6 +13851,176 @@
     disegna();
   };
   /* ==== FINE CAPITOLO S6 ==== */
+  /* ==== ESAMI DI STATO ==== */
+  /* animazioni degli svolgimenti (prefisso es<anno><sessione>); usano gli strumenti del capitolo 41 (C41…) */
+  function ESquadro(el, nome, W, Hh, descr) {
+    const box = H("div", {}, el), lett = H("div", { class: "lettura", "aria-live": "polite" }, el), com = H("div", { class: "comandi" }, el);
+    const s = svg(box, W, Hh); s.style.cssText = `max-width:${W}px;display:block;margin:0 auto;width:100%`; s.setAttribute("data-d", "anim-" + nome); s.setAttribute("aria-label", descr);
+    return { s, lett, com };
+  }
+  const ESv = x => `<i>${x}</i>`, ESe = x => `<i>e</i><sup>${x}</sup>`;
+  function ESarea(g, X, Y, alto, basso, a, b, col, op) {
+    if (b <= a) return; const p = [];
+    for (let k = 0; k <= 120; k++) { const x = a + (b - a) * k / 120; p.push(`${X(x).toFixed(1)},${Y(alto(x)).toFixed(1)}`); }
+    for (let k = 120; k >= 0; k--) { const x = a + (b - a) * k / 120; p.push(`${X(x).toFixed(1)},${Y(basso(x)).toFixed(1)}`); }
+    S("polygon", { points: p.join(" "), fill: col, "fill-opacity": op || 0.6 }, g);
+  }
+  function ESseg(g, a, b, col, w, tr) { S("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: col, "stroke-width": w || 2, "stroke-dasharray": tr ? "5 4" : "none" }, g); }
+
+  /* 2025 ordinaria, problema 1a: settore di area π */
+  ANIM.es25oSettore = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oSettore", 460, 330, "Settore circolare di area π sotto l'asse x. Un cursore cambia il raggio, l'angolo si adatta perché l'area resti π, e sotto si legge la lunghezza del contorno.");
+    function dis(r) {
+      s.innerHTML = ""; const [X, Y] = C41rif(s, 30, 20, 400, 285.7, -3.5, 3.5, -3.2, 1.8, [-3, -2, -1, 1, 2, 3], [-3, -2, -1, 1]);
+      const al = 2 * Math.PI / (r * r), a0 = -Math.PI / 2 - al / 2, p = [`${X(0)},${Y(0)}`];
+      for (let k = 0; k <= 80; k++) { const a = a0 + al * k / 80; p.push(`${X(r * Math.cos(a)).toFixed(1)},${Y(r * Math.sin(a)).toFixed(1)}`); }
+      const L = 2 * r + al * r, ok = Math.abs(L - 4 - Math.PI) < 0.004;
+      S("polygon", { points: p.join(" "), fill: ok ? "#8fd3ae" : "#9cc3ea", "fill-opacity": .65, stroke: ok ? C.verde : C.blu, "stroke-width": 2.4 }, s);
+      C41curva(s, X, Y, x => Math.sqrt(Math.max(0, r * r - x * x)), -r, Math.min(r, 3.5), C.grigio, 1.4, true);
+      for (const d of [-1, 1]) { const a = -Math.PI / 2 + d * al / 2; ESseg(s, [X(0), Y(0)], [X(3.6 * Math.cos(a)), Y(3.6 * Math.sin(a))], C.rosso, 1.6, true); }
+      C41txt(s, X(0) + 16, Y(-r / 2), "α", C.testo, 15);
+      const k = -Math.tan((Math.PI - al) / 2);
+      lett.innerHTML = `${ESv("r")} = ${C41n(r)}, &ensp; α ≈ ${C41n(al)} rad, &ensp; ${ESv("k")} ≈ ${C41n(k)}<br>area = π, &ensp; contorno 2${ESv("r")} + α${ESv("r")} ≈ <b>${C41n(L)}</b> &ensp; ${ok ? "<b>È 4 + π ≈ 7,14. Questo raggio va bene.</b>" : `(deve essere 4 + π ≈ 7,14, ora è ${L > 4 + Math.PI ? "troppo lungo" : "troppo corto"})`}`;
+    }
+    const rg = C41range(com, "raggio r =", 1.45, 3, 0.01, 2.6, dis);
+    const vai = v => { rg.value = v; rg.dispatchEvent(new Event("input")); };
+    bottone(com, "r = 2", () => vai(2), true); bottone(com, "r = π/2", () => { vai(1.57); dis(Math.PI / 2); }, true);
+    dis(2.6);
+  };
+
+  /* 1c: rettangolo inscritto nel quarto di cerchio */
+  ANIM.es25oRettangolo = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oRettangolo", 560, 290, "A sinistra un quarto di cerchio di raggio 2 con il rettangolo AMOR. A destra i grafici dell'area e del perimetro. Un cursore sposta il punto A.");
+    const g = x => Math.sqrt(Math.max(0, 4 - x * x)), A = x => x * g(x), P = x => 2 * (x + g(x));
+    function dis(x) {
+      s.innerHTML = ""; const max = Math.abs(x - Math.SQRT2) < .006, col = max ? C.verde : C.blu;
+      const [X, Y] = C41rif(s, 28, 26, 230, 230, 0, 2.3, 0, 2.3, [1, 2], [1, 2]);
+      C41curva(s, X, Y, g, 0, 2, C.testo, 2);
+      S("rect", { x: X(0), y: Y(g(x)), width: X(x) - X(0), height: Y(0) - Y(g(x)), fill: max ? "#8fd3ae" : "#9cc3ea", "fill-opacity": .6, stroke: col, "stroke-width": 2 }, s);
+      C41pt(s, [X(x), Y(g(x))], C.rosso, "A"); C41txt(s, X(x), Y(0) + 27, "M", C.testo, 13); C41txt(s, X(0) - 15, Y(g(x)) + 4, "R", C.testo, 13);
+      const [U, V] = C41rif(s, 330, 26, 205, 230, 0, 2.2, 0, 6.4, [1, 2], [2, 4, 6]);
+      C41curva(s, U, V, A, 0, 2, C.blu, 2.4); C41curva(s, U, V, P, 0, 2, C.arancio, 2.4);
+      ESseg(s, [U(Math.SQRT2), V(0)], [U(Math.SQRT2), V(6)], C.grigio, 1.2, true);
+      C41pt(s, [U(x), V(A(x))], C.blu); C41pt(s, [U(x), V(P(x))], C.arancio);
+      C41txt(s, U(.5), V(A(.5)) - 10, "area", C.blu, 12); C41txt(s, U(.55), V(P(.5)) - 12, "perimetro", C.arancio, 12);
+      lett.innerHTML = `O${ESv("M")} = ${C41n(x)}, &ensp; ${ESv("AM")} ≈ ${C41n(g(x))}, &ensp; area ≈ <b>${C41n(A(x))}</b>, &ensp; perimetro ≈ <b>${C41n(P(x))}</b>${max ? "<br><b>È un quadrato. Area e perimetro sono massimi.</b>" : ""}`;
+    }
+    const rg = C41range(com, "ascissa di A", 0.05, 1.95, 0.01, 0.8, dis);
+    bottone(com, "x = √2", () => { rg.value = 1.41; rg.dispatchEvent(new Event("input")); dis(Math.SQRT2); }, true);
+    dis(0.8);
+  };
+
+  /* 1d: area sotto g e grafico di F */
+  ANIM.es25oIntegrale = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oIntegrale", 560, 290, "A sinistra la semicirconferenza grafico di g, con la regione da meno 2 a x colorata. A destra il grafico di F, con il punto che ha per ordinata l'area colorata e la sua retta tangente. Un cursore cambia x.");
+    const g = x => Math.sqrt(Math.max(0, 4 - x * x)), F = x => x / 2 * g(x) + 2 * Math.asin(Math.max(-1, Math.min(1, x / 2))) + Math.PI;
+    function dis(x) {
+      s.innerHTML = ""; const [X, Y] = C41rif(s, 24, 60, 230, 126, -2.3, 2.3, -.1, 2.4, [-2, -1, 1, 2], [1, 2]);
+      ESarea(s, X, Y, g, () => 0, -2, x, "#9cc3ea", .7); C41curva(s, X, Y, g, -2, 2, C.blu, 2.4); ESseg(s, [X(x), Y(0)], [X(x), Y(g(x))], C.rosso, 2.4);
+      C41txt(s, X(0), 40, "y = g(t)", C.blu, 13);
+      const [U, V] = C41rif(s, 312, 26, 222, 236, -2.3, 2.3, -.3, 7, [-2, -1, 1, 2], [2, 4, 6]);
+      const m = g(x), d = Math.min(.9, 1.6 / Math.sqrt(1 + m * m * .4)); C41curva(s, U, V, F, -2, 2, C.testo, 2.4);
+      ESseg(s, [U(x - d), V(F(x) - m * d)], [U(x + d), V(F(x) + m * d)], C.arancio, 2.4);
+      ESseg(s, [U(x), V(0)], [U(x), V(F(x))], C.grigio, 1.2, true); C41pt(s, [U(x), V(F(x))], C.rosso); C41txt(s, U(-1.2), 40, "y = F(x)", C.testo, 13);
+      const pr = Math.abs(x) < .006 ? "Flesso. L'area è un quarto di cerchio, π." : x > 1.994 ? "L'area è tutto il semicerchio, 2π." : x < 0 ? "La curva è sempre più ripida, la concavità è verso l'alto." : "La curva è sempre meno ripida, la concavità è verso il basso.";
+      lett.innerHTML = `${ESv("x")} = ${C41n(x)}, &ensp; area colorata ${ESv("F")}(${ESv("x")}) ≈ <b>${C41n(F(x))}</b>, &ensp; pendenza della tangente ${ESv("g")}(${ESv("x")}) ≈ <b>${C41n(m)}</b><br>${pr}`;
+    }
+    const rg = C41range(com, "x =", -2, 2, 0.01, -0.8, dis);
+    bottone(com, "Vai al flesso", () => { rg.value = 0; rg.dispatchEvent(new Event("input")); }, true);
+    dis(-0.8);
+  };
+
+  /* 2b: retta y = k e numero di soluzioni */
+  const ES2f = x => (x - x * x) * Math.exp(x - x * x), ES2g = x => (1 - x - x * x) * Math.exp(x - x * x);
+  ANIM.es25oRetta = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oRetta", 540, 290, "Grafico di f e retta orizzontale y uguale a k. Un cursore sposta la retta; i punti comuni sono segnati in rosso e contati.");
+    const m = -Math.exp(-1), M = .25 * Math.exp(.25);
+    function dis(k) {
+      s.innerHTML = ""; const [X, Y] = C41rif(s, 24, 20, 490, 245, -3, 4, -.5, .45, [-2, -1, 1, 2, 3], [-.25, .25]);
+      C41curva(s, X, Y, ES2f, -3, 4, C.blu, 2.6); ESseg(s, [X(-3), Y(k)], [X(4), Y(k)], C.arancio, 2);
+      const z = [], F = x => ES2f(x) - k;
+      if (Math.abs(k - m) < 1e-9) z.push((1 - Math.sqrt(5)) / 2, (1 + Math.sqrt(5)) / 2);
+      else if (Math.abs(k - M) < 1e-9) z.push(.5);
+      else for (let i = 0; i < 24000; i++) { const a = -12.00013 + i * .001, b = a + .001; if (F(a) * F(b) < 0) { let u = a, v = b; for (let j = 0; j < 40; j++) { const c = (u + v) / 2; F(u) * F(c) <= 0 ? v = c : u = c; } z.push((u + v) / 2); } }
+      z.filter(x => x > -3 && x < 4).forEach(x => C41pt(s, [X(x), Y(k)], C.rosso));
+      lett.innerHTML = `${ESv("k")} ≈ ${C41n(k, 3)} &ensp; → &ensp; <b>${z.length === 0 ? "nessuna soluzione" : z.length === 1 ? "1 soluzione" : z.length + " soluzioni"}</b>${z.length ? `<br>${ESv("x")} ≈ ${z.map(x => C41n(x)).join(", &ensp; ")}` : ""}`;
+    }
+    const rg = C41range(com, "k =", -0.45, 0.4, 0.01, -0.2, dis);
+    const vai = (v, e) => { rg.value = v; rg.nextElementSibling.textContent = C41n(e); dis(e); };
+    bottone(com, "k = −1/e", () => vai(-.37, m), true); bottone(com, "k = 0", () => vai(0, 0), true); bottone(com, "k massimo", () => vai(.32, M), true);
+    dis(-0.2);
+  };
+
+  /* 2c: segmento P1P2 */
+  ANIM.es25oSegmento = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oSegmento", 560, 330, "Le curve gamma 1 e gamma 2 e il segmento verticale fra i punti P1 e P2 di uguale ascissa. Un cursore cambia l'ascissa e sotto si legge la lunghezza.");
+    const xM = (1 + Math.SQRT2) / 2;
+    function dis(x) {
+      s.innerHTML = ""; const max = Math.abs(x - xM) < .006, [X, Y] = C41rif(s, 24, 24, 510, 280, -2, 3, -1.5, 1.2, [-2, -1, 1, 2, 3], [-1, 1]);
+      C41curva(s, X, Y, ES2f, -2, 3, C.blu, 2.4); C41curva(s, X, Y, ES2g, -2, 3, C.arancio, 2.4);
+      ESseg(s, [X(x), Y(ES2f(x))], [X(x), Y(ES2g(x))], max ? C.verde : C.viola, 4);
+      C41pt(s, [X(x), Y(ES2f(x))], C.blu, "P₁", 14, -7); C41pt(s, [X(x), Y(ES2g(x))], C.arancio, "P₂", 14, 16);
+      C41txt(s, X(-.9), Y(-.5), "γ₁", C.blu, 15); C41txt(s, X(-.75), Y(.75), "γ₂", C.arancio, 15);
+      lett.innerHTML = `${ESv("x")} = ${C41n(x)}, &ensp; lunghezza (2${ESv("x")} − 1) · ${ESe("<i>x</i> − <i>x</i><sup>2</sup>")} ≈ <b>${C41n(ES2f(x) - ES2g(x), 3)}</b>${max ? "<br><b>È la lunghezza massima.</b>" : ""}`;
+    }
+    const rg = C41range(com, "x =", 0.5, 3, 0.01, 0.8, dis);
+    bottone(com, "x = (1 + √2)/2", () => { rg.value = 1.21; rg.dispatchEvent(new Event("input")); dis(xM); }, true);
+    dis(0.8);
+  };
+
+  /* quesito 1: triangolo */
+  ANIM.es25oTriangolo = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oTriangolo", 480, 330, "Triangolo ABC con M punto medio di BC, B primo e C primo a un terzo dei lati AB e AC a partire da A. Due cursori spostano A; sotto si confrontano MB primo e MC primo.");
+    let ax = 1.6, ay = 4.4;
+    function dis() {
+      s.innerHTML = ""; const X = x => 60 + (x + 3) * 60, Y = y => 290 - y * 48, A = [ax, ay], B = [-3, 0], Cc = [3, 0], M = [0, 0];
+      const t = (P, k) => [A[0] + (P[0] - A[0]) * k, A[1] + (P[1] - A[1]) * k], B1 = t(B, 1 / 3), C1 = t(Cc, 1 / 3), d = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]), p = P => [X(P[0]), Y(P[1])];
+      const u = d(M, B1), v = d(M, C1), ok = Math.abs(u - v) < .004;
+      S("polygon", { points: [A, B, Cc].map(P => p(P).join(",")).join(" "), fill: "#f4f7fb", stroke: C.testo, "stroke-width": 2 }, s);
+      ESseg(s, p(M), p(B1), C.blu, 3); ESseg(s, p(M), p(C1), C.arancio, 3);
+      [[A, "A", 0, -10], [B, "B", -12, 14], [Cc, "C", 12, 14], [M, "M", 0, 20], [B1, "B′", -14, -4], [C1, "C′", 14, -4]].forEach(([P, n, dx, dy]) => { const q = p(P); S("circle", { cx: q[0], cy: q[1], r: 3.6, fill: C.testo }, s); C41txt(s, q[0] + dx, q[1] + dy, n, C.testo, 14); });
+      lett.innerHTML = `<span style="color:${C.blu}">${ESv("MB")}′ ≈ <b>${C41n(u)}</b></span>, &ensp; <span style="color:${C.arancio}">${ESv("MC")}′ ≈ <b>${C41n(v)}</b></span> &emsp; ${ESv("AB")} ≈ <b>${C41n(d(A, B))}</b>, &ensp; ${ESv("AC")} ≈ <b>${C41n(d(A, Cc))}</b><br>${ok ? "<b>I due segmenti sono congruenti, e anche AB e AC lo sono. Il triangolo è isoscele.</b>" : "I due segmenti sono diversi, e anche AB e AC lo sono."}`;
+    }
+    const r1 = C41range(com, "sposta A a destra o a sinistra", -2.8, 2.8, 0.1, ax, v => { ax = v; dis(); }, v => C41n(v, 1)); C41range(com, "altezza di A", 1.5, 5.4, 0.1, ay, v => { ay = v; dis(); }, v => C41n(v, 1));
+    bottone(com, "A sull'asse di BC", () => { r1.value = 0; r1.dispatchEvent(new Event("input")); }, true);
+    dis();
+  };
+
+  /* quesito 2: piano e superficie sferica, visti di taglio */
+  ANIM.es25oSfera = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oSfera", 480, 300, "Una superficie sferica di raggio 1 e un piano visto di taglio, come una retta. Un cursore cambia d e il piano si sposta parallelamente a sé stesso.");
+    function dis(d) {
+      s.innerHTML = ""; const cx = 240, cy = 150, r = 74, q = (d - 3) / 3, y = cy - q * r, a = Math.abs(q), t = Math.abs(a - 1) < 1e-6 ? 0 : a < 1 ? 1 : 2;
+      const col = [C.arancio, C.verde, C.rosso][t], gr = S("radialGradient", { id: "esSf", cx: "35%", cy: "30%" }, S("defs", {}, s));
+      S("stop", { offset: "0", "stop-color": "#fff" }, gr); S("stop", { offset: "1", "stop-color": "#a9c6ea" }, gr);
+      S("circle", { cx, cy, r, fill: "url(#esSf)", stroke: C.blu, "stroke-width": 2 }, s);
+      if (t === 1) { const k = r * Math.sqrt(1 - q * q); S("ellipse", { cx, cy: y, rx: k, ry: Math.max(2, k * .16), fill: "#8fd3ae", "fill-opacity": .7, stroke: C.verde, "stroke-width": 2 }, s); }
+      ESseg(s, [40, y], [440, y], col, 3); C41txt(s, 452, y + 5, "π", col, 17);
+      if (Math.abs(q) > .01) ESseg(s, [cx, cy], [cx, y], C.testo, 2, true); C41pt(s, [cx, cy], C.testo, "C", -13, 5); if (t === 0) C41pt(s, [cx, y], C.arancio);
+      lett.innerHTML = `${ESv("d")} = ${C41n(d, 1)}, &ensp; distanza di ${ESv("C")} dal piano = ${C41fr(`|${C41n(d, 1)} − 3|`, 3)} ≈ <b>${C41n(a)}</b>, &ensp; raggio = 1<br><b>${t === 0 ? "Il piano è tangente." : t === 1 ? (a < 1e-6 ? "Il piano passa per il centro e divide la sfera in due parti uguali." : "Il piano è secante e taglia una circonferenza.") : "Il piano è esterno."}</b>`;
+    }
+    C41range(com, "d =", -2, 8, 0.1, 1.2, v => dis(Math.round(v * 10) / 10), v => C41n(v, 1));
+    H("p", { class: "ep-nota" }, el, "Il disegno è visto «di taglio», cioè da una direzione parallela al piano, che così si vede come una retta.");
+    dis(1.2);
+  };
+
+  /* quesito 5: curve tangenti */
+  ANIM.es25oTangenti = function (el) {
+    const { s, lett, com } = ESquadro(el, "es25oTangenti", 500, 330, "Grafico blu dell'esponenziale e grafico arancione di 6 meno k per e alla meno x. Un cursore cambia k e sotto si legge quanti punti hanno in comune le curve.");
+    function dis(k) {
+      s.innerHTML = ""; const [X, Y] = C41rif(s, 26, 22, 440, 282, -.6, 2.4, -1, 7, [1, 2], [1, 2, 3, 4, 5, 6]), h = x => 6 - k * Math.exp(-x);
+      C41curva(s, X, Y, Math.exp, -.6, Math.log(7), C.blu, 2.6); C41curva(s, X, Y, h, Math.max(-.6, Math.log(k / 7)), 2.4, C.arancio, 2.6);
+      const D = 9 - k, z = D < -1e-9 ? [] : D < 1e-9 ? [3] : [3 - Math.sqrt(D), 3 + Math.sqrt(D)];
+      z.filter(v => v > 0).forEach(v => { const x = Math.log(v); if (x > -.6 && x < 2.4) C41pt(s, [X(x), Y(v)], z.length === 1 ? C.verde : C.rosso); });
+      if (z.length === 1) { const x0 = Math.log(3); ESseg(s, [X(x0 - .8), Y(3 - 2.4)], [X(x0 + .8), Y(3 + 2.4)], C.verde, 1.8, true); }
+      C41txt(s, X(1.55), Y(6.3), "y = eˣ", C.blu, 13, "end"); C41txt(s, X(2.38), Y(h(2.3)) - 10, "y = 6 − k e⁻ˣ", C.arancio, 13, "end");
+      lett.innerHTML = `${ESv("k")} = ${C41n(k, 1)} &ensp; → &ensp; <b>${z.length === 0 ? "le curve non si incontrano" : z.length === 1 ? "le curve sono tangenti nel punto (ln 3; 3)" : "le curve si tagliano in due punti"}</b>`;
+    }
+    const rg = C41range(com, "k =", 1, 12, 0.1, 6, v => dis(Math.round(v * 10) / 10), v => C41n(v, 1));
+    bottone(com, "k = 9", () => { rg.value = 9; rg.dispatchEvent(new Event("input")); }, true);
+    dis(6);
+  };
+  /* ==== FINE ESAMI DI STATO ==== */
   /* ==== NUOVE ANIMAZIONI: un blocco per capitolo, sopra questa riga ==== */
   window.ANIM = ANIM;
 })();

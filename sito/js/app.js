@@ -86,7 +86,7 @@
   barra.appendChild(schedeBarra);
   function schede(cap, es) {
     schedeBarra.hidden = false;
-    schedeBarra.innerHTML = `<a href="#${cap.id}"${es ? "" : ' aria-current="page"'}>Teoria</a><a class="es" href="#${cap.id}-esercizi"${es ? ' aria-current="page"' : ""}>Esercizi</a>`;
+    schedeBarra.innerHTML = `<a href="${linkCap(cap.id)}"${es ? "" : ' aria-current="page"'}>Teoria</a><a class="es" href="${linkCap(cap.id)}-esercizi"${es ? ' aria-current="page"' : ""}>Esercizi</a>`;
   }
   /* barra in basso sul cellulare: paragrafo precedente, indice, paragrafo successivo */
   function navBasso(es) {
@@ -142,6 +142,43 @@
     const P = S.piani[disc] || {}; let p = P[`${perc}-${anno}`], giri = 0;
     while (p && p.usa && giri++ < 10) p = P[p.usa];
     return p || null;
+  }
+  /* ---------- NUMERAZIONE PROPRIA DI UN PERCORSO (22/12/2026) ----------
+     Un indirizzo con «numerazione: true» in catalogo.js (oggi il TRED) numera i capitoli nell'ordine in cui compaiono nei
+     suoi anni: 1, 2, 3… · S1, S2… · G1, G2… I capitoli restano gli stessi file: l'indirizzo della pagina è #tred/cap26
+     (invece di #cap26) e i rimandi nei testi («capitolo 26») si traducono al volo. Gli altri indirizzi non cambiano. */
+  let percNum = null;                                   // percorso con numerazione propria della pagina aperta
+  const TAB_NUM = {}, CAP_NUM = {};
+  const haNumeri = perc => { const p = percorso(perc); return !!(p && p.ind && p.ind.numerazione); };
+  function tabellaNumeri(perc) {                        // { cap21: { n: "19", anno: 2 }, … }
+    if (TAB_NUM[perc]) return TAB_NUM[perc];
+    const t = TAB_NUM[perc] = {}, conta = { S: 0, G: 0, "": 0 };
+    for (let a = 1; a <= percorso(perc).anni; a++) ((piano("matematica", perc, a) || { parti: [] }).parti).forEach(pt => pt.capitoli.forEach(c => {
+      if (typeof c !== "string" || t[c]) return;
+      const k = /^[sg]/.test(c) ? c[0].toUpperCase() : "";
+      t[c] = { n: k + (++conta[k]), anno: a };
+    }));
+    return t;
+  }
+  const numeroCap = (perc, id) => { const t = perc && tabellaNumeri(perc)[id]; return t ? t.n : L.capitoli[id].numero; };
+  const linkCap = (id, perc = percNum) => (perc ? "#" + perc + "/" : "#") + id;
+  const RIF_CAP = /\b([Cc]apitol[oi]|[Cc]ap\.)((?:&nbsp;|\s)+)([SG]?\d+\b(?:(?:&nbsp;|\s)*(?:,|e|–|-|o)(?:&nbsp;|\s)*[SG]?\d+\b)*)/g;
+  function traduciNumeri(perc, testo) {                 // le figure (svg) non si toccano: dal loro contenuto dipende la descrizione
+    const t = tabellaNumeri(perc), nuovo = n => (t[/^[SG]/.test(n) ? n.toLowerCase() : "cap" + n] || { n }).n;
+    return testo.split(/(<svg[\s\S]*?<\/svg>)/).map((z, i) => i % 2 ? z : z.replace(RIF_CAP, (tutto, parola, sp, num) => {
+      if (!/i$/.test(parola)) return parola + sp + num.replace(/^[SG]?\d+/, nuovo);     // «capitolo 11, 2…»: conta solo il primo
+      const v = (num.match(/[SG]?\d+/g)).map(nuovo);
+      if (!/[–-]/.test(num) && v.every(x => /^\d/.test(x))) v.sort((a, b) => a - b);
+      let k = 0; return parola + sp + num.replace(/[SG]?\d+/g, () => v[k++]);
+    })).join("");
+  }
+  function capitoloPer(perc, id) {                      // copia del capitolo con i numeri del percorso
+    if (!perc) return L.capitoli[id];
+    const ch = perc + "/" + id; if (CAP_NUM[ch]) return CAP_NUM[ch];
+    const copia = x => typeof x === "string" ? (/[Cc]ap(?:itol|\.)/.test(x) ? traduciNumeri(perc, x) : x)
+      : Array.isArray(x) ? x.map(copia) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, copia(v)])) : x;
+    const c = copia(L.capitoli[id]); c.numero = numeroCap(perc, id);
+    return CAP_NUM[ch] = c;
   }
   const revisionata = id => S.stato[id] === "revisionata";
   const pronto = id => typeof id === "string" && L.capitoli[id];
@@ -208,9 +245,9 @@
     const p = piano(d.id, perc, anno), pc = percorso(perc);
     const g = d.gruppi.find(x => x.percorsi.includes(perc));
     const voci = [["Docenti", "#docenti"], [d.nome, `#docenti/${d.id}`], [`${(g && g.nome) || pc.nome} · ${anno}° anno`, `#docenti/${d.id}/${perc}-${anno}`]];
-    imposta(voci); contesto = voci;
+    imposta(voci); contesto = voci; contesto.num = haNumeri(perc) ? perc : null; contesto.esami = !!(p && p.esami);
     if (!p) return pagina(d.tema, `<h1>${d.nome}</h1><p class="sottotitolo">Dispense in preparazione.</p>`);
-    indiceCapitoli(d, p, `${nomeAnno(anno)} · ${(g && g.nome) || pc.nome}`, false);
+    indiceCapitoli(d, p, `${nomeAnno(anno)} · ${(g && g.nome) || pc.nome}`, false, null, perc);
   }
 
   /* ---------- STUDENTI ---------- */
@@ -246,42 +283,92 @@
   function studentiIndice(pc, anno, d) {
     const p = piano(d.id, pc.id, anno);
     const voci = [["Studenti", "#studenti"], [pc.breve, `#studenti/${pc.id}`], [`${anno}° anno`, `#studenti/${pc.id}/${anno}`], [d.nome, `#studenti/${pc.id}/${anno}/${d.id}`]];
-    imposta(voci); contesto = voci;
+    imposta(voci); contesto = voci; contesto.num = haNumeri(pc.id) ? pc.id : null; contesto.esami = !!(p && p.esami);
     if (!p || !contaRevisionati(p)) return pagina(pc.tema, `<h1>${d.nome}</h1><p class="vuoto-msg">Le dispense di ${d.nome} per questo anno sono in preparazione.</p>`);
-    indiceCapitoli(d, p, `${nomeAnno(anno)} · ${pc.nome}`, true, pc.tema);
+    indiceCapitoli(d, p, `${nomeAnno(anno)} · ${pc.nome}`, true, pc.tema, pc.id);
   }
 
   /* ---------- indice dei capitoli (docenti: tutti; studenti: solo revisionati) ---------- */
-  function indiceCapitoli(d, p, sotto, studenti, tema) {
-    let k = 0;
+  function indiceCapitoli(d, p, sotto, studenti, tema, perc) {
+    let k = 0; const pn = haNumeri(perc) ? perc : null;
     const parti = capitoliVisibili(p, studenti);
     pagina(tema || d.tema, `<div class="contenitore indice-tema">
       <div class="intestazione-anno"><div><h1>${d.nome}</h1><p>${sotto}</p></div>
         ${!studenti && p.pdf ? `<button class="bottone b-pdf" data-pdf="${p.pdf}" data-nome="${p.pdfNome || "Libro dell'anno.pdf"}">${ICONA_PDF} Scarica il libro dell'anno (PDF)</button>` : ""}</div>
       ${parti.map(pt => `<h2 class="parte">${pt.titolo}</h2><div class="lista-capitoli">${pt.capitoli.map(({ c, g: pos }) => {
         const st = `animation-delay:${(k++) * 0.05}s`, cap = pronto(c);
-        const n = cap ? cap.numero : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
+        const n = cap ? numeroCap(pn, c) : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
         if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${c.titolo}</h3></div><span class="etichetta-presto">in preparazione</span></div>`;
         const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
         const par = ([L.anno1, L.anno2, L.anno3, L.anno4, L.anno5].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
-        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p>${(p.note || {})[c] ? `<p class="nota-piano">${p.note[c]}</p>` : ""}</div>
-          <div class="azioni"><a class="bottone b-teoria" href="#${c}">Teoria</a><a class="bottone b-esercizi" href="#${c}-esercizi">Esercizi</a></div></div>`;
+        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p>${(p.note || {})[c] ? `<p class="nota-piano">${pn ? traduciNumeri(pn, p.note[c]) : p.note[c]}</p>` : ""}</div>
+          <div class="azioni"><a class="bottone b-teoria" href="${linkCap(c, pn)}">Teoria</a><a class="bottone b-esercizi" href="${linkCap(c, pn)}-esercizi">Esercizi</a></div></div>`;
       }).join("")}</div>`).join("")}
+      ${p.esami ? rigaEsami(studenti) : ""}
     </div>`);
+  }
+  /* ---------- ESAMI DI STATO (22/12/2026): capitolo speciale senza numero, in fondo all'indice dell'ultimo anno ----------
+     Elenco delle prove in catalogo.js (SCUOLA.esami); ogni prova pronta è js/esami-<id>.js (generata da esame_….py). */
+  const ICONA_ESAMI = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.6V16c1.6 1.5 3.7 2.2 6 2.2s4.4-.7 6-2.2v-4.4M22 9.5V15"/></svg>`;
+  const proveEsami = soloRev => S.esami.prove.filter(q => !soloRev || (q.stato === "revisionata" && (L.esami || {})[q.id]));
+  function rigaEsami(studenti) {
+    if (studenti && !proveEsami(true).length) return "";
+    return `<h2 class="parte">Verso l'esame</h2><div class="lista-capitoli"><div class="capitolo-riga riga-esami"><div class="n">${ICONA_ESAMI}</div>
+      <div><h3>${S.esami.titolo}</h3><p class="paragrafi">${S.esami.sommario}</p></div><div class="azioni"><a class="bottone b-teoria" href="#esami">Apri l'elenco</a></div></div></div>`;
+  }
+  const ANNO_ESAMI = [["Docenti", "#docenti"], ["Matematica", "#docenti/matematica"], ["Scientifico · 5° anno", "#docenti/matematica/scientifico-5"]];
+  const bricioleEsami = () => (contesto && contesto.esami ? contesto.slice() : ANNO_ESAMI).concat([[S.esami.titolo, "#esami"]]);
+  function esamiElenco() {
+    imposta(bricioleEsami());
+    const stud = !!(contesto && contesto.esami && contesto[0][0] === "Studenti"), P = proveEsami(stud);
+    const anni = [...new Set(P.map(q => q.anno))].sort((a, b) => b - a);
+    pagina("matematica", `<div class="contenitore indice-tema"><div class="intestazione-anno"><div><h1>${S.esami.titolo}</h1><p>${S.esami.sottotitolo}</p></div></div>
+      ${anni.map(a => `<h2 class="parte">Anno ${a}</h2><div class="lista-capitoli">${P.filter(q => q.anno === a).map(q => {
+        const ok = (L.esami || {})[q.id], badge = stud ? "" : `<span class="stato-cap ${q.stato === "revisionata" ? "ok" : "rev"}">${q.stato === "revisionata" ? "revisionato" : "in revisione"}</span>`;
+        return ok ? `<div class="capitolo-riga"><div class="n anno">${a}</div><div><h3>Sessione ${q.sessione.toLowerCase()} ${badge}</h3><p class="paragrafi">2 problemi e 8 quesiti, con lo svolgimento passo passo${q.data ? " · prova del " + q.data : ""}</p></div>
+          <div class="azioni"><a class="bottone b-teoria" href="#esami/${q.id}">Apri la prova</a></div></div>`
+          : `<div class="capitolo-riga prossimamente"><div class="n anno">${a}</div><div><h3>Sessione ${q.sessione.toLowerCase()}</h3></div><span class="etichetta-presto">in preparazione</span></div>`; }).join("")}</div>`).join("")}</div>`);
+  }
+  function esamiProva(E) {
+    imposta(bricioleEsami().concat([[E.titolo, "#esami/" + E.id]]));
+    const ripassa = l => l.length ? `<div class="ep-rip"><b>Da ripassare</b> ${l.map(x => `<a href="#${x.cap}" data-salta="${x.par}">capitolo ${x.n}, paragrafo ${x.par.slice(1)}, ${x.tit}</a>`).join(" · ")}</div>` : "";
+    const blocco = (d, id, et) => `<div class="esercizio" id="${id}"><div class="nr"><span>${et}</span></div><div class="corpo"><div class="ep-testo"><p>${d.t}</p></div>
+      <button class="mostra-svolg" aria-expanded="false">Mostra svolgimento e soluzione</button><div class="svolgimento"><div>${d.sv}${ripassa(d.rip)}</div></div></div></div>`;
+    const qui = "#esami/" + E.id;
+    app.innerHTML = `<div class="capitolo pag-esercizi pag-esame">
+      <aside class="indice-laterale"><h4>${E.titolo}</h4><ol>${E.problemi.map((p, k) => `<li><a href="${qui}" data-vai="pr${k + 1}"><b>${k + 1}</b><span>Problema ${k + 1}</span></a></li>`).join("")}
+        <li><a href="${qui}" data-vai="quesiti"><b>Q</b><span>Quesiti</span></a><ol>${E.quesiti.map((q, k) => `<li><a href="${qui}" data-vai="q${k + 1}">Quesito ${k + 1}</a></li>`).join("")}</ol></li></ol>
+        <div class="azioni"><a class="bottone b-teoria" href="#esami">‹ Tutte le prove</a></div></aside>
+      <article><header class="testata-capitolo esercizi"><span class="grande">${ICONA_ESAMI}</span><div class="cap">Esame di Stato · Liceo scientifico</div><h1>${E.titolo}</h1><p>Seconda prova scritta di matematica</p></header>
+        <div class="ep-regole">${E.regole.map(x => `<p>${x}</p>`).join("")}</div>
+        ${E.problemi.map((p, k) => `<section class="paragrafo ex" id="pr${k + 1}"><h2><span class="num">${k + 1}</span><span class="tit">Problema ${k + 1}</span></h2><div class="ep-comune">${p.motto ? `<p class="ep-motto">${p.motto}</p>` : ""}${p.testo}</div>${p.punti.map(q => blocco(q, `pr${k + 1}${q.l}`, q.l)).join("")}</section>`).join("")}
+        <section class="paragrafo ex" id="quesiti"><h2><span class="num">Q</span><span class="tit">Quesiti</span></h2>${E.quesiti.map((q, k) => blocco(q, "q" + (k + 1), k + 1)).join("")}</section>
+        <p class="ep-fonte">${E.fonte}</p></article></div>`;
+    app.querySelectorAll(".mostra-svolg").forEach(b => b.addEventListener("click", () => {
+      const s = b.nextElementSibling, on = !s.classList.contains("vis");
+      if (on && !s.dataset.pronto) { s.dataset.pronto = "1"; attivaAnimazioni(s); }      // le animazioni si disegnano alla prima apertura
+      s.classList.toggle("vis", on); b.setAttribute("aria-expanded", on); b.textContent = on ? "Nascondi svolgimento e soluzione" : "Mostra svolgimento e soluzione";
+    }));
+    collegaIndice(app, ".paragrafo, .esercizio[id^=q]");
+    navBasso(false);
   }
   /* briciole sopra teoria ed esercizi: dal percorso da cui si è arrivati, altrimenti area docenti */
   function briciolePrima(cap) {
-    if (contesto) return contesto;
+    if (contesto && (contesto.num || null) === percNum) return contesto.slice();
+    if (percNum) {
+      const a = tabellaNumeri(percNum)[cap.id].anno, g = disciplina("matematica").gruppi.find(x => x.percorsi.includes(percNum));
+      return [["Docenti", "#docenti"], ["Matematica", "#docenti/matematica"], [`${g.nome} · ${a}° anno`, `#docenti/matematica/${percNum}-${a}`]];
+    }
     const an = cap.anno || 1;
     return [["Docenti", "#docenti"], ["Matematica", "#docenti/matematica"], [`Scientifico · ${an}° anno`, `#docenti/matematica/scientifico-${an}`]];
   }
   /* ---------- PAGINA 4: teoria del capitolo ---------- */
   function teoria(cap) {
-    imposta(briciolePrima(cap).concat([[`Cap. ${cap.numero} · Teoria`, "#" + cap.id]]));
+    imposta(briciolePrima(cap).concat([[`Cap. ${cap.numero} · Teoria`, linkCap(cap.id)]]));
     app.innerHTML = `<div class="capitolo teoria-pagina">
-      <aside class="indice-laterale"><h4>Capitolo ${cap.numero}</h4><ol>${cap.storia ? `<li class="extra"><a href="#${cap.id}" data-vai="storia"><b>✦</b>Prima del come… perché?</a></li>` : ""}${cap.paragrafi.map(p => `<li><a href="#${cap.id}" data-vai="${p.id}"><b>${p.n}</b><span>${p.titolo}</span></a></li>`).join("")}${cap.sintesi ? `<li class="extra"><a href="#${cap.id}" data-vai="sintesi"><b>✦</b>Teoria in sintesi</a></li>` : ""}</ol>
-        <div class="azioni"><a class="bottone b-esercizi" href="#${cap.id}-esercizi">Vai agli esercizi ›</a>
-        <button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="Capitolo ${cap.numero} - ${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button></div></aside>
+      <aside class="indice-laterale"><h4>Capitolo ${cap.numero}</h4><ol>${cap.storia ? `<li class="extra"><a href="${linkCap(cap.id)}" data-vai="storia"><b>✦</b>Prima del come… perché?</a></li>` : ""}${cap.paragrafi.map(p => `<li><a href="${linkCap(cap.id)}" data-vai="${p.id}"><b>${p.n}</b><span>${p.titolo}</span></a></li>`).join("")}${cap.sintesi ? `<li class="extra"><a href="${linkCap(cap.id)}" data-vai="sintesi"><b>✦</b>Teoria in sintesi</a></li>` : ""}</ol>
+        <div class="azioni"><a class="bottone b-esercizi" href="${linkCap(cap.id)}-esercizi">Vai agli esercizi ›</a>
+        <button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="${percNum ? "" : `Capitolo ${cap.numero} - `}${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button></div></aside>
       <article>${testata(cap, false)}${corpoTeoria(cap)}</article></div>`;
     noteMargine(cap);
     tendinaStoria(app); attivaRiquadri(app); attivaAnimazioni(app); collegaIndice(app);
@@ -585,8 +672,8 @@
         const [cid, pid] = n.vai.includes(":") ? n.vai.split(":") : [cap.id, n.vai];
         const c = L.capitoli[cid], q = c && c.paragrafi.find(x => x.id === pid);
         if (!q) return "";
-        const dove = cid === cap.id ? "paragrafo " + q.n : `cap. ${c.numero}, paragrafo ${q.n}`;
-        return `<p class="nm-vai"><a href="#${cid}" data-salta="${pid}">→ ${dove}, ${q.titolo.replace(/<[^>]+>/g, "")}</a></p>`; })() : "";
+        const dove = cid === cap.id ? "paragrafo " + q.n : `cap. ${numeroCap(percNum, cid)}, paragrafo ${q.n}`;
+        return `<p class="nm-vai"><a href="${linkCap(cid)}" data-salta="${pid}">→ ${dove}, ${q.titolo.replace(/<[^>]+>/g, "")}</a></p>`; })() : "";
       const html = `<aside class="nota-margine nm-${n.tipo}"><span class="nm-tipo">${TIPI_NOTA[n.tipo] || n.tipo}</span>${n.html}${vai}</aside>`;
       if (n.dove === "inizio") return dopoNote(sez.querySelector("h2"), html);
       if (n.dove === "fine") return finale(sez).insertAdjacentHTML("beforeend", html);
@@ -616,7 +703,7 @@
     noteCellulare();
   }
   function noteEsercizi(cap) {
-    const M = mappaEsercizi(cap), hashEs = "#" + cap.id + "-esercizi";
+    const M = mappaEsercizi(cap), hashEs = linkCap(cap.id) + "-esercizi";
     const link = (id, testo) => `<a href="${hashEs}" data-salta="${id}">${testo}</a>`;
     cap.paragrafi.forEach(p => {
       const sez = app.querySelector(`section.paragrafo#${CSS.escape(p.id)}`), m = M[p.id];
@@ -782,17 +869,17 @@
     const E = cap.esercizi, FIN = cap.finali || [];
     const sezPar = p => segmenti(E[p.id]).map(sg => (sg.id = "punto-" + p.id + (sg.n ? "-" + sg.n : ""), sg)).map(sg => sg.punto
       ? (() => { let k = 0; return `<section class="paragrafo ex punto" id="${sg.id}"><div class="punto-testa"><span>CONTROLLA COSA SAI</span><h2>${sg.punto}</h2></div>${htmlGruppi(sg.gruppi, () => ++k, sg.id, stampa)}</section>`; })()
-      : `<section class="paragrafo ex${sg.k ? " seguito" : ""}" id="${sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id}">${sg.k ? "" : `<h2><span class="num">${p.n}</span><span class="tit">${p.titolo}</span></h2>${stampa ? "" : `<a class="torna-teoria" href="#${cap.id}" data-salta="${p.id}">← Teoria del paragrafo ${p.n}</a>`}`}${htmlGruppi(sg.gruppi, cont, (sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id), stampa)}</section>`).join("");
+      : `<section class="paragrafo ex${sg.k ? " seguito" : ""}" id="${sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id}">${sg.k ? "" : `<h2><span class="num">${p.n}</span><span class="tit">${p.titolo}</span></h2>${stampa ? "" : `<a class="torna-teoria" href="${linkCap(cap.id)}" data-salta="${p.id}">← Teoria del paragrafo ${p.n}</a>`}`}${htmlGruppi(sg.gruppi, cont, (sg.k ? `e-${p.id}-${sg.k}` : "e-" + p.id), stampa)}</section>`).join("");
     const sezFin = f => { let k = 0; return `<section class="paragrafo ex finale ${f.id}" id="fin-${f.id}"><div class="finale-testa"><h2>${f.titolo}</h2>${f.durata ? `<span class="durata">⏱ ${f.durata}</span>` : ""}</div>${htmlGruppi(f.gruppi, () => ++k, "fin-" + f.id, stampa)}${f.id === "verifica" ? '<p class="totale">Il tuo punteggio …… / 100</p>' : ""}</section>`; };
     return cap.paragrafi.map(sezPar).join("") + FIN.map(sezFin).join("");
   }
   function esercizi(cap) {
-    imposta(briciolePrima(cap).concat([[`Cap. ${cap.numero} · Esercizi`, "#" + cap.id + "-esercizi"]]));
+    imposta(briciolePrima(cap).concat([[`Cap. ${cap.numero} · Esercizi`, linkCap(cap.id) + "-esercizi"]]));
     const E = cap.esercizi, FIN = cap.finali || [];
     app.innerHTML = `<div class="capitolo pag-esercizi">
-      <aside class="indice-laterale"><h4>Esercizi · Cap. ${cap.numero}</h4><ol>${cap.paragrafi.map(p => `<li><a href="#${cap.id}-esercizi" data-vai="e-${p.id}"><b>${p.n}</b><span>${p.titolo}</span></a>${segmenti(E[p.id]).some(g => g.punto) ? `<ol>${segmenti(E[p.id]).filter(g => g.punto).map((g, i, t) => `<li><a href="#${cap.id}-esercizi" data-vai="punto-${p.id}${g.n ? "-" + g.n : ""}">${t.length > 1 ? "Controlla cosa sai · " + g.punto : "Controlla cosa sai"}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}
-        ${FIN.map(f => `<li><a href="#${cap.id}-esercizi" data-vai="fin-${f.id}"><b>✦</b>${f.titolo}</a></li>`).join("")}</ol>
-        <div class="azioni"><a class="bottone b-teoria" href="#${cap.id}">‹ Torna alla teoria</a></div></aside>
+      <aside class="indice-laterale"><h4>Esercizi · Cap. ${cap.numero}</h4><ol>${cap.paragrafi.map(p => `<li><a href="${linkCap(cap.id)}-esercizi" data-vai="e-${p.id}"><b>${p.n}</b><span>${p.titolo}</span></a>${segmenti(E[p.id]).some(g => g.punto) ? `<ol>${segmenti(E[p.id]).filter(g => g.punto).map((g, i, t) => `<li><a href="${linkCap(cap.id)}-esercizi" data-vai="punto-${p.id}${g.n ? "-" + g.n : ""}">${t.length > 1 ? "Controlla cosa sai · " + g.punto : "Controlla cosa sai"}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}
+        ${FIN.map(f => `<li><a href="${linkCap(cap.id)}-esercizi" data-vai="fin-${f.id}"><b>✦</b>${f.titolo}</a></li>`).join("")}</ol>
+        <div class="azioni"><a class="bottone b-teoria" href="${linkCap(cap.id)}">‹ Torna alla teoria</a></div></aside>
       <article>${testata(cap, true)}
         <div class="barra-esercizi"><span class="legenda">Livelli di difficoltà ●○○ facile · ●●○ media · ●●● impegnativa</span></div>
         ${corpoEsercizi(cap, false)}
@@ -1496,6 +1583,8 @@
     window.scrollTo(0, 0);
     if (h === "home") return copertina();
     if (h === "note") return paginaNote();
+    if (h === "esami" && S.esami) return esamiElenco();
+    if (h.startsWith("esami/") && (L.esami || {})[h.slice(6)]) return esamiProva(L.esami[h.slice(6)]);
     /* indirizzi vecchi (link già condivisi e creazione dei PDF) */
     if (h === "anni") return docentiDisciplina(disciplina("matematica"));
     if (h === "anno-1") return docentiIndice(disciplina("matematica"), "scientifico", 1);
@@ -1522,9 +1611,12 @@
       const d = disciplina(r[3]);
       return d ? studentiIndice(pc, anno, d) : studentiAnno(pc, anno);
     }
-    const m = h.match(/^(cap\d+|s\d+|g\d+)(-esercizi)?$/);
-    if (m && L.capitoli[m[1]]) {
-      m[2] ? esercizi(L.capitoli[m[1]]) : teoria(L.capitoli[m[1]]);
+    const pn = r.length === 2 && haNumeri(r[0]) ? r[0] : null;       // #tred/cap26: numeri dei capitoli del percorso
+    const m = (pn ? r[1] : h).match(/^(cap\d+|s\d+|g\d+)(-esercizi)?$/);
+    if (m && L.capitoli[m[1]] && (!pn || tabellaNumeri(pn)[m[1]])) {
+      percNum = pn;
+      const c = capitoloPer(pn, m[1]);
+      m[2] ? esercizi(c) : teoria(c);
       if (window.__vaiDopo) { const id = window.__vaiDopo; window.__vaiDopo = null;
         setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: "instant", block: "start" }); }, 250); }
       return;
