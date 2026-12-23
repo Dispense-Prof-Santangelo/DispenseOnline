@@ -1,6 +1,6 @@
 /* FISICA, CAPITOLO 1 — illustrazioni delle curiosità e animazioni (originali). Si carica dopo illustrazioni.js e animazioni.js. */
 (function () {
-  const K = "#1c2333", V = "#1e7a3a", VC = "#dcefe1", A = "#b4501a", B = "#1f4fa3", G = "#9aa0a8";
+  const K = "#1c2333", V = "#146634", VC = "#dcefe1", A = "#b4501a", B = "#1f4fa3", G = "#9aa0a8";
   const I = window.ILLUSTRAZIONI, ANIM = window.ANIM;
   const s = (nome, c) => `<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img" data-d="ill-f1-${nome}">${c}</svg>`;
   const tx = (x, y, t, d, c, extra) => `<text x="${x}" y="${y}" font-size="${d}" text-anchor="middle" fill="${c || K}" font-family="Inter, Arial, sans-serif" font-weight="700" ${extra || ""}>${t}</text>`;

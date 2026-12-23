@@ -83,7 +83,7 @@ sup{line-height:0}
 .b-teoria{background:var(--blu);color:#fff}
 .b-teoria:hover{background:var(--blu-scuro)}
 .b-esercizi{border-color:var(--arancio);background:var(--arancio);color:#fff}
-.b-esercizi:hover{background:#185a8a}
+.b-esercizi:hover{background:var(--es-scuro,#185a8a)}
 .etichetta-presto{font-family:var(--sans);font-size:.82rem;color:#6f6656;font-style:italic}
 
 /* ====== Pagina del capitolo ====== */
@@ -297,7 +297,7 @@ body:not(.insegnante) .solo-insegnante{display:none}
 .esercizio ol.voci{display:block;margin:4px 0 6px;padding:0;list-style:none}
 .esercizio ol.voci li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:1px 0;border-bottom:1px dotted transparent}
 .esercizio ol.voci li:hover{border-bottom-color:var(--filetto)}
-.mostra-svolg{margin-top:6px;border:none;background:none;color:#185a8a;font-weight:700;font-size:.92rem;padding:2px 0;cursor:pointer}
+.mostra-svolg{margin-top:6px;border:none;background:none;color:var(--es-scuro,#185a8a);font-weight:700;font-size:.92rem;padding:2px 0;cursor:pointer}
 .mostra-svolg::before{content:"▸ ";display:inline-block;transition:transform .25s}
 .mostra-svolg[aria-expanded=true]::before{transform:rotate(90deg)}
 .svolgimento{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
@@ -309,8 +309,8 @@ body:not(.insegnante) .solo-insegnante{display:none}
 .vf>span{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--testo);background:#fff;font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--testo);line-height:1}
 .vf i{font-style:normal}
 .vf b{display:none}
-.sol-finale{margin:8px 0 0;padding-top:6px;border-top:1px solid #c5ddf0}
-.sol-finale>b:first-child{display:block;color:#185a8a;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.sol-finale{margin:8px 0 0;padding-top:6px;border-top:1px solid var(--es-filo,#c5ddf0)}
+.sol-finale>b:first-child{display:block;color:var(--es-scuro,#185a8a);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
 
 /* ====== Esercizi: elementi come nel libro ====== */
 .esercizio .tag,.tag-inline{display:inline-block;font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--arancio);padding:1px 7px;margin-right:4px;vertical-align:2px}
@@ -336,21 +336,21 @@ table.colonna td:first-child{text-align:right;border-right:2px solid currentColo
 .sol-finale svg{max-width:420px;height:auto;background:#fff;display:block;margin-top:4px}
 .punteggio{display:block;text-align:right;font-family:var(--sans);font-weight:700;color:var(--rosso)}
 .totale{text-align:right;font-size:1.2rem;font-weight:700;color:var(--rosso);border-top:2px solid var(--rosso);padding-top:8px}
-.box-es{margin:18px 0;border:1.5px solid var(--arancio);background:#f3f9fe}
+.box-es{margin:18px 0;border:1.5px solid var(--arancio);background:var(--es-aperto2,#f3f9fe)}
 .box-es .box-titolo{font-family:var(--sans);font-weight:700;color:#fff;background:var(--arancio);padding:6px 14px;letter-spacing:.5px}
 .box-es .box-corpo{padding:8px 16px}
 .box-es>.mostra-svolg,.box-es>.svolgimento{margin-left:16px;margin-right:16px}
 .box-es>.svolgimento{margin-bottom:10px}
 .box-agenda{border-color:var(--verde);background:var(--verde-chiaro)}
 .box-agenda .box-titolo{background:var(--verde)}
-.box-accresci .box-titolo{background:#185a8a}
-.box-nota{border-color:#8fb8dd;background:#fbfdff}
-.box-nota .box-titolo{background:#e3eef8;color:#185a8a}
+.box-accresci .box-titolo{background:var(--es-scuro,#185a8a)}
+.box-nota{border-color:var(--es-medio,#8fb8dd);background:var(--es-quasi,#fbfdff)}
+.box-nota .box-titolo{background:var(--es-chiaro,#e3eef8);color:var(--es-scuro,#185a8a)}
 .lista-controllo{list-style:none;padding:0;margin:6px 0}
 .lista-controllo li{padding:3px 0;border-bottom:1px dotted var(--bordo)}
 .lista-controllo li i{color:var(--testo-2);font-size:.9em}
 .appunti{display:none}
-@media print{.appunti{margin:8px 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#c9d6e6 27px,#c9d6e6 28px);border-top:1px solid #8fb8dd}.appunti span{display:block;font-style:italic;color:var(--testo-2);font-size:9pt;line-height:28px}}
+@media print{.appunti{margin:8px 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#c9d6e6 27px,#c9d6e6 28px);border-top:1px solid var(--es-medio,#8fb8dd)}.appunti span{display:block;font-style:italic;color:var(--testo-2);font-size:9pt;line-height:28px}}
 .paragrafo.punto{border-top:6px solid var(--rosso)}
 .punto-testa{margin-bottom:6px;break-after:avoid;page-break-after:avoid;break-inside:avoid}
 .gruppo>h3,.gruppo>.istruzione{break-after:avoid}
@@ -384,7 +384,7 @@ table.colonna td:first-child{text-align:right;border-right:2px solid currentColo
   /* solo l'inizio di ogni capitolo va su pagina nuova; sintesi, esercizi e verifica proseguono di seguito */
   .pagina-stampa .capitolo:not(.esercizi-stampa){break-before:page}
   .riquadro,.box-es,.sint-blocco,.approfondimento,.definizione,.regola,.attenzione,.esempio,.curiosita{break-inside:avoid!important}
-  .box-es:has(.lista-controllo){break-inside:auto!important;border:none;border-top:3px solid #8fb8dd;background:none}
+  .box-es:has(.lista-controllo){break-inside:auto!important;border:none;border-top:3px solid var(--es-medio,#8fb8dd);background:none}
   .box-es:has(.lista-controllo) .box-titolo{background:none;padding:6px 0;break-after:avoid}
   .box-es:has(.lista-controllo) .box-corpo{padding:0}
   .lista-controllo li{break-inside:avoid}
@@ -820,7 +820,7 @@ html.legg-spazi main p,html.legg-spazi main li{text-align:left!important;hyphens
 html.legg-grande{font-size:118%}
 html.legg-sfondo-giallo body,html.legg-sfondo-giallo .contenitore,html.legg-sfondo-giallo main{background:#fdf6d8!important}
 html.legg-sfondo-bianco body,html.legg-sfondo-bianco .contenitore,html.legg-sfondo-bianco main{background:#fff!important}
-html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sfondo-azzurro main{background:#eef5fb!important}
+html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sfondo-azzurro main{background:var(--es-velo,#eef5fb)!important}
 @media print{.legg-bottone,.legg-pannello,.salta{display:none!important}}
 /* cellulare: espressioni lunghe e tabelle larghe scorrono dentro il loro riquadro, senza allargare la pagina */
 @media (max-width: 700px){
@@ -922,33 +922,33 @@ html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sf
   .sint-blocco{border-radius:0}
 
   /* esercizi: ogni esercizio è una scheda */
-  .capitolo.pag-esercizi{--sfondo-es:#f4f7fa}
-  body:has(.pag-esercizi){background:#f4f7fa}
-  .barra-esercizi{background:#fff;border:1px solid #dde5ee;border-radius:0;padding:10px 14px}
+  .capitolo.pag-esercizi{--sfondo-es:var(--es-fondo,#f4f7fa)}
+  body:has(.pag-esercizi){background:var(--es-fondo,#f4f7fa)}
+  .barra-esercizi{background:#fff;border:1px solid var(--es-bordo,#dde5ee);border-radius:0;padding:10px 14px}
   .gruppo{margin-top:28px}
   .gruppo>h3{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--arancio);margin:0 0 12px;display:flex;align-items:center;gap:10px}
   .gruppo>h3::before{content:"";width:8px;height:8px;border-radius:0;background:var(--arancio)}
   .istruzione{color:var(--testo-2)}
-  .esercizio{background:#fff;border:1px solid #dde5ee;border-radius:0;padding:18px 20px;margin:12px 0;grid-template-columns:48px minmax(0,1fr);gap:16px}
+  .esercizio{background:#fff;border:1px solid var(--es-bordo,#dde5ee);border-radius:0;padding:18px 20px;margin:12px 0;grid-template-columns:48px minmax(0,1fr);gap:16px}
   .esercizio .nr{display:flex;flex-direction:column;align-items:center;gap:6px}
-  .esercizio .nr span{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:0;background:#e3eef7;color:#185a8a;font-family:var(--sans);font-weight:700;font-size:1rem}
+  .esercizio .nr span{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:0;background:var(--es-chiaro2,#e3eef7);color:var(--es-scuro,#185a8a);font-family:var(--sans);font-weight:700;font-size:1rem}
   .esercizio .punti{font-size:.7rem;letter-spacing:1.5px;color:var(--arancio)}
   .esercizio .testo{margin-top:2px}
   .tag{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.06em;background:#eef2f6;color:#3a4553;padding:4px 8px;border-radius:0;vertical-align:2px;margin-right:6px}
   .esercizio ol.voci li,.opzioni li,.associa li{font-size:1.02rem}
   .vf span{border-radius:0}
   .opzioni .lettera{border-radius:0}
-  .mostra-svolg{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;border:1px solid #cfe0ee;border-radius:0;background:#fff;color:#185a8a;font-family:var(--sans);font-weight:600;font-size:.88rem;padding:11px 14px;min-height:44px}
+  .mostra-svolg{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;border:1px solid var(--es-riga,#cfe0ee);border-radius:0;background:#fff;color:var(--es-scuro,#185a8a);font-family:var(--sans);font-weight:600;font-size:.88rem;padding:11px 14px;min-height:44px}
   .mostra-svolg::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
-  .mostra-svolg[aria-expanded=true]{background:#f4f9fd}
+  .mostra-svolg[aria-expanded=true]{background:var(--es-aperto,#f4f9fd)}
   .mostra-svolg[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-3px)}
-  .svolgimento>div{border-left:0;border-radius:0;background:#f4f9fd;margin-top:8px}
+  .svolgimento>div{border-left:0;border-radius:0;background:var(--es-aperto,#f4f9fd);margin-top:8px}
   .sol-finale{border-top-color:#d6e6f3}
-  .sol-finale>b:first-child{font-family:var(--sans);color:#185a8a}
-  .box-es{border:1px solid #cfe0ee;border-radius:0;background:#fff;overflow:hidden}
+  .sol-finale>b:first-child{font-family:var(--sans);color:var(--es-scuro,#185a8a)}
+  .box-es{border:1px solid var(--es-riga,#cfe0ee);border-radius:0;background:#fff;overflow:hidden}
   .box-es .box-titolo{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;padding:12px 18px}
   .box-es .box-corpo{padding:16px 20px}
-  .paragrafo.ex.punto{background:#fff;border:1px solid #dde5ee;border-radius:0;padding:24px 26px}
+  .paragrafo.ex.punto{background:#fff;border:1px solid var(--es-bordo,#dde5ee);border-radius:0;padding:24px 26px}
   .punto-testa span{font-family:var(--sans);letter-spacing:.08em}
   .finale-testa{border-bottom:0}
   .paragrafo.finale .esercizio{box-shadow:none}
@@ -1014,15 +1014,15 @@ html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sf
 }
 /* consegna comune a più esercizi consecutivi */
 p.istruzione.consegna{margin:16px 0 6px}
-p.istruzione.consegna b{font-family:var(--sans);font-size:.82em;color:#185a8a;letter-spacing:.02em}
+p.istruzione.consegna b{font-family:var(--sans);font-size:.82em;color:var(--es-scuro,#185a8a);letter-spacing:.02em}
 
 /* ===== LE BASI: fascia blu piena con il numero grande (scelta del docente, 04/12/2026) ===== */
-.box-es.box-fondamentali{border:2px solid #123f63!important;background:#e8f2fb!important}
-.box-es.box-fondamentali .box-titolo{background:#123f63!important;color:#fff!important;font-family:var(--sans);font-size:1rem!important;font-weight:700;letter-spacing:0!important;display:flex;align-items:center;gap:14px;padding:8px 18px!important}
-.box-es.box-fondamentali .lb-num{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;background:#fff;color:#123f63;font:800 1.5rem/1 var(--sans);min-width:46px;height:46px}
+.box-es.box-fondamentali{border:2px solid var(--es-notte,#123f63)!important;background:var(--es-box,#e8f2fb)!important}
+.box-es.box-fondamentali .box-titolo{background:var(--es-notte,#123f63)!important;color:#fff!important;font-family:var(--sans);font-size:1rem!important;font-weight:700;letter-spacing:0!important;display:flex;align-items:center;gap:14px;padding:8px 18px!important}
+.box-es.box-fondamentali .lb-num{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;background:#fff;color:var(--es-notte,#123f63);font:800 1.5rem/1 var(--sans);min-width:46px;height:46px}
 .box-es.box-fondamentali .lb-num small{font-size:.5rem;font-weight:700;letter-spacing:.08em;margin-bottom:2px}
 @media print{
-  .box-es.box-fondamentali{border:1.5px solid #123f63!important;background:#e8f2fb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .box-es.box-fondamentali{border:1.5px solid var(--es-notte,#123f63)!important;background:var(--es-box,#e8f2fb)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .box-es.box-fondamentali .box-titolo{padding:5px 12px!important;font-size:10.5pt!important}
   .box-es.box-fondamentali .lb-num{min-width:34px;height:34px;font-size:15pt}
   /* Ripasso delle basi, Mettiti alla prova e Prova di verifica iniziano su una pagina nuova */
@@ -1461,7 +1461,7 @@ li:has(.c12-det),p:has(.c12-det){line-height:2.4}
 table.c12-col{border-collapse:collapse;margin:.3em 0 .2em;font-family:var(--serif);display:inline-table;vertical-align:middle}
 table.c12-col td{padding:.05em .14em;text-align:right;white-space:nowrap;line-height:1.5}
 table.c12-col td.sg,table.c12-col td.ug{text-align:center;padding:0 .2em}
-table.c12-col td.op{color:var(--blu-scuro,#185a8a);font-weight:700;padding-left:.6em;text-align:left}
+table.c12-col td.op{color:var(--blu-scuro,var(--es-scuro,#185a8a));font-weight:700;padding-left:.6em;text-align:left}
 table.c12-col tr.tot td{border-top:1.4px solid var(--testo,#2a2620)}
 table.c12-col tr.tot td.op{border-top:0}
 /* svolgimenti della teoria: la formula va a capo tutta intera */
@@ -2337,20 +2337,20 @@ table.g8-tab .sistema{margin:2px 0}
    sugli schermi larghi, come riquadro piccolo nel testo sugli altri. Mai nei PDF (non sono in corpoTeoria). */
 @media screen {
   .nota-margine { font-family: var(--sans); font-size: .82rem; line-height: 1.45; color: var(--testo-2);
-    border-top: 2px solid #1f6fa8; background: #f4f7fa; padding: 8px 12px 6px; margin: 6px 0 16px; }
+    border-top: 2px solid var(--es-base,#1f6fa8); background: var(--es-fondo,#f4f7fa); padding: 8px 12px 6px; margin: 6px 0 16px; }
   .nota-margine .nm-tipo { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; color: #1f6fa8; margin-bottom: 4px; }
+    text-transform: uppercase; color: var(--es-base,#1f6fa8); margin-bottom: 4px; }
   .nota-margine p { margin: 0 0 4px; text-align: left; hyphens: manual; }
   .nota-margine ul { margin: 2px 0 4px; padding: 0; list-style: none; }
   .nota-margine li { margin: 0 0 3px; text-align: left; hyphens: manual; }
-  .nota-margine a { color: #185a8a; text-decoration: none; border-bottom: 1px solid #c5d9ea; }
-  .nota-margine a:hover { border-bottom-color: #185a8a; }
+  .nota-margine a { color: var(--es-scuro,#185a8a); text-decoration: none; border-bottom: 1px solid var(--es-filo2,#c5d9ea); }
+  .nota-margine a:hover { border-bottom-color: var(--es-scuro,#185a8a); }
   .nota-margine .nm-num { white-space: nowrap; color: var(--testo-2); }
   .nota-margine .nm-punto a { font-weight: 600; }
   .nota-margine.nm-breve { padding: 6px 12px 4px; }
-  .torna-teoria { display: inline-block; font-family: var(--sans); font-size: .85rem; color: #185a8a;
-    text-decoration: none; border-bottom: 1px solid #c5d9ea; margin: -6px 0 14px; }
-  .torna-teoria:hover { border-bottom-color: #185a8a; }
+  .torna-teoria { display: inline-block; font-family: var(--sans); font-size: .85rem; color: var(--es-scuro,#185a8a);
+    text-decoration: none; border-bottom: 1px solid var(--es-filo2,#c5d9ea); margin: -6px 0 14px; }
+  .torna-teoria:hover { border-bottom-color: var(--es-scuro,#185a8a); }
 }
 @media screen and (max-width: 1179px) {
   .nota-margine { max-width: 520px; }
@@ -2404,15 +2404,15 @@ table.g8-tab .sistema{margin:2px 0}
   .nm-chip::before { content: "▸ "; }
   .nm-chip-ricorda { color: #7a5000; border-color: #e2c98f; background: #fbf6ea; }
   .nm-chip-parole { color: #1f4fa3; border-color: #c3cfe6; background: #f3f5fa; }
-  .nm-ripasso { display: block; margin: 18px 0 6px; border-top: 2px solid #1f6fa8; background: #f4f7fa; font-family: var(--sans); font-size: .9rem; }
+  .nm-ripasso { display: block; margin: 18px 0 6px; border-top: 2px solid var(--es-base,#1f6fa8); background: var(--es-fondo,#f4f7fa); font-family: var(--sans); font-size: .9rem; }
   .nm-tab-riga { display: flex; border-bottom: 1px solid #dde3ee; }
   .nm-tab-riga button { flex: 1; font: 600 .76rem var(--sans); padding: 10px 4px; border: 0; background: none; color: #555;
     text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
-  .nm-tab-riga button.on { color: #185a8a; background: #fff; box-shadow: inset 0 -2px #185a8a; }
+  .nm-tab-riga button.on { color: var(--es-scuro,#185a8a); background: #fff; box-shadow: inset 0 -2px var(--es-scuro,#185a8a); }
   .nm-pannello { padding: 10px 14px 8px; color: var(--testo-2); line-height: 1.5; }
   .nm-pannello p, .nm-pannello li { margin: 0 0 6px; text-align: left; hyphens: manual; }
   .nm-pannello ul { list-style: none; padding: 0; margin: 2px 0 6px; }
-  .nm-pannello a { color: #185a8a; text-decoration: none; border-bottom: 1px solid #c5d9ea; }
+  .nm-pannello a { color: var(--es-scuro,#185a8a); text-decoration: none; border-bottom: 1px solid var(--es-filo2,#c5d9ea); }
   .nm-pannello summary { cursor: pointer; color: #1f6b46; font-weight: 600; }
   .nm-pannello details { margin: 0 0 10px; }
   .nm-foglio { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; max-height: 62vh; overflow: auto;
@@ -2455,7 +2455,7 @@ table.g8-tab .sistema{margin:2px 0}
   .pdf-nota .pdf-voce + .pdf-voce { margin-top: 1.2mm; }
   .pdf-ricorda .pdf-tipo { color: #7a5000; }
   .pdf-parole .pdf-tipo { color: #1f4fa3; }
-  .pdf-esercizi p b { color: #185a8a; }
+  .pdf-esercizi p b { color: var(--es-scuro,#185a8a); }
   .pdf-esercizi { color: var(--testo-2); }
   /* esercizi: «← Teoria a pag. N» a destra nel titolo del paragrafo, larghezza fissa */
   .pdf-teoria { flex: none; margin-left: auto; width: 30mm; text-align: right; white-space: nowrap;
@@ -3186,20 +3186,20 @@ p.formula.s6-scorre{text-align:left}
 .riga-esami .n svg{display:block}
 .capitolo-riga .n.anno{font-size:1.05rem}
 .pag-esame .testata-capitolo .grande svg{width:1em;height:1em}
-.ep-regole{border:1px solid #dde5ee;background:#fff;padding:12px 18px;margin:0 0 18px;font-size:.95rem}.ep-regole p{margin:4px 0}
-.ep-comune{background:#fff;border:1px solid #dde5ee;padding:14px 20px;margin:12px 0}
+.ep-regole{border:1px solid var(--es-bordo,#dde5ee);background:#fff;padding:12px 18px;margin:0 0 18px;font-size:.95rem}.ep-regole p{margin:4px 0}
+.ep-comune{background:#fff;border:1px solid var(--es-bordo,#dde5ee);padding:14px 20px;margin:12px 0}
 .ep-motto{font-style:italic;color:#5b5446}
 .ep-testo p{margin:0 0 8px}.ep-nota{font-size:.86rem;color:#5b5446;font-style:italic}
-.pag-esame .ep-t{font-family:var(--sans);font-size:1rem;color:#185a8a;margin:22px 0 6px;padding-bottom:4px;border-bottom:1px solid #c5ddf0}
+.pag-esame .ep-t{font-family:var(--sans);font-size:1rem;color:var(--es-scuro,#185a8a);margin:22px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--es-filo,#c5ddf0)}
 .pag-esame .svolgimento>div>.ep-t:first-child{margin-top:6px}
-.ep-idea,.ep-att{background:#fff;border:1px solid #c5ddf0;padding:10px 14px;margin:8px 0;line-height:1.7}.ep-att{background:#fdf6e3;border-color:#e6d3a3}
-.ep-idea>b:first-child,.ep-att>b:first-child{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#185a8a;margin-right:6px}.ep-att>b:first-child{color:#7a4a00}
+.ep-idea,.ep-att{background:#fff;border:1px solid var(--es-filo,#c5ddf0);padding:10px 14px;margin:8px 0;line-height:1.7}.ep-att{background:#fdf6e3;border-color:#e6d3a3}
+.ep-idea>b:first-child,.ep-att>b:first-child{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--es-scuro,#185a8a);margin-right:6px}.ep-att>b:first-child{color:#7a4a00}
 .pag-esame .svolgimento>div{counter-reset:ep}   /* i passaggi si numerano di seguito in tutto lo svolgimento */
 ol.ep{list-style:none;margin:8px 0;padding:0;text-align:left}.pag-esame .ep-a,.pag-esame .ep-p{text-align:left}
 .pag-esame table.qsegni td.pt span{font-weight:400}
-ol.ep>li{counter-increment:ep;position:relative;padding:8px 0 8px 40px;border-bottom:1px dotted #c5ddf0;line-height:1.7}
+ol.ep>li{counter-increment:ep;position:relative;padding:8px 0 8px 40px;border-bottom:1px dotted var(--es-filo,#c5ddf0);line-height:1.7}
 ol.ep>li:last-child{border-bottom:0}
-ol.ep>li::before{content:counter(ep);position:absolute;left:0;top:10px;width:26px;height:26px;display:grid;place-items:center;background:#185a8a;color:#fff;font:600 .85rem/1 var(--sans)}
+ol.ep>li::before{content:counter(ep);position:absolute;left:0;top:10px;width:26px;height:26px;display:grid;place-items:center;background:var(--es-scuro,#185a8a);color:#fff;font:600 .85rem/1 var(--sans)}
 .ep-f{margin:2px 0;padding:1px 0 1px 14px;overflow-x:auto;overflow-y:hidden;line-height:1.9;font-size:1.05em}
 .ep-f:has(.fr),.ep-f:has(.lim),.ep-f:has(.integ){line-height:2.6}
 .ep-a:has(.fr),.ep-p:has(.fr),.ep-idea:has(.fr),.ep-testo p:has(.fr),.pag-esame .sol-finale p:has(.fr),.ep-t:has(.fr){line-height:2.5}
@@ -3215,11 +3215,14 @@ ol.ep>li::before{content:counter(ep);position:absolute;left:0;top:10px;width:26p
 
 /* ---------- COLORE DELLA DISCIPLINA (22/12/2026) ----------
    Fisica è verde (decisione del docente): al posto dei blu del sito, in elenchi, indice, teoria e PDF. */
-body[data-disc="fisica"]{--blu:#1e7a3a;--blu-scuro:#14522a;--blu-chiaro:#edf6ef}
-@media screen{body[data-disc="fisica"] .capitolo:not(.pag-esercizi) .indice-laterale li a:is(:hover,.attivo){background:var(--blu-chiaro);color:var(--blu-scuro)}}
-/* Fisica: esempi in blu, per distinguerli dalle definizioni verdi (23/12/2026) */
-@media screen{body[data-disc="fisica"] .esempio{background:#eef3fb;border-color:#cfdcf0} body[data-disc="fisica"] .esempio>b:first-child{background:#1f4fa3}
-body[data-disc="fisica"] .definizione,body[data-disc="fisica"] .regola{border-color:#c4dccb}}
-@media print{body[data-disc="fisica"] .esempio{background:#eef3fb;border-left-color:#1f4fa3} body[data-disc="fisica"] .esempio>b:first-child{color:#1f4fa3}}
+body[data-disc="fisica"]{--blu:#146634;--blu-scuro:#0f4a25;--blu-chiaro:#edf6ef}
+@media screen{body[data-disc="fisica"] .indice-laterale li a:is(:hover,.attivo){background:var(--blu-chiaro);color:var(--blu-scuro)}}
+/* Fisica: esempi e «Parole chiave» in verde petrolio (scelta del docente fra tre proposte, 23/12/2026) */
+@media screen{body[data-disc="fisica"] .esempio{background:#eaf5f6;border-color:#c3dfe2} body[data-disc="fisica"] .esempio>b:first-child{background:#0f6670}
+body[data-disc="fisica"] .definizione,body[data-disc="fisica"] .regola{border-color:#c4dccb}
+body[data-disc="fisica"] .nota-margine.nm-parole{border-top-color:#0f6670;background:#eaf5f6} body[data-disc="fisica"] .nota-margine.nm-parole .nm-tipo{color:#0f6670}}
+@media print{body[data-disc="fisica"] .esempio{background:#eaf5f6;border-left-color:#0f6670} body[data-disc="fisica"] .esempio>b:first-child,body[data-disc="fisica"] .pdf-parole .pdf-tipo{color:#0f6670}}
 body[data-disc="fisica"] .comandi select{font:inherit;padding:5px 8px;border:1.5px solid var(--blu);background:#fff}
 @media print{.esercizio.spezzabile:has(.corpo>.fig svg[data-d^="f1e-"]):not(:has(table,ol.opzioni)){break-inside:avoid!important}}
+/* Fisica: esercizi in verde chiaro, teoria in verde pieno, come azzurro e blu in Matematica (docente, 23/12/2026) */
+body[data-disc="fisica"]{--arancio:#417d24;--arancio-chiaro:#eef7e2;--es-scuro:#38701d;--es-notte:#2f5f18;--es-base:#417d24;--es-fondo:#f5f9ef;--es-bordo:#dbe8cc;--es-filo:#c6deac;--es-filo2:#c6deac;--es-medio:#9cc777;--es-box:#eef7e2;--es-riga:#cde1b6;--es-chiaro:#e4f2d3;--es-chiaro2:#e4f2d3;--es-quasi:#fbfdf8;--es-aperto:#f4f9ec;--es-aperto2:#f4f9ec;--es-velo:#eff7e4}
