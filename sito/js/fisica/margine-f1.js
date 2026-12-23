@@ -25,7 +25,12 @@ LIBRO.capitoli.f1.margine = {
   },
   {
    "tipo": "parole",
-   "dove": "Il Sistema Internazionale",
+   "dove": "Come è nato il Sistema Internazionale",
+   "html": "<dl><dt>Sistema Internazionale</dt><dd>International System of Units (SI)</dd><dt>campione</dt><dd>standard</dd></dl>"
+  },
+  {
+   "tipo": "parole",
+   "dove": "Poche grandezze bastano",
    "html": "<dl><dt>grandezza fondamentale</dt><dd>base quantity</dd><dt>grandezza derivata</dt><dd>derived quantity</dd></dl>"
   },
   {
@@ -42,7 +47,7 @@ LIBRO.capitoli.f1.margine = {
   {
    "tipo": "volo",
    "dove": "fine",
-   "html": "<p>Quanti grammi sono 0,4 kg?</p><details><summary>Risposta</summary><p>400 g, perché kilo vale 1000.</p></details><p>Si possono sommare 2 m e 3 s?</p><details><summary>Risposta</summary><p>No, non sono grandezze omogenee.</p></details>"
+   "html": "<p>Quanti grammi sono 0,4 kg?</p><details><summary>Risposta</summary><p>400 g, perché kilo vale 1000.</p></details><p>La velocità è una grandezza fondamentale?</p><details><summary>Risposta</summary><p>No, è derivata, perché si ottiene dividendo una lunghezza per un tempo.</p></details>"
   }
  ],
  "p3": [
