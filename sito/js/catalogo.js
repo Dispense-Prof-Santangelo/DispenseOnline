@@ -126,7 +126,8 @@ window.SCUOLA = {
     cap41: "in revisione",
     cap42: "in revisione",
     g12: "in revisione",
-    s6: "in revisione"
+    s6: "in revisione",
+    f1: "in revisione"
   },
 
   /* ---------- ESAMI DI STATO ----------

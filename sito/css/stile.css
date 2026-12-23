@@ -3217,3 +3217,9 @@ ol.ep>li::before{content:counter(ep);position:absolute;left:0;top:10px;width:26p
    Fisica è verde (decisione del docente): al posto dei blu del sito, in elenchi, indice, teoria e PDF. */
 body[data-disc="fisica"]{--blu:#1e7a3a;--blu-scuro:#14522a;--blu-chiaro:#edf6ef}
 @media screen{body[data-disc="fisica"] .capitolo:not(.pag-esercizi) .indice-laterale li a:is(:hover,.attivo){background:var(--blu-chiaro);color:var(--blu-scuro)}}
+/* Fisica: esempi in blu, per distinguerli dalle definizioni verdi (23/12/2026) */
+@media screen{body[data-disc="fisica"] .esempio{background:#eef3fb;border-color:#cfdcf0} body[data-disc="fisica"] .esempio>b:first-child{background:#1f4fa3}
+body[data-disc="fisica"] .definizione,body[data-disc="fisica"] .regola{border-color:#c4dccb}}
+@media print{body[data-disc="fisica"] .esempio{background:#eef3fb;border-left-color:#1f4fa3} body[data-disc="fisica"] .esempio>b:first-child{color:#1f4fa3}}
+body[data-disc="fisica"] .comandi select{font:inherit;padding:5px 8px;border:1.5px solid var(--blu);background:#fff}
+@media print{.esercizio.spezzabile:has(.corpo>.fig svg[data-d^="f1e-"]):not(:has(table,ol.opzioni)){break-inside:avoid!important}}

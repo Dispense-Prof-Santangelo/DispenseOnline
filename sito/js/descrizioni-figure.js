@@ -4017,4 +4017,36 @@ window.DESCR_FIG = {
   "d2d4b93a": "Quattro piccole superfici, un cilindro blu, un cono doppio arancione, un paraboloide verde a forma di scodella e una sella viola.",  // g12
   "b9e1ceb9": "Una stampante 3D con l'ugello che deposita uno strato sopra gli altri; accanto agli strati si legge z uguale a k.",  // g12
   "dd5976c9": "Una figura umana stilizzata attraversata da tre piani paralleli blu, con accanto la sezione tonda che si vede sullo schermo.",  // g12
+  "1e1a8290": "Animazione. Un cilindro graduato con portata 100 millilitri, numeri ogni 20 e una tacca ogni 5. All'inizio il livello dell'acqua è a 45 millilitri. I pulsanti propongono un nuovo cilindro e mostrano la lettura passo per passo.",  // f1
+  "cbb5fa84": "Animazione. Un blocco di materiale sopra una bilancia digitale. All'inizio il materiale è acqua, il volume 40 centimetri cubi e la bilancia segna 40 grammi. Si possono cambiare il materiale e il volume.",  // f1
+  "72d44264": "Animazione. Una retta con gli esponenti delle potenze di 10 da meno 15 a 26 e un cursore verde, all'inizio su 10 alla 0. Sopra la retta il nome di un oggetto di quella lunghezza, all'inizio un bambino di pochi anni. Il cursore si sposta con il comando sotto la figura.",  // f1
+  "d52ed574": "Un quadrato di lato 1 decimetro, cioè 10 centimetri, diviso in 10 righe e 10 colonne. I quadratini sono 100. Uno, in basso a sinistra, è verde scuro e porta la scritta 1 centimetro quadrato.",  // f1
+  "5e331a00": "Quattro cubetti uguali, di volume 1 centimetro cubo, di materiali diversi. Sughero 0,24 grammi, acqua 1 grammo, ferro 7,87 grammi, oro 19,3 grammi.",  // f1
+  "41cb2905": "Un cubo di lato 1 decimetro diviso in cubetti di lato 1 centimetro, 10 per ogni spigolo, 1000 in tutto. Un cubetto è verde scuro, con la scritta 1 centimetro cubo uguale 1 millilitro. Accanto al cubo la scritta 1 decimetro cubo uguale 1 litro.",  // f1
+  "d8fdd587": "Due cilindri graduati uguali, con una tacca ogni 5 millilitri. A sinistra l'acqua arriva a 50 millilitri. A destra, con un sasso immerso, arriva a 65 millilitri.",  // f1
+  "a3df1e93": "Schema del metodo sperimentale. Da osservazione una freccia porta a ipotesi, poi a esperimento, poi ad analisi dei dati, poi a legge. Una freccia arancione torna dall'analisi dei dati all'osservazione, con la scritta «se i dati la smentiscono si ricomincia».",  // f1
+  "e486a654": "Un pendolo appeso a un sostegno, disegnato al centro e, più chiaro, nelle due posizioni estreme a sinistra e a destra. Una freccia verticale indica la lunghezza del filo. Sotto la scritta «andata e ritorno».",  // f1
+  "26e228fc": "Una foglia verde con le nervature disegnata sopra una griglia di quadretti tutti uguali. Alcuni quadretti sono coperti del tutto, altri solo in parte.",  // f1
+  "a03c9de2": "Un righello da 0 a 6 centimetri con le tacche dei millimetri. Sopra, una barretta verde parte dallo zero e finisce alla settima tacca dopo il 3, cioè a 3,7 centimetri.",  // f1
+  "347a2eb2": "Una retta con gli ordini di grandezza delle lunghezze in metri, da 10 alla meno 15 a oltre 10 alla 20. Sono segnati il nucleo di un atomo a 10 alla meno 15, un atomo a 10 alla meno 10, un globulo rosso a 10 alla meno 5, un bambino a 10 alla 0, la Terra a 10 alla 7, la distanza fra la Terra e il Sole a 10 alla 11, la Via Lattea a 10 alla 21.",  // f1
+  "56a098f4": "Un banco rettangolare misurato in due modi. Sopra, sei archi verdi con la scritta «Anna, 6 spanne». Sotto, cinque archi arancioni più larghi con la scritta «Bruno, 5 spanne».",  // f1
+  "dc393393": "Due strumenti. A sinistra un cronometro digitale segna 12,47 secondi. A destra una bilancia analogica con la scala da 0 a 5 kilogrammi, dieci divisioni per kilogrammo, e la lancetta sulla seconda tacca dopo il 3.",  // f1
+  "204f3830": "Una retta orientata del tempo con due punti verdi, ore 8.10, istante iniziale, e ore 8.55, istante finale. Una freccia doppia arancione fra i due punti indica l'intervallo di tempo di 45 minuti.",  // f1
+  "4bcaf61e": "Un cilindro graduato con i numeri ogni 50 millilitri e 2 divisioni fra un numero e l'altro. Il livello del liquido è 175 millilitri.",  // f1
+  "3c5495b6": "Un cilindro graduato con i numeri ogni 2 millilitri e 4 divisioni fra un numero e l'altro. Il livello del liquido è 6,5 millilitri.",  // f1
+  "25e56dc7": "Due cilindri graduati uguali con i numeri ogni 10 millilitri e 5 divisioni fra un numero e l'altro. Prima il livello dell'acqua è 24 millilitri, dopo aver immerso un sasso è 38 millilitri.",  // f1
+  "0f6d81e4": "Una macchia con sette lati su una griglia di quadretti. I quadretti coperti del tutto sono 12, quelli toccati almeno in parte sono 28.",  // f1
+  "cfc3996f": "Grafico della massa in grammi, da 0 a 100, in funzione del volume in centimetri cubi, da 0 a 50. Due rette partono dall'origine. La retta verde A, più ripida, passa per il punto con volume 20 e massa 54. La retta blu B passa per il punto con volume 40 e massa 40.",  // f1
+  "23bd6251": "Pianta a forma di L. Il lato di sinistra è 7 metri, quello in basso 9 metri, quello in alto 4 metri, quello di destra 4 metri, il lato orizzontale interno 5 metri.",  // f1
+  "8ff84a49": "Strumento con scala a semicerchio da 0 a 6 kg, con 5 divisioni fra un numero e l'altro. La lancetta segna 4,4 kg.",  // f1
+  "92512b67": "Strumento con scala a semicerchio da 0 a 3 kg, con 4 divisioni fra un numero e l'altro. La lancetta segna 1,75 kg.",  // f1
+  "c63a4c7a": "Strumento con scala a semicerchio da 0 a 4 kg, con 10 divisioni fra un numero e l'altro. La lancetta segna 2,6 kg.",  // f1
+  "4a49f3f3": "Strumento con scala a semicerchio da 0 a 5 kg, con 5 divisioni fra un numero e l'altro. La lancetta segna 3,4 kg.",  // f1
+  "874e5624": "Un righello da 0 a 7 centimetri con le tacche dei millimetri. Una barretta verde comincia a 1,4 centimetri e finisce a 5,2 centimetri.",  // f1
+  "19ce2606": "Grafico cartesiano. In orizzontale l'altezza da cui cade una pallina, da 0 a 200 centimetri; in verticale l'altezza del primo rimbalzo, da 0 a 100 centimetri. Tre punti, 50 e 30, 100 e 60, 150 e 90, stanno su una retta che parte dall'origine.",  // f1
+  "dc307647": "Una corona d'oro immersa in una vaschetta piena d'acqua. L'acqua trabocca in gocce dai due lati.",  // f1
+  "4429ba97": "Un piccolo cilindro di metallo grigio con la scritta 1 kg sotto tre campane di vetro, una dentro l'altra.",  // f1
+  "8eda61e6": "Un satellite che manda un segnale a un telefono con una mappa. Accanto un orologio.",  // f1
+  "3f8a0270": "Un mucchio di sabbia sotto un cielo stellato. In alto la scritta 10 alla 63.",  // f1
+  "6ee5f209": "Una sonda spaziale con due pannelli solari si avvicina a Marte, un disco rosso. Accanto alla sonda due cartelli, «libbre» e «newton», separati da un segno di diverso.",  // f1
 };

@@ -132,6 +132,7 @@
   const disciplina = id => S.discipline.find(d => d.id === id);
   /* disciplina di un capitolo, dall'inizio del suo id: f1, fl1, ft1 → fisica; cap1, s1, g1 → matematica (22/12/2026) */
   const discDi = id => (S.discipline.find(d => d.sigla && new RegExp("^" + d.sigla + "[a-z]?\\d").test(id)) || S.discipline[0]).id;
+  const altraDisc = (qui, la) => discDi(qui) === discDi(la) ? "" : " di " + S.discipline.find(d => d.id === discDi(la)).nome;   // rimando a un'altra disciplina
   const simboloDi = d => d.simbolo[0] === "@" ? TEMI.icona(d.simbolo.slice(1)) : d.simbolo;
   const previsto = c => typeof c === "string" ? Object.assign({ n: c.replace(/^\D+/, "") }, (S.previsti || {})[c]) : c;   // capitolo non ancora scritto
   const indirizzo = id => S.indirizzi.find(i => i.id === id);
@@ -684,7 +685,7 @@
         const [cid, pid] = n.vai.includes(":") ? n.vai.split(":") : [cap.id, n.vai];
         const c = L.capitoli[cid], q = c && c.paragrafi.find(x => x.id === pid);
         if (!q) return "";
-        const dove = cid === cap.id ? "paragrafo " + q.n : `cap. ${numeroCap(percNum, cid)}, paragrafo ${q.n}`;
+        const dove = cid === cap.id ? "paragrafo " + q.n : `cap. ${numeroCap(percNum, cid)}${altraDisc(cap.id, cid)}, paragrafo ${q.n}`;
         return `<p class="nm-vai"><a href="${linkCap(cid)}" data-salta="${pid}">→ ${dove}, ${q.titolo.replace(/<[^>]+>/g, "")}</a></p>`; })() : "";
       const html = `<aside class="nota-margine nm-${n.tipo}"><span class="nm-tipo">${TIPI_NOTA[n.tipo] || n.tipo}</span>${n.html}${vai}</aside>`;
       if (n.dove === "inizio") return dopoNote(sez.querySelector("h2"), html);
@@ -1165,7 +1166,7 @@
               const tit = q.titolo.replace(/<[^>]+>/g, "");
               const pq = dove[cid + "|t-" + pid];
               vai = cid === cap.id ? `→ paragrafo ${q.n}, ${tit}${pq ? `, pag. ${pq[0]}` : ""}`
-                : `→ capitolo ${c.numero}, paragrafo ${q.n}, ${tit}${pq ? `, pag. ${pq[0]}` : ""}`;
+                : `→ capitolo ${c.numero}${altraDisc(cap.id, c.id)}, paragrafo ${q.n}, ${tit}${pq ? `, pag. ${pq[0]}` : ""}`;
             }
           }
           const [slot, fine] = punto(n.dove), corpo = `<div class="pdf-voce">${pulisci(n.html)}${vai ? `<p class="pdf-vai">${vai}</p>` : ""}</div>`;
