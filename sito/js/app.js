@@ -837,7 +837,8 @@
     /* nei PDF il risultato delle espressioni e dei problemi compare tra parentesi quadre */
     const PROBLEMI = /MATEMATICA NELLA REALTÀ|EDUCAZIONE FINANZIARIA|FISICA|SCIENZE|INFORMATICA/;
     let ris = "";
-    if (stampa && !e.vf && !e.o && !e.assoc && typeof e.s === "string" && !/<(table|svg|br)/.test(e.s)) {
+    if (stampa && typeof e.r === "string") ris = e.r;
+    else if (stampa && !e.nr && !e.vf && !e.o && !e.assoc && typeof e.s === "string" && !/<(table|svg|br)/.test(e.s)) {
       if (e.p || e.r) ris = e.p && e.s.includes(" = ") ? e.s.slice(e.s.lastIndexOf(" = ") + 3) : e.s;
       else if (!e.v && !e.f && e.s.length < 60 && !/SPIEGA CON|ESEMPIO|COMPLETA|TROVA L|TEST|ASSOCIA/.test(e.tag || "") &&
                ((e.tag && PROBLEMI.test(e.tag)) || (e.t || "").replace(/<[^>]+>/g, "").length > 110)) ris = e.s;

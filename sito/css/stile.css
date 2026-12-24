@@ -3226,3 +3226,56 @@ body[data-disc="fisica"] .comandi select{font:inherit;padding:5px 8px;border:1.5
 @media print{.esercizio.spezzabile:has(.corpo>.fig svg[data-d^="f1e-"]):not(:has(table,ol.opzioni)){break-inside:avoid!important}}
 /* Fisica: esercizi in verde chiaro, teoria in verde pieno, come azzurro e blu in Matematica (docente, 23/12/2026) */
 body[data-disc="fisica"]{--arancio:#417d24;--arancio-chiaro:#eef7e2;--es-scuro:#38701d;--es-notte:#2f5f18;--es-base:#417d24;--es-fondo:#f5f9ef;--es-bordo:#dbe8cc;--es-filo:#c6deac;--es-filo2:#c6deac;--es-medio:#9cc777;--es-box:#eef7e2;--es-riga:#cde1b6;--es-chiaro:#e4f2d3;--es-chiaro2:#e4f2d3;--es-quasi:#fbfdf8;--es-aperto:#f4f9ec;--es-aperto2:#f4f9ec;--es-velo:#eff7e4}
+/* ---------- FISICA: ELEMENTI DA MANUALE (23/12/2026) — figure e tabelle numerate, formule con legenda, problemi svolti ---------- */
+.fig-n{font-family:var(--sans);font-style:normal;font-weight:700;color:var(--blu-scuro);margin-right:.35em;white-space:nowrap}
+
+
+
+.paragrafo>.formula-leg,.formula-leg{display:flex!important;align-items:center;gap:26px;margin:18px 0;padding:14px 22px;border-top:2px solid var(--blu);border-bottom:2px solid var(--blu);background:#fff;break-inside:avoid}
+.formula-leg .fl-f{flex:0 0 auto;min-width:32%;text-align:center;font-size:1.3em;color:var(--blu-scuro)}
+.formula-leg .fl-s{flex:1;list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid #c4dccb;font-family:var(--sans);font-size:.84rem}
+.formula-leg .fl-s li{display:grid;grid-template-columns:2.6em 1fr auto;gap:10px;margin:0;padding:3px 0;align-items:baseline}
+.formula-leg .fl-s li span:last-child{color:#5a5a5a}
+.problema .ps-tit{font-weight:700;font-size:1.08em;margin:2px 0 6px!important;text-align:left}
+.problema .ps-traccia{margin:0 0 10px!important}
+.problema .ps-dati{display:grid;grid-template-columns:1.35fr 1fr;gap:4px 24px;margin:8px 0;padding:8px 0;border-top:1px solid #b9d8db;border-bottom:1px solid #b9d8db}
+.problema .ps-dati ul{margin:2px 0 0;padding-left:1.1em}.problema .ps-dati li{margin:1px 0;text-align:left}
+.problema .ps-et{font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.05em;color:#0f6670;margin:10px 0 2px!important;text-align:left}
+.problema .ps-dati .ps-et{margin-top:0!important}
+.problema>p{margin:0 0 6px}
+@media (max-width:640px){.formula-leg{flex-direction:column;gap:10px;padding:12px}.formula-leg .fl-s{border-left:0;padding:8px 0 0;border-top:1px solid #c4dccb;width:100%}.problema .ps-dati{grid-template-columns:1fr}}
+@media print{.formula-leg{padding:8px 14px;margin:10px 0}.problema>b:first-child{display:block;margin-bottom:3px}.regola.osservazione>b:first-child{display:inline-block!important;width:auto!important}}
+body[data-disc="fisica"] .paragrafo .formula,body[data-disc="fisica"] .definizione .formula,body[data-disc="fisica"] .regola .formula{text-align:center}
+.esempio.problema,.esempio.problema:has(.fr),.esempio.problema li,.esempio.problema p{line-height:1.6}
+.esempio.problema .passaggi li{line-height:1.75}.esempio.problema .passaggi li:has(.fr){line-height:2.15}
+@media print{body[data-disc="fisica"] table.tab td,body[data-disc="fisica"] table.tab th{padding-top:3px!important;padding-bottom:3px!important}}
+@media print{body[data-disc="fisica"] table.tab{break-inside:avoid}}
+/* ---------- FISICA: TAVOLOZZA «BOSCO E PETROLIO» (scelta del docente fra quattro, 23/12/2026) ----------
+   parti finali petrolio scuro, Controlla cosa sai e punteggi petrolio, curiosità verde bosco, osservazione verde salvia, attenzione ocra */
+body[data-disc="fisica"]{--viola:#0b4a52;--viola-chiaro:#eaf5f6;--rosso:#0f6670}
+body[data-disc="fisica"] .paragrafo h3::before{background:#417d24}
+body[data-disc="fisica"] .punto-testa h2{color:#0f6670}
+body[data-disc="fisica"] .finale .gruppo h3{background:#0f6670}
+body[data-disc="fisica"] .riquadro:not(.tenda-storia){--viola:#3f6b52;--viola-chiaro:#f3f8f4}
+body[data-disc="fisica"] .riquadro:not(.tenda-storia) .riquadro-freccia{color:#3f6b52;background:#f3f8f4}
+body[data-disc="fisica"] .regola.osservazione{background:#f0f5f1;border-color:#cfdcd2} body[data-disc="fisica"] .regola.osservazione>b:first-child{background:#4f6b57;color:#fff}
+@media screen{body[data-disc="fisica"] .riquadro:not(.tenda-storia){border-color:#dfeae2} body[data-disc="fisica"] .sol-finale{border-color:#cde1b6}}
+@media print{body[data-disc="fisica"] .attenzione{background:#fdf6e3;border-top-color:#8a5a00} body[data-disc="fisica"] .attenzione>b:first-child{color:#7a5400}
+body[data-disc="fisica"] .regola:not(.osservazione){background:#fff;border-top-color:#146634;border-bottom:1px solid #c4dccb} body[data-disc="fisica"] .regola:not(.osservazione)>b:first-child{color:#146634}
+body[data-disc="fisica"] .regola.osservazione{border-top-color:#4f6b57}}
+ol.fasi{padding-left:1.5em}ol.fasi>li{margin:0 0 .7em}ol.fasi>li::marker{font-weight:700;color:var(--blu)}
+@media print{body[data-disc="fisica"] .esercizio .fig.centra{float:right!important;clear:none;width:62mm;max-width:62mm;margin:0 0 4px 12px!important} body[data-disc="fisica"] .esercizio :has(>.fig.centra){display:flow-root}}
+
+/* esercizi di Fisica: richieste dei problemi e problema guidato (24/12/2026) */
+.esercizio .dom{display:block;margin:.3em 0 0;padding-left:1.35em;text-indent:-1.35em}.esercizio .dom b:first-child{display:inline-block;width:1.35em;text-indent:0;color:var(--es-medio,#417d24)}
+.esercizio .dom>*:not(b:first-child){text-indent:0}.box-es ol.guida li{line-height:2}.box-es .pg-ris{text-align:right;color:var(--testo-2,#55606e);margin:.2em 0 0}
+@media print{body[data-disc="fisica"] .esercizio:has(.fig){break-inside:avoid!important}.esercizio .dom{margin-top:.15em}.box-es ol.guida li{line-height:1.75}}
+.formula-leg.alta{flex-direction:column;gap:10px}.formula-leg.alta .fl-s{width:100%;border-left:0;border-top:1px solid #c4dccb;padding:8px 0 0}
+body[data-disc="fisica"] .esercizio .dom b:first-child{color:#38701d}.box-es>.mostra-svolg{max-width:calc(100% - 32px)}
+@media print{body[data-disc="fisica"] section.finale:not(.verifica){break-before:auto;page-break-before:auto}
+body[data-disc="fisica"] .esempio.problema{break-inside:auto!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}.esempio.problema .ps-et,.esempio.problema .ps-tit,.esempio.problema>b:first-child{break-after:avoid}.esempio.problema .ps-dati,.esempio.problema li,.esempio.problema p,.esempio.problema table{break-inside:avoid}}
+@media print{body[data-disc="fisica"] .tieni-insieme>.esercizio:not(.spezzabile){break-inside:avoid!important}}
+@media print{body[data-disc="fisica"] .esercizio:has(.vf){break-inside:avoid!important}}
+@media print{body[data-disc="fisica"] .regola.osservazione>b:first-child{display:block!important;background:none!important;color:#4f6b57!important;padding:0!important;margin:0 0 4px} body[data-disc="fisica"] .vf{margin-right:2px}}
+/* Fisica: opzioni dei test e colonne delle associazioni a bandiera, senza parole distanziate */
+body[data-disc="fisica"] .opzioni li,body[data-disc="fisica"] .opzioni li span,body[data-disc="fisica"] .esercizio [class*="assoc"],body[data-disc="fisica"] .esercizio [class*="assoc"] *{text-align:left!important}

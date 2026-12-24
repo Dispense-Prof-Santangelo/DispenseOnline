@@ -4,7 +4,7 @@ LIBRO.capitoli.f1.margine = {
   {
    "tipo": "parole",
    "dove": "Il metodo sperimentale",
-   "html": "<dl><dt>metodo sperimentale</dt><dd>scientific method</dd><dt>ipotesi</dt><dd>hypothesis</dd><dt>esperimento</dt><dd>experiment</dd><dt>legge fisica</dt><dd>physical law</dd></dl>"
+   "html": "<dl><dt>metodo sperimentale</dt><dd>scientific method</dd><dt>ipotesi</dt><dd>hypothesis</dd><dt>esperimento</dt><dd>experiment</dd><dt>variabile</dt><dd>variable</dd><dt>legge fisica</dt><dd>physical law</dd></dl>"
   },
   {
    "tipo": "parole",
@@ -14,13 +14,13 @@ LIBRO.capitoli.f1.margine = {
   {
    "tipo": "volo",
    "dove": "fine",
-   "html": "<p>Perché in un esperimento si cambia una sola cosa alla volta?</p><details><summary>Risposta</summary><p>Perché così si capisce quale cosa ha causato l'effetto.</p></details><p>Una legge fisica può essere corretta?</p><details><summary>Risposta</summary><p>Sì, se un esperimento ripetibile la smentisce.</p></details>"
+   "html": "<p>Perché in un esperimento si fa variare una sola grandezza alla volta?</p><details><summary>Risposta</summary><p>Perché così l'effetto osservato si può attribuire con certezza a quella grandezza.</p></details><p>Una legge fisica può essere modificata?</p><details><summary>Risposta</summary><p>Sì, se un esperimento accurato e ripetibile la smentisce.</p></details>"
   }
  ],
  "p2": [
   {
    "tipo": "parole",
-   "dove": "Che cosa vuol dire misurare",
+   "dove": "Che cosa significa misurare",
    "html": "<dl><dt>grandezza fisica</dt><dd>physical quantity</dd><dt>unità di misura</dt><dd>unit of measurement</dd><dt>misurare</dt><dd>to measure</dd></dl>"
   },
   {
@@ -30,7 +30,7 @@ LIBRO.capitoli.f1.margine = {
   },
   {
    "tipo": "parole",
-   "dove": "Poche grandezze bastano",
+   "dove": "Grandezze fondamentali e derivate",
    "html": "<dl><dt>grandezza fondamentale</dt><dd>base quantity</dd><dt>grandezza derivata</dt><dd>derived quantity</dd></dl>"
   },
   {
@@ -75,13 +75,13 @@ LIBRO.capitoli.f1.margine = {
   {
    "tipo": "volo",
    "dove": "fine",
-   "html": "<p>Come si scrive 0,0006 in notazione scientifica?</p><details><summary>Risposta</summary><p>6 · <span class=\"pot\">10<sup>−4</sup></span></p></details><p>Qual è l'ordine di grandezza di 8 · <span class=\"pot\">10<sup>2</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">10<sup>3</sup></span>, perché 8 ≥ 5,5.</p></details>"
+   "html": "<p>Come si scrive 0,0006 in notazione scientifica?</p><details><summary>Risposta</summary><p>6 · <span class=\"pot\">10<sup>−4</sup></span></p></details><p>Qual è l'ordine di grandezza di 8 · <span class=\"pot\">10<sup>2</sup></span>?</p><details><summary>Risposta</summary><p><span class=\"pot\">10<sup>3</sup></span>, perché 8 ≥ 5,5.</p></details>"
   }
  ],
  "p4": [
   {
    "tipo": "parole",
-   "dove": "Istanti e intervalli",
+   "dove": "Istanti e intervalli di tempo",
    "html": "<dl><dt>istante</dt><dd>instant</dd><dt>intervallo di tempo</dt><dd>time interval</dd></dl>"
   },
   {
@@ -91,7 +91,7 @@ LIBRO.capitoli.f1.margine = {
   },
   {
    "tipo": "parole",
-   "dove": "La velocità",
+   "dove": "La velocità, da km/h",
    "html": "<dl><dt>velocità</dt><dd>speed</dd></dl>"
   },
   {
@@ -186,7 +186,7 @@ LIBRO.capitoli.f1.margine = {
   },
   {
    "tipo": "parole",
-   "dove": "Le caratteristiche",
+   "dove": "Le caratteristiche di uno strumento",
    "html": "<dl><dt>portata</dt><dd>range</dd><dt>sensibilità</dt><dd>resolution</dd><dt>divisione</dt><dd>scale division</dd></dl>"
   },
   {
