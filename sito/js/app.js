@@ -1468,13 +1468,16 @@
      Le scelte restano salvate nel browser dello studente. */
   (function () {
     const OPZ = ["legg-font", "legg-grande", "legg-spazi"];
-    const SF = ["", "legg-sfondo-giallo", "legg-sfondo-bianco", "legg-sfondo-azzurro"];
+    const SF = ["legg-sfondo-giallo", "legg-sfondo-bianco", "legg-sfondo-azzurro"];
+    /* sfondo di partenza: crema (negli esercizi un velo del colore della disciplina); la voce «a tema» prende il nome del colore della disciplina */
+    const NOME_TEMA = { matematica: "Azzurro chiaro", fisica: "Verde chiaro", scacchi: "Azzurro chiaro" };
+    const discQui = () => document.body.dataset.disc || "matematica";
     let st = {};
     try { st = JSON.parse(localStorage.getItem("leggibilita") || "{}"); } catch (e) { st = {}; }
     const radice = document.documentElement;
     function applica() {
       OPZ.forEach(c => radice.classList.toggle(c, !!st[c]));
-      SF.forEach(c => c && radice.classList.remove(c)); if (st.sfondo) radice.classList.add(st.sfondo);
+      if (!SF.includes(st.sfondo)) st.sfondo = ""; SF.forEach(c => radice.classList.remove(c)); if (st.sfondo) radice.classList.add(st.sfondo);
       try { localStorage.setItem("leggibilita", JSON.stringify(st)); } catch (e) {}
     }
     applica();
@@ -1495,7 +1498,7 @@
         <label><input type="radio" name="legg-sf" value=""> Crema (normale)</label>
         <label><input type="radio" name="legg-sf" value="legg-sfondo-giallo"> Giallo chiaro</label>
         <label><input type="radio" name="legg-sf" value="legg-sfondo-bianco"> Bianco</label>
-        <label><input type="radio" name="legg-sf" value="legg-sfondo-azzurro"> Azzurro chiaro</label>
+        <label><input type="radio" name="legg-sf" value="legg-sfondo-azzurro"> <span class="legg-tema">Azzurro chiaro</span></label>
       </fieldset>
       ${sint ? `<fieldset><legend>Ascolta</legend><p class="legg-nota" hidden>Su questo browser non c'è una voce italiana naturale. Per ascoltare apri il sito con Chrome o Edge.</p><label for="legg-voce">Voce</label><select id="legg-voce" class="legg-voce"></select><label for="legg-vel">Velocità</label><input id="legg-vel" type="range" min="0.7" max="1.2" step="0.05" value="${st.vel || 0.95}"><div class="riga-bottoni"><button type="button" data-v="leggi">Leggi il testo selezionato</button><button type="button" data-v="stop">Ferma</button></div></fieldset>` : ""}
       <div class="riga-bottoni"><button type="button" data-v="azzera">Ripristina</button><button type="button" data-v="chiudi">Chiudi</button></div>`;
@@ -1542,10 +1545,12 @@
     function aggiornaControlli() {
       riempiVoci(); const vel = p.querySelector("#legg-vel"); if (vel) vel.value = st.vel || 0.95;
       p.querySelectorAll("[data-o]").forEach(i => i.checked = !!st[i.dataset.o]);
+      p.querySelector(".legg-tema").textContent = NOME_TEMA[discQui()] || "A tema con la dispensa";
       p.querySelectorAll("[name=legg-sf]").forEach(i => i.checked = (st.sfondo || "") === i.value);
     }
     function apri(si) { p.hidden = !si; b.setAttribute("aria-expanded", si ? "true" : "false"); if (si) { aggiornaControlli(); p.querySelector("input").focus(); } else b.focus(); }
     b.addEventListener("click", () => apri(p.hidden));
+    window.addEventListener("hashchange", () => setTimeout(() => { if (!p.hidden) aggiornaControlli(); }, 60));   // con il pannello aperto il nome del colore segue la pagina
     p.addEventListener("change", e => {
       const i = e.target;
       if (i.dataset.o) st[i.dataset.o] = i.checked;
