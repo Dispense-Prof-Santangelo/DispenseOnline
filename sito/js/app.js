@@ -182,14 +182,22 @@
   }
   function capitoloPer(perc, id) {                      // copia del capitolo con i numeri del percorso
     if (!perc) return L.capitoli[id];
-    const ch = perc + "/" + id; if (CAP_NUM[ch]) return CAP_NUM[ch];
+    const ch = perc + "/" + id; if (CAP_NUM[ch] && CAP_NUM[ch].senzaEsercizi === L.capitoli[id].senzaEsercizi) return CAP_NUM[ch];
     const copia = x => typeof x === "string" ? (/[Cc]ap(?:itol|\.)/.test(x) ? traduciNumeri(perc, x, discDi(id)) : x)
       : Array.isArray(x) ? x.map(copia) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, copia(v)])) : x;
     const c = copia(L.capitoli[id]); c.numero = numeroCap(perc, id);
     return CAP_NUM[ch] = c;
   }
   const revisionata = id => S.stato[id] === "revisionata";
-  const pronto = id => typeof id === "string" && L.capitoli[id];
+  /* capitoli che si scaricano solo quando si aprono (Scacchi: js/scacchi/pronti.js elenca quelli scritti) */
+  const daScaricare = id => { const n = /^sc\d+$/.test(id) && +id.slice(2); return n && (window.SCACCHI_PRONTI || []).includes(n) ? n : 0; };
+  const pronto = id => typeof id === "string" && (L.capitoli[id] || (daScaricare(id) ? { id, numero: +id.slice(2), titolo: previsto(id).titolo, paragrafi: [] } : undefined));
+  function scarica(id) {
+    const n = daScaricare(id), v = window.SCACCHI_PRONTI_V || "";
+    const uno = f => new Promise((ok, no) => { const s = document.createElement("script"); s.src = `js/scacchi/${f}-sc${n}.js?v=${v}`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    if (window.SCACCHI_BLOCCHI) return new Promise((ok, no) => { const s = document.createElement("script"); s.src = `js/scacchi/blocco-${Math.ceil(n / window.SCACCHI_BLOCCHI)}.js?v=${v}`; s.onload = ok; s.onerror = no; document.head.appendChild(s); });   // solo nell'anteprima
+    return uno("capitolo").then(() => Promise.all([uno("esercizi"), uno("figure")]));
+  }
   function capitoliVisibili(p, studenti) {
     let g = 0; /* numero del capitolo nell'indice: progressivo su tutto il piano (S1 → 12, G1 → 13…) */
     return p.parti.map(pt => ({ titolo: pt.titolo, capitoli: pt.capitoli.map((c, k) => ({ c, k, g: ++g }))
@@ -199,12 +207,20 @@
 
   /* pulsante grande con segni fluttuanti a tema */
   function bottoneTema(href, titolo, sotto, tema, simbolo) {
+    /* sfondi animati dei riquadri di Fisica (pendolo, spazio-tempo, atomo) e di Matematica (la parabola: cono, equazione, integrale) */
+    const viva = href.endsWith("/fisica") ? window.FISICA_SFONDO : href.endsWith("/matematica") ? window.MATEMATICA_SFONDO : null;
+    if (viva) return `<a class="bottone-tema con-scena con-${tema}" href="${href}" style="--tc:${TEMI.colore(tema)}">${viva.html}<span class="scritta">${titolo}</span><small>${sotto}</small></a>`;
+    if (tema === "scacchi" && window.SCACCHI_SFONDO)      // una partita vera che si gioca da sola dietro la scritta
+      return `<a class="bottone-tema con-partita" href="${href}" style="--tc:${TEMI.colore(tema)}">${SCACCHI_SFONDO.html}<span class="cp-scritta"><span class="scritta">${titolo}</span><small>${sotto}</small></span></a>`;
     return `<a class="bottone-tema" href="${href}" style="--tc:${TEMI.colore(tema)}">${TEMI.sfondo(tema, 14, false, true)}
       ${simbolo ? `<span class="simbolo">${simbolo}</span>` : ""}<span class="scritta">${titolo}</span><small>${sotto}</small></a>`;
   }
   function pagina(tema, contenuto) {
     app.innerHTML = `<section class="pagina-tema" style="--tc:${TEMI.colore(tema)}">${TEMI.sfondo(tema, 120, true)}<div class="pagina-tema-dentro">${contenuto}</div></section>`;
+    [window.FISICA_SFONDO, window.MATEMATICA_SFONDO].forEach(x => x && x.avvia(app));
     if (window.SCENE) window.SCENE.avvia(app);
+    if (window.TAVOLE) TAVOLE.avvia(app);
+    if (window.SCACCHI_SFONDO) SCACCHI_SFONDO.avvia(app);
   }
   function carteAnni(n, href, attivo, extra) {
     return `<div class="griglia-anni">${Array.from({ length: n }, (_, i) => i + 1).map((a, i) => {
@@ -227,15 +243,58 @@
         </div>
       </div></section>`;
     if (window.SCENE) window.SCENE.avvia(app);
+    if (window.TAVOLE) TAVOLE.avvia(app);
+  }
+
+  /* ---------- PROGETTI PON (29/12/2026) ----------
+     Una disciplina con «pon: true» in catalogo.js non è curricolare: sta sempre in fondo, in un gruppo separato, e il suo piano è un
+     corso unico (piani.<id>.corso), senza indirizzi né anni. Pagine: #docenti/scacchi, #pon/scacchi (studenti), #sc1, #sc1-esercizi. */
+  const curricolari = S.discipline.filter(d => !d.pon), pon = S.discipline.filter(d => d.pon);
+  /* zone di una disciplina PON: Formazione (i capitoli) ed Esercitazione generale (d.palestra, disegnata dal suo file js) */
+  /* Una sola pagina, con due voci a discesa che si aprono una alla volta (richiesta del docente, 29/12/2026):
+       #docenti/scacchi               tutto chiuso
+       …/teoria (o /formazione)       elenco dei capitoli
+       …/esercitazione[/temi|/argomenti]   computer e problemi
+       …/esercitazione/computer, …/esercitazione/problemi/<gruppo>   le pagine per giocare */
+  function ponPagina(d, studenti, r) {
+    const base = studenti ? `#pon/${d.id}` : `#docenti/${d.id}`, voci = [studenti ? ["Studenti", "#studenti"] : ["Docenti", "#docenti"], [d.nome, base]];
+    const P = window[d.palestra], corso = S.piani[d.id].corso, n = contaRevisionati(corso), es = P && (!studenti || S.stato[d.id + "-esercitazione"] === "revisionata");
+    if (r[0] === "esercitazione" && es && (r[1] === "computer" || (r[1] === "problemi" && P.esiste(r[2])))) {
+      return P.pagina({ app, base: base + "/esercitazione", r: r.slice(1), voci: v => { imposta(voci.concat([["Esercitazione generale", base + "/esercitazione"]], v)); contesto = null; } });
+    }
+    imposta(voci); contesto = voci.concat([["Teoria", base + "/teoria"]]); contesto.num = null;
+    const aperta = { teoria: "teoria", formazione: "teoria", esercitazione: "esercitazione" }[r[0]] || "";
+    const voce = (id, t, sotto, ic, ok, corpo) => ok
+      ? `<details class="pon-voce" data-voce="${id}" ${aperta === id ? "open" : ""}><summary><span class="pon-ic">${TEMI.icona(ic)}</span><span><b>${t}</b><small>${sotto}</small></span></summary><div class="pon-corpo">${corpo()}</div></details>`
+      : `<div class="pon-voce spenta"><div class="pon-riga"><span class="pon-ic">${TEMI.icona(ic)}</span><span><b>${t}</b><small>In preparazione</small></span></div></div>`;
+    pagina(d.tema, `<div class="contenitore indice-tema pon-pagina"><div class="intestazione-anno"><div><h1>${d.nome}</h1><p>${d.sotto || "Progetto PON"}</p></div></div>
+      ${voce("teoria", "Teoria", "I capitoli, ognuno con i suoi esercizi", "libro", !studenti || n, () => indiceCapitoli(d, corso, "", studenti, d.tema, "", true))}
+      ${voce("esercitazione", "Esercitazione generale", "Partite contro il computer e problemi", "torre", es, () => P.voci(base + "/esercitazione", r[1]))}</div>`);
+    // si apre una voce alla volta; l'indirizzo ricorda quale, così con «indietro» si ritrova l'elenco aperto
+    const gruppi = [[".pon-voce", "voce"], [".pon-sotto", "sotto"], [".parte-tenda", "parte"]];
+    app.querySelectorAll(".pon-pagina details").forEach(t => t.addEventListener("toggle", () => {
+      if (!t.isConnected) return;
+      const g = gruppi.find(([c]) => t.matches(c))[0];
+      if (t.open) {
+        app.querySelectorAll(".pon-pagina " + g).forEach(x => { if (x !== t) x.open = false; });
+        const y = t.getBoundingClientRect().top, alto = document.getElementById("barra").offsetHeight + 8;
+        if (y < alto) scrollTo({ top: scrollY + y - alto, behavior: "instant" });
+      }
+      const v = app.querySelector(".pon-voce[open]"), q = v && v.querySelector(".pon-sotto[open]");
+      const h = base + (v ? "/" + v.dataset.voce + (q ? "/" + q.dataset.sotto : "") : "");
+      if (location.hash !== h) history.replaceState(history.state, "", h);
+    }));
   }
 
   /* ---------- DOCENTI ---------- */
   function docenti() {
     imposta([["Docenti", "#docenti"]]); contesto = null;
     pagina("neutro", `<h1>Area docenti</h1><p class="sottotitolo">Scegli la disciplina: trovi tutte le dispense, ordinate per indirizzo e anno, comprese quelle ancora in revisione.</p>
-      <div class="griglia-ingressi">${S.discipline.map(d => bottoneTema(`#docenti/${d.id}`, d.nome, "Entra ›", d.tema, simboloDi(d))).join("")}</div>`);
+      <h2 class="gruppo">Discipline curricolari</h2><div class="griglia-ingressi">${curricolari.map(d => bottoneTema(`#docenti/${d.id}`, d.nome, "Entra ›", d.tema, simboloDi(d))).join("")}</div>
+      ${pon.length ? `<h2 class="gruppo">Progetti PON</h2><div class="griglia-ingressi">${pon.map(d => bottoneTema(`#docenti/${d.id}`, d.nome, "Entra ›", d.tema, simboloDi(d))).join("")}</div>` : ""}`);
   }
   function docentiDisciplina(d) {
+    if (d.pon) return ponPagina(d, false, []);
     imposta([["Docenti", "#docenti"], [d.nome, `#docenti/${d.id}`]]); contesto = null;
     pagina(d.tema, `<h1>${d.nome}</h1><p class="sottotitolo">Dispense per indirizzo e anno. Gli studenti vedono solo i capitoli revisionati.</p>
       ${d.gruppi.map(g => {
@@ -262,7 +321,9 @@
   function studenti() {
     imposta([["Studenti", "#studenti"]]); contesto = null;
     pagina("neutro", `<h1>Area studenti</h1><p class="sottotitolo">Scegli il tuo indirizzo.</p>
-      <div class="griglia-ingressi">${S.indirizzi.map(i => bottoneTema(`#studenti/${i.id}`, i.breve, "Entra ›", i.tema)).join("")}</div>`);
+      ${pon.length ? '<h2 class="gruppo">Indirizzi</h2>' : ""}<div class="griglia-ingressi">${S.indirizzi.map(i => bottoneTema(`#studenti/${i.id}`, i.breve, "Entra ›", i.tema)).join("")}</div>
+      ${pon.length ? `<h2 class="gruppo">Progetti PON</h2><div class="griglia-ingressi">${pon.map(d => { const n = contaRevisionati(S.piani[d.id].corso) || S.stato[d.id + "-esercitazione"] === "revisionata";
+        return n ? bottoneTema(`#pon/${d.id}`, d.nome, "Entra ›", d.tema, simboloDi(d)) : `<div class="bottone-tema spento" style="--tc:#6f6656"><span class="simbolo">${simboloDi(d)}</span><span class="scritta">${d.nome}</span><small>In preparazione</small></div>`; }).join("")}</div>` : ""}`);
   }
   function studentiIndirizzo(pc) {
     imposta([["Studenti", "#studenti"], [pc.breve, `#studenti/${pc.id}`]]); contesto = null;
@@ -297,21 +358,23 @@
   }
 
   /* ---------- indice dei capitoli (docenti: tutti; studenti: solo revisionati) ---------- */
-  function indiceCapitoli(d, p, sotto, studenti, tema, perc) {
+  function indiceCapitoli(d, p, sotto, studenti, tema, perc, tende) {      // tende = parti richiudibili (corsi lunghi)
     let k = 0; const pn = haNumeri(perc) ? perc : null;
     const parti = capitoliVisibili(p, studenti);
+    const corpo = parti.map((pt, ip) => `${tende ? `<details class="parte-tenda" ${ip ? "" : "open"}><summary><h2 class="parte">${pt.titolo}</h2><span>${pt.capitoli.length} ${pt.capitoli.length === 1 ? "capitolo" : "capitoli"}</span></summary>` : `<h2 class="parte">${pt.titolo}</h2>`}<div class="lista-capitoli">${pt.capitoli.map(({ c, g: pos }) => {
+        const st = `animation-delay:${(k++) * 0.05}s`, cap = pronto(c);
+        const pv = cap ? null : previsto(c), n = cap || typeof c === "string" ? numeroCap(pn, c) : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
+        if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${pv.titolo}</h3>${pv.paragrafi && !tende ? `<p class="paragrafi">${pv.paragrafi}</p>` : ""}</div><span class="etichetta-presto">in preparazione</span></div>`;
+        const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
+        const par = ([L.anno1, L.anno2, L.anno3, L.anno4, L.anno5].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
+        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3>${tende ? "" : `<p class="paragrafi">${par}</p>`}${(p.note || {})[c] ? `<p class="nota-piano">${pn ? traduciNumeri(pn, p.note[c], d.id) : p.note[c]}</p>` : ""}</div>
+          <div class="azioni"><a class="bottone b-teoria" href="${linkCap(c, pn)}">Teoria</a><a class="bottone b-esercizi" href="${linkCap(c, pn)}-esercizi">Esercizi</a></div></div>`;
+      }).join("")}</div>${tende ? "</details>" : ""}`).join("");
+    if (tende) return corpo;
     pagina(tema || d.tema, `<div class="contenitore indice-tema">
       <div class="intestazione-anno"><div><h1>${d.nome}</h1><p>${sotto}</p></div>
         ${!studenti && p.pdf ? `<button class="bottone b-pdf" data-pdf="${p.pdf}" data-nome="${p.pdfNome || "Libro dell'anno.pdf"}">${ICONA_PDF} Scarica il libro dell'anno (PDF)</button>` : ""}</div>
-      ${parti.map(pt => `<h2 class="parte">${pt.titolo}</h2><div class="lista-capitoli">${pt.capitoli.map(({ c, g: pos }) => {
-        const st = `animation-delay:${(k++) * 0.05}s`, cap = pronto(c);
-        const pv = cap ? null : previsto(c), n = cap || typeof c === "string" ? numeroCap(pn, c) : (c.n || pos); /* nel riquadro azzurro la sigla del capitolo (1…11, S1, G1…); per i capitoli in preparazione il numero progressivo */
-        if (!cap) return `<div class="capitolo-riga prossimamente" style="${st}"><div class="n">${n}</div><div><h3>${pv.titolo}</h3>${pv.paragrafi ? `<p class="paragrafi">${pv.paragrafi}</p>` : ""}</div><span class="etichetta-presto">in preparazione</span></div>`;
-        const badge = studenti ? "" : (revisionata(c) ? `<span class="stato-cap ok">revisionato</span>` : `<span class="stato-cap rev">in revisione</span>`);
-        const par = ([L.anno1, L.anno2, L.anno3, L.anno4, L.anno5].filter(Boolean).flatMap(an => an.parti).flatMap(x => x.capitoli).find(x => x.id === c) || {}).paragrafi || cap.paragrafi.map(x => x.titolo).join(" · ");
-        return `<div class="capitolo-riga" style="${st}"><div class="n">${n}</div><div><h3>${cap.titolo} ${badge}</h3><p class="paragrafi">${par}</p>${(p.note || {})[c] ? `<p class="nota-piano">${pn ? traduciNumeri(pn, p.note[c], d.id) : p.note[c]}</p>` : ""}</div>
-          <div class="azioni"><a class="bottone b-teoria" href="${linkCap(c, pn)}">Teoria</a><a class="bottone b-esercizi" href="${linkCap(c, pn)}-esercizi">Esercizi</a></div></div>`;
-      }).join("")}</div>`).join("")}
+      ${corpo}
       ${p.esami ? rigaEsami(studenti) : ""}
     </div>`);
   }
@@ -365,7 +428,8 @@
   /* briciole sopra teoria ed esercizi: dal percorso da cui si è arrivati, altrimenti area docenti */
   function briciolePrima(cap) {
     if (contesto && (contesto.num || null) === percNum) return contesto.slice();
-    const d = disciplina(discDi(cap.id)), base = [["Docenti", "#docenti"], [d.nome, `#docenti/${d.id}`]];
+    const d = disciplina(discDi(cap.id)); if (d.pon) return [["Docenti", "#docenti"], [d.nome, `#docenti/${d.id}`], ["Teoria", `#docenti/${d.id}/teoria`]];
+    const base = [["Docenti", "#docenti"], [d.nome, `#docenti/${d.id}`]];
     if (percNum) {
       const a = tabellaNumeri(percNum, d.id)[cap.id].anno, g = d.gruppi.find(x => x.percorsi.includes(percNum));
       return base.concat([[`${g.nome} · ${a}° anno`, `#docenti/${d.id}/${percNum}-${a}`]]);
@@ -379,13 +443,13 @@
   function teoria(cap) {
     imposta(briciolePrima(cap).concat([[`Cap. ${cap.numero} · Teoria`, linkCap(cap.id)]]));
     app.innerHTML = `<div class="capitolo teoria-pagina">
-      <aside class="indice-laterale"><h4>Capitolo ${cap.numero}</h4><ol>${cap.storia ? `<li class="extra"><a href="${linkCap(cap.id)}" data-vai="storia"><b>✦</b>Prima del come… perché?</a></li>` : ""}${cap.paragrafi.map(p => `<li><a href="${linkCap(cap.id)}" data-vai="${p.id}"><b>${p.n}</b><span>${p.titolo}</span></a></li>`).join("")}${cap.sintesi ? `<li class="extra"><a href="${linkCap(cap.id)}" data-vai="sintesi"><b>✦</b>Teoria in sintesi</a></li>` : ""}</ol>
+      <aside class="indice-laterale"><h4>Capitolo ${cap.numero}</h4><ol>${cap.storia ? `<li class="extra"><a href="${linkCap(cap.id)}" data-vai="storia"><b>✦</b>Prima del come… perché?</a></li>` : ""}${cap.introduzione ? `<li class="extra"><a href="${linkCap(cap.id)}" data-vai="introduzione"><b>✦</b>Introduzione</a></li>` : ""}${cap.paragrafi.map(p => `<li><a href="${linkCap(cap.id)}" data-vai="${p.id}"><b>${p.n}</b><span>${p.titolo}</span></a></li>`).join("")}${cap.sintesi ? `<li class="extra"><a href="${linkCap(cap.id)}" data-vai="sintesi"><b>✦</b>Teoria in sintesi</a></li>` : ""}</ol>
         <div class="azioni"><a class="bottone b-esercizi" href="${linkCap(cap.id)}-esercizi">Vai agli esercizi ›</a>
-        <button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="${percNum ? "" : `Capitolo ${cap.numero} - `}${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button></div></aside>
+        ${cap.pdf ? `<button class="bottone b-pdf" data-pdf="${cap.pdf}" data-nome="${percNum ? "" : `Capitolo ${cap.numero} - `}${cap.titolo}.pdf">${ICONA_PDF} Scarica il capitolo (PDF)</button>` : ""}</div></aside>
       <article>${testata(cap, false)}${corpoTeoria(cap)}</article></div>`;
-    noteMargine(cap);
+    if (!disciplina(discDi(cap.id)).pon) noteMargine(cap);   // nei PON niente note a margine né colonna laterale (29/12/2026)
     tendinaStoria(app); attivaRiquadri(app); attivaAnimazioni(app); collegaIndice(app);
-    schede(cap, false); navBasso(false);
+    schede(cap, false); navBasso(false); if (window.SCACCHI) SCACCHI.attiva(app);
     figureSchermo();
   }
   /* ---------- FIGURE A FIANCO DEL TESTO (sito, 10/12/2026) ----------
@@ -801,6 +865,7 @@
   /* teoria: storia (apertura) + paragrafi + teoria in sintesi (chiusura) */
   function corpoTeoria(cap) {
     return (cap.storia ? `<section class="paragrafo storia" id="storia"><h2><span class="num">✦</span>Prima del come… perché?</h2>${cap.storia}</section>` : "")
+      + (cap.introduzione ? `<section class="paragrafo introduzione" id="introduzione"><h2><span class="tit">Introduzione</span></h2>${cap.introduzione}</section>` : "")   // Scacchi, capitolo 1: testo aperto al posto di «Prima del come… perché?»
       + cap.paragrafi.map(p => `<section class="paragrafo" id="${p.id}"><h2><span class="num">${p.n}</span><span class="tit">${p.titolo}</span></h2>${p.html}</section>`).join("")
       + (cap.sintesi ? `<section class="paragrafo sintesi" id="sintesi"><h2><span class="num">✦</span>Teoria in sintesi</h2><div class="sint-griglia">${cap.sintesi}</div></section>` : "");
   }
@@ -846,7 +911,7 @@
     const risultato = ris ? `<span class="ris">[${ris}]</span>` : "";
     const cons = e.cons ? `<p class="istruzione consegna"><b>${e.consN > 1 ? `Esercizi da ${nr} a ${nr + e.consN - 1}` : `Esercizio ${nr}`}</b> &ensp; ${e.cons}</p>` : "";
     return `${cons}<div class="esercizio"><div class="nr"><span>${nr}</span><b class="punti" title="${LIV[e.l]}">${PALLINI(e.l)}</b></div><div class="corpo">
-      ${fig}${(e.t || e.tag) ? `<p class="testo">${tag}${e.t || ""}${risultato}</p>` : risultato}${voci}${opzioni}${assoc}${punti}
+      ${fig}${e.tito ? `<p class="es-tito">${e.tito}</p>` : ""}${(e.t || e.tag) ? `<p class="testo">${tag}${e.t || ""}${risultato}</p>` : risultato}${voci}${opzioni}${assoc}${punti}${e.sx || ""}
       ${stampa ? "" : `<button class="mostra-svolg" aria-expanded="false">Mostra svolgimento e soluzione</button>
       <div class="svolgimento"><div>${svolg}<div class="sol-finale"><b>Soluzione</b>${e.s}</div></div></div>`}
     </div></div>`;
@@ -903,7 +968,7 @@
       s.classList.toggle("vis", on); b.setAttribute("aria-expanded", on); b.textContent = on ? "Nascondi svolgimento e soluzione" : "Mostra svolgimento e soluzione";
     }));
     collegaIndice(app, ".paragrafo");
-    schede(cap, true); navBasso(true);
+    schede(cap, true); navBasso(true); if (window.SCACCHI) SCACCHI.attiva(app);
   }
 
 
@@ -941,10 +1006,12 @@
       <p>Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Aggiornata il ${N.privacyAggiornata || ""}.</p>
       <p><b>Chi gestisce il sito.</b> Titolare: ${N.titolare || N.supervisore || "il docente supervisore"}. Contatto: ${N.contatto ? `<a href="mailto:${N.contatto}">${N.contatto}</a>` : "indirizzo email da inserire"}.</p>
       <p><b>Quali dati raccoglie il sito.</b> Nessuno. Non ci sono registrazioni né accessi con password, non si usano cookie, statistiche di visita, pubblicità o strumenti di tracciamento, e le pagine non caricano nulla da siti esterni: caratteri, immagini e programmi sono tutti dentro il sito. Per questo non compare nessun avviso sui cookie.</p>
-      <p><b>Cosa resta sul tuo dispositivo.</b> Le scelte di leggibilità (pulsante <b>Aa</b>) sono salvate solo nel tuo browser, non vengono inviate a nessuno e si cancellano con «Ripristina» o cancellando i dati del sito dal browser. Servono solo a far funzionare una scelta che fai tu, quindi non richiedono consenso. La lettura ad alta voce usa la sintesi vocale del tuo dispositivo; se scegli una voce «online» del browser, il testo selezionato viene elaborato dal produttore del browser.</p>
+      <p><b>Cosa resta sul tuo dispositivo.</b> Le scelte di leggibilità (pulsante <b>Aa</b>), il punto in cui sei arrivato, gli esercizi che segni come fatti e, nel corso di Scacchi, l'aspetto della scacchiera e l'elenco degli esercizi risolti sono salvati solo nel tuo browser, non vengono inviati a nessuno e si cancellano con «Ripristina» (le scelte di leggibilità) o cancellando i dati del sito dal browser. Servono solo a far funzionare una scelta che fai tu, quindi non richiedono consenso. La lettura ad alta voce usa la sintesi vocale del tuo dispositivo; se scegli una voce «online» del browser, il testo selezionato viene elaborato dal produttore del browser.</p>
+      <p><button type="button" class="b-cancella-studio" data-cancella-studio>Cancella segnalibro ed esercizi fatti</button></p>
       <p><b>Dove è ospitato il sito.</b> Il sito è pubblicato con GitHub Pages (GitHub, Inc., Stati Uniti). Come ogni server, GitHub registra per motivi tecnici e di sicurezza l'indirizzo IP di chi visita le pagine; il titolare del sito non vede questi dati e non li usa. GitHub li tratta come descritto nella sua <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa sulla privacy</a>, che indica anche le garanzie per il trasferimento dei dati negli Stati Uniti.</p>
       <p><b>Segnalazioni.</b> L'eventuale modulo per segnalare un errore è anonimo: non scrivere nomi o altri dati personali.</p>
       <p><b>I tuoi diritti.</b> Per qualsiasi domanda sui dati personali puoi scrivere al contatto indicato sopra; per i dati registrati da GitHub puoi rivolgerti direttamente a GitHub. Hai comunque diritto di presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>`}
+      ${!stampa && pon.some(d => d.crediti) ? `<h3 id="crediti-scacchi">Scacchi: pezzi, scacchiere e problemi</h3>${pon.map(d => d.crediti || "").join("")}` : ""}
       ${(window.CREDITI_FOTO && (!chiaviFoto || chiaviFoto.length)) ? `<h3 id="crediti">Crediti delle immagini</h3><p class="crediti-intro">Le foto sono solo illustrative e hanno licenze libere (pubblico dominio, CC0, CC BY, CC BY-SA).</p>${htmlCrediti(chiaviFoto)}` : ""}
     </section>`;
   }
@@ -1285,6 +1352,7 @@
   }
   window.chiaveFig = chiaveFig;
   function rendiAccessibile(radice) {
+    if (window.CARICA && CARICA.attendeDescrizioni) return;      // js/carica.js richiama questa funzione appena arrivano
     radice.querySelectorAll("svg").forEach(s => {
       if (s.parentElement.closest("svg") || s.dataset.acc) return;
       s.dataset.acc = "1";
@@ -1595,6 +1663,16 @@
   }, true);
 
   /* ---------- router ---------- */
+  /* pagina di attesa mentre si scaricano i file (js/carica.js); se la rete manca si può riprovare */
+  function attendi(h, cosa) {
+    app.innerHTML = '<div class="st-attesa" role="status"><span>Carico la pagina…</span><i aria-hidden="true"></i></div>';
+    cosa().then(() => { if ((location.hash.slice(1) || "home") === h) mostra(); }, () => {
+      if ((location.hash.slice(1) || "home") !== h) return;
+      app.innerHTML = '<div class="st-attesa" role="alert"><span>Non riesco a caricare la pagina. Controlla la connessione.</span><button type="button">Riprova</button></div>';
+      app.querySelector("button").addEventListener("click", () => attendi(h, cosa));
+    });
+  }
+  function mostra() { vai(); if (window.STUDIO && !document.body.classList.contains("pagina-stampa")) STUDIO.dopo(); }
   function vai() {
     if (document.body.classList.contains("pagina-stampa")) return;
     const h = location.hash.slice(1) || "home";
@@ -1603,8 +1681,10 @@
     document.body.dataset.disc = (S.discipline.find(d => h.split("/").includes(d.id)) || { id: discDi(h.split("/").pop()) }).id;
     window.scrollTo(0, 0);
     if (h === "home") return copertina();
+    if (h === "note" && window.CARICA && !CARICA.notePronte()) return attendi(h, () => CARICA.note());
     if (h === "note") return paginaNote();
     if (h === "esami" && S.esami) return esamiElenco();
+    if (h.startsWith("esami/") && window.CARICA && (L.esami || {})[h.slice(6)] && !CARICA.esamePronto(h.slice(6))) return attendi(h, () => CARICA.esame(h.slice(6)));
     if (h.startsWith("esami/") && (L.esami || {})[h.slice(6)]) return esamiProva(L.esami[h.slice(6)]);
     /* indirizzi vecchi (link già condivisi e creazione dei PDF) */
     if (h === "anni") return docentiDisciplina(disciplina("matematica"));
@@ -1613,11 +1693,13 @@
     if (r[0] === "docenti") {
       if (r.length === 1) return docenti();
       const d = disciplina(r[1]);
+      if (d && d.pon) return ponPagina(d, false, r.slice(2));
       if (d && r.length === 2) return docentiDisciplina(d);
       const pa = d && r[2] && r[2].match(/^(.+)-(\d)$/);
       if (pa && percorso(pa[1])) return docentiIndice(d, pa[1], +pa[2]);
       return docenti();
     }
+    if (r[0] === "pon") { const d = disciplina(r[1]); return d && d.pon ? ponPagina(d, true, r.slice(2)) : studenti(); }
     if (r[0] === "studenti") {
       if (r.length === 1) return studenti();
       const pc = percorso(r[1]);
@@ -1633,7 +1715,13 @@
       return d ? studentiIndice(pc, anno, d) : studentiAnno(pc, anno);
     }
     const pn = r.length === 2 && haNumeri(r[0]) ? r[0] : null;       // #tred/cap26: numeri dei capitoli del percorso
-    const m = (pn ? r[1] : h).match(/^(cap\d+|s\d+|g\d+|f[a-z]?\d+)(-esercizi)?$/);
+    const m = (pn ? r[1] : h).match(/^(cap\d+|s\d+|g\d+|f[a-z]?\d+|sc\d+)(-esercizi)?$/);
+    if (m && window.CARICA && !CARICA.pronto(m[1], !!m[2])) return attendi(h, () => CARICA.capitolo(m[1], !!m[2]));
+    if (m && !L.capitoli[m[1]] && daScaricare(m[1])) {
+      app.innerHTML = '<p class="vuoto-msg contenitore" role="status">Carico il capitolo…</p>';
+      scarica(m[1]).then(() => { if (location.hash.slice(1) === h) mostra(); }, () => { app.innerHTML = '<p class="vuoto-msg contenitore">Non riesco a caricare il capitolo. Controlla la connessione e ricarica la pagina.</p>'; });
+      return;
+    }
     if (m && L.capitoli[m[1]] && (!pn || tabellaNumeri(pn, discDi(m[1]))[m[1]])) {
       percNum = pn;
       const c = capitoloPer(pn, m[1]);
@@ -1644,6 +1732,7 @@
     }
     copertina();
   }
-  window.addEventListener("hashchange", vai);
-  vai();
+  if (window.STUDIO) STUDIO.avvia({ app, S, linkCap, numeroCap, tabellaNumeri, discDi, disciplina, revisionata, contesto: v => v === undefined ? contesto : (contesto = v) });
+  window.addEventListener("hashchange", mostra);
+  mostra();
 })();

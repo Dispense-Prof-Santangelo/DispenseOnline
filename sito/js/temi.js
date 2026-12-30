@@ -33,6 +33,10 @@
     pala: '<path d="M12 10v11M10 21h4"/><circle cx="12" cy="9" r="1.2"/><path d="M12 8c-.5-3 0-5 1-6 .5 2 .2 4-1 6zM13 9.5c2.5 1 4.5 2.5 5 4-2 0-4-1.5-5-4zM11 9.5c-2.5 1-4.5 2.5-5 4 2 0 4-1.5 5-4z"/>',
     goccia: '<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z"/>',
     chip: '<rect x="6" y="6" width="12" height="12"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/>',
+    cavallo: '<path d="M6 20h12M7.5 20c0-4 4-5 4.5-8.5-1.5 1.2-3 1.3-4 2.2-1 .9-2.6.7-3.2-.5-.5-1 0-1.900.6-2.700l2.200-3.400c.4-1.600 1.300-2.500 2.500-3.100l.3-2 1.600 1.400c4.500.5 7 4.800 6.500 9.800-.2 2.600-1 4.300-1 6.800"/><circle cx="9.6" cy="7.700" r=".7" fill="currentColor"/>',
+    torre: '<path d="M6 3v5h12V3h-3v2h-1.500V3h-3v2H9V3zM8 8v9M16 8v9M6.500 17h11v2h-11zM5 21h14"/>',
+    pedone: '<circle cx="12" cy="7" r="3.300"/><path d="M9 11h6M10.500 11c0 3-1 5-2.500 7h8c-1.500-2-2.500-4-2.500-7M6 20.500h12"/>',
+    corona: '<path d="M4 7l4 5 4-8 4 8 4-5-2 10H6zM6 20h12"/>',
     pacco: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'
   };
   function icona(nome) {
@@ -45,6 +49,7 @@
     neutro:      { colore: "#1f4fa3", segni: ["A", "π", "α", "?", "!", "@libro", "@matita", "∑", "Ω", "@fumetto", "x", "1", "2", "3"] },
     matematica:  { colore: "#1f4fa3", segni: MAT },
     fisica:      { colore: "#146634", segni: ["F = ma", "E = mc²", "λ", "Ω", "v", "g", "Δt", "@atomo", "ħ", "∇", "°C", "Hz", "J", "W", "N"] },
+    scacchi:     { colore: "#1f4fa3", segni: ["@cavallo", "e4", "@torre", "Cf3", "@pedone", "0-0", "@corona", "d5", "Axf7", "@cavallo", "exd5", "@torre", "0-0-0", "@pedone", "Dh5", "64"] },
     scientifico: { colore: "#1f4fa3", segni: ["π", "∑", "√", "∫", "E = mc²", "H₂O", "@atomo", "Δ", "λ", "∞", "@provetta", "F = ma", "x²", "θ", "CO₂", "sin", "@libro"] },
     "scienze-applicate": { colore: "#1f6f8b", segni: ["</>", "{ }", "01", "10", "if", "@chip", "@atomo", "CO₂", "DNA", "∑", "Δt", "@provetta", "λ", "f(x)", "for", "π"] },
     tred:        { colore: "#5a3fa8", segni: ["@foglia", "@pala", "@goccia", "0", "1", "@foglia", "CO₂", "O₂", "@pala", "01", "☀", "@goccia"] },
@@ -65,6 +70,7 @@
      mini = sfondo dentro un pulsante; altrimenti copre tutto lo schermo. */
   function sfondo(nomeTema, quanti, conScena, mini) {
     const t = T[nomeTema] ? nomeTema : "neutro";
+    if (!mini && window.TAVOLE && TAVOLE.ha(t)) return TAVOLE.html(t);      // tavole a linee sottili (js/tavole.js)
     if (conScena && window.SCENE && window.SCENE.esiste(t)) return `<div class="sfondo-tema scena" aria-hidden="true" data-scena="${t}" style="--tc:${T[t].colore}"></div>`;
     return `<div class="sfondo-tema ${mini ? "mini" : "scena"}" aria-hidden="true" data-scena="segni" data-tema="${t}" data-quanti="${quanti || 60}" style="--tc:${T[t].colore}"></div>`;
   }
