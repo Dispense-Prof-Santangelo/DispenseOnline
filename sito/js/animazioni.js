@@ -23,6 +23,22 @@
     return e;
   }
   function svg(parent, w, h) { return S("svg", { viewBox: `0 0 ${w} ${h}`, role: "img" }, parent); }
+  /* DITO SULLE FIGURE: la pagina scorre anche con il dito sopra una figura; lo scorrimento si ferma solo sui punti da trascinare.
+     Mai touch-action: none su una svg intera: si usa presa(e) sul punto (o sul gruppo) che si trascina.
+     conAlone(c) mette attorno a un cerchio un alone trasparente, per prenderlo bene con il dito, e restituisce il gruppo da ascoltare. */
+  function presa(e) {
+    e.style.touchAction = "none";
+    e.addEventListener("touchstart", ev => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
+    return e;
+  }
+  function conAlone(c, r) {
+    const g = document.createElementNS(NS, "g"), a = S("circle", { cx: c.getAttribute("cx") || 0, cy: c.getAttribute("cy") || 0, r: r || 24, fill: "transparent" }, g);
+    c.parentNode.insertBefore(g, c); g.appendChild(c);
+    const metti = c.setAttribute.bind(c);
+    c.setAttribute = (k, v) => { metti(k, v); if (k === "cx" || k === "cy") a.setAttribute(k, v); };
+    g.style.cursor = "grab";
+    return presa(g);
+  }
   function cursore(comandi, etichetta, min, max, val, cb) {
     const l = H("label", {}, comandi, etichetta + " ");
     const r = H("input", { type: "range", min, max, value: val, step: 1 }, l);
@@ -2043,11 +2059,11 @@
       const pol = FIG[tipo], col = tipo === "convessa" ? G1.c3 : G1.c1, fill = tipo === "convessa" ? G1.c3l : G1.c1l;
       S("polygon", { points: pol.map(p => p.join(",")).join(" "), fill, stroke: col, "stroke-width": 2.4 }, s);
       gseg = S("g", {}, s); cerchi = []; etich = [];
-      Pp.forEach((p, i) => { const c = S("circle", { cx: p[0], cy: p[1], r: 11, fill: G1.c2, stroke: "#fff", "stroke-width": 3, class: "g1-trascina" }, s);
-        c.addEventListener("pointerdown", e => { drag = i; c.setPointerCapture(e.pointerId); e.preventDefault(); });
-        c.addEventListener("pointermove", e => { if (drag !== i) return; const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse());
+      Pp.forEach((p, i) => { const c = S("circle", { cx: p[0], cy: p[1], r: 11, fill: G1.c2, stroke: "#fff", "stroke-width": 3, class: "g1-trascina" }, s), g = conAlone(c);
+        g.addEventListener("pointerdown", e => { drag = i; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+        g.addEventListener("pointermove", e => { if (drag !== i) return; const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse());
           Pp[i] = [Math.max(10, Math.min(510, q.x)), Math.max(10, Math.min(260, q.y))]; aggiorna(); });
-        c.addEventListener("pointerup", () => { drag = -1; });
+        g.addEventListener("pointerup", () => { drag = -1; });
         cerchi.push(c); etich.push(g1lab(s, 0, 0, "PQ"[i], G1.c2, 18, 700)); });
       aggiorna();
     }
@@ -2085,8 +2101,8 @@
     return S("text", { x: P[0] + d[0] / n * 28, y: P[1] + d[1] / n * 28 + 6, "font-size": 16, "text-anchor": "middle", fill: col || C.testo, "font-family": "'STIX Two','Times New Roman',serif" }, s, testo);
   }
   /* trascinamento di un punto in un svg (mouse, dito, penna) */
-  function g2trascina(s, cerchio, cb) {
-    cerchio.style.cursor = "grab"; cerchio.style.touchAction = "none";
+  function g2trascina(s, punto, cb) {
+    const cerchio = conAlone(punto);
     cerchio.addEventListener("pointerdown", e => {
       e.preventDefault(); cerchio.setPointerCapture(e.pointerId);
       const muovi = ev => { const pt = s.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse()); cb(q.x, q.y); };
@@ -2160,7 +2176,7 @@
     const PRE = { acutangolo: [[120, 270], [430, 270], [250, 60]], rettangolo: [[120, 270], [420, 270], [120, 80]], ottusangolo: [[220, 200], [460, 200], [170, 70]] };
     let P = PRE.acutangolo.map(x => x.slice()), tipo = "altezze";
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_punti"); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.touchAction = "none";
+    const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_punti"); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
     const gT = S("g", {}, s), gL = S("g", {}, s), gE = S("g", {}, s), gV = S("g", {}, s);
     const COL = { altezze: C.verde, mediane: C.rosso, bisettrici: C.blu };
     const bt = {};
@@ -2330,7 +2346,7 @@
     const W = 520, H0 = 320, sc = 40;
     let P = [[110, 260], [400, 260], [190, 90]];
     const box = H("div", {}, el), lett = H("div", { class: "lettura" }, el), com = H("div", { class: "comandi" }, el);
-    const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_disug"); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.touchAction = "none";
+    const s = svg(box, W, H0); s.setAttribute("data-d", "anim-g2_disug"); s.style.maxWidth = "520px"; s.style.margin = "0 auto";
     const g = S("g", {}, s), gV = S("g", {}, s);
     let modo = "lati";
     const bl = bottone(com, "lati e angoli opposti", () => { modo = "lati"; disegna(); }), be = bottone(com, "angolo esterno", () => { modo = "esterno"; disegna(); }, true);
@@ -2403,10 +2419,10 @@
   }
   /* trascinamento di un punto in un svg: cb riceve le coordinate nel sistema della viewBox */
   /* s può essere una funzione che restituisce la svg corrente (la figura si ridisegna durante il trascinamento) */
-  function g3trascina(s, el, cb) {
+  function g3trascina(s, punto, cb) {
+    const el = conAlone(punto);
     const svgOra = () => (typeof s === "function" ? s() : s);
     const pos = e => { const q = svgOra(), p = q.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(q.getScreenCTM().inverse()); };
-    el.style.cursor = "grab"; el.style.touchAction = "none";
     el.addEventListener("pointerdown", e => {
       e.preventDefault();
       const muovi = ev => { const p = pos(ev); cb(p.x, p.y); };
@@ -2707,6 +2723,7 @@
   function g4trascina(s, g, mosso, passoTastiera) {
     let attivo = false;
     const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    presa(g);
     g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
     g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
     const fine = () => { attivo = false; };
@@ -2718,7 +2735,7 @@
   }
   function g4maniglia(s, nome, col) {
     const g = S("g", { class: "g4-vertice", tabindex: 0, role: "button", "aria-label": "punto " + nome + ": trascinalo o usa le frecce" }, s);
-    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 22, fill: "transparent" }, g);
     S("circle", { r: 6.5, fill: "#fff", stroke: col || g4col.k, "stroke-width": 2.5, class: "g4-maniglia" }, g);
     return g;
   }
@@ -4141,6 +4158,7 @@
   function g5trascinaCirc(s, g, cx, cy, mosso, getA) {
     let attivo = false;
     const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    presa(g);
     g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
     g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(Math.round(Math.atan2(-(p.y - cy), p.x - cx) * 180 / Math.PI)); });
     const fine = () => { attivo = false; };
@@ -4152,7 +4170,7 @@
   }
   function g5maniglia(s, nome, col) {
     const g = S("g", { class: "g5-vertice", tabindex: 0, role: "button", "aria-label": "punto " + nome + ": trascinalo lungo la circonferenza o usa le frecce" }, s);
-    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 22, fill: "transparent" }, g);
     S("circle", { r: 6.5, fill: "#fff", stroke: col || g5col.k, "stroke-width": 2.5, class: "g5-maniglia" }, g);
     return g;
   }
@@ -4472,6 +4490,7 @@
   function g6trascina(s, g, mosso, passoTastiera) {
     let attivo = false;
     const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    presa(g);
     g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
     g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
     const fine = () => { attivo = false; };
@@ -4522,7 +4541,7 @@
     S("text", { x: xB + 6, y: yB + 20, "font-size": 16, "font-family": "serif", "text-anchor": "middle", fill: g6col.k }, s, "B");
     const nc = S("text", { y: yC - 10, "font-size": 16, "font-family": "serif", "text-anchor": "middle", fill: g6col.k }, s, "C");
     const g = S("g", { tabindex: 0, role: "button", "aria-label": "vertice C: trascinalo o usa le frecce", class: "g6-vertice" }, s);
-    S("circle", { r: 15, fill: "transparent" }, g); S("circle", { r: 6.5, fill: "#fff", stroke: g6col.c1, "stroke-width": 2.5, class: "g6-maniglia" }, g);
+    S("circle", { r: 22, fill: "transparent" }, g); S("circle", { r: 6.5, fill: "#fff", stroke: g6col.c1, "stroke-width": 2.5, class: "g6-maniglia" }, g);
     const lett = H("div", { class: "g6-lettura", "aria-live": "polite" }, el);
     let xC = 170;
     function disegna() {
@@ -4586,6 +4605,7 @@
   function g7trascina(s, g, mosso, passo) {
     let attivo = false;
     const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+    presa(g);
     g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
     g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
     const fine = () => { attivo = false; };
@@ -4597,7 +4617,7 @@
   }
   function g7maniglia(s, nome, col) {
     const g = S("g", { class: "g7-vertice", tabindex: 0, role: "button", "aria-label": "punto " + nome + ": trascinalo o usa le frecce" }, s);
-    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 22, fill: "transparent" }, g);
     S("circle", { r: 6.5, fill: "#fff", stroke: col || g7col.k, "stroke-width": 2.5, class: "g7-maniglia" }, g);
     return g;
   }
@@ -4837,12 +4857,15 @@
   const g8pts = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
   /* trascinamento di un punto (mouse, dito e tastiera): mosso(x, y, tastiera) riceve le coordinate del viewBox */
   function g8trascina(s, g, mosso, passoTastiera) {
-    let attivo = false;
     const pt = e => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
-    g.addEventListener("pointerdown", e => { attivo = true; g.setPointerCapture(e.pointerId); e.preventDefault(); });
-    g.addEventListener("pointermove", e => { if (!attivo) return; const p = pt(e); mosso(p.x, p.y, false); });
-    const fine = () => { attivo = false; };
-    g.addEventListener("pointerup", fine); g.addEventListener("pointercancel", fine);
+    presa(g);
+    /* si ascolta la finestra: il punto viene rimesso in cima alla figura a ogni ridisegno e perderebbe il puntatore */
+    g.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      const muovi = ev => { const p = pt(ev); mosso(p.x, p.y, false); };
+      const fine = () => { window.removeEventListener("pointermove", muovi); window.removeEventListener("pointerup", fine); window.removeEventListener("pointercancel", fine); };
+      window.addEventListener("pointermove", muovi); window.addEventListener("pointerup", fine); window.addEventListener("pointercancel", fine);
+    });
     g.addEventListener("keydown", e => {
       const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (!d) return; e.preventDefault(); mosso(d[0] * passoTastiera, d[1] * passoTastiera, true);
@@ -4850,7 +4873,7 @@
   }
   function g8maniglia(s, nome, col) {
     const g = S("g", { class: "g8-vertice", tabindex: 0, role: "button", "aria-label": nome + ": trascinalo o usa le frecce" }, s);
-    S("circle", { r: 15, fill: "transparent" }, g);
+    S("circle", { r: 22, fill: "transparent" }, g);
     S("circle", { r: 6.5, fill: "#fff", stroke: col || g8col.k, "stroke-width": 2.5, class: "g8-maniglia" }, g);
     return g;
   }
@@ -5871,7 +5894,7 @@
     S("text", { x: P.X(-1.5), y: P.Y(1.1), "font-size": 15, "font-family": "serif", fill: C.blu, "font-weight": 700 }, fondo, "γ");
     C22punto(P, fondo, a, b, C.testo, "C", 7, 16);
     const man = S("g", { tabindex: 0, role: "button", "aria-label": "Punto P: trascinalo o usa le frecce", style: "cursor:grab" }, P.s);
-    S("circle", { r: 15, fill: "transparent" }, man);
+    S("circle", { r: 22, fill: "transparent" }, man);
     S("circle", { r: 6.5, fill: "#fff", stroke: C.rosso, "stroke-width": 2.6 }, man);
     function disegna() {
       sopra.innerHTML = "";
@@ -5893,6 +5916,7 @@
     if (!stampa) {
       let attivo = false;
       const pt = e => { const q = P.s.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(P.s.getScreenCTM().inverse()); };
+      presa(man);
       man.addEventListener("pointerdown", e => { attivo = true; man.setPointerCapture(e.pointerId); e.preventDefault(); });
       man.addEventListener("pointermove", e => { if (!attivo) return; const q = pt(e); muovi((q.x - P.X(0)) / P.u, (P.Y(0) - q.y) / P.u); });
       man.addEventListener("pointerup", () => { attivo = false; }); man.addEventListener("pointercancel", () => { attivo = false; });
@@ -7381,7 +7405,7 @@
     bottone(com, "dati iniziali", () => { sel.value = "ore"; P = PRE.ore.map(p => p.slice()); selez = -1; disegna(); }, true);
     const W = 460, H_ = 330, x0 = 40, y0 = 300, x1 = 446, y1 = 14, XM = 12, YM = 12;
     const X = v => x0 + v / XM * (x1 - x0), Y = v => y0 - v / YM * (y0 - y1);
-    const s = svg(box, W, H_); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.style.display = "block"; s.style.touchAction = "none";
+    const s = svg(box, W, H_); s.style.maxWidth = "460px"; s.style.margin = "0 auto"; s.style.display = "block";
     s.setAttribute("data-d", tutto ? "anim-nuvolaS3" : "anim-nuvolaS3");
     function verso(e) { const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse());
       return [Math.max(0, Math.min(XM, Math.round((q.x - x0) / (x1 - x0) * XM * 2) / 2)), Math.max(0, Math.min(YM, Math.round((y0 - q.y) / (y0 - y1) * YM * 2) / 2))]; }
@@ -7406,11 +7430,13 @@
         if (Math.abs(st.m) > 1e-9) [0, YM].forEach(y => { const x = (y - st.q) / st.m; if (x >= 0 && x <= XM) pts.push([x, y]); });
         if (pts.length >= 2) { pts.sort((a, b) => a[0] - b[0]); S("line", { x1: X(pts[0][0]), y1: Y(pts[0][1]), x2: X(pts[pts.length - 1][0]), y2: Y(pts[pts.length - 1][1]), stroke: C.arancio, "stroke-width": 2.4 }, s); }
       }
+      /* aloni trasparenti per il dito, tutti sotto i punti: un punto vicino non copre mai l'altro */
+      const aloni = P.map(p => S("circle", { cx: X(p[0]), cy: Y(p[1]), r: 20, fill: "transparent", style: "cursor:grab" }, s));
       P.forEach((p, i) => {
         const pr = (p[0] - st.mx) * (p[1] - st.my), col = pr > 1e-9 ? C.blu : pr < -1e-9 ? C.rosso : C.grigio;
         const c = S("circle", { cx: X(p[0]), cy: Y(p[1]), r: i === selez ? 9 : 7.5, fill: pr > 1e-9 ? C.bluc : pr < -1e-9 ? "#f6d5d5" : "#e8e8e8", stroke: col, "stroke-width": i === selez ? 3 : 2, tabindex: 0, class: "s3-punto",
           role: "button", "aria-label": `punto ${i + 1}, x ${S3n(p[0], 1)}, y ${S3n(p[1], 1)}. Si sposta con le frecce.` }, s);
-        c.addEventListener("pointerdown", e => { drag = i; selez = i; s.setPointerCapture(e.pointerId); e.preventDefault(); });
+        [aloni[i], c].forEach(z => presa(z).addEventListener("pointerdown", e => { drag = i; selez = i; s.setPointerCapture(e.pointerId); e.preventDefault(); }));
         c.addEventListener("keydown", e => { const d = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
           if (!d) return; e.preventDefault(); P[i] = [Math.max(0, Math.min(XM, p[0] + d[0])), Math.max(0, Math.min(YM, p[1] + d[1]))]; selez = i; disegna();
           const nuovo = s.querySelectorAll(".s3-punto")[i]; if (nuovo) nuovo.focus(); });
@@ -8473,7 +8499,7 @@
     const ra = C32range(com, "Re(<i>z</i>)", -4, 4, 0.5, a, v => { a = v; disegna(); });
     const rb = C32range(com, "Im(<i>z</i>)", -3, 3, 0.5, b, v => { b = v; disegna(); });
     function disegna() {
-      box.innerHTML = ""; const W = 460, Hh = 340, u = 46, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.display = "block"; s.style.touchAction = "none";
+      box.innerHTML = ""; const W = 460, Hh = 340, u = 46, s = svg(box, W, Hh); s.style.maxWidth = "520px"; s.style.margin = "0 auto"; s.style.display = "block";
       const P = C32piano(s, W, Hh, u);
       S("line", { x1: P.X(a), y1: P.Y(b), x2: P.X(a), y2: P.Y(0), stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
       S("line", { x1: P.X(a), y1: P.Y(b), x2: P.X(0), y2: P.Y(b), stroke: C.grigio, "stroke-dasharray": "5 4" }, s);
@@ -8484,15 +8510,16 @@
       C32nome(s, P.X(a) + 11, P.Y(b) - 9, "z", "", C.rosso);
       const mod = Math.hypot(a, b);
       if (mod > 0.6) C32tx(s, P.X(a / 2) + (b >= 0 ? -14 : 14) * (a >= 0 ? 1 : -1), P.Y(b / 2) - 8, "|z| = " + C32n(mod), C.rosso, "middle", 12);
-      let drag = false;
-      const muovi = ev => {
-        const r = s.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * Hh / r.height;
+      const muovi = ev => {      /* la figura si ridisegna a ogni spostamento: si usa la svg corrente e si ascolta la finestra */
+        const r = box.querySelector("svg").getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * Hh / r.height;
         a = Math.max(-4, Math.min(4, Math.round((x - P.cx) / u * 2) / 2)); b = Math.max(-3, Math.min(3, Math.round((P.cy - y) / u * 2) / 2));
         ra.value = a; rb.value = b; ra.dispatchEvent(new Event("input")); rb.dispatchEvent(new Event("input"));
       };
-      m.addEventListener("pointerdown", ev => { drag = true; s.setPointerCapture(ev.pointerId); });
-      s.addEventListener("pointermove", ev => { if (drag) muovi(ev); });
-      s.addEventListener("pointerup", () => { drag = false; });
+      conAlone(m).addEventListener("pointerdown", ev => {
+        ev.preventDefault();
+        const fine = () => { window.removeEventListener("pointermove", muovi); window.removeEventListener("pointerup", fine); window.removeEventListener("pointercancel", fine); };
+        window.addEventListener("pointermove", muovi); window.addEventListener("pointerup", fine); window.addEventListener("pointercancel", fine);
+      });
       const q2 = a * a + b * b, rq = Math.sqrt(q2), esatto = Math.abs(rq * 100 - Math.round(rq * 100)) < 1e-9;   // (revisione) radice classica, = se il modulo è esatto
       lett.innerHTML = `<i>z</i> = ${C32z(a, b)} &emsp; |<i>z</i>| = ` + (Number.isInteger(rq) ? C32n(rq) : `<span class="c13-rq"><span class="c13-rs"></span><span class="c13-rv">${C32n(q2)}</span></span> ${esatto ? "=" : "≈"} ${C32n(mod)}`) +
         (vis.con ? ` &emsp; <span style="color:${C.blu}"><span class="c32-con"><i>z</i></span> = ${C32z(a, -b)}</span>` : "") +

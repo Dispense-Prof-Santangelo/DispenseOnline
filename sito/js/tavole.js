@@ -424,7 +424,7 @@ window.TAVOLE = (function () {
     const fai = () => { const w = innerWidth, h = innerHeight, k = R.k(), m = Math.round(w * k), n = Math.round(h * k); if (tl.width !== m || tl.height !== n) { tl.width = m; tl.height = n; } x.setTransform(k, 0, 0, k, 0, 0);
       disegna(x, w, h, tema, t, fermo ? Infinity : t, copertina ? 34 : document.getElementById("barra").offsetHeight, piede ? min(h, piede.getBoundingClientRect().top) : h); /* il disegno in basso resta sopra il piè di pagina */
       };
-    const giro = o => { if (!tl.isConnected) return; if (!document.hidden && R.ora(o) && (t < 6 || o - ultimo > 48)) { t += min((o - prima) / 1000, .1); prima = o; ultimo = o; const m = performance.now(); fai(); R.misura(performance.now() - m); } requestAnimationFrame(giro); };
+    const giro = o => { if (!tl.isConnected) return; if (!document.hidden && !window.SOSTA && R.ora(o) && (t < 6 || o - ultimo > 48)) { t += min((o - prima) / 1000, .1); prima = o; ultimo = o; const m = performance.now(); fai(); R.misura(performance.now() - m); } requestAnimationFrame(giro); };
     (document.fonts ? Promise.all(['italic 14px "STIX Two Text"', '14px "STIX Two Text"'].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve()).then(() => { if (!tl.isConnected) return; if (fermo) { fai(); const r = () => tl.isConnected ? fai() : removeEventListener("resize", r); addEventListener("resize", r); } else requestAnimationFrame(o => { prima = o; giro(o); }); });
   }
   return { seme: n => { SEME = n; }, ha: tema => !!PAGINE[tema], html: tema => `<div class="sfondo-tema scena tavole" aria-hidden="true" data-tavola="${tema}"></div>`, avvia, disegna };

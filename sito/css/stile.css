@@ -414,7 +414,7 @@ table.colonna td:first-child{text-align:right;border-right:2px solid currentColo
 .pagina-anni>h1,.pagina-anni>.sottotitolo,.pagina-anni>.griglia-anni{position:relative;z-index:1}
 @keyframes saleAnni{from{transform:translateY(100vh) rotate(-8deg)}to{transform:translateY(-12vh) rotate(8deg)}}
 .pagina-anni{min-height:calc(100vh - 54px)}
-.titolo-copertina{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 6px;color:var(--blu-scuro)}
+.titolo-copertina{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 30px;color:var(--blu-scuro)}
 
 /* ====== CELLULARE E TABLET ====== */
 @media screen and (max-width:860px){
@@ -599,13 +599,11 @@ p:has(.gp),li:has(.gp),.box-corpo:has(.gp) p,.sol-finale:has(.gp){line-height:2.
 .griglia-ingressi{max-width:1100px;margin:0 auto}
 .bottone-tema{text-decoration:none;position:relative;overflow:hidden;isolation:isolate;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   width:260px;min-height:170px;padding:24px 18px 20px;border:2px solid var(--tc);background:var(--carta);color:var(--tc);text-align:center;transition:background .25s,color .25s,transform .25s}
-.bottone-tema::after{content:"";position:absolute;inset:6px;border:1px solid var(--tc);opacity:.5;pointer-events:none}
 .bottone-tema .simbolo{font-family:var(--serif);font-size:2.2rem;line-height:1}
 .bottone-tema .scritta{font-family:var(--serif);font-size:1.9rem;font-weight:700;line-height:1.15}
 .bottone-tema small{font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tc)}
 a.bottone-tema:hover{background:var(--tc);color:#fff;transform:translateY(-3px)}
 a.bottone-tema:hover small{color:#fff}
-a.bottone-tema:hover::after{border-color:#fff}
 a.bottone-tema:hover .sfondo-tema{color:#fff}
 .bottone-tema.spento{cursor:default;filter:grayscale(.7)}
 .ingressi .bottone-tema{width:300px;min-height:200px}
@@ -645,6 +643,12 @@ a.bottone-tema:hover .sfondo-tema{color:#fff}
 /* scene animate su canvas (js/scene.js): restano ferme dietro ai contenuti mentre si scorre */
 .sfondo-tema.scena{position:fixed;inset:0;z-index:0}
 .sfondo-tema.scena canvas{display:block;width:100%;height:100%}
+/* titoli sempre leggibili sopra le scene degli indirizzi; sul telefono in fondo resta spazio per il disegno */
+/* titoli sopra gli sfondi: bordo bianco netto attorno alle lettere, come nei riquadri delle discipline, di giorno e di notte; niente alone sfocato (richiesta del docente, 02/01/2027) */
+@media screen{.sfondo-tema.scena~.pagina-tema-dentro>:is(h1,.sottotitolo){-webkit-text-stroke:9px #fff;paint-order:stroke fill;stroke-linejoin:round}
+.sfondo-tema.scena~.pagina-tema-dentro>.sottotitolo{-webkit-text-stroke-width:6px}
+.pagina-tema.scura .sfondo-tema.scena~.pagina-tema-dentro>h1{color:var(--tc)}.pagina-tema.scura .sfondo-tema.scena~.pagina-tema-dentro>.sottotitolo{color:#3d4657}}
+@media screen and (max-width:600px){.sfondo-tema.scena~.pagina-tema-dentro{padding-bottom:210px}}
 .pagina-tema.scura{background:#0e1a33}
 .pagina-tema.scura h1,.pagina-tema.scura h2.gruppo{color:#f3ead2}
 .pagina-tema.scura .sottotitolo{color:#c9d3e6}
@@ -961,7 +965,7 @@ html.legg-sfondo-azzurro body,html.legg-sfondo-azzurro .contenitore,html.legg-sf
   .stato-cap{border-radius:0;font-family:var(--sans)}
   .carta-anno{border-radius:0;border-top-width:6px}
   .bottone-matematica,.bottone-tema{border-radius:0}
-  .bottone-matematica::after,.bottone-tema::after{border-radius:0}
+  .bottone-matematica::after{border-radius:0}
 
   /* barra in basso (solo cellulare): paragrafo precedente, indice, paragrafo successivo */
   .nav-basso{display:none}
@@ -1155,7 +1159,7 @@ figure.g1-fig figcaption{font-family:var(--sans);font-size:.8rem;color:var(--tes
 table.tab.g1-tab{width:auto;margin:12px auto}
 table.tab.g1-tab td,table.tab.g1-tab th{text-align:center}
 /* animazioni del capitolo */
-.g1-anim svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;touch-action:none}
+.g1-anim svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
 /* zone passo passo (costruzioni e dimostrazioni): pulsanti fermi sotto la figura, sotto l'elenco di tutti i passaggi sempre visibile;
    prima di cominciare tutti neri; poi passaggio corrente su fondo azzurrino con filetto blu, già fatti neri, da fare grigi */
 .g1-pp .g1-pp-comandi{margin:10px 0 6px}
@@ -1395,7 +1399,7 @@ table.g4-tab td:first-child{text-align:left}
 table.g4-tab td,table.g4-tab th{text-align:center}
 .g4-si{color:#1a7a50;font-weight:700}.g4-no{color:#9a3a2f}
 /* animazioni del capitolo */
-.anim .g4-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g4-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto}
 .anim .g4-svg .g4-sfondo{fill-opacity:0;transition:fill-opacity .25s}
 .anim .g4-svg .g4-sfondo.on{fill-opacity:.85}
 .anim .g4-svg .on:not(.g4-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
@@ -1678,7 +1682,7 @@ table.g5-tab td{padding:5px 9px;border:1px solid var(--bordo);text-align:center}
 table.g5-tab td:first-child{text-align:left}
 .g5-si{color:#1a7a50;font-weight:700}.g5-no{color:#9a3a2f}
 /* animazioni del capitolo */
-.anim .g5-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g5-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto}
 .anim .g5-svg .g5-sfondo{fill-opacity:0;transition:fill-opacity .25s}
 .anim .g5-svg .g5-sfondo.on{fill-opacity:.85}
 .anim .g5-svg .on:not(.g5-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
@@ -1817,7 +1821,7 @@ table.g6-tab td:first-child{text-align:left}
 table.g6-tab td,table.g6-tab th{text-align:center}
 .g6-si{color:#1a7a50;font-weight:700}.g6-no{color:#9a3a2f}
 /* animazioni del capitolo */
-.anim .g6-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g6-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto}
 .anim .g6-svg .g6-sfondo{fill-opacity:0;transition:fill-opacity .25s}
 .anim .g6-svg .g6-sfondo.on{fill-opacity:.85}
 .anim .g6-svg .on:not(.g6-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
@@ -1949,7 +1953,7 @@ table.g7-tab td{padding:5px 9px;border:1px solid var(--bordo);text-align:center}
 table.g7-tab td:first-child{text-align:left}
 .g7-si{color:#1a7a50;font-weight:700}.g7-no{color:#9a3a2f}
 /* animazioni del capitolo */
-.anim .g7-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g7-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto}
 .anim .g7-svg .g7-sfondo{fill-opacity:0;transition:fill-opacity .25s}
 .anim .g7-svg .g7-sfondo.on{fill-opacity:.85}
 .anim .g7-svg .on:not(.g7-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
@@ -2121,7 +2125,7 @@ table.g8-tab td{padding:5px 9px;border:1px solid var(--bordo);text-align:center}
 table.g8-tab td:first-child{text-align:left}
 .g8-si{color:#1a7a50;font-weight:700}.g8-no{color:#9a3a2f}
 /* animazioni del capitolo */
-.anim .g8-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto;touch-action:none}
+.anim .g8-svg{user-select:none;-webkit-user-select:none;display:block;max-width:440px;width:100%;margin:0 auto;height:auto}
 .anim .g8-svg .g8-sfondo{fill-opacity:0;transition:fill-opacity .25s}
 .anim .g8-svg .g8-sfondo.on{fill-opacity:.85}
 .anim .g8-svg .on:not(.g8-sfondo){filter:drop-shadow(0 0 2.2px #f2b705) drop-shadow(0 0 1px #f2b705)}
@@ -3285,10 +3289,34 @@ body[data-disc="fisica"] .opzioni li,body[data-disc="fisica"] .opzioni li span,b
 .con-scena .scritta{font-size:2.3rem;color:var(--sc);-webkit-text-stroke:9px #fff;paint-order:stroke fill;stroke-linejoin:round}
 .con-matematica .scritta{font-size:1.95rem;-webkit-text-stroke-width:8px}
 .con-scena small{color:var(--pi);background:#fff;padding:2px 8px 2px 10px}
-.bottone-tema.con-scena::after{border-color:#fff;opacity:.55}
 @media screen and (max-width:600px){.bottone-tema.con-scena{min-height:200px}}   /* più alti degli altri, altrimenti la scritta copre la scena */
 a.bottone-tema.con-scena:hover{background:var(--fs)}a.bottone-tema.con-scena:hover .scritta{color:var(--sc)}a.bottone-tema.con-scena:hover small{color:var(--pi)}
 /* sfondo a tavole (js/tavole.js, 30/12/2026): un alone bianco tiene puliti i titoli dove passa una linea */
-@media screen{.tavole~.pagina-tema-dentro :is(h1,h2,.sottotitolo,.intestazione-anno p),.tavole~.copertina-centro>:is(h1,p){text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff,0 0 8px #fff,2px 0 4px #fff,-2px 0 4px #fff,0 2px 4px #fff,0 -2px 4px #fff}}
+@media screen{.tavole~.pagina-tema-dentro :is(h1,h2,.sottotitolo,.intestazione-anno p),.tavole~.copertina-centro>:is(h1,p){-webkit-text-stroke:7px #fff;paint-order:stroke fill;stroke-linejoin:round}}
 .tavole~.pagina-tema-dentro .indice-tema{background:none}
 @media screen and (max-width:759px){.tavole~.pagina-tema-dentro{padding-bottom:190px}}   /* sul cellulare in fondo alla pagina resta lo spazio per il disegno */
+
+/* ==== PASSAGGI FRA LE PAGINE DEI PULSANTI (02/01/2027, scelta del docente) — movimenti in js/app.js, «PASSAGGI» ==== */
+.pagina-tema-dentro .carta-anno{animation-duration:.38s}
+.pagina-tema-dentro.scorre .carta-anno{animation:none;opacity:1;transform:none}
+.pagina-tema-dentro.scorre :is(.carta-anno,.bottone-tema){will-change:transform}
+.bottone-tema,.carta-anno{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.senza-zoom,.senza-zoom :is(body,#app,#app *){touch-action:pan-x pan-y}
+@media (prefers-reduced-motion:no-preference){
+  /* il tasto si abbassa sotto il dito */
+  a.bottone-tema:active,a.bottone-tema.scelto,.pagina-tema-dentro a.carta-anno:is(:active,.scelto){transform:translateY(2px) scale(.965);transition-duration:.07s;box-shadow:inset 0 3px 10px rgba(20,24,40,.22)}
+  .pagina-tema-dentro a.carta-anno:is(:active,.scelto){animation:none;opacity:1}
+}
+/* il pulsante scelto si riempie del suo colore a partire dal punto toccato (--px, --py e --pr da js/app.js) e parte per primo; quelli con una scena animata (Matematica, Fisica, Scacchi) si abbassano e il colore riempie solo il bordo (scelta del docente) */
+.onda{position:absolute;z-index:-1;pointer-events:none;left:var(--px);top:var(--py);width:calc(var(--pr)*2);height:calc(var(--pr)*2);margin:calc(var(--pr)*-1) 0 0 calc(var(--pr)*-1);border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--c,var(--tc)) 84%,#fff),var(--c,var(--tc)) 62%);animation:onda .38s cubic-bezier(.2,.7,.3,1) both}
+@keyframes onda{from{transform:scale(.06)}to{transform:none}}
+a.carta-anno.scelto{isolation:isolate;border-color:var(--c)}a:is(.carta-anno,.bottone-tema).scelto *{transition:color .09s .02s}
+a.bottone-tema.scelto:not(.con-scena,.con-partita),a.bottone-tema.scelto:not(.con-scena,.con-partita) :is(small,.sfondo-tema),a.carta-anno.scelto :is(.num,.etichetta,.stato){color:#fff}a.carta-anno.scelto .etichetta{border-color:rgba(255,255,255,.5)}a.carta-anno.scelto::after{color:#fff}
+a.bottone-tema:is(.con-scena,.con-partita).scelto{outline:9px solid var(--bo,var(--tc));outline-offset:-9px;animation:cornice .22s ease-out}a.bottone-tema.con-matematica{--bo:#4f8ff5}
+@keyframes cornice{from{outline-width:0;outline-offset:0}}
+@media (hover:none){a.bottone-tema.scelto:not(.con-scena,.con-partita){background:var(--carta)}}
+@media (hover:hover){a.bottone-tema:not(.con-scena,.con-partita) .onda{background:color-mix(in srgb,var(--tc) 80%,#000)}}   /* col mouse il pulsante è già pieno: l'onda è un tono più scura */
+/* sul telefono il colore del passaggio del mouse resterebbe acceso dopo il tocco */
+@media (hover:none){a.bottone-tema:not(.scelto,.con-scena,.con-partita):hover{background:var(--carta);color:var(--tc);transform:none}a.bottone-tema:not(.scelto,.con-scena,.con-partita):hover small{color:var(--tc)}a.bottone-tema:not(.scelto,.con-scena,.con-partita):hover .sfondo-tema{color:var(--tc)}.carta-anno:not(.scelto):hover{transform:none;box-shadow:none}}
+/* lo sfondo animato appare quando è pronto, senza far aspettare i pulsanti */
+.sfondo-tema.scena>canvas{transition:opacity .35s ease-out}.sfondo-tema.scena>canvas.attesa{opacity:0}

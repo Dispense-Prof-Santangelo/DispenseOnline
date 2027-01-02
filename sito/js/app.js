@@ -215,17 +215,81 @@
     return `<a class="bottone-tema" href="${href}" style="--tc:${TEMI.colore(tema)}">${TEMI.sfondo(tema, 14, false, true)}
       ${simbolo ? `<span class="simbolo">${simbolo}</span>` : ""}<span class="scritta">${titolo}</span><small>${sotto}</small></a>`;
   }
+  /* ---------- PASSAGGI fra le pagine dei pulsanti (richiesta del docente, 02/01/2027) ----------
+     Stesso sfondo: la scena resta viva e i pulsanti scorrono (avanti: via a sinistra, i nuovi da destra; indietro: il contrario). Sfondo diverso: i pulsanti scorrono allo stesso modo e, sotto, uno sfondo sfuma nell'altro.
+     Al clic il pulsante si abbassa e si riempie del suo colore, poi parte per primo. Con «riduci movimento» il cambio è immediato. Nei capitoli niente effetti. */
+  const calmo = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false }, PULSANTI = ".carta-anno, .bottone-tema";
+  const passaggio = { h: null, avanti: true, attivo: false, scorso: 0, scelto: null, chiudi: null };
+  function accendi(radice) { [window.FISICA_SFONDO, window.MATEMATICA_SFONDO, window.SCENE, window.TAVOLE, window.SCACCHI_SFONDO].forEach(x => x && x.avvia(radice)); }
+  const pezzi = d => [...d.children].flatMap(e => e.matches("h1,.sottotitolo") ? [] : e.matches(".ingressi,.griglia-ingressi,.griglia-anni") ? [...e.children] : [e]);
   function pagina(tema, contenuto) {
-    app.innerHTML = `<section class="pagina-tema" style="--tc:${TEMI.colore(tema)}">${TEMI.sfondo(tema, 120, true)}<div class="pagina-tema-dentro">${contenuto}</div></section>`;
-    [window.FISICA_SFONDO, window.MATEMATICA_SFONDO].forEach(x => x && x.avvia(app));
-    if (window.SCENE) window.SCENE.avvia(app);
-    if (window.TAVOLE) TAVOLE.avvia(app);
-    if (window.SCACCHI_SFONDO) SCACCHI_SFONDO.avvia(app);
+    if (passaggio.chiudi) passaggio.chiudi();
+    const vecchia = app.querySelector(":scope > .pagina-tema, :scope > .copertina"), anima = passaggio.attivo && vecchia && !calmo.matches && Element.prototype.animate;
+    if (anima && vecchia.dataset.tema === tema) return scorri(vecchia, contenuto);
+    const s = document.createElement("section"); s.className = "pagina-tema"; s.dataset.tema = tema; s.style.setProperty("--tc", TEMI.colore(tema));
+    s.innerHTML = `${TEMI.sfondo(tema, 120, true)}<div class="pagina-tema-dentro">${contenuto}</div>`;
+    if (anima) return dissolvi(vecchia, s, () => accendi(s));
+    app.replaceChildren(s); accendi(app);
   }
+  const interno = s => s.querySelector(":scope > .pagina-tema-dentro, :scope > .copertina-centro");
+  /* sfondo diverso: la pagina nuova sta sopra a quella vecchia ed è trasparente; i pulsanti si danno il cambio scorrendo mentre lo sfondo nuovo compare sopra il vecchio */
+  function dissolvi(vecchia, nuova, avvia) {
+    const y = passaggio.cima; Object.assign(vecchia.style, { position: "fixed", left: 0, right: 0, top: y + "px", zIndex: 0, pointerEvents: "none" }); vecchia.setAttribute("aria-hidden", "true"); vecchia.inert = true;
+    const via = interno(vecchia), nuovo = interno(nuova), sf = nuova.querySelector(":scope > .sfondo-tema"); if (via) via.classList.add("scorre"); nuovo.classList.add("scorre"); nuova.style.zIndex = 1;
+    [...app.children].forEach(c => { if (c !== vecchia) c.remove(); }); app.append(nuova); avvia();      // la pagina vecchia non si sposta nel documento: altrimenti le sue animazioni ripartirebbero da capo if (window.SCENE && SCENE.ostacoli) SCENE.ostacoli();
+    const colore = getComputedStyle(nuova).backgroundColor, suo = sf && !sf.style.background, A = via ? sfila(via, nuovo) : [], sfuma = { duration: 320, delay: 90, easing: "ease-in-out", fill: "both" };
+    if (sf) { if (suo) sf.style.background = colore; nuova.style.background = "transparent"; A.push(sf.animate([{ opacity: 0 }, { opacity: 1 }], sfuma)); if (nuova.matches(".copertina")) A.push(nuova.animate([{ opacity: 0 }, { opacity: 1 }], Object.assign({ pseudoElement: "::before" }, sfuma))); }
+    termina(A, () => { vecchia.remove(); nuova.style.background = nuova.style.zIndex = ""; if (sf && suo) sf.style.background = ""; });
+  }
+  function scorri(sez, contenuto) {
+    const via = sez.querySelector(":scope > .pagina-tema-dentro"), nuovo = document.createElement("div");
+    nuovo.className = "pagina-tema-dentro scorre"; nuovo.innerHTML = contenuto;
+    const cs = getComputedStyle(sez); Object.assign(via.style, { position: "absolute", left: cs.paddingLeft, right: cs.paddingRight, top: via.offsetTop - passaggio.scorso + "px", pointerEvents: "none", zIndex: 2 }); via.classList.add("scorre"); via.setAttribute("aria-hidden", "true"); via.inert = true;
+    sez.insertBefore(nuovo, via); accendi(nuovo); if (window.SCENE && SCENE.ostacoli) SCENE.ostacoli();      // gli ostacoli della scena si misurano sulle posizioni finali
+    termina(sfila(via, nuovo), () => via.remove());
+  }
+  /* quando tutto è arrivato (o se si cambia ancora pagina) si toglie ciò che è uscito */
+  function termina(A, togli) {
+    const fine = () => { passaggio.chiudi = null; clearTimeout(tm); A.forEach(a => a.cancel()); togli(); if (window.SCENE && SCENE.ostacoli) SCENE.ostacoli(); }, tm = setTimeout(fine, 1500);
+    passaggio.chiudi = fine; Promise.all(A.map(a => a.finished)).then(() => { if (passaggio.chiudi === fine) fine(); }, () => 0);
+  }
+  /* i pulsanti della pagina vecchia escono da un lato, quelli nuovi entrano dall'altro */
+  function sfila(via, nuovo) {
+    const verso = passaggio.avanti ? -1 : 1, W = innerWidth, H = innerHeight;
+    const A = [], lato = e => { const q = e.getBoundingClientRect(); return { e, x: q.left, y: q.top, w: q.width, vede: q.bottom > 0 && q.top < H && q.width > 0 }; }, fila = (L, v) => L.sort((a, b) => a.y - b.y > 40 ? 1 : b.y - a.y > 40 ? -1 : v < 0 ? a.x - b.x : b.x - a.x);
+    const muovi = (e, k, o) => A.push(e.animate(k, Object.assign({ fill: "both" }, o)));
+    /* chi esce: accelera; per primo il pulsante scelto */
+    const fuori = fila(pezzi(via).map(lato).filter(q => q.vede), verso), i0 = fuori.findIndex(q => q.e === passaggio.scelto); if (i0 > 0) fuori.unshift(...fuori.splice(i0, 1));
+    fuori.forEach((q, i) => { if (!i && i0 >= 0) q.e.style.zIndex = 3; muovi(q.e, [{ transform: getComputedStyle(q.e).transform, opacity: 1 }, { transform: `translateX(${verso < 0 ? -(q.x + q.w + 30) : W - q.x + 30}px)`, opacity: i || i0 < 0 ? 0.45 : 1 }], { duration: !i && i0 >= 0 ? 290 : 230, delay: Math.min(i, 6) * 18, easing: "cubic-bezier(.55,0,.85,.35)" }); });
+    /* chi entra: arriva veloce e rallenta */
+    const dentro = fila(pezzi(nuovo).map(lato).filter(q => q.vede), verso), parte = fuori.length ? 165 : 0;
+    dentro.forEach((q, i) => muovi(q.e, [{ transform: `translateX(${verso < 0 ? W - q.x + 30 : -(q.x + q.w + 30)}px)` }, { transform: "none" }], { duration: 380, delay: parte + Math.min(i, 7) * 26, easing: "cubic-bezier(.16,1,.3,1)" }));
+    /* titolo: se è lo stesso resta fermo, altrimenti si dà il cambio con uno spostamento breve */
+    ["h1", ".sottotitolo"].forEach(c => { const a = via.querySelector(":scope > " + c), b = nuovo.querySelector(":scope > " + c); if (a && b && a.textContent === b.textContent) { a.style.visibility = "hidden"; return; }
+      if (a) muovi(a, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${verso * 40}px)` }], { duration: 140, easing: "ease-in" }); if (b) muovi(b, [{ opacity: 0, transform: `translateX(${-verso * 40}px)` }, { opacity: 1, transform: "none" }], { duration: 260, delay: 120, easing: "cubic-bezier(.16,1,.3,1)" }); });
+    return A;
+  }
+  /* appena il dito tocca un indirizzo si cominciano a scaricare le immagini del suo sfondo; e quelle dell'ultimo indirizzo aperto si preparano già nelle pagine iniziali */
+  const temaDi = h => { const r = (h || "").replace(/^#/, "").split("/"); if (r[0] !== "studenti" || !r[1]) return null; const pc = percorso(r[1]); return pc && pc.tema; }, ricorda = "sfondo-ultimo";
+  app.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest("a.carta-anno, a.bottone-tema"), t = b && temaDi(b.getAttribute("href")); if (t && window.SCENE && SCENE.anticipa) SCENE.anticipa(t); }, { passive: true });
+  /* nelle pagine con lo sfondo niente ingrandimento con due dita (richiesta del docente, 02/01/2027); nei capitoli resta. Se la pagina è già ingrandita si può sempre tornare indietro */
+  const vista = window.visualViewport; function bloccaZoom() { document.documentElement.classList.toggle("senza-zoom", !!app.querySelector(":scope > .pagina-tema, :scope > .copertina") && !(vista && vista.scale > 1.02)); }
+  if (vista) vista.addEventListener("resize", bloccaZoom);
+  function preparaUltimo(h) { const t = temaDi(h); try { if (t) localStorage.setItem(ricorda, t); else if (h === "home" || h === "studenti") { const u = localStorage.getItem(ricorda); if (u && window.SCENE && SCENE.anticipa) setTimeout(() => { if (passaggio.h === h) SCENE.anticipa(u, true); }, 900); } } catch (e) { void e; } }
+  /* il clic: il pulsante si riempie del suo colore e subito dopo si cambia pagina */
+  app.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("a.carta-anno, a.bottone-tema"); if (!b || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || calmo.matches) return;
+    if (window.TEMPI) window.TEMPI("tocco", b.textContent.trim().slice(0, 14)); e.preventDefault(); if (passaggio.scelto && passaggio.scelto.isConnected && passaggio.scelto.classList.contains("scelto")) return;
+    if (!b.matches(".con-scena, .con-partita")) { /* il colore parte da dove si è toccato (con la tastiera dal centro) e arriva fino all'angolo più lontano */
+      const q = b.getBoundingClientRect(), tasto = !e.clientX && !e.clientY, x = tasto ? q.width / 2 : e.clientX - q.left, y = tasto ? q.height / 2 : e.clientY - q.top, o = document.createElement("i"), s = q.width ? b.offsetWidth / q.width : 1;
+      o.className = "onda"; o.setAttribute("aria-hidden", "true"); [["--px", x * s - b.clientLeft], ["--py", y * s - b.clientTop], ["--pr", (Math.hypot(Math.max(x, q.width - x), Math.max(y, q.height - y)) + 12) * s * 1.04]].forEach(([k, v]) => o.style.setProperty(k, v + "px"));
+      const primo = b.querySelector(":scope > .scritta, :scope > .cp-scritta"); b.insertBefore(o, primo || b.firstChild); }
+    b.classList.add("scelto"); passaggio.scelto = b; window.SOSTA = true; clearTimeout(passaggio.sosta); passaggio.sosta = setTimeout(() => { window.SOSTA = false; }, 1500); setTimeout(() => { location.hash = b.getAttribute("href"); }, 90);
+  });
   function carteAnni(n, href, attivo, extra) {
     return `<div class="griglia-anni">${Array.from({ length: n }, (_, i) => i + 1).map((a, i) => {
       const ok = attivo(a), y = L.anni[a - 1] || L.anni[0];
-      return `<a class="carta-anno ${ok ? "" : "disattiva"}" ${ok ? `href="${href(a)}"` : 'aria-disabled="true"'} style="--c:${y.colore};animation-delay:${i * 0.08}s">
+      return `<a class="carta-anno ${ok ? "" : "disattiva"}" ${ok ? `href="${href(a)}"` : 'aria-disabled="true"'} style="--c:${y.colore};animation-delay:${i * 0.045}s">
         <div class="num">${a}<sup>°</sup></div><div class="etichetta">${nomeAnno(a)}</div><div class="stato">${ok ? (extra ? extra(a) : "Apri ›") : "In preparazione"}</div></a>`;
     }).join("")}</div>`;
   }
@@ -233,22 +297,23 @@
   /* ---------- copertina: chi sei? ---------- */
   function copertina() {
     barra.classList.add("nascosta"); contesto = null;
-    app.innerHTML = `<section class="copertina">${TEMI.sfondo("neutro", 130)}
+    const s = document.createElement("section"), vecchia = app.querySelector(":scope > .pagina-tema, :scope > .copertina"); s.className = "copertina"; if (passaggio.chiudi) passaggio.chiudi();
+    s.innerHTML = `${TEMI.sfondo("neutro", 130)}
       <div class="copertina-centro">
         <h1 class="titolo-copertina">Dispense online</h1>
-        <p>Scegli il tuo ingresso</p>
         <div class="ingressi">
           ${bottoneTema("#docenti", "Docenti", "Scegli la disciplina ›", "matematica", TEMI.icona("lavagna"))}
           ${bottoneTema("#studenti", "Studenti", "Scegli indirizzo e anno ›", "linguistico", TEMI.icona("tocco"))}
         </div>
-      </div></section>`;
-    if (window.SCENE) window.SCENE.avvia(app);
-    if (window.TAVOLE) TAVOLE.avvia(app);
+      </div>`;
+    const avvia = () => { if (window.SCENE) window.SCENE.avvia(s); if (window.TAVOLE) TAVOLE.avvia(s); };
+    if (passaggio.attivo && vecchia && !calmo.matches && Element.prototype.animate) dissolvi(vecchia, s, avvia); else { app.replaceChildren(s); avvia(); }
   }
 
   /* ---------- PROGETTI PON (29/12/2026) ----------
      Una disciplina con «pon: true» in catalogo.js non è curricolare: sta sempre in fondo, in un gruppo separato, e il suo piano è un
-     corso unico (piani.<id>.corso), senza indirizzi né anni. Pagine: #docenti/scacchi, #pon/scacchi (studenti), #sc1, #sc1-esercizi. */
+     corso unico (piani.<id>.corso), senza indirizzi né anni. Pagine: #docenti/scacchi, #sc1, #sc1-esercizi; per gli studenti è una disciplina
+     come le altre, presente in ogni anno di ogni indirizzo (richiesta del docente, 02/01/2027): #studenti/<indirizzo>/<anno>/scacchi. Resta valido anche #pon/scacchi. */
   const curricolari = S.discipline.filter(d => !d.pon), pon = S.discipline.filter(d => d.pon);
   /* zone di una disciplina PON: Formazione (i capitoli) ed Esercitazione generale (d.palestra, disegnata dal suo file js) */
   /* Una sola pagina, con due voci a discesa che si aprono una alla volta (richiesta del docente, 29/12/2026):
@@ -256,8 +321,8 @@
        …/teoria (o /formazione)       elenco dei capitoli
        …/esercitazione[/temi|/argomenti]   computer e problemi
        …/esercitazione/computer, …/esercitazione/problemi/<gruppo>   le pagine per giocare */
-  function ponPagina(d, studenti, r) {
-    const base = studenti ? `#pon/${d.id}` : `#docenti/${d.id}`, voci = [studenti ? ["Studenti", "#studenti"] : ["Docenti", "#docenti"], [d.nome, base]];
+  function ponPagina(d, studenti, r, da) {      // da: { base, voci } quando si arriva dall'anno di un indirizzo
+    const base = da ? da.base : studenti ? `#pon/${d.id}` : `#docenti/${d.id}`, voci = (da ? da.voci : [studenti ? ["Studenti", "#studenti"] : ["Docenti", "#docenti"]]).concat([[d.nome, base]]);
     const P = window[d.palestra], corso = S.piani[d.id].corso, n = contaRevisionati(corso), es = P && (!studenti || S.stato[d.id + "-esercitazione"] === "revisionata");
     if (r[0] === "esercitazione" && es && (r[1] === "computer" || (r[1] === "problemi" && P.esiste(r[2])))) {
       return P.pagina({ app, base: base + "/esercitazione", r: r.slice(1), voci: v => { imposta(voci.concat([["Esercitazione generale", base + "/esercitazione"]], v)); contesto = null; } });
@@ -320,32 +385,34 @@
   /* ---------- STUDENTI ---------- */
   function studenti() {
     imposta([["Studenti", "#studenti"]]); contesto = null;
-    pagina("neutro", `<h1>Area studenti</h1><p class="sottotitolo">Scegli il tuo indirizzo.</p>
-      ${pon.length ? '<h2 class="gruppo">Indirizzi</h2>' : ""}<div class="griglia-ingressi">${S.indirizzi.map(i => bottoneTema(`#studenti/${i.id}`, i.breve, "Entra ›", i.tema)).join("")}</div>
-      ${pon.length ? `<h2 class="gruppo">Progetti PON</h2><div class="griglia-ingressi">${pon.map(d => { const n = contaRevisionati(S.piani[d.id].corso) || S.stato[d.id + "-esercitazione"] === "revisionata";
-        return n ? bottoneTema(`#pon/${d.id}`, d.nome, "Entra ›", d.tema, simboloDi(d)) : `<div class="bottone-tema spento" style="--tc:#6f6656"><span class="simbolo">${simboloDi(d)}</span><span class="scritta">${d.nome}</span><small>In preparazione</small></div>`; }).join("")}</div>` : ""}`);
+    pagina("neutro", `<h1>Area studenti</h1><p class="sottotitolo">Scegli l'indirizzo.</p>
+      <div class="griglia-ingressi">${S.indirizzi.map(i => bottoneTema(`#studenti/${i.id}`, i.breve, "Entra ›", i.tema)).join("")}</div>`);
   }
   function studentiIndirizzo(pc) {
     imposta([["Studenti", "#studenti"], [pc.breve, `#studenti/${pc.id}`]]); contesto = null;
-    pagina(pc.tema, `<h1>${pc.nome}</h1><p class="sottotitolo">Scegli il tuo anno.</p>
+    pagina(pc.tema, `<h1>${pc.nome}</h1><p class="sottotitolo">Scegli l'anno.</p>
       ${carteAnni(pc.anni, a => `#studenti/${pc.id}/${a}`, () => true)}`);
   }
   function studentiArticolazione(pc, anno) {
     const art = pc.ind.articolazioni;
     imposta([["Studenti", "#studenti"], [pc.breve, `#studenti/${pc.id}`], [`${anno}° anno`, `#studenti/${pc.id}/${anno}`]]); contesto = null;
-    pagina(pc.tema, `<h1>${pc.nome} · ${anno}° anno</h1><p class="sottotitolo">Scegli la tua articolazione.</p>
+    pagina(pc.tema, `<h1>${pc.nome} · ${anno}° anno</h1><p class="sottotitolo">Scegli l'articolazione.</p>
       <div class="griglia-ingressi">${art.scelte.map(a => bottoneTema(`#studenti/${a.id}/${anno}`, a.nome, "Entra ›", a.tema)).join("")}</div>`);
   }
-  function studentiAnno(pc, anno) {
+  const ponPronto = d => contaRevisionati(S.piani[d.id].corso) || S.stato[d.id + "-esercitazione"] === "revisionata";
+  function vociAnno(pc, anno) {
     const voci = [["Studenti", "#studenti"]];
     if (pc.padre) voci.push([pc.padre.breve, `#studenti/${pc.padre.id}`], [`${anno}° anno`, `#studenti/${pc.padre.id}/${anno}`], [pc.breve, `#studenti/${pc.id}/${anno}`]);
     else voci.push([pc.breve, `#studenti/${pc.id}`], [`${anno}° anno`, `#studenti/${pc.id}/${anno}`]);
-    imposta(voci); contesto = null;
-    const lista = S.discipline.map(d => ({ d, p: piano(d.id, pc.id, anno) })).filter(x => x.p);
+    return voci;
+  }
+  function studentiAnno(pc, anno) {
+    imposta(vociAnno(pc, anno)); contesto = null;
+    const lista = S.discipline.map(d => ({ d, p: piano(d.id, pc.id, anno) })).filter(x => x.p).concat(pon.map(d => ({ d, libera: true })));      // in fondo le discipline che si possono approfondire sempre (Scacchi)
     pagina(pc.tema, `<h1>${pc.nome}</h1><p class="sottotitolo">${nomeAnno(anno)} · scegli la disciplina.</p>
-      ${lista.length ? `<div class="griglia-ingressi">${lista.map(({ d, p }) => {
-        const n = contaRevisionati(p);
-        return n ? bottoneTema(`#studenti/${pc.id}/${anno}/${d.id}`, d.nome, `${n} ${n === 1 ? "capitolo" : "capitoli"} ›`, d.tema, simboloDi(d))
+      ${lista.length ? `<div class="griglia-ingressi">${lista.map(({ d, p, libera }) => {
+        const n = libera ? ponPronto(d) : contaRevisionati(p);
+        return n ? bottoneTema(`#studenti/${pc.id}/${anno}/${d.id}`, d.nome, libera ? "Entra ›" : `${n} ${n === 1 ? "capitolo" : "capitoli"} ›`, d.tema, simboloDi(d))
           : `<div class="bottone-tema spento" style="--tc:#6f6656"><span class="simbolo">${simboloDi(d)}</span><span class="scritta">${d.nome}</span><small>In preparazione</small></div>`;
       }).join("")}</div>` : `<p class="vuoto-msg">Le dispense di questo anno sono in preparazione.</p>`}`);
   }
@@ -1006,12 +1073,13 @@
       <p>Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Aggiornata il ${N.privacyAggiornata || ""}.</p>
       <p><b>Chi gestisce il sito.</b> Titolare: ${N.titolare || N.supervisore || "il docente supervisore"}. Contatto: ${N.contatto ? `<a href="mailto:${N.contatto}">${N.contatto}</a>` : "indirizzo email da inserire"}.</p>
       <p><b>Quali dati raccoglie il sito.</b> Nessuno. Non ci sono registrazioni né accessi con password, non si usano cookie, statistiche di visita, pubblicità o strumenti di tracciamento, e le pagine non caricano nulla da siti esterni: caratteri, immagini e programmi sono tutti dentro il sito. Per questo non compare nessun avviso sui cookie.</p>
-      <p><b>Cosa resta sul tuo dispositivo.</b> Le scelte di leggibilità (pulsante <b>Aa</b>), il punto in cui sei arrivato, gli esercizi che segni come fatti e, nel corso di Scacchi, l'aspetto della scacchiera e l'elenco degli esercizi risolti sono salvati solo nel tuo browser, non vengono inviati a nessuno e si cancellano con «Ripristina» (le scelte di leggibilità) o cancellando i dati del sito dal browser. Servono solo a far funzionare una scelta che fai tu, quindi non richiedono consenso. La lettura ad alta voce usa la sintesi vocale del tuo dispositivo; se scegli una voce «online» del browser, il testo selezionato viene elaborato dal produttore del browser.</p>
+      <p><b>Cosa resta sul tuo dispositivo.</b> Le scelte di leggibilità (pulsante <b>Aa</b>), il punto in cui sei arrivato, gli esercizi che segni come fatti e, nel corso di Scacchi, l'aspetto della scacchiera e l'elenco degli esercizi risolti, oltre all'ultimo indirizzo aperto (per preparare prima il suo sfondo), sono salvati solo nel tuo browser, non vengono inviati a nessuno e si cancellano con «Ripristina» (le scelte di leggibilità) o cancellando i dati del sito dal browser. Servono solo a far funzionare una scelta che fai tu, quindi non richiedono consenso. La lettura ad alta voce usa la sintesi vocale del tuo dispositivo; se scegli una voce «online» del browser, il testo selezionato viene elaborato dal produttore del browser.</p>
       <p><button type="button" class="b-cancella-studio" data-cancella-studio>Cancella segnalibro ed esercizi fatti</button></p>
       <p><b>Dove è ospitato il sito.</b> Il sito è pubblicato con GitHub Pages (GitHub, Inc., Stati Uniti). Come ogni server, GitHub registra per motivi tecnici e di sicurezza l'indirizzo IP di chi visita le pagine; il titolare del sito non vede questi dati e non li usa. GitHub li tratta come descritto nella sua <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa sulla privacy</a>, che indica anche le garanzie per il trasferimento dei dati negli Stati Uniti.</p>
       <p><b>Segnalazioni.</b> L'eventuale modulo per segnalare un errore è anonimo: non scrivere nomi o altri dati personali.</p>
       <p><b>I tuoi diritti.</b> Per qualsiasi domanda sui dati personali puoi scrivere al contatto indicato sopra; per i dati registrati da GitHub puoi rivolgerti direttamente a GitHub. Hai comunque diritto di presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>`}
       ${!stampa && pon.some(d => d.crediti) ? `<h3 id="crediti-scacchi">Scacchi: pezzi, scacchiere e problemi</h3>${pon.map(d => d.crediti || "").join("")}` : ""}
+      ${!stampa ? `<h3 id="crediti-sfondi">Sfondi animati</h3><p>Modelli 3D e disegni originali di queste dispense. La superficie della Luna viene da una mappa ricavata dai dati delle sonde NASA (pubblico dominio).</p><p>Sistema solare del Liceo Scientifico: mappe rielaborate (ridotte, con colori e contrasto ritoccati). Sole, Terra, Giove, Saturno con gli anelli, Urano e Nettuno: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Mercurio, Venere e dettagli di Urano: Oleg Pluton, CC BY 4.0. Marte: Courtesy NASA/JPL-Caltech. Luna attorno alla Terra: Ruslan Kabatsayev, da dati NASA LROC, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Via Lattea: panorama di Axel Mellinger, Università di Potsdam. Queste ultime mappe provengono dal progetto <a href="https://stellarium.org/" target="_blank" rel="noopener">Stellarium</a>.</p><p>Cielo notturno di Conduzione del mezzo navale: posizione, luminosità e colore delle stelle dal catalogo Hipparcos (ESA), contorni della Via Lattea, attraverso <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> di Olaf Frohn.</p>` : ""}
       ${(window.CREDITI_FOTO && (!chiaviFoto || chiaviFoto.length)) ? `<h3 id="crediti">Crediti delle immagini</h3><p class="crediti-intro">Le foto sono solo illustrative e hanno licenze libere (pubblico dominio, CC0, CC BY, CC BY-SA).</p>${htmlCrediti(chiaviFoto)}` : ""}
     </section>`;
   }
@@ -1665,21 +1733,25 @@
   /* ---------- router ---------- */
   /* pagina di attesa mentre si scaricano i file (js/carica.js); se la rete manca si può riprovare */
   function attendi(h, cosa) {
-    app.innerHTML = '<div class="st-attesa" role="status"><span>Carico la pagina…</span><i aria-hidden="true"></i></div>';
+    app.innerHTML = '<div class="st-attesa" role="status"><span>Caricamento in corso…</span><i aria-hidden="true"></i></div>';
     cosa().then(() => { if ((location.hash.slice(1) || "home") === h) mostra(); }, () => {
       if ((location.hash.slice(1) || "home") !== h) return;
       app.innerHTML = '<div class="st-attesa" role="alert"><span>Non riesco a caricare la pagina. Controlla la connessione.</span><button type="button">Riprova</button></div>';
       app.querySelector("button").addEventListener("click", () => attendi(h, cosa));
     });
   }
-  function mostra() { vai(); if (window.STUDIO && !document.body.classList.contains("pagina-stampa")) STUDIO.dopo(); }
+  function mostra() {
+    /* da dove si viene: serve ai passaggi fra le pagine */
+    const h = location.hash.slice(1) || "home", prima = app.querySelector(":scope > .pagina-tema, :scope > .copertina"); passaggio.attivo = passaggio.h !== null && passaggio.h !== h; passaggio.scorso = scrollY; passaggio.cima = prima ? prima.getBoundingClientRect().top : 0;
+    passaggio.avanti = !(h === "home" || [...briciole.querySelectorAll("a")].some(a => a.getAttribute("href") === "#" + h)); passaggio.h = h;
+    if (window.TEMPI) window.TEMPI("cambio pagina", h); preparaUltimo(h); const esce = app.querySelector(":scope > .pagina-tema, :scope > .copertina"); vai(); window.SOSTA = false; if (esce && esce.inert && window.SCENE && SCENE.ferma) SCENE.ferma(esce); if (window.TEMPI) window.TEMPI("pagina fatta"); passaggio.scelto = null; bloccaZoom(); if (passaggio.chiudi && !app.querySelector(":scope > .pagina-tema, :scope > .copertina")) passaggio.chiudi(); if (window.STUDIO && !document.body.classList.contains("pagina-stampa")) STUDIO.dopo(); }
   function vai() {
     if (document.body.classList.contains("pagina-stampa")) return;
     const h = location.hash.slice(1) || "home";
     document.body.classList.remove("insegnante");
     /* colore della disciplina (stile.css, «COLORE DELLA DISCIPLINA») */
     document.body.dataset.disc = (S.discipline.find(d => h.split("/").includes(d.id)) || { id: discDi(h.split("/").pop()) }).id;
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });      // subito, non scorrendo: altrimenti la pagina nuova si muove mentre arriva
     if (h === "home") return copertina();
     if (h === "note" && window.CARICA && !CARICA.notePronte()) return attendi(h, () => CARICA.note());
     if (h === "note") return paginaNote();
@@ -1712,13 +1784,14 @@
       if (pc.padre && anno < pc.da) return location.replace(`#studenti/${pc.padre.id}/${anno}`);
       if (r.length === 3) return studentiAnno(pc, anno);
       const d = disciplina(r[3]);
+      if (d && d.pon) return ponPronto(d) ? ponPagina(d, true, r.slice(4), { base: `#studenti/${pc.id}/${anno}/${d.id}`, voci: vociAnno(pc, anno) }) : studentiAnno(pc, anno);
       return d ? studentiIndice(pc, anno, d) : studentiAnno(pc, anno);
     }
     const pn = r.length === 2 && haNumeri(r[0]) ? r[0] : null;       // #tred/cap26: numeri dei capitoli del percorso
     const m = (pn ? r[1] : h).match(/^(cap\d+|s\d+|g\d+|f[a-z]?\d+|sc\d+)(-esercizi)?$/);
     if (m && window.CARICA && !CARICA.pronto(m[1], !!m[2])) return attendi(h, () => CARICA.capitolo(m[1], !!m[2]));
     if (m && !L.capitoli[m[1]] && daScaricare(m[1])) {
-      app.innerHTML = '<p class="vuoto-msg contenitore" role="status">Carico il capitolo…</p>';
+      app.innerHTML = '<p class="vuoto-msg contenitore" role="status">Caricamento in corso…</p>';
       scarica(m[1]).then(() => { if (location.hash.slice(1) === h) mostra(); }, () => { app.innerHTML = '<p class="vuoto-msg contenitore">Non riesco a caricare il capitolo. Controlla la connessione e ricarica la pagina.</p>'; });
       return;
     }

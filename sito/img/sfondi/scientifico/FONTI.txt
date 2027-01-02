@@ -1,0 +1,17 @@
+Mappe usate nella scena notturna del Liceo Scientifico (rielaborate: ridotte, contrasto e colore ritoccati, WebP)
+
+p-giove, p-saturno, p-nettuno, p-sole, p-anelli, p-terra, p-nubi, p-luci (e la tinta di p-urano)
+  Solar System Scope, https://www.solarsystemscope.com/textures/  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Prese da copie su GitHub: SoumyaEXE/3d-Solar-System-ThreeJS e N3rson/Solar-System-3D (mappe 2048x1024).
+  Giove, Saturno, Urano, Nettuno e Sole coincidono (Saturno e Nettuno: stesso file; Giove, Urano e Sole: differenza nulla in un confronto a 256x128) con quelle che KyleGough/solar-system accredita a Solar System Scope.
+  Anelli, Terra, nubi e luci notturne: stessa raccolta, stesse misure e nomi simili, ma attribuzione NON confermata da un testo (i due archivi non la indicano o dicono solo "NASA").
+  Giove: tinta della Grande Macchia Rossa appena rinforzata.
+p-mercurio, p-venere, dettaglio di p-urano
+  Oleg Pluton (Helleformer), dal progetto Stellarium (CREDITS.md, 4.3c)  CC BY 4.0
+p-marte
+  David Seal, NASA/JPL-Caltech, dal progetto Stellarium (CREDITS.md, 4.3m e 10.2)  uso libero con la dicitura "Courtesy NASA/JPL-Caltech"
+p-luna
+  Ruslan Kabatsayev da dati LROC WAC (NASA), dal progetto Stellarium (CREDITS.md, 4.2)  CC BY-SA 4.0
+cielo-desk, cielo-mob
+  Via Lattea: panorama di Axel Mellinger (Universita di Potsdam), dal progetto Stellarium (CREDITS.md, 4.4)  modifica e ridistribuzione permesse citando l'autore
+pianeti.js: le stesse mappe in base64, usate solo aprendo il sito dal disco (file://).

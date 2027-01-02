@@ -95,7 +95,7 @@ window.MATEMATICA_SFONDO=(function(){
  function avvia(radice){radice.querySelectorAll('.sfondo-matematica').forEach(tl=>{
   const fermo=matchMedia('(prefers-reduced-motion: reduce)').matches,x=tl.getContext('2d');let t=0,prima=0,vista=true;
   const R=RITMO(),fai=()=>{const k=R.k(),w=tl.clientWidth,h=tl.clientHeight;if(!w||!h)return;const m=Math.round(w*k),n=Math.round(h*k);if(tl.width!=m||tl.height!=n){tl.width=m;tl.height=n}x.setTransform(k,0,0,k,0,0);disegna(x,w,h,fermo?6:t)};
-  const giro=o=>{if(!tl.isConnected)return;if(!vista||document.hidden)prima=o;else if(R.ora(o)){t+=Math.min((o-prima)/1000,.1);prima=o;const m=performance.now();fai();R.misura(performance.now()-m)}requestAnimationFrame(giro)};
+  const giro=o=>{if(!tl.isConnected)return;if(!vista||document.hidden||window.SOSTA)prima=o;else if(R.ora(o)){t+=Math.min((o-prima)/1000,.1);prima=o;const m=performance.now();fai();R.misura(performance.now()-m)}requestAnimationFrame(giro)};
   if(window.IntersectionObserver)new IntersectionObserver(v=>{vista=v[v.length-1].isIntersecting}).observe(tl);
   setTimeout(()=>{if(!tl.isConnected)return;fai();if(fermo){if(window.ResizeObserver)new ResizeObserver(fai).observe(tl)}else requestAnimationFrame(o=>{prima=o;giro(o)})},30)})}
  return{GIRO,disegna,avvia,html:'<canvas class="sfondo-matematica" aria-hidden="true"></canvas>'};

@@ -4402,7 +4402,7 @@
    {
     "tipo": "ricorda",
     "dove": "inizio",
-    "html": "<p>I criteri di congruenza dei triangoli LAL, ALA, LLL e il criterio LAA.</p>",
+    "html": "<p>I criteri di congruenza dei triangoli LAL, ALA, LLL (capitolo G2) e il criterio LAA (capitolo G3).</p>",
     "vai": "g2:p2"
    },
    {
